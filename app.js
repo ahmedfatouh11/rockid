@@ -29,6 +29,13 @@ S.shot = null;          // {url, w, h} of the photo being analysed, in memory on
 S.regions = null;       // colour regions of that photo
 S.composition = [];     // [{id, pct}] he confirmed from the regions
 
+// Arabic-first: a phone's browser reports its own UI language, which is often English even
+// when the reader is Arabic, so the app opens in Arabic and the AR / EN switch sits in the
+// top bar. A saved choice wins.
+function detectLang() {
+  return "ar";
+}
+
 function persist() {
   try {
     localStorage.setItem(LS, JSON.stringify({ lang: S.lang, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
@@ -38,14 +45,14 @@ function restore() {
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     if (r.lang) S.lang = r.lang;
-    else S.lang = (navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en";
+    else S.lang = detectLang();
     if (r.theme) S.theme = r.theme;
     if (Array.isArray(r.specimens)) S.specimens = r.specimens;
     if (r.kit && typeof r.kit === "object") S.kit = r.kit;
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
   } catch (e) {
-    S.lang = (navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en";
+    S.lang = detectLang();
   }
 }
 
@@ -986,8 +993,11 @@ function viewResult() {
 function viewSettings() {
   let h = '<div class="grid"><section class="panel"><h1>' + esc(t("nav_settings")) + '</h1>' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
+    '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
     '<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%">' +
-    '<p class="small">' + esc(t("settings_key_note")) + '</p>' +
+    '<div class="row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">' +
+    '<a class="btn ghost sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">' + esc(t("settings_key_get")) + '</a>' +
+    '<span class="small">' + esc(t("settings_key_note")) + '</span></div>' +
     '<h3>' + esc(t("settings_model")) + '</h3>' +
     '<input id="model" type="text" autocomplete="off" spellcheck="false" value="' + esc(S.model) + '" style="width:100%">' +
     '<div class="row" style="margin-top:12px"><button class="btn" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
@@ -1141,6 +1151,10 @@ function tabbarHTML() {
 function shell() {
   return '<header class="top">' +
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1><span class="spacer"></span>' +
+    '<span class="langsw" role="group" aria-label="' + esc(L("اللغة", "Language")) + '">' +
+      '<button id="langAr" class="' + (ar() ? "on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">AR</button>' +
+      '<button id="langEn" class="' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">EN</button>' +
+    '</span>' +
     '<button class="iconbtn" onclick="App.go(\'library\')" aria-label="' + esc(L("بحث", "Search")) + '">' + ICO.search + '</button>' +
     '<button class="iconbtn" onclick="App.go(\'identify\')" aria-label="' + esc(L("المساعد", "Assistant")) + '">' + ICO.spark + '</button>' +
     '</header>' +
@@ -1181,8 +1195,8 @@ function syncChrome() {
   const cap = document.querySelector(".capsule .lbl");
   if (cap) cap.textContent = L("اسأل المساعد", "Ask the assistant");
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
-  if (a1) a1.setAttribute("aria-pressed", String(ar()));
-  if (a2) a2.setAttribute("aria-pressed", String(!ar()));
+  if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
+  if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
   document.querySelectorAll("nav.tabs button").forEach(b => {
     if (b.dataset.key) { const s = b.querySelector("span"); if (s) s.textContent = t(b.dataset.key); }
     b.setAttribute("aria-current", String(b.dataset.route === S.route));

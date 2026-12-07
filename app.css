@@ -190,3 +190,13 @@ body[data-route="home"] .hero,body[data-route="capture"] .hero{margin:0 auto;max
 /* rank rows on the result screen: names read as text, not as links */
 .rank a{color:var(--ink);text-decoration:none}
 #nmcard .tx i.fm{display:block;margin-top:2px;color:var(--accent2);font-size:11.5px;letter-spacing:.02em}
+
+/* AR / EN switch in the top bar */
+.langsw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-inline-end:2px}
+.langsw button{background:transparent;border:0;color:var(--muted);font:600 12px/1 inherit;padding:7px 9px;letter-spacing:.4px}
+.langsw button.on{background:var(--panel2);color:var(--ink)}
+.langsw button:active{background:var(--panel2)}
+
+input[type=password]{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--ink);
+  font:inherit;padding:12px 14px;width:100%;box-sizing:border-box}
+input[type=password]::placeholder{color:var(--muted)}

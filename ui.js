@@ -198,6 +198,8 @@ Object.assign(UI.ar, {
   settings_model: "الموديل",
   settings_save: "احفظ",
   settings_saved: "اتحفظ",
+  settings_key_why: "المفتاح ده بيخلّي المساعد يرد عليك بجوجل بدل الردود الجاهزة. بيتحفظ على تليفونك بس ومش بيطلع على أي سيرفر.",
+  settings_key_get: "هات مفتاح من Google AI Studio",
   settings_free: "استخدم الطبقة المجانية بس. لو خلصت الحصة، التطبيق بيقول لك وتكمّل بالاختبارات."
 });
 Object.assign(UI.en, {
@@ -226,6 +228,8 @@ Object.assign(UI.en, {
   settings_model: "Model",
   settings_save: "Save",
   settings_saved: "Saved",
+  settings_key_why: "This key lets the assistant answer with Google instead of the built-in replies. It stays on your phone and is never sent to any server of ours.",
+  settings_key_get: "Get a key from Google AI Studio",
   settings_free: "Use the free tier only. If the quota runs out the app says so and you carry on with the tests."
 });
 
