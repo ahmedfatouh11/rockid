@@ -1,6 +1,6 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-cb071ff8';
+var CACHE = 'rockid-7f6520df';
 var PRECACHE = [
  "index.html",
  "app.css",

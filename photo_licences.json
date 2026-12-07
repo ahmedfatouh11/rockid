@@ -53,5 +53,49 @@
   "height": 2016,
   "used": "specimen photo, cropped square",
   "changes": "cropped and resized to 900px"
+ },
+ "coal": {
+  "kind": "r",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACannel_coal_%28Cannel_City-Amburgy_Coal_Zone%2C_Middle_Pennsylvanian%3B_Jackson_North_Rt._15_roadcut%2C_Breathitt_County%2C_Kentucky%2C_USA%29_7_%2829371452793%29.jpg",
+  "file": "File:Cannel coal (Cannel City-Amburgy Coal Zone, Middle Pennsylvanian; Jackson North Rt. 15 roadcut, Breathitt County, Kentucky, USA) 7 (29371452793).jpg",
+  "width": 3260,
+  "height": 2784,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ },
+ "gneiss": {
+  "kind": "r",
+  "author": "Oymtu",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Garnet_gneiss.jpg",
+  "file": "File:Garnet gneiss.jpg",
+  "width": 1502,
+  "height": 1127,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ },
+ "pegmatite": {
+  "kind": "r",
+  "author": "Hermann Luyken",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File%3A2012.09.14.122828_Cremation_pegmatite_Yavapai_Point_Grand_Canyon_Arizona.jpg",
+  "file": "File:2012.09.14.122828 Cremation pegmatite Yavapai Point Grand Canyon Arizona.jpg",
+  "width": 1920,
+  "height": 1280,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ },
+ "schist": {
+  "kind": "r",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AChlorite_schist_%28Pelona_Schist%2C_Cretaceous_or_Paleocene_%28%3F%29%3B_San_Antonio_Canyon%2C_San_Gabiel_Mountains%2C_California%2C_USA%29_35.jpg",
+  "file": "File:Chlorite schist (Pelona Schist, Cretaceous or Paleocene (?); San Antonio Canyon, San Gabiel Mountains, California, USA) 35.jpg",
+  "width": 2824,
+  "height": 2213,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
  }
 }
