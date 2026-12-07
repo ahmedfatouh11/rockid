@@ -1644,7 +1644,8 @@ function viewResult() {
   if (S.match && !S.answer && !S.error) h += matchCard();
   // the model panel only exists when there is a key, a request in flight, or an answer
   if (S.busy || S.error || S.answer) {
-  h += '<section class="panel"><h1>' + esc(t("result_title")) + '</h1>';
+  const ranked = !!(S.modelRank && S.modelRank.length);
+  h += '<section class="panel"><h1>' + esc(ranked ? t("ai_checks") : t("result_title")) + '</h1>';
   if (S.busy) {
     const st = S.stage || 0;
     h += '<div class="bar" style="margin-bottom:8px"><i style="width:' + (20 + st * 26) + '%"></i></div>' +
@@ -1656,6 +1657,8 @@ function viewResult() {
   } else if (a.raw && !/^\s*[{\[]/.test(a.raw)) {
     h += '<p style="white-space:pre-wrap">' + esc(a.raw) + '</p>';
   } else if (a.rock) {
+    // when the model's ranking is drawn as its own card, this panel keeps only what it alone carries: the checks
+    if (!ranked) {
     h += '<h2>' + esc(a.rock) + '</h2>';
     if (a.enough === false) h += '<p class="small" style="color:var(--warn)">' + esc(t("ai_notenough")) + '</p>';
     const cands = a.candidates || [];
@@ -1668,9 +1671,11 @@ function viewResult() {
     }
     const mins = a.minerals || [];
     if (mins.length) h += '<h3>' + esc(t("ai_minerals")) + '</h3><p>' + esc(mins.join(" · ")) + '</p>';
+    }
     const checks = a.checks || [];
     if (checks.length) {
-      h += '<h3>' + esc(t("ai_checks")) + '</h3><ul class="small">' + checks.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>';
+      if (!ranked) h += '<h3>' + esc(t("ai_checks")) + '</h3>';   // the panel already carries that heading
+      h += '<ul class="small">' + checks.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>';
     }
     if (a.note) h += '<p class="small">' + esc(a.note) + '</p>';
   } else {
