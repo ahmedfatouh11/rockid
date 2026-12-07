@@ -2127,6 +2127,15 @@ restore();
 document.body.innerHTML = shell();
 render();
 
+/* Android Chrome's URL bar makes 100vh taller than the screen he can see, so the home block
+   measured with 100vh sits low and leaves a dead band under the title. Measure instead. */
+function setVH() {
+  try { document.documentElement.style.setProperty("--vh", (window.innerHeight * 0.01) + "px"); } catch (e) { /* nothing to do */ }
+}
+setVH();
+window.addEventListener("resize", setVH);
+window.addEventListener("orientationchange", setVH);
+
 
 /* =====================================================================
    His own library: samples he saves on this device.
