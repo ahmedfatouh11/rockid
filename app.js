@@ -1030,8 +1030,8 @@ function chatPrompt() {
     "If he asks what is under him where he is standing, offer to use his device location - only when he asks, never grab it unprompted.\n" +
     "He may ask you anything else too: answer it properly, do not steer him back and do not refuse.\n" +
     "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
-    "Prefer the library data below for anything it covers, and say plainly when you are going beyond it. " +
-    "Never contradict the library: if you believe the library is wrong about a hardness, a streak colour or a formula, say so as a fault to check rather than smoothing it over.\n" +
+    "Answer fully from your own knowledge; the library entries below are extra reference for the types they cover, and for those types their hardness, streak, lustre, formula and gravity are authoritative. " +
+    "Never refuse a question because the library lacks it, and never claim a type is in the library when it is not. Where the library does cover a type, do not contradict it: if you believe it is wrong, say so as a fault to check rather than smoothing it over.\n" +
     chatLibraryContext((S.chat.msgs.filter(m => m.role === "me").slice(-1)[0] || {}).text || "") +
     chatCtxBlock();
 }
