@@ -55,7 +55,7 @@ const UI = {
     unknown: "غير محدد", clear_all: "امسح الكل"
   },
   en: {
-    app: "Rocks and Minerals", tagline: "Field identification, fully offline",
+    app: "Rocks & Minerals", tagline: "Field identification, fully offline",
     nav_home: "Home", nav_identify: "Identify", nav_library: "Library", nav_rocks: "Rocks", nav_map: "Map", nav_notebook: "Notebook",
     home_intro: "Record the tests you actually did and see the candidates. The site stays offline: no network, and nothing leaves your device.",
     home_new: "Start a new specimen", home_library: "Reference library", home_rocks: "Classify a rock",
