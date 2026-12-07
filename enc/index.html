@@ -257,12 +257,14 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
       #gotop:hover{background:#26262B}
     }
     @media (prefers-reduced-motion:no-preference){
-      .anim .rowsec,.anim .arrowrow,.anim .appband{opacity:0;transform:translateY(18px);
-        transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
-      .anim .rowsec.in,.anim .arrowrow.in,.anim .appband.in{opacity:1;transform:none}
-      .anim .card,.anim .rcard{opacity:0;transform:translateY(10px);
-        transition:opacity .42s ease-out,transform .42s ease-out}
-      .anim .in .card,.anim .in .rcard{opacity:1;transform:none}
+      /* the reveal moves things, it never hides them: a page that loses its content when an
+         observer stays quiet is worse than a page without motion */
+      .anim .rowsec,.anim .arrowrow,.anim .appband{transform:translateY(18px);
+        transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+      .anim .rowsec.in,.anim .arrowrow.in,.anim .appband.in{transform:none}
+      .anim .card,.anim .rcard{transform:translateY(10px) scale(.99);
+        transition:transform .42s ease-out}
+      .anim .in .card,.anim .in .rcard{transform:none}
       .strip .card:nth-child(2),.strip.rank .rcard:nth-child(2){transition-delay:.04s}
       .strip .card:nth-child(3),.strip.rank .rcard:nth-child(3){transition-delay:.08s}
       .strip .card:nth-child(4),.strip.rank .rcard:nth-child(4){transition-delay:.12s}
@@ -333,6 +335,15 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   [data-theme="light"] .dgrid a:hover{background:#EFEFF3}
   [data-theme="light"] .scrim{background:rgba(16,16,20,.32)}
   [data-theme="light"] .glow{display:none}
+  /* the phone door card belongs to the phone; at desk width the rows are the way in */
+  @media (min-width:900px){.lp .arrowrow{display:none!important}}
+  [data-theme="light"] .topbar{background:rgba(246,246,247,.94);border-bottom-color:rgba(16,16,20,.10)}
+  [data-theme="light"] .back,[data-theme="light"] .enc h1,[data-theme="light"] .enc .nm{color:#111113}
+  [data-theme="light"] .ent{background:#FFFFFF;border-color:rgba(16,16,20,.10)}
+  [data-theme="light"] .ent .props dt{color:#61616A}
+  [data-theme="light"] .enc .lead{color:#4C4C55}
+  [data-theme="light"] .catcard{background:#FFFFFF;border-color:rgba(16,16,20,.10)}
+  [data-theme="light"] .burger span{background:#111113}
 
 </style>
 </head>
