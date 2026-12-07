@@ -181,6 +181,12 @@ Object.assign(UI.ar, {
   result_title: "النتيجة من الصورة",
   ai_working: "جارٍ السؤال عن الصورة...",
   ai_error: "تعذّر الوصول إلى جوجل.",
+  ai_busy: "جوجل مشغول الآن ولم يستجب بعد عدة محاولات. أعد المحاولة بعد قليل، أو أكمل بالاختبارات.",
+  match_close: "النتائج متقاربة: لا يوجد نوع متقدّم بوضوح، والصورة وحدها لا تحسم. الاختبارات هي التي تفصل بينها.",
+  settings_lang: "اللغة", lang_ar: "عربي", lang_en: "English",
+  settings_lang_note: "التطبيق يفتح بلغة هاتفك أول مرة، وهذا الاختيار يتجاوزها ويُحفظ على الجهاز.",
+  how_title: "كيف يعمل", how_1b: "صوّر", how_1: "العينة بكاميرا هاتفك.",
+  how_2b: "قارن", how_2: "بالمكتبة: الشكل واللمعان واللون.", how_3b: "أكّد", how_3: "بالاختبارات: الصلابة والمخدش والحمض.",
   ai_error_hint: "تحقق من الشبكة ومن المفتاح في الإعدادات، أو أكمل بالاختبارات.",
   ai_retry: "أعد المحاولة",
   ai_badkey: "المفتاح غير مقبول.",
@@ -211,6 +217,12 @@ Object.assign(UI.en, {
   result_title: "The answer from the photo",
   ai_working: "Asking about the photo...",
   ai_error: "Could not reach Google.",
+  ai_busy: "Google is busy and did not answer after several tries. Try again in a little while, or carry on with the tests.",
+  match_close: "The results are close: no type leads clearly, and one photo cannot settle it. The tests are what separate them.",
+  settings_lang: "Language", lang_ar: "عربي", lang_en: "English",
+  settings_lang_note: "The app opens in your phone's language the first time; this choice overrides it and is kept on the device.",
+  how_title: "How it works", how_1b: "Photograph", how_1: "the specimen with your phone.",
+  how_2b: "Compare", how_2: "it with the library: shape, lustre, colour.", how_3b: "Confirm", how_3: "with the tests: hardness, streak, acid.",
   ai_error_hint: "Check the network and the key in Settings, or carry on with the tests.",
   ai_retry: "Try again",
   ai_badkey: "The key was not accepted.",
@@ -291,17 +303,17 @@ Object.assign(UI.en, {
 });
 
 Object.assign(UI.ar, { desc_bar: "المساعد الذكي" });
-Object.assign(UI.en, { desc_bar: "In your words" });
+Object.assign(UI.en, { desc_bar: "Smart assistant" });
 
 Object.assign(UI.ar, {
-  chat_title: "مساعد علوم الأرض", chat_ph: "اكتب سؤالك…", chat_send: "أرسل",
-  chat_empty: "اسأل عن أي شيء: معدن، صخر، طبقة، تكوين، معنى مصطلح، أو أي موضوع تاني.",
-  chat_thinking: "بيفكر…", chat_empty_reply: "مفيش رد واضح. جرّب صياغة تانية.",
-  chat_ctx: "بيتكلم عن: {n}", chat_ctx_clear: "شيل السياق", chat_about: "اسأل عن العينة",
-  chat_nokey: "مفيش مفتاح Gemini محفوظ. حطه في الإعدادات مرة واحدة، وبعدها المساعد يرد."
+  chat_title: "المساعد الذكي", chat_ph: "اكتب سؤالك…", chat_send: "أرسل",
+  chat_empty: "اسأل عن أي شيء: معدن، صخر، طبقة، تكوين، معنى مصطلح، أو أي موضوع آخر.",
+  chat_thinking: "جارٍ التفكير…", chat_empty_reply: "لا يوجد رد واضح. جرّب صياغة أخرى.",
+  chat_ctx: "الحديث عن: {n}", chat_ctx_clear: "إزالة السياق", chat_about: "اسأل عن العينة",
+  chat_nokey: "لا يوجد مفتاح Gemini محفوظ. أضفه في الإعدادات مرة واحدة، وبعدها يستطيع المساعد الرد."
 });
 Object.assign(UI.en, {
-  chat_title: "Earth science assistant", chat_ph: "Type your question…", chat_send: "Send",
+  chat_title: "Smart assistant", chat_ph: "Type your question…", chat_send: "Send",
   chat_empty: "Ask anything: a mineral, a rock, a stratum, a formation, what a term means, or any other subject.",
   chat_thinking: "Thinking…", chat_empty_reply: "No clear answer. Try rephrasing.",
   chat_ctx: "Talking about: {n}", chat_ctx_clear: "Drop the context", chat_about: "Ask about this specimen",

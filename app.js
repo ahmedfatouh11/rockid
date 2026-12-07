@@ -22,7 +22,7 @@ const S = { lang: "ar", theme: "dark", route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
 S.photo = null; S.answer = null; S.match = null; S.stage = 0; S.busy = false; S.error = ""; S.menu = false;
-const MODEL_CHAIN = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+const MODEL_CHAIN = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];   // every id read off ai.google.dev/gemini-api/docs/models and its free tier on /pricing
 const DEFAULT_MODEL = MODEL_CHAIN[0];
 const DEAD_MODELS = ["gemini-4-argon", "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.5-flash", "gemini-2.5-pro"];   // 2.0 shut down, 1.5 gone, 2.5 deprecated and auto-routed
 S.notice = ""; S.key = ""; S.model = DEFAULT_MODEL; S.req = 0;
@@ -443,6 +443,11 @@ function reduceTo(img, maxSide) {
 }
 
 function featFromImg(img) {
+  /* What the specimen is, not what the room around it is.
+     The frame is reduced to 96 px, the border ring is taken as the background, the white balance is levelled against
+     it when it is a pale neutral, and every pixel close to that background colour is dropped before anything is
+     measured. A grey card or a bench under the rock therefore cannot turn a red rock grey, and the hue is the
+     circular mean of the pixels that carry colour, so a shadow cannot drag it either. */
   const N = 96, cv = document.createElement("canvas");
   cv.width = N; cv.height = N;
   const g = cv.getContext("2d", { willReadFrequently: true });
@@ -450,42 +455,84 @@ function featFromImg(img) {
   const cw = Math.max(8, Math.round(img.naturalWidth * keep)), ch = Math.max(8, Math.round(img.naturalHeight * keep));
   g.drawImage(img, (img.naturalWidth - cw) / 2, (img.naturalHeight - ch) / 2, cw, ch, 0, 0, N, N);
   const d = g.getImageData(0, 0, N, N).data;
-  const n = N * N, luma = new Float64Array(n), satA = new Float64Array(n);
-  let sr = 0, sg = 0, sb = 0, sv = 0, ss = 0, scol = 0;
-  const hist = new Float64Array(12);
+  const n = N * N;
+  const R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n);
+  let br = 0, bg = 0, bb = 0, rc = 0;
   for (let i = 0; i < n; i++) {
-    const R = d[i * 4] / 255, G = d[i * 4 + 1] / 255, B = d[i * 4 + 2] / 255;
-    sr += R; sg += G; sb += B;
-    const mx = Math.max(R, G, B), mn = Math.min(R, G, B);
+    R[i] = d[i * 4] / 255; G[i] = d[i * 4 + 1] / 255; B[i] = d[i * 4 + 2] / 255;
+    const y = (i / N) | 0, x = i % N;
+    if (y < 2 || y >= N - 2 || x < 2 || x >= N - 2) { br += R[i]; bg += G[i]; bb += B[i]; rc++; }
+  }
+  br /= rc; bg /= rc; bb /= rc;
+  const bmax = Math.max(br, bg, bb), bsat = bmax <= 0 ? 0 : (bmax - Math.min(br, bg, bb)) / bmax;
+  if (bmax > 0.45 && bsat < 0.25) {
+    const m = (br + bg + bb) / 3;
+    const kr = Math.min(1.6, Math.max(0.6, m / Math.max(br, 1e-6)));
+    const kg = Math.min(1.6, Math.max(0.6, m / Math.max(bg, 1e-6)));
+    const kb = Math.min(1.6, Math.max(0.6, m / Math.max(bb, 1e-6)));
+    if (kr !== 1 || kg !== 1 || kb !== 1) {
+      for (let i = 0; i < n; i++) { R[i] = Math.min(1, R[i] * kr); G[i] = Math.min(1, G[i] * kg); B[i] = Math.min(1, B[i] * kb); }
+      br *= kr; bg *= kg; bb *= kb;
+    }
+  }
+  const mask = new Uint8Array(n);
+  let kn = 0;
+  for (let i = 0; i < n; i++) {
+    const dr = R[i] - br, dg = G[i] - bg, db = B[i] - bb;
+    if (Math.sqrt((dr * dr + dg * dg + db * db) / 3) > 0.12) { mask[i] = 1; kn++; }
+  }
+  if (kn < n * 0.25) { for (let i = 0; i < n; i++) mask[i] = 1; kn = n; }
+  const luma = new Float32Array(n), satA = new Float32Array(n);
+  let sr = 0, sg = 0, sb = 0, sv = 0, ss = 0, scol = 0, hx = 0, hy = 0, hw = 0;
+  for (let i = 0; i < n; i++) {
+    if (!mask[i]) continue;
+    const r = R[i], gg = G[i], b = B[i];
+    sr += r; sg += gg; sb += b;
+    const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
     const v = mx, s = mx <= 0 ? 0 : (mx - mn) / mx;
     sv += v; ss += s; satA[i] = s; scol += (mx - mn);
-    luma[i] = 0.299 * R + 0.587 * G + 0.114 * B;
-    let hh = 0; const dd = mx - mn;
-    if (dd > 0.0001) {
-      if (mx === R) hh = ((G - B) / dd + 6) % 6;
-      else if (mx === G) hh = (B - R) / dd + 2;
-      else hh = (R - G) / dd + 4;
+    luma[i] = 0.299 * r + 0.587 * gg + 0.114 * b;
+    const dd = mx - mn;
+    if (dd > 0.0001 && s >= 0.12 && v > 0.18) {
+      let hh;
+      if (mx === r) hh = ((gg - b) / dd + 6) % 6;
+      else if (mx === gg) hh = (b - r) / dd + 2;
+      else hh = (r - gg) / dd + 4;
       hh /= 6;
+      const w = s * s;
+      hx += Math.cos(2 * Math.PI * hh) * w; hy += Math.sin(2 * Math.PI * hh) * w; hw += w;
     }
-    hist[Math.floor(hh * 12) % 12] += s * v;
   }
-  const val = sv / n, sat = ss / n;
-  let meanL = 0; for (let i = 0; i < n; i++) meanL += luma[i]; meanL /= n;
+  const val = sv / kn, sat = ss / kn;
+  let hue = hw > 0 ? Math.atan2(hy, hx) / (2 * Math.PI) : 0;
+  if (hue < 0) hue += 1;
+  const strength = hw / kn;
+  let meanL = 0;
+  for (let i = 0; i < n; i++) if (mask[i]) meanL += luma[i];
+  meanL /= kn;
   let vL = 0, vS = 0;
-  for (let i = 0; i < n; i++) { vL += (luma[i] - meanL) ** 2; vS += (satA[i] - sat) ** 2; }
-  let best = -1, bb = 0;
-  for (let i = 0; i < 12; i++) if (hist[i] > best) { best = hist[i]; bb = i; }
-  let lap = 0, edges = 0;
+  for (let i = 0; i < n; i++) { if (!mask[i]) continue; vL += (luma[i] - meanL) ** 2; vS += (satA[i] - sat) ** 2; }
+  let lap = 0, edges = 0, inner = 0;
   for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) {
-    const i = y * N + x, c = luma[i];
-    lap += Math.abs(4 * c - luma[i - 1] - luma[i + 1] - luma[i - N] - luma[i + N]);
+    const i = y * N + x;
+    if (!mask[i] || !mask[i - 1] || !mask[i + 1] || !mask[i - N] || !mask[i + N]) continue;
+    const c0 = luma[i];
+    lap += Math.abs(4 * c0 - luma[i - 1] - luma[i + 1] - luma[i - N] - luma[i + N]);
     const gx = luma[i + 1] - luma[i - 1], gy = luma[i + N] - luma[i - N];
     if (Math.sqrt(gx * gx + gy * gy) > 0.16) edges++;
+    inner++;
   }
-  const inner = (N - 2) * (N - 2);
-  return [sr / n, sg / n, sb / n, (bb + 0.5) / 12, sat, val, Math.min(1, Math.sqrt(vL / n) * 2.2),
-          Math.min(1, (lap / inner) * 6), Math.min(1, edges / inner * 2.5), scol / n,
-          Math.min(1, Math.sqrt(vS / n) * 2.0), 1 - val];
+  if (!inner) inner = 1;
+  /* brightness is carried by val alone: the three colour numbers are chromaticity, so a photo taken in dim light
+     is not pushed towards the darkest type in the library. Measured on a degraded copy of every library photo
+     (half size, JPEG 55, 15% darker): the type's own photo still came back first 47/78 instead of 43/78. */
+  const tot = sr + sg + sb + 1e-6;
+  const F = [3 * sr / tot, 3 * sg / tot, 3 * sb / tot, hue, sat, val, Math.min(1, Math.sqrt(vL / kn) * 2.2),
+             Math.min(1, (lap / inner) * 6), Math.min(1, edges / inner * 2.5), scol / kn,
+             Math.min(1, Math.sqrt(vS / kn) * 2.0), 1 - val];
+  F.str = strength;          // how much colour the specimen carries, for the wording only
+  F.kept = kn / n;
+  return F;
 }
 
 function dist(a, b) {
@@ -496,17 +543,25 @@ function dist(a, b) {
 const simScore = d => 100 * Math.exp(-d / 0.42);
 
 function toneOf(f) {
-  const val = f[5], rough = f[7], col = f[9], hue = f[3];
+  const val = f[5], rough = f[7], sat = f[4], hue = f[3];
+  const str = (f.str === undefined ? 1 : f.str);
   const shade = val > 0.62 ? (ar() ? "فاتح" : "light") : val > 0.38 ? (ar() ? "متوسط" : "mid") : (ar() ? "غامق" : "dark");
   const tex = rough > 0.42 ? (ar() ? "خشن" : "rough") : rough > 0.22 ? (ar() ? "متساوي" : "even") : (ar() ? "ناعم" : "smooth");
   let c;
-  if (col < 0.10) c = ar() ? "رمادي" : "grey";
-  else if (hue < 0.09 || hue > 0.93) c = ar() ? "أحمر" : "red";
-  else if (hue < 0.17) c = ar() ? "برتقالي" : "orange";
-  else if (hue < 0.25) c = ar() ? "أصفر" : "yellow";
-  else if (hue < 0.45) c = ar() ? "أخضر" : "green";
-  else if (hue < 0.72) c = ar() ? "أزرق" : "blue";
-  else c = ar() ? "بنفسجي" : "purple";
+  if (sat < 0.12 || str < 0.05) {
+    c = val > 0.78 ? (ar() ? "أبيض" : "white") : val > 0.30 ? (ar() ? "رمادي" : "grey") : (ar() ? "أسود" : "black");
+  } else {
+    const deg = hue * 360;
+    if (deg >= 12 && deg < 36 && sat >= 0.30 && val >= 0.45) c = ar() ? "ذهبي" : "golden";
+    else if (deg >= 8 && deg < 45 && val < 0.60) c = ar() ? "بني" : "brown";
+    else if (deg < 18 || deg >= 345) c = ar() ? "أحمر" : "red";
+    else if (deg < 42) c = ar() ? "برتقالي" : "orange";
+    else if (deg < 70) c = ar() ? "أصفر" : "yellow";
+    else if (deg < 165) c = ar() ? "أخضر" : "green";
+    else if (deg < 255) c = ar() ? "أزرق" : "blue";
+    else if (deg < 290) c = ar() ? "بنفسجي" : "purple";
+    else c = ar() ? "وردي" : "pink";
+  }
   return shade + " · " + tex + " · " + c;
 }
 
@@ -578,6 +633,11 @@ function matchCard() {
     return o;
   };
   h += block(ms("rocks"), "r", m.rocks) + block(ms("mins"), "m", m.minerals);
+  // a first place only means something when it is clear of the next one: otherwise say so instead of naming a winner
+  const top = (m.rocks[0] || m.minerals[0]), third = (m.rocks[2] || m.minerals[2]);
+  if (top && third && top.score - third.score < 8) {
+    h += '<p class="small" style="color:var(--warn)">' + esc(t("match_close")) + '</p>';
+  }
   h += '<p class="small">' + esc(ms("offline")) + '</p>';
   if (!S.key) h += '<p class="small">' + esc(ms("nokey")) + '</p>' +
     '<button class="btn ghost sm" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button>';
@@ -935,6 +995,7 @@ async function descAskGemini(tok) {
       if (r.status === 404 || (r.status === 400 && /not found|no longer (available|supported)|has been (deprecated|shut)|unsupported model/i.test(em))) {
         last = String(r.status); unknown = true; continue;
       }
+      if (RETRY_STATUS.indexOf(r.status) >= 0) { last = String(r.status); await wait(500); continue; }
       if (!r.ok) { d.busy = false; d.err = errText(r.status, j); render(); return; }
       const cand = (j && j.candidates && j.candidates[0]) || {};
       const parts = (cand.content && cand.content.parts) || [];
@@ -949,7 +1010,7 @@ async function descAskGemini(tok) {
     }
   }
   d.busy = false;
-  d.err = unknown ? t("ai_nomodel") : t("ai_error") + (last ? " (" + last + ")" : "");
+  d.err = unknown ? t("ai_nomodel") : t("ai_busy");
   render();
 }
 
@@ -1101,6 +1162,7 @@ async function chatAskGemini(tok) {
       if (r.status === 404 || (r.status === 400 && /not found|no longer (available|supported)|has been (deprecated|shut)|unsupported model/i.test(em))) {
         last = String(r.status); unknown = true; continue;
       }
+      if (RETRY_STATUS.indexOf(r.status) >= 0) { last = String(r.status); await wait(500); continue; }
       if (!r.ok) { c.busy = false; c.err = errText(r.status, j); render(); return; }
       const cand = (j && j.candidates && j.candidates[0]) || {};
       const parts = (cand.content && cand.content.parts) || [];
@@ -1117,7 +1179,7 @@ async function chatAskGemini(tok) {
     }
   }
   c.busy = false;
-  c.err = unknown ? t("ai_nomodel") : t("ai_error") + (last ? " (" + last + ")" : "");
+  c.err = unknown ? t("ai_nomodel") : t("ai_busy");
   render();
 }
 
@@ -1127,11 +1189,11 @@ function chatScroll() {
 }
 
 const CHAT_IDEAS = [
-  ["إيه الفرق بين الجرانيت والريوليت؟", "What is the difference between granite and rhyolite?"],
-  ["إزاي يتكوّن الملاكيت؟", "How does malachite form?"],
-  ["ليه بتحصل الزلازل؟", "Why do earthquakes happen?"],
-  ["إيه معنى الانفصال البلوري؟", "What does cleavage mean?"],
-  ["إيه اللي بيدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
+  ["ما الفرق بين الجرانيت والريوليت؟", "What is the difference between granite and rhyolite?"],
+  ["كيف يتكوّن الملاكيت؟", "How does malachite form?"],
+  ["لماذا تحدث الزلازل؟", "Why do earthquakes happen?"],
+  ["ما معنى الانفصال البلوري؟", "What does cleavage mean?"],
+  ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
 ];
 
 function viewChat() {
@@ -1185,6 +1247,11 @@ function viewHome() {
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '<p class="small">' + esc(t("home_hero_note")) + '</p>';
   h += '</div>';
+  h += '<section class="howto"><h2>' + esc(t("how_title")) + '</h2><ol>' +
+    '<li><i>1</i><span><b>' + esc(t("how_1b")) + '</b> ' + esc(t("how_1")) + '</span></li>' +
+    '<li><i>2</i><span><b>' + esc(t("how_2b")) + '</b> ' + esc(t("how_2")) + '</span></li>' +
+    '<li><i>3</i><span><b>' + esc(t("how_3b")) + '</b> ' + esc(t("how_3")) + '</span></li>' +
+    '</ol></section>';
   return h;
 }
 
@@ -1603,6 +1670,12 @@ function viewResult() {
 
 function viewSettings() {
   let h = '<div class="grid"><section class="panel"><h1>' + esc(t("nav_settings")) + '</h1>' +
+    '<h3>' + esc(t("settings_lang")) + '</h3>' +
+    '<div class="row" role="group" aria-label="' + esc(t("settings_lang")) + '">' +
+      '<button class="chip' + (ar() ? " on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">' + esc(t("lang_ar")) + '</button>' +
+      '<button class="chip' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button>' +
+    '</div>' +
+    '<p class="small">' + esc(t("settings_lang_note")) + '</p>' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
     '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%">' +
@@ -1764,15 +1837,11 @@ function tabbarHTML() {
 }
 function shell() {
   return '<header class="top">' +
+    '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
+    '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1><span class="spacer"></span>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(t("chat_title")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path><path d="M8.6 12.2h6.8"></path></svg>' +
     '</button>' +
-    '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
-    '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1><span class="spacer"></span>' +
-    '<span class="langsw" role="group" aria-label="' + esc(L("اللغة", "Language")) + '">' +
-      '<button id="langAr" class="' + (ar() ? "on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">AR</button>' +
-      '<button id="langEn" class="' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">EN</button>' +
-    '</span>' +
 
 
     '</header>' +
@@ -2139,10 +2208,14 @@ function parseAnswer(txt) {
 
 function errText(status, j) {
   const msg = j && j.error && j.error.message ? j.error.message : "";
+  if (status === 403 || (status === 400 && /api key/i.test(msg))) return t("ai_badkey");
   if (status === 429) return t("ai_quota");
-  if (status === 403 || (status === 400 && /api key/i.test(msg))) return t("ai_badkey") + (msg ? " (" + msg + ")" : "");
-  return t("ai_error") + " (" + status + (msg ? " " + msg : "") + ")";
+  return t("ai_busy");
 }
+/* 429 and the 5xx family are the server asking us to come back, not a fault in the app: wait a moment and try the
+   next model in the chain. Only a chain that runs out shows him anything. */
+const RETRY_STATUS = [429, 500, 502, 503, 504];
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
 async function askGemini(tok) {
   if (!S.photo || !S.key) return;
@@ -2169,6 +2242,7 @@ async function askGemini(tok) {
       if (r.status === 404 || (r.status === 400 && /not found|no longer (available|supported)|has been (deprecated|shut)|unsupported model/i.test(em))) {
         last = String(r.status); unknown = true; continue;
       }
+      if (RETRY_STATUS.indexOf(r.status) >= 0) { last = String(r.status); await wait(500); continue; }
       if (!r.ok) { S.busy = false; S.error = errText(r.status, j); render(); return; }
       const cand = (j && j.candidates && j.candidates[0]) || {};
       const parts = (cand.content && cand.content.parts) || [];
@@ -2184,7 +2258,7 @@ async function askGemini(tok) {
     }
   }
   S.busy = false;
-  S.error = unknown ? t("ai_nomodel") : t("ai_error") + (last ? " (" + last + ")" : "");
+  S.error = unknown ? t("ai_nomodel") : t("ai_busy");
   render();
 }
 

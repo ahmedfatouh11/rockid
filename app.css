@@ -315,3 +315,12 @@ body[data-route="chat"] main{padding:0}
 .bubimgs img,.bubimgs .thumb.sq{width:64px;height:64px;border-radius:12px;object-fit:cover;display:block}
 .bubimgs span{font-size:12px;color:var(--muted);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-route="chat"] #backbtn{display:inline-flex}
+
+/* how it works: three quiet lines under the home hero, so the screen is not an empty column */
+.howto{max-width:560px;margin:22px auto 0;padding:14px 16px 12px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.howto h2{font-size:12px;letter-spacing:.3px;color:var(--muted);font-weight:600;margin:0 0 10px}
+.howto ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.howto li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:13px;line-height:1.5;color:var(--muted)}
+.howto li i{font-style:normal;font-size:11px;width:22px;height:22px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--muted);display:grid;place-items:center;margin-top:1px}
+.howto li b{color:var(--ink);font-weight:600}
