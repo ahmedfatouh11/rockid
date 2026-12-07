@@ -22,9 +22,12 @@ const S = { lang: "ar", theme: "dark", route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
 S.photo = null; S.answer = null; S.match = null; S.stage = 0; S.busy = false; S.error = ""; S.menu = false;
-const DEFAULT_MODEL = "gemini-3.8-flash";
-const DEAD_MODELS = ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.5-flash", "gemini-2.5-pro"];   // 2.0 shut down, 1.5 gone, 2.5 deprecated and auto-routed
+const MODEL_CHAIN = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+const DEFAULT_MODEL = MODEL_CHAIN[0];
+const DEAD_MODELS = ["gemini-4-argon", "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash", "gemini-1.5-pro", "gemini-2.5-flash", "gemini-2.5-pro"];   // 2.0 shut down, 1.5 gone, 2.5 deprecated and auto-routed
 S.notice = ""; S.key = ""; S.model = DEFAULT_MODEL; S.req = 0;
+S.desc = { text: "", ans: null, off: [], busy: false, err: "", gem: null, weak: false, confident: false };
+S.backRoute = "home";
 S.shot = null;          // {url, w, h} of the photo being analysed, in memory only
 S.regions = null;       // colour regions of that photo
 S.composition = [];     // [{id, pct}] he confirmed from the regions
@@ -32,8 +35,17 @@ S.composition = [];     // [{id, pct}] he confirmed from the regions
 // Arabic-first: a phone's browser reports its own UI language, which is often English even
 // when the reader is Arabic, so the app opens in Arabic and the AR / EN switch sits in the
 // top bar. A saved choice wins.
+function browserLang() {
+  let list = [];
+  try { list = (navigator.languages && navigator.languages.length) ? navigator.languages.slice() : [navigator.language || ""]; } catch (e) { list = []; }
+  for (const l of list) if (/^ar\b/i.test(String(l))) return "ar";
+  return "other";
+}
 function detectLang() {
-  return "ar";
+  // Arabic-first for everyone: an Arabic phone stays Arabic whatever was saved before, and the
+  // switch is the only way to English there. A browser that is not Arabic keeps an explicit choice.
+  if (browserLang() === "ar") return "ar";
+  return "other";
 }
 
 function persist() {
@@ -44,15 +56,16 @@ function persist() {
 function restore() {
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
-    if (r.lang) S.lang = r.lang;
-    else S.lang = detectLang();
+    const d = detectLang();
+    if (d === "ar") S.lang = "ar";
+    else S.lang = r.lang || "ar";
     if (r.theme) S.theme = r.theme;
     if (Array.isArray(r.specimens)) S.specimens = r.specimens;
     if (r.kit && typeof r.kit === "object") S.kit = r.kit;
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
   } catch (e) {
-    S.lang = detectLang();
+    S.lang = "ar";
   }
 }
 
@@ -374,6 +387,12 @@ function toCSV(rows) {
 }
 
 /* ---------- small render helpers ---------- */
+function typeTotal() {
+  let m = 0, r = 0;
+  for (const x of MIN) if (PHOTOS[x.id]) m++;
+  for (const x of ROCKS) if (RPHOTOS[x.id]) r++;
+  return { m: m, r: r, f: UNITS.length };
+}
 function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
 function thumb(id, cls) {
   if (PHOTOS[id]) return '<img class="' + cls + '" src="' + (THUMBS[id] || PHOTOS[id]) + '" alt="" loading="lazy" decoding="async">';
@@ -564,6 +583,374 @@ function matchCard() {
   return h + '</section>';
 }
 
+/* ---------- identify from a description: words instead of a photo ----------
+   He writes what he sees and this ranks the library against it on the device.
+   The percentage is how much of what he actually stated the type agrees with,
+   never a probability, and a type that contradicts something he said drops. */
+const DESC_CHIPS = [["اللون", "Colour"], ["الوزن", "Weight"], ["اللمعان", "Lustre"],
+                    ["الصلابة", "Hardness"], ["المخدش", "Streak"], ["المكان", "Place"]];
+const DW = { colour: 1, shade: .6, streak: 1.3, hardness: 1.3, heft: .9, lustre: .8,
+             acid: .7, magnet: .7, grain: .6, structure: .6, place: .5 };
+const DCOLOUR = [["ابيض", "white"], ["بيض", "white"], ["اسود", "black"], ["سود", "black"], ["رمادي", "gray"],
+  ["رصاصي", "gray"], ["بني", "brown"], ["احمر", "red"], ["حمر", "red"], ["اصفر", "yellow"], ["ذهبي", "yellow"],
+  ["اخضر", "green"], ["خضر", "green"], ["ازرق", "blue"], ["برتقالي", "orange"], ["بنفسجي", "purple"],
+  ["موف", "purple"], ["وردي", "pink"], ["زهري", "pink"], ["نحاسي", "brown"], ["فضي", "gray"],
+  ["شفاف", "colourless"], ["عديم اللون", "colourless"], ["بلا لون", "colourless"],
+  ["white", "white"], ["black", "black"], ["grey", "gray"], ["gray", "gray"], ["brown", "brown"],
+  ["red", "red"], ["yellow", "yellow"], ["golden", "yellow"], ["green", "green"], ["blue", "blue"],
+  ["orange", "orange"], ["purple", "purple"], ["pink", "pink"], ["colourless", "colourless"],
+  ["colorless", "colourless"], ["transparent", "colourless"], ["silver", "gray"], ["copper", "brown"]];
+const DCOLOURLABEL = { white: ["أبيض", "white"], black: ["أسود", "black"], gray: ["رمادي", "grey"],
+  brown: ["بني", "brown"], red: ["أحمر", "red"], yellow: ["أصفر", "yellow"], green: ["أخضر", "green"],
+  blue: ["أزرق", "blue"], orange: ["برتقالي", "orange"], purple: ["بنفسجي", "purple"],
+  pink: ["وردي", "pink"], colourless: ["عديم اللون", "colourless"] };
+const DLUSTRE = [["زجاجي", "vitreous"], ["معدني", "metallic"], ["ترابي", "earthy"], ["دهني", "greasy"],
+  ["حريري", "silky"], ["لؤلؤي", "pearly"], ["ماسي", "adamantine"], ["راتنجي", "resinous"],
+  ["مطفي", "earthy"], ["باهت", "earthy"], ["لامع", "shiny"], ["لمعان", "shiny"],
+  ["vitreous", "vitreous"], ["metallic", "metallic"], ["earthy", "earthy"], ["greasy", "greasy"],
+  ["silky", "silky"], ["pearly", "pearly"], ["adamantine", "adamantine"], ["resinous", "resinous"],
+  ["shiny", "shiny"], ["glossy", "shiny"], ["dull", "earthy"]];
+const DHARD = [["ظفر", 2.5], ["fingernail", 2.5], ["مسمار", 3.5], ["nail", 3.5], ["عمله", 3.5], ["coin", 3.5],
+  ["سكين", 5.5], ["knife", 5.5], ["مبرد", 5.5], ["file", 5.5], ["زجاج", 5.5], ["glass", 5.5],
+  ["حديد", 6.5], ["steel", 6.5]];
+const DPLACES = ["الصحراء الشرقيه", "سيناء", "اسوان", "البحر الاحمر", "الفيوم", "الواحات", "وادي",
+  "جبل", "ساحل", "دلتا", "المقطم", "عتاقه", "زعفرانه", "راس غارب", "صحراء", "شاطئ"];
+const DSTOP = ["علي", "على", "اللي", "التي", "الذي", "كان", "بس", "كمان", "جدا", "اوي", "في", "من",
+  "مع", "عند", "لقيته", "لقيتها", "لقيت", "شكله", "شكلها", "لونه", "لونها", "حاجه", "حاجة", "نوع",
+  "صخره", "صخرة", "معدن", "حجر", "this", "that", "with", "from", "very", "rock", "stone"];
+
+function dnorm(s) {
+  return String(s || "").toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه")
+    .replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+    .replace(/[^\w\u0600-\u06FF.]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function dhardness(s) {
+  let lo = 1, hi = 10, hit = false;
+  for (const pair of DHARD) {
+    const w = pair[0], hv = pair[1];
+    const e = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pos = new RegExp("(^|\\s)" + e + "\\s+(مش|ما|لا)?\\s*(بيخدشه|يخدشه|بيسجله|بتخدشه|تخدشه|بيخدشها)").exec(s);
+    const rev = new RegExp("(بيخدش|يخدش|بيسجل|بتخدش|تخدش)\\s+(ال)?" + e).exec(s);
+    if (pos) {
+      if (pos[2]) lo = Math.max(lo, hv);            // the material does NOT scratch it
+      else hi = Math.min(hi, hv + 0.3);             // the material scratches it
+      hit = true;
+    } else if (rev) { lo = Math.max(lo, hv); hit = true; }
+  }
+  const m = /(صلابه|hardness)\s*(ال)?\s*(\d+(?:[.,]\d+)?)/.exec(s);
+  if (m) { const v = parseFloat(m[3].replace(",", ".")); if (v >= 1 && v <= 10) { lo = v; hi = v; hit = true; } }
+  if (!hit) return null;
+  if (hi < lo) hi = lo;
+  return [lo, hi];
+}
+
+function dstreak(s) {
+  const i = Math.max(s.indexOf("المخدش"), s.indexOf("مخدشه"), s.indexOf("مخدش"), s.indexOf("streak"));
+  if (i < 0) return "";
+  const seg = s.slice(i, i + 32);
+  for (const pair of DCOLOUR) if (seg.indexOf(pair[0]) >= 0) return pair[1];
+  return "";
+}
+
+function dparse(text) {
+  const s = " " + dnorm(text) + " ";
+  const A = [];
+  const words = [];
+  for (const pair of DCOLOUR) if (s.indexOf(pair[0]) >= 0 && words.indexOf(pair[0]) < 0) words.push(pair[0]);
+  if (words.length) {
+    const can = [];
+    for (const w of words) { const c = DCOLOUR.filter(x => x[0] === w)[0][1]; if (can.indexOf(c) < 0) can.push(c); }
+    A.push({ key: "colour", words: words, can: can });
+  }
+  if (/(داكن|غامق|dark)/.test(s)) A.push({ key: "shade", v: "dark" });
+  else if (/(فاتح|pale|light colou?r)/.test(s)) A.push({ key: "shade", v: "light" });
+  const h = dhardness(s);
+  if (h) A.push({ key: "hardness", min: h[0], max: h[1] });
+  const heft = /(تقيل جدا|ثقيل جدا|very heavy)/.test(s) ? "veryheavy"
+    : /(تقيل|ثقيل|heavy)/.test(s) ? "heavy"
+    : /(خفيف|feels light|light weight)/.test(s) ? "light"
+    : /(متوسط|average weight|وزنه عادي)/.test(s) ? "average" : "";
+  if (heft) A.push({ key: "heft", v: heft });
+  const lus = [];
+  for (const pair of DLUSTRE) if (s.indexOf(pair[0]) >= 0 && lus.indexOf(pair[1]) < 0) lus.push(pair[1]);
+  if (lus.length) A.push({ key: "lustre", v: lus });
+  const st = dstreak(s);
+  if (st) A.push({ key: "streak", v: st });
+  if (/(مش بيتفاعل|مفيش تفاعل|لا يتفاعل|no reaction|does not react|مش بيفور)/.test(s)) A.push({ key: "acid", v: "none" });
+  else if (/(بيفور|فوران|فقاعات|بيتفاعل|يتفاعل|fizz|bubbl|reacts)/.test(s)) A.push({ key: "acid", v: "some" });
+  if (/(مش مغناطيسي|مش بينجذب|not magnetic|no magnet)/.test(s)) A.push({ key: "magnet", v: 0 });
+  else if (/(مغناطيس|بيجذب|magnetic|attracted)/.test(s)) A.push({ key: "magnet", v: 1 });
+  const grain = /(خشن|خشانه|coarse)/.test(s) ? "coarse" : /(ناعم|نعومه|fine grained)/.test(s) ? "fine"
+    : /(متوسط الحبيبات|medium grained)/.test(s) ? "medium" : "";
+  if (grain) A.push({ key: "grain", v: grain });
+  const stc = /(بلوري|crystalline)/.test(s) ? "crystalline" : /(فتاتي|clastic)/.test(s) ? "clastic"
+    : /(شرائطي|متورق|ورقي|foliated)/.test(s) ? "foliated" : "";
+  if (stc) A.push({ key: "structure", v: stc });
+  const pl = [];
+  for (const p of DPLACES) if (s.indexOf(p) >= 0) pl.push(p);
+  if (pl.length) A.push({ key: "place", v: pl });
+  return A;
+}
+
+function dlabel(a) {
+  if (a.key === "colour") return L("اللون", "Colour") + ": " + a.can.map(c => L(DCOLOURLABEL[c][0], DCOLOURLABEL[c][1])).join(" / ");
+  if (a.key === "shade") return L("درجة اللون", "Shade") + ": " + (a.v === "dark" ? L("غامق", "dark") : L("فاتح", "light"));
+  if (a.key === "hardness") {
+    const lo = fmt(a.min), hi = fmt(a.max);
+    const txt = a.min === a.max ? lo : (a.min <= 1 ? L("أقل من ", "under ") + hi : L("من ", "from ") + lo + " " + L("لـ ", "to ") + hi);
+    return L("الصلابة", "Hardness") + ": " + txt;
+  }
+  if (a.key === "heft") return L("الوزن", "Weight") + ": " +
+    ({ veryheavy: L("تقيل جداً", "very heavy"), heavy: L("تقيل", "heavy"), light: L("خفيف", "light"), average: L("متوسط", "average") })[a.v];
+  if (a.key === "lustre") return L("اللمعان", "Lustre") + ": " + a.v.map(v => v === "shiny" ? L("لامع", "shiny") : lab("lustre", v)).join(" / ");
+  if (a.key === "streak") return L("المخدش", "Streak") + ": " + lab("streak", a.v);
+  if (a.key === "acid") return L("الحمض", "Acid") + ": " + (a.v === "none" ? L("مفيش تفاعل", "no reaction") : L("بيفور", "fizzes"));
+  if (a.key === "magnet") return L("المغناطيس", "Magnet") + ": " + (a.v ? L("بيجذب", "attracted") : L("مش بيجذب", "not attracted"));
+  if (a.key === "grain") return L("الحبيبات", "Grain") + ": " + lab("grain", a.v);
+  if (a.key === "structure") return L("التركيب", "Structure") + ": " + lab("structure", a.v);
+  if (a.key === "place") return L("المكان", "Place") + ": " + a.v.join(" / ");
+  return a.key;
+}
+
+function dscore(T, kind, attrs) {
+  let sum = 0, wsum = 0, hits = 0, stated = 0, conflict = false;
+  for (const a of attrs) {
+    const w = DW[a.key] || .5;
+    let v = null;
+    if (a.key === "colour") {
+      const tc = dnorm((T.coloursAr || "") + " " + (T.coloursEn || ""));
+      let any = false;
+      for (const word of a.words) if (tc.indexOf(word) >= 0) any = true;
+      let anyColour = false;
+      for (const pair of DCOLOUR) if (tc.indexOf(pair[0]) >= 0) anyColour = true;
+      v = any ? 1 : (anyColour ? -0.6 : 0);
+    } else if (a.key === "shade") {
+      if (kind === "r" && T.shade && T.shade !== "any") v = T.shade === a.v ? 1 : -0.8;
+    } else if (a.key === "hardness") {
+      if (kind === "m" && T.hMax != null) v = (T.hMax >= a.min - 0.4 && T.hMin <= a.max + 0.4) ? 1 : -1;
+    } else if (a.key === "heft") {
+      if (kind === "m" && T.sgMin != null) {
+        const mid = (T.sgMin + T.sgMax) / 2;
+        const ok = a.v === "veryheavy" ? mid >= 5 : a.v === "heavy" ? mid >= 3.4
+          : a.v === "light" ? mid <= 2.7 : (mid > 2.6 && mid < 3.6);
+        v = ok ? 1 : -0.8;
+      }
+    } else if (a.key === "lustre") {
+      if (kind === "m" && T.lustre) {
+        const Ls = T.lustre || [], shiny = ["vitreous", "metallic", "adamantine", "resinous", "pearly"];
+        const ok = a.v.indexOf("shiny") >= 0 ? Ls.some(x => shiny.indexOf(x) >= 0) : a.v.some(x => Ls.indexOf(x) >= 0);
+        v = ok ? 1 : -0.8;
+      }
+    } else if (a.key === "streak") {
+      if (kind === "m" && T.streak) v = T.streak.indexOf(a.v) >= 0 ? 1 : -1;
+    } else if (a.key === "acid") {
+      if (T.acid) v = (a.v === "none" ? T.acid === "none" : T.acid !== "none") ? 1 : -0.8;
+    } else if (a.key === "magnet") {
+      if (T.mag != null) v = ((a.v === 1 && T.mag >= 1) || (a.v === 0 && T.mag === 0)) ? 1 : -0.8;
+    } else if (a.key === "grain") {
+      if (kind === "r" && T.grain) v = T.grain === a.v ? 1 : -0.5;
+    } else if (a.key === "structure") {
+      if (kind === "r" && T.structure) v = T.structure === a.v ? 1 : -0.5;
+    } else if (a.key === "place") {
+      const t2 = dnorm((T.whereAr || "") + " " + (T.whereEn || "") + " " + (T.descAr || "") + " " + (T.descEn || ""));
+      let any = false;
+      for (const p of a.v) if (t2.indexOf(p) >= 0) any = true;
+      v = any ? 1 : 0;
+    }
+    if (v == null) continue;
+    stated++;
+    wsum += w;
+    if (v > 0) hits++;
+    sum += w * v;
+    if (v <= -0.8) conflict = true;
+  }
+  return { base: wsum ? Math.max(0, sum / wsum) : 0, hits: hits, stated: stated, conflict: conflict };
+}
+
+function dkw(T, text) {
+  const toks = dnorm(text).split(" ").filter(w => w.length >= 4 && DSTOP.indexOf(w) < 0);
+  const hay = dnorm([T.ar, T.en, T.formula || "", T.descAr || "", T.descEn || "",
+    (T.keyMinerals || []).join(" ")].join(" "));
+  let n = 0;
+  for (const w of toks) if (hay.indexOf(w) >= 0) n++;
+  return n;
+}
+
+function describeMatch(text) {
+  const attrs = dparse(text);
+  const out = [];
+  const add = (kind, o) => {
+    const sc = dscore(o, kind, attrs);
+    const kw = dkw(o, text);
+    const pct = Math.max(1, Math.min(99, Math.round(sc.base * 92 + Math.min(8, kw * 2))));
+    out.push({ kind: kind, id: o.id, obj: o, pct: pct, hits: sc.hits, stated: sc.stated, conflict: sc.conflict });
+  };
+  for (const m of MIN) add("m", m);
+  for (const r of ROCKS) add("r", r);
+  out.sort((a, b) => b.pct - a.pct);
+  return { attrs: attrs, ranked: out };
+}
+
+function descSure(m) {
+  const a = m.ranked[0], b = m.ranked[1];
+  return !!(a && b && a.pct >= 60 && (a.pct - b.pct) >= 8 && a.hits >= 2 && !a.conflict && m.attrs.length >= 2);
+}
+
+function dsep(a, b) {
+  const A = a.obj, B = b.obj;
+  if (a.kind === "m" && b.kind === "m") {
+    if (A.streak && B.streak && A.streak.join() !== B.streak.join())
+      return t("dsep_streak", { a: A.streak.map(k => lab("streak", k)).join("/"), b: B.streak.map(k => lab("streak", k)).join("/") });
+    if (A.hMin !== B.hMin || A.hMax !== B.hMax)
+      return t("dsep_hard", { a: fmt(A.hMin) + "-" + fmt(A.hMax), b: fmt(B.hMin) + "-" + fmt(B.hMax) });
+    if (A.acid !== B.acid) return t("dsep_acid");
+    if ((A.mag >= 1) !== (B.mag >= 1)) return t("dsep_mag");
+    if (A.sgMin !== B.sgMin) return t("dsep_sg", { a: fmt(A.sgMin) + "-" + fmt(A.sgMax), b: fmt(B.sgMin) + "-" + fmt(B.sgMax) });
+  }
+  if (a.kind === "r" && b.kind === "r") {
+    if (A.grain !== B.grain) return t("dsep_grain", { a: lab("grain", A.grain), b: lab("grain", B.grain) });
+    if (A.structure !== B.structure) return t("dsep_struct", { a: lab("structure", A.structure), b: lab("structure", B.structure) });
+  }
+  return t("dsep_generic");
+}
+
+function viewDescribe() {
+  const d = S.desc;
+  if (d.ans) return viewDescAnswer();
+  let h = '<div class="grid wide"><section class="panel">';
+  h += '<h2>' + esc(t("desc_title")) + '</h2><p class="small">' + esc(t("desc_lead")) + '</p>';
+  h += '<textarea id="rockid-desc" name="rockid-desc" class="bigfield" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
+       esc(t("desc_ph")) + '">' + esc(d.text) + '</textarea>';
+  h += '<p class="small" style="margin-top:12px">' + esc(t("desc_chips")) + '</p><div class="chips">';
+  for (const c of DESC_CHIPS) h += '<button class="chip" onclick="App.dchip(\'' + c[0] + '\')">' + esc(L(c[0], c[1])) + '</button>';
+  h += '</div>';
+  h += '<div class="row" style="margin-top:14px"><button class="btn big" onclick="App.describeSend()">' + esc(t("desc_send")) + '</button></div>';
+  if (d.err) h += '<p class="small" style="color:var(--bad);margin-top:10px">' + esc(d.err) + '</p>';
+  h += '<p class="small" style="margin-top:10px">' + esc(t("desc_local")) + '</p>';
+  h += '</section></div>';
+  return h;
+}
+
+function viewDescAnswer() {
+  const d = S.desc, a = d.ans;
+  let h = '<div class="grid wide">';
+  h += '<section class="panel"><h2>' + esc(t("desc_result")) + '</h2>';
+  h += '<p class="small">' + esc(t("desc_understood")) + '</p><div class="chips">';
+  if (a.attrs.length) {
+    for (const at of a.attrs) {
+      const off = d.off.indexOf(at.key) >= 0;
+      h += chip(dlabel(at), !off, "App.descIgnore('" + at.key + "')");
+    }
+  } else h += '<span class="small">' + esc(t("desc_nothing")) + '</span>';
+  h += '</div>';
+
+  const top = a.ranked.slice(0, 5);
+  if (!a.attrs.length || !top.length) {
+    h += '<p class="small" style="margin-top:12px">' + esc(t("desc_none")) + '</p>';
+  } else {
+    if (d.confident) {
+      h += '<h3 style="margin-top:14px">' + esc(t("desc_confident", { n: nm(top[0].obj) })) + '</h3>';
+    } else {
+      h += '<h3 style="margin-top:14px">' + esc(t("desc_notsure")) + '</h3><p class="small">' +
+        esc(t("desc_two", { a: nm(top[0].obj), b: nm(top[1].obj) })) + '</p>';
+    }
+    h += '<h3 style="margin-top:12px">' + esc(t("desc_rank")) + '</h3>';
+    top.forEach((c, i) => {
+      const o = c.obj;
+      h += '<div class="drank" onclick="App.open' + (c.kind === "r" ? "Rock" : "Mineral") + '(\'' + c.id + '\')">' +
+        (c.kind === "r" ? rockThumbHTML(c.id) : thumb(c.id, "thumb sq")) +
+        '<div class="dtx"><div><b>' + (i + 1) + '. ' + esc(nm(o)) + '</b> <span class="small">' +
+        esc(ar() ? o.en : o.ar) + '</span></div><div class="bar"><i style="width:' + c.pct + '%"></i></div>' +
+        '<div class="small">' + esc(L("تشابه", "similarity")) + ' <span dir="ltr">' + c.pct + '%</span>' +
+        (c.stated ? ' · ' + esc(t("desc_fits", { n: c.hits, m: c.stated })) : "") + '</div></div></div>';
+    });
+    if (!d.confident && top[1]) h += '<div class="note" style="margin-top:12px">' + esc(t("desc_sep", { s: dsep(top[0], top[1]) })) + '</div>';
+  }
+  h += '<p class="small" style="margin-top:12px">' + esc(t("desc_via_local")) + '</p>';
+
+  if (d.gem) {
+    h += '<h3 style="margin-top:14px">' + esc(t("desc_gem_title")) + '</h3>';
+    const g = d.gem;
+    if (g.raw) h += '<p style="white-space:pre-wrap">' + esc(g.raw) + '</p>';
+    else {
+      if (g.enough === false) h += '<p class="small" style="color:var(--warn)">' + esc(t("desc_gem_missing")) + '</p>';
+      const cs = g.candidates || [];
+      cs.slice(0, 3).forEach((c, i) => {
+        const hit = (MIN.concat(ROCKS)).filter(z => (z.ar && z.ar === c.name) || (z.en && String(z.en).toLowerCase() === String(c.name).toLowerCase()))[0];
+        h += '<div class="drank">' + (hit ? (ROCKS.indexOf(hit) >= 0 ? rockThumbHTML(hit.id) : thumb(hit.id, "thumb sq")) : '<span class="thumb sq ph"></span>') +
+          '<div class="dtx"><div><b>' + (i + 1) + '. ' + esc(c.name || "") + '</b></div><div class="small">' + esc(c.reason || "") + '</div></div></div>';
+      });
+      const miss = g.missing || [];
+      if (miss.length) h += '<p class="small">' + esc(t("desc_gem_missing")) + ': ' + esc(miss.join(" · ")) + '</p>';
+    }
+    h += '<p class="small">' + esc(t("desc_via_gemini")) + '</p>';
+  } else if (d.weak && !S.key) {
+    h += '<p class="small" style="margin-top:12px">' + esc(t("desc_gem_off")) + '</p>' +
+      '<button class="btn ghost sm" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button>';
+  }
+  if (d.busy) h += '<p class="small" style="margin-top:10px">' + esc(t("desc_gem_working")) + '</p>';
+  if (d.err) h += '<p class="small" style="color:var(--bad);margin-top:10px">' + esc(d.err) + '</p>';
+
+  h += '<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="App.describeEdit()">' + esc(t("desc_edit")) + '</button></div>';
+  h += '</section></div>';
+  return h;
+}
+
+function descPrompt(text, ranked) {
+  const lang = ar() ? "Arabic (Egyptian, as written in Egypt)" : "English";
+  const cands = ranked.slice(0, 6).map(c => nm(c.obj) + " (" + (c.obj.en) + ") " + c.pct + "%").join("; ");
+  return "A person in the field describes a rock or mineral in their own words, in Arabic or English, with no photo.\n" +
+    "Their description: \"" + text + "\"\n" +
+    "A local matcher over a fixed library of Egyptian minerals and rocks ranked these, with a crude fit percentage: " + cands + ".\n" +
+    "Answer in " + lang + ".\n" +
+    "Reply with JSON only, no markdown: {\"enough\":true,\"candidates\":[{\"name\":\"type from the library if it fits\",\"reason\":\"one short line\"}],\"missing\":[\"a field test or observation that would separate them\"]}\n" +
+    "At most three candidates, best first. If the description cannot separate them, set enough to false and name what is missing. " +
+    "Never invent a certainty you do not have: this is a match from words, not a lab result.";
+}
+
+async function descAskGemini(tok) {
+  const d = S.desc;
+  const models = [S.model || DEFAULT_MODEL].concat(MODEL_CHAIN).filter((m, i, arr) => arr.indexOf(m) === i && DEAD_MODELS.indexOf(m) < 0);
+  let last = "", unknown = false;
+  for (const model of models) {
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+        ":generateContent?key=" + encodeURIComponent(S.key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: descPrompt(d.text, d.ans.ranked) }] }],
+          generationConfig: { maxOutputTokens: 2048, responseMimeType: "application/json" }
+        })
+      });
+      let j = null;
+      try { j = await r.json(); } catch (e) { j = null; }
+      if (tok !== S.req) return;
+      const em = j && j.error && j.error.message ? j.error.message : "";
+      if (r.status === 404 || (r.status === 400 && /not found|no longer (available|supported)|has been (deprecated|shut)|unsupported model/i.test(em))) {
+        last = String(r.status); unknown = true; continue;
+      }
+      if (!r.ok) { d.busy = false; d.err = errText(r.status, j); render(); return; }
+      const cand = (j && j.candidates && j.candidates[0]) || {};
+      const parts = (cand.content && cand.content.parts) || [];
+      d.gem = parseAnswer(parts.filter(p => !p.thought).map(p => p.text || "").join(""));
+      d.busy = false;
+      if (model !== S.model) { S.model = model; persist(); }
+      render();
+      return;
+    } catch (e) {
+      if (tok !== S.req) return;
+      last = String(e && e.message ? e.message : e); unknown = false;
+    }
+  }
+  d.busy = false;
+  d.err = unknown ? t("ai_nomodel") : t("ai_error") + (last ? " (" + last + ")" : "");
+  render();
+}
+
 function viewHome() {
   let h = '<div class="hero">';
   h += '<h1>' + esc(t("home_capture")) + '</h1>';
@@ -671,7 +1058,7 @@ function viewLibrary() {
   const list = mineralFiltered();
   let h = '<div class="grid wide">';
   h += '<section class="panel"><h2>' + esc(t("library_title")) + '</h2>' +
-       '<input id="q" type="search" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)">' +
+       '<input id="rockid-lib-q" name="rockid-lib-q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)">' +
        '<div class="list" id="minlist" style="margin-top:10px">' + mineralListHTML(list) + '</div></section>';
 
   const m = MIN.find(z => z.id === S.mineralId) || list[0];
@@ -933,9 +1320,9 @@ function viewNotebook() {
 }
 
 function viewAbout() {
-  return '<div class="grid"><section class="panel"><h2>' + esc(t("about_title")) + '</h2><p>' + esc(t("about_body", { m: D.counts.minerals, r: D.counts.rocks, f: D.counts.formations })) + '</p>' +
+  return '<div class="grid"><section class="panel"><h2>' + esc(t("about_title")) + '</h2><p>' + esc(t("about_body", { m: typeTotal().m, r: typeTotal().r, f: typeTotal().f })) + '</p>' +
     '<p class="small">' + esc(t("about_limits")) + '</p><p class="small">' + esc(t("about_privacy")) + '</p>' +
-    '<p class="small">' + esc(t("home_counts2", { m: D.counts.minerals, r: D.counts.rocks, f: D.counts.formations })) + '</p></section></div>';
+    '<p class="small">' + esc(t("home_counts2", { m: typeTotal().m, r: typeTotal().r, f: typeTotal().f })) + '</p></section></div>';
 }
 
 
@@ -994,15 +1381,16 @@ function viewSettings() {
   let h = '<div class="grid"><section class="panel"><h1>' + esc(t("nav_settings")) + '</h1>' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
-    '<input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%">' +
+    '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%">' +
     '<div class="row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">' +
     '<a class="btn ghost sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">' + esc(t("settings_key_get")) + '</a>' +
     '<span class="small">' + esc(t("settings_key_note")) + '</span></div>' +
     '<h3>' + esc(t("settings_model")) + '</h3>' +
-    '<input id="model" type="text" autocomplete="off" spellcheck="false" value="' + esc(S.model) + '" style="width:100%">' +
+    '<input id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
     '<div class="row" style="margin-top:12px"><button class="btn" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     (S.flash ? '<span class="small" style="color:var(--ok)">' + esc(S.flash) + '</span>' : '') + '</div>' +
     '<p class="small">' + esc(t("settings_free")) + '</p>' +
+    '<p class="small">' + esc(t("settings_datause")) + '</p>' +
     '<p class="small">' + esc(t("about_limits")) + '</p></section></div>';
   return h;
 }
@@ -1018,6 +1406,7 @@ function routeView() {
     case "capture": return viewCapture();
     case "regions": return viewRegions();
     case "identify": return viewIdentify();
+    case "describe": return viewDescribe();
     case "library": return viewLibrary();
     case "rocks": return viewRocks();
     case "tree": return viewTree();
@@ -1132,7 +1521,7 @@ const ICO = {
 };
 const TITLES = { result: "result_title", capture: "home_capture", library: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
   mylib: "nav_mylib", guided: "home_guided", kit: "home_kit", map: "nav_map", notebook: "nav_notebook",
-  settings: "nav_settings", about: "about_title", regions: "region_title" };
+  settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar" };
 function screenTitle() {
   if (S.route === "tree") return L("الشجرة", "Rock tree");
   const k = TITLES[S.route]; const v = k ? t(k) : "";
@@ -1150,6 +1539,7 @@ function tabbarHTML() {
 }
 function shell() {
   return '<header class="top">' +
+    '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1><span class="spacer"></span>' +
     '<span class="langsw" role="group" aria-label="' + esc(L("اللغة", "Language")) + '">' +
       '<button id="langAr" class="' + (ar() ? "on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">AR</button>' +
@@ -1159,8 +1549,8 @@ function shell() {
     '<button class="iconbtn" onclick="App.go(\'identify\')" aria-label="' + esc(L("المساعد", "Assistant")) + '">' + ICO.spark + '</button>' +
     '</header>' +
     '<div class="shell"><main id="app"></main></div>' +
-    '<button class="capsule" onclick="App.go(\'identify\')">' + ICO.spark +
-    '<span class="lbl">' + esc(L("اسأل المساعد", "Ask the assistant")) + '</span>' +
+    '<button class="capsule" onclick="App.describe()">' + ICO.spark +
+    '<span class="lbl">' + esc(t("capsule_lbl")) + '</span>' +
     '<span class="chev">' + ICO.chev + '</span></button>' + tabbarHTML();
 }
 
@@ -1193,7 +1583,7 @@ function syncChrome() {
     b.setAttribute("aria-current", String(b.dataset.route === S.route));
   });
   const cap = document.querySelector(".capsule .lbl");
-  if (cap) cap.textContent = L("اسأل المساعد", "Ask the assistant");
+  if (cap) cap.textContent = t("capsule_lbl");
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
   if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
@@ -1225,7 +1615,47 @@ function render(top) {
 }
 
 const App = {
-  go(r) { S.route = r; S.flash = ""; S.menu = false; render(true); },
+  go(r) { S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; render(true); },
+  back() { const r = S.backRoute || "home"; S.route = r; render(true); },
+  describe() { S.backRoute = S.route; S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; S.route = "describe"; render(true); },
+  descText(v) { S.desc.text = v; },
+  dchip(label) {
+    const el = document.getElementById("rockid-desc");
+    const cur = S.desc.text || "";
+    S.desc.text = cur + ((cur && !/\s$/.test(cur)) ? " " : "") + label + ": ";
+    if (el) { el.value = S.desc.text; el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  },
+  describeSend() {
+    const d = S.desc;
+    if (!d.text.trim()) { d.err = t("desc_nothing"); render(); return; }
+    d.err = ""; d.gem = null; d.off = []; d.busy = false;
+    const m = describeMatch(d.text);
+    d.ans = m;
+    d.confident = descSure(m);
+    d.weak = !d.confident;
+    render(true);
+    if (d.weak && S.key) { d.busy = true; render(); descAskGemini(++S.req); }
+  },
+  describeEdit() { S.desc.ans = null; S.desc.gem = null; S.desc.err = ""; S.desc.busy = false; render(true); },
+  descIgnore(k) {
+    const d = S.desc;
+    const i = d.off.indexOf(k);
+    if (i >= 0) d.off.splice(i, 1); else d.off.push(k);
+    const attrs = d.ans.attrs.filter(a => d.off.indexOf(a.key) < 0);
+    const ranked = [];
+    const all = MIN.map(o => ["m", o]).concat(ROCKS.map(o => ["r", o]));
+    for (const pair of all) {
+      const sc = dscore(pair[1], pair[0], attrs);
+      const kw = dkw(pair[1], d.text);
+      ranked.push({ kind: pair[0], id: pair[1].id, obj: pair[1], hits: sc.hits, stated: sc.stated, conflict: sc.conflict,
+        pct: Math.max(1, Math.min(99, Math.round(sc.base * 92 + Math.min(8, kw * 2)))) });
+    }
+    ranked.sort((a, b) => b.pct - a.pct);
+    d.ans = { attrs: attrs, ranked: ranked };
+    d.confident = descSure(d.ans);
+    render();
+  },
+
   tab(r) { if (r === "more") { S.menu = true; render(); return; } App.go(r); },
   lang(l) { S.lang = l; persist(); render(); },
   theme() { S.theme = S.theme === "dark" ? "light" : "dark"; persist(); render(); },
@@ -1316,7 +1746,7 @@ const App = {
   askAgain() { if (!S.photo || !S.key) return; S.error = ""; S.busy = true; const tok = ++S.req; render(); askGemini(tok); },
   toTests() { S.notice = ""; S.route = "identify"; render(); },
   saveSettings() {
-    const k = document.getElementById("key"), m = document.getElementById("model");
+    const k = document.getElementById("rockid-key"), m = document.getElementById("rockid-model");
     S.key = k ? k.value.trim() : S.key;
     S.model = (m && m.value.trim()) || DEFAULT_MODEL;
     if (DEAD_MODELS.indexOf(S.model) >= 0) S.model = DEFAULT_MODEL;
@@ -1457,9 +1887,9 @@ function errText(status, j) {
 async function askGemini(tok) {
   if (!S.photo || !S.key) return;
   const b64 = String(S.photo).split(",")[1] || "";
-  const models = [S.model || DEFAULT_MODEL, DEFAULT_MODEL, "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+  const models = [S.model || DEFAULT_MODEL].concat(MODEL_CHAIN)
     .filter((m, i, arr) => arr.indexOf(m) === i && DEAD_MODELS.indexOf(m) < 0);
-  let last = "";
+  let last = "", unknown = false;
   for (const model of models) {
     try {
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
@@ -1477,7 +1907,7 @@ async function askGemini(tok) {
       if (tok !== S.req) return;         // he took another photo or went back: this answer belongs to an old one
       const em = j && j.error && j.error.message ? j.error.message : "";
       if (r.status === 404 || (r.status === 400 && /not found|no longer (available|supported)|has been (deprecated|shut)|unsupported model/i.test(em))) {
-        last = String(r.status); continue;
+        last = String(r.status); unknown = true; continue;
       }
       if (!r.ok) { S.busy = false; S.error = errText(r.status, j); render(); return; }
       const cand = (j && j.candidates && j.candidates[0]) || {};
@@ -1494,7 +1924,7 @@ async function askGemini(tok) {
     }
   }
   S.busy = false;
-  S.error = t("ai_error") + (last ? " (" + last + ")" : "");
+  S.error = unknown ? t("ai_nomodel") : t("ai_error") + (last ? " (" + last + ")" : "");
   render();
 }
 
@@ -1876,7 +2306,7 @@ function viewSave() {
     for (const id of cands) h += '<button class="chip' + (sp.target === id ? " on" : "") + '" onclick="App.saveTarget(\'' + id + '\')">' +
       esc(rankName(kind, id)) + '</button>';
     h += '</div>';
-    h += '<input id="utype" type="search" placeholder="' + esc(L("دوّر على نوع تاني", "Search another type")) +
+    h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("دوّر على نوع تاني", "Search another type")) +
       '" value="' + esc(sp.q || "") + '" oninput="App.saveSearch(this.value)" style="margin-top:10px">';
     const q = (sp.q || "").trim().toLowerCase();
     const hits = list.filter(o => !q || (o.ar + " " + o.en + " " + o.id).toLowerCase().indexOf(q) >= 0).slice(0, q ? 12 : 8);
@@ -1887,8 +2317,8 @@ function viewSave() {
     h += '<p class="small">' + esc(sp.target ? L("المختار: ", "Selected: ") + rankName(kind, sp.target) : L("لسه مفيش نوع مختار", "No type picked yet")) + '</p>';
   } else {
     h += '<p class="small" style="margin-top:12px">' + esc(L("الاسم", "Name")) + '</p>' +
-      '<input id="nar" type="text" placeholder="' + esc(L("الاسم بالعربي", "Arabic name")) + '" value="' + esc(sp.nameAr || "") + '" oninput="App.saveField(\'nameAr\',this.value)">' +
-      '<input id="nen" type="text" placeholder="' + esc(L("الاسم بالإنجليزي", "English name")) + '" value="' + esc(sp.nameEn || "") + '" oninput="App.saveField(\'nameEn\',this.value)" style="margin-top:8px">';
+      '<input id="rockid-nar" name="rockid-nar" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("الاسم بالعربي", "Arabic name")) + '" value="' + esc(sp.nameAr || "") + '" oninput="App.saveField(\'nameAr\',this.value)">' +
+      '<input id="rockid-nen" name="rockid-nen" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("الاسم بالإنجليزي", "English name")) + '" value="' + esc(sp.nameEn || "") + '" oninput="App.saveField(\'nameEn\',this.value)" style="margin-top:8px">';
     h += '<p class="small" style="margin-top:12px">' + esc(L("بيانات العينة، زي وضع الخبير. سيب اللي مش عارفه فاضي.",
       "Sample data, same fields as expert mode. Leave what you do not know empty.")) + '</p>';
     const pair = (a, b, arL, enL, step) => {
@@ -1908,7 +2338,7 @@ function viewSave() {
     h += one("fracture", "المكسر", "Fracture", L("محاري، غير منتظم...", "conchoidal, uneven..."));
     h += one("colours", "الألوان", "Colours", L("أبيض، رمادي...", "white, grey..."));
     h += one("formula", "الصيغة الكيميائية", "Formula", "SiO2");
-    h += '<label class="f">' + esc(L("وصف قصير", "Short description")) + '</label><textarea rows="3" oninput="App.saveField(\'desc\',this.value)">' + esc(fnum(sp, "desc")) + '</textarea>';
+    h += '<label class="f">' + esc(L("وصف قصير", "Short description")) + '</label><textarea id="rockid-note" name="rockid-note" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.saveField(\'desc\',this.value)">' + esc(fnum(sp, "desc")) + '</textarea>';
   }
   h += '<div class="row" style="margin-top:14px">' +
     '<button class="btn" onclick="App.saveEntry()">' + esc(editing ? L("احفظ التعديل", "Save changes") : L("احفظ", "Save")) + '</button>' +

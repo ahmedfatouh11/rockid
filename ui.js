@@ -236,3 +236,59 @@ Object.assign(UI.en, {
 Object.assign(UI.ar, { photo_full: "الصورة الأصلية بدقة كاملة", photo_full_note: "بيفتح في تاب جديد ومحتاج نت. الصورة اللي فوق شغالة أوفلاين." });
 Object.assign(UI.en, { photo_full: "The original image at full resolution", photo_full_note: "Opens in a new tab and needs a network. The photo above works offline." });
 
+
+Object.assign(UI.ar, {
+  desc_title: "وصف بدون صورة", capsule_lbl: "اوصفها بكلامك",
+  desc_lead: "اكتب اللي شايفه بكلامك: اللون، الوزن، اللمعان، الصلابة، المخدش، المكان. كل ما تكتب أكتر، النتيجة تبقى أدق.",
+  desc_ph: "مثال: لون أخضر غامق، لامع، تقيل في اليد، بيخدش الزجاج، المخدش أخضر فاتح، لقيته في الصحراء الشرقية",
+  desc_chips: "أو دوس على اللي تعرفه:",
+  desc_send: "دوّر على أقرب نوع", desc_result: "النتيجة من الوصف",
+  desc_understood: "اللي فهمته من كلامك. دوس على أي صفة عشان تشيلها من الحساب:",
+  desc_nothing: "مفهمتش صفة محددة. اكتب اللون أو الصلابة أو المخدش.",
+  desc_rank: "أقرب الأنواع", desc_fits: "بيوافق {n} من {m}",
+  desc_confident: "الأقرب: {n}", desc_notsure: "مش متأكد", desc_two: "أقرب احتمالين: {a} و{b}.",
+  desc_sep: "اللي بيفرّق بينهم: {s}", desc_local: "المطابقة دي من مكتبة الجهاز، من غير نت.",
+  desc_edit: "عدّل الوصف", desc_via_local: "اللي رد: مكتبة الجهاز", desc_via_gemini: "اللي رد: Gemini",
+  desc_gem_title: "رأي Gemini", desc_gem_missing: "محتاج تعرف كمان", desc_gem_working: "بيسأل Gemini...",
+  desc_gem_off: "لو حبيت رأي تاني، حط مفتاح Gemini من الإعدادات مرة واحدة.",
+  desc_none: "مفيش نوع قريب من الوصف ده. زوّد صفة أو اتنين.",
+  dsep_hard: "الصلابة: {a} ضد {b}. جرّب: بيخدش الزجاج ولا لأ؟",
+  dsep_streak: "المخدش: {a} ضد {b}. جرّب المخدش على لوح خزف.",
+  dsep_acid: "التفاعل مع الحمض مختلف بينهم. جرّب نقطة حمض أو خل.",
+  dsep_mag: "واحد فيهم بينجذب للمغناطيس والتاني لأ.",
+  dsep_sg: "الوزن النوعي: {a} ضد {b}. حسّ الوزن في إيدك.",
+  dsep_grain: "الحبيبات: {a} ضد {b}.",
+  dsep_struct: "التركيب: {a} ضد {b}.",
+  dsep_generic: "افتح الصفحتين وقارن الوصف والاختبارات.",
+  ai_nomodel: "اسم الموديل مش معروف للسيرفر. ده عيب في الإعداد، مش في مفتاحك.",
+  settings_datause: "الطبقة المجانية: جوجل ممكن تستخدم اللي بيتبعت لتحسين منتجاتها."
+});
+Object.assign(UI.en, {
+  desc_title: "Describe it in words", capsule_lbl: "Describe it in words",
+  desc_lead: "Write what you see in your own words: colour, weight, lustre, hardness, streak, where you found it. The more you give it, the closer the answer.",
+  desc_ph: "e.g. dark green, shiny, heavy in the hand, scratches glass, pale green streak, found it in the Eastern Desert",
+  desc_chips: "Or tap what you know:",
+  desc_send: "Find the closest type", desc_result: "The answer from the description",
+  desc_understood: "What it understood from your words. Tap an item to drop it from the match:",
+  desc_nothing: "No clear attribute in that. Write the colour, the hardness or the streak.",
+  desc_rank: "Closest types", desc_fits: "fits {n} of {m}",
+  desc_confident: "Closest: {n}", desc_notsure: "Not sure", desc_two: "Two closest: {a} and {b}.",
+  desc_sep: "What separates them: {s}", desc_local: "This match comes from the library on the device, with no network.",
+  desc_edit: "Edit the description", desc_via_local: "Answered by: the device library", desc_via_gemini: "Answered by: Gemini",
+  desc_gem_title: "Gemini's view", desc_gem_missing: "It still needs to know", desc_gem_working: "Asking Gemini...",
+  desc_gem_off: "For a second opinion, add a Gemini key in Settings once.",
+  desc_none: "Nothing in the library is close to that description. Add one or two attributes.",
+  dsep_hard: "Hardness: {a} against {b}. Try: does it scratch glass?",
+  dsep_streak: "Streak: {a} against {b}. Try the streak on a porcelain tile.",
+  dsep_acid: "They react differently to acid. Try a drop of acid or vinegar.",
+  dsep_mag: "One of them is attracted to a magnet and the other is not.",
+  dsep_sg: "Specific gravity: {a} against {b}. Heft it in your hand.",
+  dsep_grain: "Grain: {a} against {b}.",
+  dsep_struct: "Structure: {a} against {b}.",
+  dsep_generic: "Open the two pages and compare the description and the tests.",
+  ai_nomodel: "The server does not know that model name. That is a setting fault, not your key.",
+  settings_datause: "Free tier: Google may use what is sent to improve its products."
+});
+
+Object.assign(UI.ar, { desc_bar: "وصف بكلامك" });
+Object.assign(UI.en, { desc_bar: "In your words" });
