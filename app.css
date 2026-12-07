@@ -120,7 +120,7 @@ img.shot{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);
 /* ===== approved design layer ===== */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:10px 16px;
   background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:0}
-.top .title{font-size:19px;font-weight:700;margin:0;letter-spacing:-.2px}
+.top .title{font-size:19px;font-weight:700;margin:0;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .top .spacer{flex:1}
 .top .iconbtn{background:transparent;border:0;padding:6px;border-radius:12px;color:var(--ink);display:inline-flex}
 .top .iconbtn:active{background:var(--panel2)}
