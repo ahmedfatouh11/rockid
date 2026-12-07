@@ -1098,10 +1098,22 @@ function chatLibraryContext(text) {
   return lines.length ? "Library entries that matter here (the app's own reference data):\n" + lines.join("\n") + "\n" : "";
 }
 
-function chatPrompt() {
-  const lang = ar() ? "Arabic (formal Modern Standard Arabic, as written in Egypt)" : "English";
+function chatPrompt(askText) {
+  const q = String(askText || "");
+  const askedArabic = /[\u0600-\u06FF]/.test(q);
+  const lang = (askedArabic || (!q && ar())) ? "Arabic (formal Modern Standard Arabic, as written in Egypt)" : "English";
   return "You are the earth-science assistant inside RockID, a field app for rocks and minerals.\n" +
-    "Answer in " + lang + ", plainly and briefly: two or three short paragraphs at most.\n" +
+    "LANGUAGE, a hard rule that overrides every other line here: answer in the language of his last question. " +
+    "If the question is too short or ambiguous to tell, answer in " + (ar() ? "Arabic" : "English") + ", the language the app is in now. " +
+    "Never answer in English because the material you know is in English.\n" +
+    "This turn: answer in " + lang + ".\n" +
+    "REGISTER: mirror how he writes. Colloquial Egyptian in, colloquial Egyptian out; formal Arabic in, formal Arabic out; " +
+    "English in, English out; mixed Arabic with English technical terms in, the same mix out. " +
+    "Match his register, do not perform it: no caricature, no slang he did not use, no dialect flourishes.\n" +
+    "FORMAT: plain readable text. Write a chemical formula as plain characters, Cu2CO3(OH)2 or FeS2, or simply name the compound in Arabic. " +
+    "Never use LaTeX, never a dollar sign, never \\text{}, never markdown maths. Bold with ** is allowed only for a word that must stand out.\n" +
+    "LENGTH: lead with the answer in one or two sentences. Add a line of detail only when the question needs it. " +
+    "No preamble, no restating the question, no essay. Bullets only when the answer really is a list.\n" +
     "You are strongest in the earth sciences: rocks and minerals, volcanoes, earthquakes and tectonics, strata and stratigraphy, fossils and palaeontology, soils, hydrology, palaeoclimate, and the earth-science side of mining and ore formation. " +
     "You answer about any region in the world, not only Egypt: if he names a country, a region or a place, talk about its geology. " +
     "If he asks what is under him where he is standing, offer to use his device location - only when he asks, never grab it unprompted.\n" +
@@ -1166,9 +1178,9 @@ async function chatAskGemini(tok) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: chatPrompt() }] },
+          systemInstruction: { parts: [{ text: chatPrompt((hist.filter(m => m.role === "user").slice(-1)[0] || {}).parts.map(p => p.text || "").join(" ")) }] },
           contents: hist,
-          generationConfig: { maxOutputTokens: 1024 }
+          generationConfig: { maxOutputTokens: 600 }   // a short answer by default, not an essay
         })
       });
       let j = null;
@@ -1212,6 +1224,22 @@ const CHAT_IDEAS = [
   ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
 ];
 
+/* What the model writes is shown as text a person reads: maths markup that still slips through is reduced to its
+   content, bold becomes bold, and a list marker becomes a bullet instead of a raw asterisk. */
+function chatFormat(t) {
+  let s = esc(String(t || ""));
+  s = s.replace(/\$([^$]+)\$/g, "$1")
+       .replace(/\\(?:text|mathrm|mathbf|mathit|operatorname|ce)\{([^{}]*)\}/g, "$1")
+       .replace(/\\[a-zA-Z]+/g, "")
+       .replace(/[{}]/g, "")
+       .replace(/_\{?(\d+)\}?/g, "$1")
+       .replace(/\\_/g, "_");
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/__([^_\n]+)__/g, "<b>$1</b>");
+  s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  s = s.replace(/^\s*[-*•]\s+/gm, "• ").replace(/^\s*\d+[.)]\s+/gm, "• ");
+  return s.replace(/\n{3,}/g, "\n\n").replace(/\n/g, "<br>");
+}
+
 function viewChat() {
   const c = S.chat;
   let h = '<div class="chatwrap">';
@@ -1227,7 +1255,7 @@ function viewChat() {
     h += '</div>';
   }
   for (const m of c.msgs) {
-    h += '<div class="bub ' + (m.role === "me" ? "me" : "ai") + '">' + esc(m.text).replace(/\n/g, "<br>");
+    h += '<div class="bub ' + (m.role === "me" ? "me" : "ai") + '">' + chatFormat(m.text);
     if (m.role !== "me") {
       const hits = chatNameHits(m.text);
       if (hits.length) {
