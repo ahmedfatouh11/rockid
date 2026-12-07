@@ -1915,9 +1915,8 @@ const TITLES = { result: "result_title", capture: "home_capture", library: "nav_
   mylib: "nav_mylib", guided: "home_guided", kit: "home_kit", map: "nav_map", notebook: "nav_notebook",
   settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title" };
 function screenTitle() {
-  if (S.route === "tree") return L("التصنيف", "Classification");
-  const k = TITLES[S.route]; const v = k ? t(k) : "";
-  return v || t("app");
+  // the bar carries the app name; every screen carries its own heading, so nothing is said twice
+  return t("app");
 }
 function tabbarHTML() {
   const items = [["capture", "cam", L("تصوير", "Capture")], ["tree", "tree", L("التصنيف", "Classification")],
