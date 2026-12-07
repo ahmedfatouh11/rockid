@@ -337,3 +337,7 @@ details.tests[open] .tchev svg{transform:rotate(90deg)}
 [dir="rtl"] details.tests[open] .tchev svg{transform:rotate(-90deg)}
 details.tests .testbody{padding:0 14px 14px;border-top:1px solid var(--line)}
 details.tests .testbody ul{margin:10px 0 0;padding-inline-start:18px}
+/* the assistant icon is optically centred on the title, not riding high on the flex baseline */
+.top #askbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex:0 0 auto}
+.top #askbtn svg{width:20px;height:20px;display:block}
+.top .title{line-height:1.2;margin:0;display:flex;align-items:center;min-height:36px}
