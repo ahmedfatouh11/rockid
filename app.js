@@ -1673,7 +1673,9 @@ function viewResult() {
   // the model panel only exists when there is a key, a request in flight, or an answer
   if (S.busy || S.error || S.answer) {
   const ranked = !!(S.modelRank && S.modelRank.length);
-  h += '<section class="panel"><h1>' + esc(ranked ? t("ai_checks") : t("result_title")) + '</h1>';
+  h += ranked
+    ? '<details class="tests"><summary>' + esc(t("field_tests")) + '<span class="tchev">' + ICO.chev + '</span></summary><div class="testbody">'
+    : '<section class="panel"><h1>' + esc(t("result_title")) + '</h1>';
   if (S.busy) {
     const st = S.stage || 0;
     h += '<div class="bar" style="margin-bottom:8px"><i style="width:' + (20 + st * 26) + '%"></i></div>' +
@@ -1709,7 +1711,7 @@ function viewResult() {
   } else {
     h += '<p class="small">' + esc(t("ai_empty")) + '</p>';
   }
-  h += (S.key ? '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' : "") + '</section>';
+  h += (S.key ? '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' : "") + (ranked ? '</div></details>' : '</section>');
   }
   if (S.modelRank && S.modelRank.length) h += modelCard();
   if (S.match && (S.answer || S.error)) h += matchCard();
@@ -1737,6 +1739,7 @@ function viewSettings() {
     '<div class="row" style="margin-top:12px"><button class="btn" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     (S.flash ? '<span class="small" style="color:var(--ok)">' + esc(S.flash) + '</span>' : '') + '</div>' +
     '<p class="small">' + esc(t("settings_free")) + '</p>' +
+    '<p class="small">' + esc(t("settings_privacy")) + '</p>' +
     '<p class="small">' + esc(t("settings_datause")) + '</p>' +
     '<p class="small">' + esc(t("about_limits")) + '</p></section></div>';
   return h;

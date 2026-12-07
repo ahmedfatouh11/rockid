@@ -324,3 +324,16 @@ body[data-route="chat"] #backbtn{display:inline-flex}
 .howto li i{font-style:normal;font-size:11px;width:22px;height:22px;border-radius:999px;border:1px solid var(--line);
   background:var(--panel2);color:var(--muted);display:grid;place-items:center;margin-top:1px}
 .howto li b{color:var(--ink);font-weight:600}
+
+/* the field tests, collapsed under the two answers so they are what he sees first */
+details.tests{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0}
+details.tests summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;font-weight:600;
+  list-style:none;cursor:pointer}
+details.tests summary::-webkit-details-marker{display:none}
+details.tests .tchev{display:inline-flex;color:var(--muted);transition:transform .18s}
+details.tests .tchev svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;transform:rotate(-90deg)}
+[dir="rtl"] details.tests .tchev svg{transform:rotate(90deg)}
+details.tests[open] .tchev svg{transform:rotate(90deg)}
+[dir="rtl"] details.tests[open] .tchev svg{transform:rotate(-90deg)}
+details.tests .testbody{padding:0 14px 14px;border-top:1px solid var(--line)}
+details.tests .testbody ul{margin:10px 0 0;padding-inline-start:18px}
