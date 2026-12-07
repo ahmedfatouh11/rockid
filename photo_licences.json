@@ -1,0 +1,57 @@
+{
+ "beryl": {
+  "kind": "m",
+  "author": "Robert M. Lavinsky",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ABeryl-Schorl-aqu39b.jpg",
+  "file": "File:Beryl-Schorl-aqu39b.jpg",
+  "width": 1800,
+  "height": 1701,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ },
+ "copper": {
+  "kind": "m",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "licence": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACopper_nodules.jpg",
+  "file": "File:Copper nodules.jpg",
+  "width": 1768,
+  "height": 1296,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ },
+ "hematite": {
+  "kind": "m",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3AEarthy_hematite_%28Black_Hills%2C_South_Dakota%2C_USA%29_4.jpg",
+  "file": "File:Earthy hematite (Black Hills, South Dakota, USA) 4.jpg",
+  "width": 1886,
+  "height": 1867,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ },
+ "sphalerite": {
+  "kind": "m",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ASphalerite_%28mine_near_Carthage%2C_Tennessee%2C_USA%29_1_%2844862884385%29.jpg",
+  "file": "File:Sphalerite (mine near Carthage, Tennessee, USA) 1 (44862884385).jpg",
+  "width": 3063,
+  "height": 2685,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ },
+ "granite": {
+  "kind": "r",
+  "author": "Dexter Perkins",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File%3ABiotite_granite_%28GeoDIL_number_-_18%29.jpg",
+  "file": "File:Biotite granite (GeoDIL number - 18).jpg",
+  "width": 3040,
+  "height": 2016,
+  "used": "specimen photo, cropped square",
+  "changes": "cropped and resized to 900px"
+ }
+}
