@@ -18,7 +18,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const S = { lang: "ar", theme: "dark", route: "home", specimens: [], kit: {},
+const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
 S.photo = null; S.answer = null; S.match = null; S.stage = 0; S.busy = false; S.error = ""; S.menu = false;
@@ -49,6 +49,13 @@ function detectLang() {
   return "other";
 }
 
+// dark and light are both real themes; until he picks one in Settings the device decides
+function deviceTheme() {
+  try { return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+  catch (e) { return "dark"; }
+}
+function curTheme() { return S.theme === "light" || S.theme === "dark" ? S.theme : deviceTheme(); }
+
 function persist() {
   try {
     localStorage.setItem(LS, JSON.stringify({ lang: S.lang, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
@@ -60,7 +67,7 @@ function restore() {
     const d = detectLang();
     if (d === "ar") S.lang = "ar";
     else S.lang = r.lang || "ar";
-    if (r.theme) S.theme = r.theme;
+    S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
     if (Array.isArray(r.specimens)) S.specimens = r.specimens;
     if (r.kit && typeof r.kit === "object") S.kit = r.kit;
     if (typeof r.key === "string") S.key = r.key;
@@ -1311,10 +1318,10 @@ function viewHome() {
   h += '<label class="btn ghost big"><input type="file" accept="image/*" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
   h += '</div>';
   h += '<div class="leadbox">';
-  h += '<p>' + esc(t("home_hero_lead")) + '</p>';
+  h += '<p>' + esc(t("home_lead_short")) + '</p>';
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
-  h += '<p class="small">' + esc(t("home_hero_note")) + '</p>';
+  h += '<p class="small">' + esc(t("home_note_short")) + '</p>';
   h += '</div>';
   h += '</div>';
   h += '<section class="howto"><h2>' + esc(t("how_title")) + '</h2><ol>' +
@@ -1756,6 +1763,12 @@ function viewSettings() {
       '<button class="chip' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button>' +
     '</div>' +
     '<p class="small">' + esc(t("settings_lang_note")) + '</p>' +
+    '<h3>' + esc(t("settings_theme")) + '</h3>' +
+    '<div class="row" role="group" aria-label="' + esc(t("settings_theme")) + '">' +
+      '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
+      '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button>' +
+    '</div>' +
+    '<p class="small">' + esc(t("settings_theme_note")) + '</p>' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
     '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%">' +
@@ -1993,7 +2006,7 @@ function render(top) {
   const pos = focusId && act.selectionStart != null ? act.selectionStart : null;
   document.documentElement.lang = S.lang;
   document.documentElement.dir = ar() ? "rtl" : "ltr";
-  document.documentElement.setAttribute("data-theme", S.theme);
+  document.documentElement.setAttribute("data-theme", curTheme());
   document.getElementById("app").innerHTML = view();
   document.body.dataset.route = S.route;
   markNames();
@@ -2074,7 +2087,7 @@ const App = {
 
   tab(r) { if (r === "more") { S.menu = true; render(); return; } App.go(r); },
   lang(l) { S.lang = l; persist(); render(); },
-  theme() { S.theme = S.theme === "dark" ? "light" : "dark"; persist(); render(); },
+  setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
   set(attr, v) {
     const x = S.tests;
     const cur = recorded(x, attr);

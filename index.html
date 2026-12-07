@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
+<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
+var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");
+document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -202,6 +205,7 @@
     .arrsub{font-size:14.5px}
     .arrchev{width:46px;height:46px}
     .rows{display:block;padding:8px 0 20px}
+    .arrowrow{display:none}
     .rowsec{margin:0 0 54px}
     .rowhead{display:flex;align-items:center;justify-content:space-between;gap:24px;
       max-width:1560px;margin:0 auto 18px;padding:0 40px}
@@ -223,9 +227,9 @@
     .ca{font-size:15px;font-weight:800;line-height:1.25}
     .ci{font-style:normal;font-size:11.5px;color:#A8A8B4;letter-spacing:.02em}
     /* the rank row: a huge numeral behind each card, the card overlapping it */
-    .strip.rank{grid-auto-columns:300px;gap:26px;padding-top:10px}
+    .strip.rank{grid-auto-columns:300px;gap:26px;padding:10px 40px 34px}
     .rcard{position:relative;display:block;text-decoration:none;color:var(--ink);padding-inline-start:96px}
-    .rcard b{position:absolute;inset-inline-start:0;bottom:-10px;z-index:0;font-family:"Limelight",serif;font-weight:400;
+    .rcard b{position:absolute;inset-inline-start:0;bottom:0;z-index:0;font-family:"Limelight",serif;font-weight:400;
       font-size:150px;line-height:.8;color:#1B1B1F}
     .rcard img{position:relative;z-index:1;width:204px;height:272px;object-fit:cover;border-radius:14px;display:block;
       transition:transform .4s ease-out}
@@ -253,12 +257,12 @@
       #gotop:hover{background:#26262B}
     }
     @media (prefers-reduced-motion:no-preference){
-      .rowsec,.arrowrow,.appband{opacity:0;transform:translateY(18px);
+      .anim .rowsec,.anim .arrowrow,.anim .appband{opacity:0;transform:translateY(18px);
         transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
-      .rowsec.in,.arrowrow.in,.appband.in{opacity:1;transform:none}
-      .card,.rcard{opacity:0;transform:translateY(10px);
+      .anim .rowsec.in,.anim .arrowrow.in,.anim .appband.in{opacity:1;transform:none}
+      .anim .card,.anim .rcard{opacity:0;transform:translateY(10px);
         transition:opacity .42s ease-out,transform .42s ease-out}
-      .in .card,.in .rcard{opacity:1;transform:none}
+      .anim .in .card,.anim .in .rcard{opacity:1;transform:none}
       .strip .card:nth-child(2),.strip.rank .rcard:nth-child(2){transition-delay:.04s}
       .strip .card:nth-child(3),.strip.rank .rcard:nth-child(3){transition-delay:.08s}
       .strip .card:nth-child(4),.strip.rank .rcard:nth-child(4){transition-delay:.12s}
@@ -294,6 +298,41 @@
   [dir="rtl"] .bchev svg{transform:rotate(180deg)}
   .enc.first{padding-top:14px}
   .enc.first h1{font-size:27px;margin:0 0 8px}
+
+  /* ---------- light theme: the reading pages follow the choice made in Settings ---------- */
+  [data-theme="light"]{
+    --bg:#F6F6F7;--ink:#111113;--muted:#61616A;--line:rgba(16,16,20,.12);--panel:#FFFFFF}
+  [data-theme="light"] .top{background:linear-gradient(180deg,rgba(246,246,247,.97) 0%,rgba(246,246,247,.84) 62%,rgba(246,246,247,0) 100%)}
+  [data-theme="light"] .top.scrolled{background:linear-gradient(180deg,rgba(246,246,247,.99),rgba(246,246,247,.93));
+    box-shadow:0 10px 30px rgba(16,16,20,.10)}
+  [data-theme="light"] .brand,[data-theme="light"] .toplinks a.on,[data-theme="light"] .toplinks a:hover{color:#111113}
+  [data-theme="light"] .toplinks a{color:#5C5C66}
+  [data-theme="light"] .topacts .login{background:#111113;color:#FFFFFF}
+  /* the hero stays a photograph with white type over it in both themes: that is what it is */
+  [data-theme="light"] .hero{background:#0A0A0B}
+  [data-theme="light"] .herotext,[data-theme="light"] .herotext h1,[data-theme="light"] .herotext p{color:#F6F6F7}
+  [data-theme="light"] .learnmore{color:#D2D2DB}
+  [data-theme="light"] .arrowrow{background:#FFFFFF;border-color:rgba(16,16,20,.10)}
+  [data-theme="light"] .arrowrow:hover{background:#FFFFFF;border-color:rgba(124,58,237,.45)}
+  [data-theme="light"] .arrchev{background:#EFEFF3;color:#6D28D9}
+  [data-theme="light"] .card{background:#E9E9ED}
+  [data-theme="light"] .cn{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.88) 62%,rgba(255,255,255,.98) 100%)}
+  [data-theme="light"] .ci{color:#5C5C66}
+  [data-theme="light"] .rcard b{color:#E4E4EA}
+  [data-theme="light"] .appband{background:#FFFFFF;border-color:rgba(16,16,20,.10)}
+  [data-theme="light"] .appband p{color:#4C4C55}
+  [data-theme="light"] .rowhead>a{color:#6D28D9}
+  [data-theme="light"] .ricon{background:rgba(124,58,237,.10);color:#6D28D9}
+  [data-theme="light"] #gotop{background:#FFFFFF;border-color:rgba(16,16,20,.12);color:#111113}
+  [data-theme="light"] #gotop:hover{background:#EFEFF3}
+  [data-theme="light"] .foot{color:#6B6B74}
+  [data-theme="light"] .drow,[data-theme="light"] .dgrp>summary{color:#111113}
+  [data-theme="light"] .sheet{background:#FFFFFF;color:#111113}
+  [data-theme="light"] .sheet p,[data-theme="light"] .sheet ul{color:#3A3A42}
+  [data-theme="light"] .dgrid a{color:#3A3A42}
+  [data-theme="light"] .dgrid a:hover{background:#EFEFF3}
+  [data-theme="light"] .scrim{background:rgba(16,16,20,.32)}
+  [data-theme="light"] .glow{display:none}
 
 </style>
 </head>
@@ -416,12 +455,18 @@
     }, {passive:true});
     gotop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
   }
-  if ("IntersectionObserver" in window) {
+  var canAnim = "IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (canAnim) document.documentElement.classList.add("anim");
+  if (canAnim) {
     var io = new IntersectionObserver(function(es){
       for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { es[i].target.classList.add("in"); io.unobserve(es[i].target); }
     }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
     var rv = document.querySelectorAll(".rowsec,.arrowrow,.appband");
     for (var k = 0; k < rv.length; k++) io.observe(rv[k]);
+    // if the observer has not spoken by the time the page settles, show everything rather than leave a blank page
+    setTimeout(function(){
+      for (var n = 0; n < rv.length; n++) if (!rv[n].classList.contains("in")) rv[n].classList.add("in");
+    }, 1600);
   }
   var links = document.querySelectorAll("#drawer a[href^='#']");
   for (var j = 0; j < links.length; j++) links[j].addEventListener("click", function(){ closeDrawer(); });

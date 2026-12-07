@@ -500,15 +500,24 @@ h2,h3{font-family:"ElMessiri","Montserrat",sans-serif}
 
 /* ===== capture screen: one line of title, two equal buttons, one box of words ===== */
 .top .title{font-family:"Limelight","ElMessiri",serif;font-weight:400;letter-spacing:.1px}
-body[data-route="home"] .hero,body[data-route="capture"] .hero{text-align:start}
+body[data-route="home"] .hero,body[data-route="capture"] .hero{text-align:center}
 body[data-route="home"] .hero h1,body[data-route="capture"] .hero h1{
-  white-space:nowrap;text-align:start;font-size:clamp(18px,5.7vw,27px);line-height:1.2;letter-spacing:-.2px}
+  white-space:nowrap;text-align:center;font-size:clamp(15px,4.9vw,23px);line-height:1.2;letter-spacing:-.2px;
+  margin:6px 0 0}
 body[data-route="home"] .hero .btns,body[data-route="capture"] .hero .btns{display:grid;gap:8px;margin:14px 0 0}
 body[data-route="home"] .hero .btns .btn,body[data-route="capture"] .hero .btns .btn{
   width:100%;min-height:54px;display:inline-flex;align-items:center;justify-content:center;
   font-size:16.5px;font-weight:700;padding:0 18px;margin:0}
-body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var(--ink);font-weight:700}
-.leadbox{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
-.leadbox p{margin:0;color:var(--ink);line-height:1.65}
+body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var(--ink);font-weight:700;font-size:15px}
+.leadbox{margin:14px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);
+  text-align:center}
+.leadbox p{margin:0;color:var(--ink);line-height:1.6;text-align:center;font-size:14.5px}
 .leadbox p + p{margin-top:10px}
-.leadbox .small{color:var(--muted)}
+.leadbox .small{color:var(--muted);font-size:12.5px;line-height:1.55}
+
+/* light theme: the assistant row and the bar keep real contrast on a pale page */
+[data-theme="light"] .capsule{background:var(--bg);color:var(--ink);border-top:1px solid var(--line);box-shadow:none}
+[data-theme="light"] .capsule svg{stroke:var(--ink)}
+[data-theme="light"] .top{border-bottom-color:var(--line)}
+[data-theme="light"] .leadbox{background:rgba(16,16,20,.03)}
+[data-theme="light"] .howto{background:rgba(16,16,20,.03)}
