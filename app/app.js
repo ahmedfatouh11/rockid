@@ -2015,6 +2015,11 @@ function render(top) {
     if (n) { n.focus(); if (pos != null && n.setSelectionRange) { try { n.setSelectionRange(pos, pos); } catch (e) {} } }
   }
   if (S.route === "regions") setTimeout(drawOverlay, 0);
+  // leaving the assistant ends a guest conversation: it was never written anywhere, and it
+  // should not survive the screen it lived on
+  if (lastRoute === "chat" && S.route !== "chat" && !signedIn()) {
+    S.chat = { msgs: [], ctx: null, busy: false, err: "" };
+  }
   if (top || S.route !== lastRoute) window.scrollTo(0, 0);
   lastRoute = S.route;
 }
