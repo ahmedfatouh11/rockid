@@ -121,7 +121,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   .nm .lat{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.06em;margin-top:4px}
   .props{margin:0 0 14px;display:grid;grid-template-columns:auto 1fr;gap:0}
   .props .pr{display:contents}
-  .props dt{color:var(--muted);font-size:12.5px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
+  .props dt{color:var(--muted);font-size:12.5px;padding:7px 14px 7px 0;border-top:1px solid rgba(255,255,255,.05)}
   .props dd{margin:0;font-size:13.5px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05);line-height:1.6}
   .body{margin:0 0 12px;font-size:15px;line-height:1.9;color:#E4E4E9}
   .how,.where{margin:0;font-size:14px;line-height:1.85;color:#C6C6CE;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04)}
@@ -225,13 +225,13 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     .ca{font-size:15px;font-weight:800;line-height:1.25}
     .ci{font-style:normal;font-size:11.5px;color:#A8A8B4;letter-spacing:.02em}
     /* the rank row: a huge numeral behind each card, the card overlapping it */
-    .strip.rank{grid-auto-columns:300px;gap:26px;padding:10px 40px 34px}
-    .rcard{position:relative;display:block;text-decoration:none;color:var(--ink);padding-inline-start:96px}
+    .strip.rank{grid-auto-columns:330px;gap:26px;padding:10px 40px 46px}
+    .rcard{position:relative;display:block;text-decoration:none;color:var(--ink);padding-inline-start:118px}
     .rcard b{position:absolute;inset-inline-start:0;bottom:0;z-index:0;font-family:"Limelight",serif;font-weight:400;
-      font-size:150px;line-height:.8;color:#1B1B1F}
+      font-size:116px;line-height:.78;color:#1F1F24}
     .rcard img{position:relative;z-index:1;width:204px;height:272px;object-fit:cover;border-radius:14px;display:block;
       transition:transform .4s ease-out}
-    .rcard .cn{padding:38px 12px 12px}
+    .rcard .cn{inset-inline-start:118px;padding:38px 12px 12px;z-index:2}
     .appband{display:flex;align-items:center;justify-content:space-between;gap:36px;max-width:1560px;margin:0 auto;
       padding:26px 32px;border:1px solid var(--line);border-radius:20px;background:rgba(21,21,23,.7)}
     .appband p{margin:0;max-width:760px;font-size:16px;line-height:1.7;color:#C6C6D0}
@@ -318,7 +318,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   [data-theme="light"] .card{background:#E9E9ED}
   [data-theme="light"] .cn{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.88) 62%,rgba(255,255,255,.98) 100%)}
   [data-theme="light"] .ci{color:#5C5C66}
-  [data-theme="light"] .rcard b{color:#E4E4EA}
+  [data-theme="light"] .rcard b{color:#C7C7D2}
   [data-theme="light"] .appband{background:#FFFFFF;border-color:rgba(16,16,20,.10)}
   [data-theme="light"] .appband p{color:#4C4C55}
   [data-theme="light"] .rowhead>a{color:#6D28D9}
@@ -333,8 +333,34 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   [data-theme="light"] .dgrid a:hover{background:#EFEFF3}
   [data-theme="light"] .scrim{background:rgba(16,16,20,.32)}
   [data-theme="light"] .glow{display:none}
+  [data-theme="light"] .ent .body{color:#26262C}
+  [data-theme="light"] .ent .how,[data-theme="light"] .ent .where{color:#3A3A42;background:rgba(16,16,20,.045)}
+  [data-theme="light"] .ent .props dd{color:#26262C}
+  [data-theme="light"] .ent .props dt,[data-theme="light"] .ent .props dd{border-top-color:rgba(16,16,20,.08)}
+  [data-theme="light"] .ent .nm .lat{color:#5C5C66}
+  [data-theme="light"] .ent .ph img{background:#E9E9ED}
+  [data-theme="light"] .ghead{background:rgba(246,246,247,.94);border-bottom-color:rgba(16,16,20,.10)}
+  [data-theme="light"] .ghead b,[data-theme="light"] .gwrap h1,[data-theme="light"] .gwrap h2{color:#111113}
+  [data-theme="light"] .gwrap p,[data-theme="light"] .gwrap ol,[data-theme="light"] .gwrap ul,
+  [data-theme="light"] .gwrap li{color:#2E2E36}
+  [data-theme="light"] .gwrap .sub{color:#5C5C66}
+  [data-theme="light"] .ghead a.back{border-color:rgba(16,16,20,.12);color:#111113}
+  [data-theme="light"] .ghead a.back:hover{background:rgba(16,16,20,.06)}
+  [data-theme="light"] .note{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.28);color:#26262C}
   /* the phone door card belongs to the phone; at desk width the rows are the way in */
   @media (min-width:900px){.lp .arrowrow{display:none!important}}
+
+  /* ---------- the encyclopedia at desk width: two columns of entries, not one long ribbon ---------- */
+  @media (min-width:900px){
+    .encpage .enc{padding:24px 40px 0;max-width:1560px;margin:0 auto}
+    .encpage .enc .lead{font-size:16px;max-width:78ch;line-height:1.75}
+    .encpage .toc{max-width:520px}
+    .encpage .ents{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:start}
+    .encpage .ent{padding:26px 0 30px}
+    .encpage .ent .nm{font-size:24px}
+    .encpage .ent .ph img{max-height:420px;object-fit:cover}
+    .encpage .enc h2.sec{margin-top:30px}
+  }
 
   /* ---------- moving between pages ----------
      A cross-document view transition where the browser has it, and a plain short fade
