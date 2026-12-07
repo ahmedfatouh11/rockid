@@ -207,6 +207,63 @@ self.addEventListener('fetch', function(e){
 """ % {'ver': VER, 'pre': _json.dumps(_pre, indent=1)}
 open(_os.path.join(APP, 'sw.js'), 'w', encoding='utf-8').write(_sw)
 
+
+# The root link is the installable app: a manifest whose start_url is the app, and a root service
+# worker that covers the reading pages. The app under /app/ keeps its own worker; the root worker
+# ignores /app/ so the two never fight over the same cache.
+_root_manifest = dict(_manifest, start_url='app/', scope='./', icons=[
+    dict(i, src='app/' + i['src']) for i in _manifest['icons']])
+_json.dump(_root_manifest, open(_os.path.join(SITE, 'manifest.webmanifest'), 'w', encoding='utf-8'),
+           ensure_ascii=False, indent=1)
+_root_pre = [p for p in ['index.html', 'enc/index.html', 'guide/index.html', 'manifest.webmanifest',
+                         'enc/hero-800.jpg', 'enc/hero-1400.jpg'] if _os.path.exists(_os.path.join(SITE, p))]
+for _f in sorted(_os.listdir(_os.path.join(SITE, 'fonts'))):
+    _root_pre.append('fonts/' + _f)
+_root_sw = """/* RockID root service worker: landing, encyclopedia, guide. The app under /app/ has its own. */
+var CACHE = 'rockid-root-%(ver)s';
+var PRECACHE = %(pre)s;
+self.addEventListener('install', function(e){
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return c.addAll(PRECACHE.map(function(p){ return new Request(p, {cache:'reload'}); }));
+  }).catch(function(){}));
+});
+self.addEventListener('activate', function(e){
+  e.waitUntil(caches.keys().then(function(keys){
+    return Promise.all(keys.map(function(k){ return k === CACHE ? null : caches.delete(k); }));
+  }).then(function(){ return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function(e){
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (url.pathname.indexOf('/app/') !== -1) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(function(r){
+      var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); return r;
+    }).catch(function(){ return caches.match(req).then(function(h){ return h || caches.match('index.html'); }); }));
+    return;
+  }
+  e.respondWith(caches.match(req).then(function(hit){
+    if (hit) return hit;
+    return fetch(req).then(function(r){
+      if (r && r.ok) { var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); }
+      return r;
+    });
+  }));
+});
+""" % {'ver': VER, 'pre': _json.dumps(_root_pre, indent=1)}
+open(_os.path.join(SITE, 'sw.js'), 'w', encoding='utf-8').write(_root_sw)
+_lp = _os.path.join(SITE, 'index.html')
+_lh = open(_lp, encoding='utf-8').read()
+_lh = _lh.replace('<title>', '<link rel="manifest" href="manifest.webmanifest">\n'
+                  '<meta name="theme-color" content="#0A0A0B">\n'
+                  '<link rel="apple-touch-icon" href="app/apple-touch-icon.png">\n'
+                  '<meta name="apple-mobile-web-app-capable" content="yes">\n<title>', 1)
+_lh = _lh.replace('</body>', '<script>if("serviceWorker" in navigator){addEventListener("load",function(){'
+                  'navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>\n</body>', 1)
+open(_lp, 'w', encoding='utf-8').write(_lh)
+
 _p = _os.path.join(APP, 'index.html')
 _h = open(_p, encoding='utf-8').read()
 _head_add = ('<link rel="manifest" href="manifest.webmanifest">\n'

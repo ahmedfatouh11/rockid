@@ -741,7 +741,7 @@ def build(data, ver, site, mode='root'):
         html = ENC_TMPL
         for k, v in dict(counts, **{
             '__VER__': ver, '__CSS__': CSS, '__JS__': JS,
-            '__DRAWER__': drawer(data, have, '../', ''), '__SHEET__': SHEET.replace('__BASE__', '../'),
+            '__DRAWER__': drawer(data, have, '', ''), '__SHEET__': SHEET.replace('__BASE__', '../'),
             '__MIN__': ''.join(mentries), '__ROCK__': ''.join(rentries),
         }).items():
             html = html.replace(k, v)
@@ -750,7 +750,7 @@ def build(data, ver, site, mode='root'):
     html = TMPL
     for k, v in dict(counts, **{
         '__VER__': ver, '__CSS__': CSS, '__JS__': JS,
-        '__DRAWER__': drawer(data, have, '', 'enc/'), '__SHEET__': SHEET.replace('__BASE__', ''),
+        '__DRAWER__': drawer(data, have, 'enc/', 'enc/'), '__SHEET__': SHEET.replace('__BASE__', ''),
         '__H1AR__': esc(H1_AR), '__H1EN__': esc(H1_EN), '__PAR__': esc(P_AR), '__PEN__': esc(P_EN), '__ROWS__': rows,
     }).items():
         html = html.replace(k, v)
