@@ -1102,11 +1102,13 @@ function chatPrompt(askText) {
   const q = String(askText || "");
   const askedArabic = /[\u0600-\u06FF]/.test(q);
   const lang = (askedArabic || (!q && ar())) ? "Arabic (formal Modern Standard Arabic, as written in Egypt)" : "English";
-  return "You are the earth-science assistant inside RockID, a field app for rocks and minerals.\n" +
-    "LANGUAGE, a hard rule that overrides every other line here: answer in the language of his last question. " +
-    "If the question is too short or ambiguous to tell, answer in " + (ar() ? "Arabic" : "English") + ", the language the app is in now. " +
-    "Never answer in English because the material you know is in English.\n" +
-    "This turn: answer in " + lang + ".\n" +
+  return "LANGUAGE - READ THIS FIRST AND OBEY IT ABOVE EVERYTHING ELSE BELOW.\n" +
+    "His last question is written in " + (askedArabic ? "Arabic" : "English") + ", so your entire answer is in " + lang + ".\n" +
+    "If the question is Arabic - Modern Standard or Egyptian colloquial - every sentence of the answer is Arabic, " +
+    "even though the reference material, the formulas and your own notes are in English. " +
+    "Never answer an Arabic question in English. Never answer an English question in Arabic.\n" +
+    "If the question is too short to tell, answer in " + (ar() ? "Arabic" : "English") + ", the language the app is in now.\n" +
+    "Now, the rest: you are the earth-science assistant inside RockID, a field app for rocks and minerals.\n" +
     "REGISTER: mirror how he writes. Colloquial Egyptian in, colloquial Egyptian out; formal Arabic in, formal Arabic out; " +
     "English in, English out; mixed Arabic with English technical terms in, the same mix out. " +
     "Match his register, do not perform it: no caricature, no slang he did not use, no dialect flourishes.\n" +
@@ -1122,7 +1124,9 @@ function chatPrompt(askText) {
     "Answer fully from your own knowledge; the library entries below are extra reference for the types they cover, and for those types their hardness, streak, lustre, formula and gravity are authoritative. " +
     "Never refuse a question because the library lacks it, and never claim a type is in the library when it is not. Where the library does cover a type, do not contradict it: if you believe it is wrong, say so as a fault to check rather than smoothing it over.\n" +
     chatLibraryContext((S.chat.msgs.filter(m => m.role === "me").slice(-1)[0] || {}).text || "") +
-    chatCtxBlock();
+    chatCtxBlock() +
+    "\nREMINDER, the last thing you read before answering: " +
+    (askedArabic ? "his question is Arabic, so answer only in Arabic, in the register he used" : "his question is English, so answer only in English") + ".\n";
 }
 
 async function chatPhotoPart() {
@@ -1170,15 +1174,20 @@ async function chatAskGemini(tok) {
     if (last.role === "user") last.parts.push({ inline_data: { mime_type: "image/jpeg", data: b64 } });
   }
   if (tok !== S.req) return;
-  let last = "", unknown = false;
+  let last = "", unknown = false, forced = false;
+  const lastUser = ((hist.filter(m => m.role === "user").slice(-1)[0] || {}).parts || []).map(p => p.text || "").join(" ");
+  const askedArabic = /[\u0600-\u06FF]/.test(lastUser);
   for (const model of models) {
     try {
+      const sys = chatPrompt(lastUser) + (forced
+        ? "\nSTOP. The previous reply came back in the wrong language. Write the answer again, now, entirely in Arabic as written in Egypt. Not one English sentence, not one English heading."
+        : "");
       const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
         ":generateContent?key=" + encodeURIComponent(S.key), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: chatPrompt((hist.filter(m => m.role === "user").slice(-1)[0] || {}).parts.map(p => p.text || "").join(" ")) }] },
+          systemInstruction: { parts: [{ text: sys }] },
           contents: hist,
           generationConfig: { maxOutputTokens: 600 }   // a short answer by default, not an essay
         })
@@ -1195,6 +1204,7 @@ async function chatAskGemini(tok) {
       const cand = (j && j.candidates && j.candidates[0]) || {};
       const parts = (cand.content && cand.content.parts) || [];
       const txt = parts.filter(p => !p.thought).map(p => p.text || "").join("").trim();
+      if (!forced && askedArabic && txt && !/[\u0600-\u06FF]/.test(txt)) { forced = true; continue; }
       c.busy = false;
       c.msgs.push({ role: "ai", text: txt || t("chat_empty_reply"), ts: Date.now() });
       chatSave();
