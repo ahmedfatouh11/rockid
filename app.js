@@ -28,6 +28,7 @@ const DEAD_MODELS = ["gemini-4-argon", "gemini-2.0-flash", "gemini-2.0-flash-lit
 S.notice = ""; S.key = ""; S.model = DEFAULT_MODEL; S.req = 0;
 S.desc = { text: "", ans: null, off: [], busy: false, err: "", gem: null, weak: false, confident: false };
 S.backRoute = "home";
+S.chat = { msgs: [], ctx: null, busy: false, err: "" };
 S.shot = null;          // {url, w, h} of the photo being analysed, in memory only
 S.regions = null;       // colour regions of that photo
 S.composition = [];     // [{id, pct}] he confirmed from the regions
@@ -894,7 +895,8 @@ function viewDescAnswer() {
   if (d.busy) h += '<p class="small" style="margin-top:10px">' + esc(t("desc_gem_working")) + '</p>';
   if (d.err) h += '<p class="small" style="color:var(--bad);margin-top:10px">' + esc(d.err) + '</p>';
 
-  h += '<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="App.describeEdit()">' + esc(t("desc_edit")) + '</button></div>';
+  h += '<div class="row" style="margin-top:14px"><button class="btn ghost" onclick="App.describeEdit()">' + esc(t("desc_edit")) + '</button>' +
+       (top.length && top[0] ? '<button class="btn ghost" onclick="App.chat({kind:\'' + top[0].kind + '\',id:\'' + top[0].id + '\'})">' + esc(t("chat_about")) + '</button>' : '') + '</div>';
   h += '</section></div>';
   return h;
 }
@@ -949,6 +951,192 @@ async function descAskGemini(tok) {
   d.busy = false;
   d.err = unknown ? t("ai_nomodel") : t("ai_error") + (last ? " (" + last + ")" : "");
   render();
+}
+
+/* ---------- the assistant: a real conversation, kept on the device ----------
+   Two doors, one engine. The sparkle in the top bar is general geology; the row above
+   the tab bar opens the specimen side (describe in words, or talk about what is on screen). */
+const CHAT_KEY = "rockid.chat.1";
+
+function chatLoad() {
+  try {
+    const o = JSON.parse(localStorage.getItem(CHAT_KEY) || "{}");
+    if (o && Array.isArray(o.msgs)) return { msgs: o.msgs.slice(-40), ctx: o.ctx || null };
+  } catch (e) { /* private mode: keep the thread in memory */ }
+  return { msgs: [], ctx: null };
+}
+function chatSave() {
+  try { localStorage.setItem(CHAT_KEY, JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
+}
+
+function chatCtxBlock() {
+  const c = S.chat.ctx;
+  if (!c) return "";
+  const o = (c.kind === "r" ? ROCKS : MIN).filter(z => z.id === c.id)[0];
+  if (!o) return "";
+  let s = "The specimen on his screen: " + o.ar + " (" + o.en + ")" + (o.formula ? ", formula " + o.formula : "") + ".\n";
+  if (S.match) {
+    const list = (S.match.minerals || []).concat(S.match.rocks || []);
+    const hit = list.filter(z => z.id === c.id)[0];
+    if (hit) s += "The photo match gave it a similarity of " + Math.round(hit.score) + "%.\n";
+    const others = list.filter(z => z.id !== c.id).slice(0, 2).map(z => {
+      const t2 = (c.kind === "r" ? ROCKS : MIN).filter(q => q.id === z.id)[0];
+      return (t2 ? t2.ar + " (" + t2.en + ")" : z.id) + " " + Math.round(z.score) + "%";
+    });
+    if (others.length) s += "The other candidates were: " + others.join(", ") + ".\n";
+  }
+  return s;
+}
+
+function chatPrompt() {
+  const lang = ar() ? "Arabic (formal Modern Standard Arabic, as written in Egypt)" : "English";
+  return "You are the earth-science assistant inside RockID, a field app for rocks and minerals.\n" +
+    "Answer in " + lang + ", plainly and briefly: two or three short paragraphs at most.\n" +
+    "You are strongest in the earth sciences: rocks and minerals, volcanoes, earthquakes and tectonics, strata and stratigraphy, fossils and palaeontology, soils, hydrology, palaeoclimate, and the earth-science side of mining and ore formation. " +
+    "You answer about any region in the world, not only Egypt: if he names a country, a region or a place, talk about its geology. " +
+    "If he asks what is under him where he is standing, offer to use his device location - only when he asks, never grab it unprompted.\n" +
+    "He may ask you anything else too: answer it properly, do not steer him back and do not refuse.\n" +
+    "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
+    chatCtxBlock();
+}
+
+async function chatPhotoPart() {
+  const c = S.chat.ctx;
+  if (!c) return null;
+  const src = c.kind === "r" ? RPHOTOS[c.id] : PHOTOS[c.id];
+  if (!src) return null;
+  try {
+    const img = await new Promise(function (res, rej) {
+      const i = new Image();
+      i.onload = function () { res(i); };
+      i.onerror = rej;
+      i.src = src;
+    });
+    const r = reduceTo(img, 768), cv = document.createElement("canvas");
+    cv.width = r.w; cv.height = r.h;
+    cv.getContext("2d").drawImage(r.el, 0, 0, r.w, r.h);
+    return cv.toDataURL("image/jpeg", 0.82).split(",")[1];
+  } catch (e) { return null; }
+}
+
+/* any library type the answer names gets its photo under the reply, tappable into its page */
+function chatNameHits(text) {
+  const low = " " + String(text || "").toLowerCase() + " ";
+  const out = [];
+  const scan = function (list, kind) {
+    for (const o of list) {
+      if (out.length >= 2) return;
+      const ar = String(o.ar || "").trim(), en = String(o.en || "").trim().toLowerCase();
+      const hit = (ar && ar.length >= 3 && text.indexOf(ar) >= 0) || (en && en.length >= 3 && low.indexOf(en) >= 0);
+      if (hit && !out.filter(z => z.id === o.id).length) out.push({ kind: kind, id: o.id, o: o });
+    }
+  };
+  scan(MIN, "m"); scan(ROCKS, "r");
+  return out;
+}
+
+async function chatAskGemini(tok) {
+  const c = S.chat;
+  const models = [S.model || DEFAULT_MODEL].concat(MODEL_CHAIN).filter((m, i, arr) => arr.indexOf(m) === i && DEAD_MODELS.indexOf(m) < 0);
+  const hist = c.msgs.slice(-12).map(m => ({ role: m.role === "me" ? "user" : "model", parts: [{ text: m.text }] }));
+  const b64 = await chatPhotoPart();
+  if (b64 && hist.length) {
+    const last = hist[hist.length - 1];
+    if (last.role === "user") last.parts.push({ inline_data: { mime_type: "image/jpeg", data: b64 } });
+  }
+  if (tok !== S.req) return;
+  let last = "", unknown = false;
+  for (const model of models) {
+    try {
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+        ":generateContent?key=" + encodeURIComponent(S.key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: chatPrompt() }] },
+          contents: hist,
+          generationConfig: { maxOutputTokens: 1024 }
+        })
+      });
+      let j = null;
+      try { j = await r.json(); } catch (e) { j = null; }
+      if (tok !== S.req) return;
+      const em = j && j.error && j.error.message ? j.error.message : "";
+      if (r.status === 404 || (r.status === 400 && /not found|no longer (available|supported)|has been (deprecated|shut)|unsupported model/i.test(em))) {
+        last = String(r.status); unknown = true; continue;
+      }
+      if (!r.ok) { c.busy = false; c.err = errText(r.status, j); render(); return; }
+      const cand = (j && j.candidates && j.candidates[0]) || {};
+      const parts = (cand.content && cand.content.parts) || [];
+      const txt = parts.filter(p => !p.thought).map(p => p.text || "").join("").trim();
+      c.busy = false;
+      c.msgs.push({ role: "ai", text: txt || t("chat_empty_reply"), ts: Date.now() });
+      chatSave();
+      if (model !== S.model) { S.model = model; persist(); }
+      render(); chatScroll();
+      return;
+    } catch (e) {
+      if (tok !== S.req) return;
+      last = String(e && e.message ? e.message : e); unknown = false;
+    }
+  }
+  c.busy = false;
+  c.err = unknown ? t("ai_nomodel") : t("ai_error") + (last ? " (" + last + ")" : "");
+  render();
+}
+
+function chatScroll() {
+  const el = document.getElementById("chatscroll");
+  if (el) el.scrollTop = el.scrollHeight;
+}
+
+const CHAT_IDEAS = [
+  ["إيه الفرق بين الجرانيت والريوليت؟", "What is the difference between granite and rhyolite?"],
+  ["إزاي يتكوّن الملاكيت؟", "How does malachite form?"],
+  ["ليه بتحصل الزلازل؟", "Why do earthquakes happen?"],
+  ["إيه معنى الانفصال البلوري؟", "What does cleavage mean?"],
+  ["إيه اللي بيدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
+];
+
+function viewChat() {
+  const c = S.chat;
+  let h = '<div class="chatwrap">';
+  if (c.ctx) {
+    const o = (c.ctx.kind === "r" ? ROCKS : MIN).filter(z => z.id === c.ctx.id)[0];
+    if (o) h += '<div class="ctxchip"><span>' + esc(t("chat_ctx", { n: nm(o) })) + '</span>' +
+      '<button onclick="App.chatCtx(null)" aria-label="' + esc(t("chat_ctx_clear")) + '">✕</button></div>';
+  }
+  h += '<div class="chatscroll" id="chatscroll">';
+  if (!c.msgs.length) {
+    h += '<p class="small">' + esc(t("chat_empty")) + '</p><div class="chips" style="margin-top:12px">';
+    for (const q of CHAT_IDEAS) h += '<button class="chip" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
+    h += '</div>';
+  }
+  for (const m of c.msgs) {
+    h += '<div class="bub ' + (m.role === "me" ? "me" : "ai") + '">' + esc(m.text).replace(/\n/g, "<br>");
+    if (m.role !== "me") {
+      const hits = chatNameHits(m.text);
+      if (hits.length) {
+        h += '<div class="bubimgs">';
+        for (const z of hits) {
+          h += '<button onclick="App.open' + (z.kind === "r" ? "Rock" : "Mineral") + '(\'' + z.id + '\')">' +
+            (z.kind === "r" ? rockThumbHTML(z.id) : thumb(z.id, "thumb sq")) +
+            '<span>' + esc(nm(z.o)) + '</span></button>';
+        }
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+  }
+  if (c.busy) h += '<div class="bub ai"><span class="small">' + esc(t("chat_thinking")) + '</span></div>';
+  if (c.err) h += '<div class="bub ai err">' + esc(c.err) + '</div>';
+  h += '</div>';
+  h += '<div class="composer">' +
+    '<textarea id="rockid-chat-in" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
+    '<button class="send" onclick="App.chatSend()" aria-label="' + esc(t("chat_send")) + '">' +
+    '<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 8 6 8z"></path></svg></button>' +
+    '</div></div>';
+  return h;
 }
 
 function viewHome() {
@@ -1057,14 +1245,14 @@ function mineralListHTML(list) {
 function viewLibrary() {
   const list = mineralFiltered();
   let h = '<div class="grid wide">';
-  h += '<section class="panel"><h2>' + esc(t("library_title")) + '</h2>' +
-       '<input id="rockid-lib-q" name="rockid-lib-q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)">' +
+  h += '<section class="panel"><div class="libhead">' +
+       '<input id="rockid-lib-q" name="rockid-lib-q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)"></div>' +
        '<div class="list" id="minlist" style="margin-top:10px">' + mineralListHTML(list) + '</div></section>';
 
   const m = MIN.find(z => z.id === S.mineralId) || list[0];
   if (!m) return h + '</div>';
   const cr = PHOTOS[m.id] ? CREDITS[m.id] : null;
-  h += '<section class="panel">';
+  h += '<section class="panel" id="minpanel">';
   h += '<h2>' + esc(nm(m)) + ' <span class="small">' + esc(ar() ? m.en : m.ar) + '</span></h2>';
   h += thumb(m.id, "thumb big");
   h += cr ? '<p class="small">' + esc(t("photo_credit", { a: cr[0], l: cr[1] })) + '</p>' +
@@ -1148,7 +1336,7 @@ function viewRocks() {
 
   const r = ROCKS.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
   const rp = RPHOTOS[r.id], rc = RCREDITS[r.id];
-  h += '<section class="panel"><h2>' + esc(nm(r)) + ' <span class="small">' + esc(ar() ? r.en : r.ar) + '</span></h2>' +
+  h += '<section class="panel" id="rockpanel"><h2>' + esc(nm(r)) + ' <span class="small">' + esc(ar() ? r.en : r.ar) + '</span></h2>' +
     (rp ? '<img class="shot" src="' + rp + '" alt="">' +
       (rc ? '<p class="small">' + esc(t("photo_credit", { a: rc[0], l: rc[1] })) + '</p>' +
         '<p><a class="btn ghost sm" href="' + esc(rc[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '') : '') +
@@ -1407,6 +1595,7 @@ function routeView() {
     case "regions": return viewRegions();
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
+    case "chat": return viewChat();
     case "library": return viewLibrary();
     case "rocks": return viewRocks();
     case "tree": return viewTree();
@@ -1521,7 +1710,7 @@ const ICO = {
 };
 const TITLES = { result: "result_title", capture: "home_capture", library: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
   mylib: "nav_mylib", guided: "home_guided", kit: "home_kit", map: "nav_map", notebook: "nav_notebook",
-  settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar" };
+  settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title" };
 function screenTitle() {
   if (S.route === "tree") return L("الشجرة", "Rock tree");
   const k = TITLES[S.route]; const v = k ? t(k) : "";
@@ -1539,16 +1728,21 @@ function tabbarHTML() {
 }
 function shell() {
   return '<header class="top">' +
+    '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(t("chat_title")) + '">' +
+      '<svg viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path><path d="M8.6 12.2h6.8"></path></svg>' +
+    '</button>' +
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1><span class="spacer"></span>' +
     '<span class="langsw" role="group" aria-label="' + esc(L("اللغة", "Language")) + '">' +
       '<button id="langAr" class="' + (ar() ? "on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">AR</button>' +
       '<button id="langEn" class="' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">EN</button>' +
     '</span>' +
-    '<button class="iconbtn" onclick="App.go(\'library\')" aria-label="' + esc(L("بحث", "Search")) + '">' + ICO.search + '</button>' +
-    '<button class="iconbtn" onclick="App.go(\'identify\')" aria-label="' + esc(L("المساعد", "Assistant")) + '">' + ICO.spark + '</button>' +
+
+
     '</header>' +
     '<div class="shell"><main id="app"></main></div>' +
+    '<button id="totop" onclick="App.top()" aria-label="' + esc(L("لأول الصفحة", "Back to top")) + '">' +
+      '<svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>' +
     '<button class="capsule" onclick="App.describe()">' + ICO.spark +
     '<span class="lbl">' + esc(t("capsule_lbl")) + '</span>' +
     '<span class="chev">' + ICO.chev + '</span></button>' + tabbarHTML();
@@ -1618,6 +1812,29 @@ const App = {
   go(r) { S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; render(true); },
   back() { const r = S.backRoute || "home"; S.route = r; render(true); },
   describe() { S.backRoute = S.route; S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; S.route = "describe"; render(true); },
+  chat(ctx) {
+    S.backRoute = S.route === "chat" ? S.backRoute : S.route;
+    if (ctx !== undefined) S.chat.ctx = ctx;
+    S.route = "chat"; S.chat.err = ""; render(true); chatScroll();
+    const el = document.getElementById("rockid-chat-in");
+    if (el) el.focus();
+  },
+  chatCtx(v) { S.chat.ctx = v; chatSave(); render(); },
+  chatChip(q) { this.chatText(q); this.chatSend(); },
+  chatText(v) { const el = document.getElementById("rockid-chat-in"); if (el) el.value = v; },
+  chatGrow(el) { el.style.height = "auto"; el.style.height = Math.min(120, el.scrollHeight) + "px"; },
+  chatClear() { S.chat = { msgs: [], ctx: S.chat.ctx, busy: false, err: "" }; chatSave(); render(); },
+  chatSend() {
+    const c = S.chat, el = document.getElementById("rockid-chat-in");
+    const text = el ? el.value.trim() : "";
+    if (!text || c.busy) return;
+    c.msgs.push({ role: "me", text: text, ts: Date.now() });
+    if (el) { el.value = ""; el.style.height = "auto"; }
+    c.err = ""; chatSave();
+    if (!S.key) { c.err = t("chat_nokey"); render(); chatScroll(); return; }
+    c.busy = true; render(); chatScroll();
+    chatAskGemini(++S.req);
+  },
   descText(v) { S.desc.text = v; },
   dchip(label) {
     const el = document.getElementById("rockid-desc");
@@ -1682,8 +1899,15 @@ const App = {
     const el = document.getElementById("minlist");
     if (el) el.innerHTML = mineralListHTML(mineralFiltered()); else render();
   },
-  openMineral(id) { S.mineralId = id; S.route = "library"; S.menu = false; render(true); },
-  openRock(id) { S.rockId = id; S.route = "rocks"; S.menu = false; render(true); },
+  openMineral(id) {
+    S.mineralId = id; S.route = "library"; S.menu = false; render(true);
+    scrollToPanel("minpanel");
+  },
+  top() { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
+  openRock(id) {
+    S.rockId = id; S.route = "rocks"; S.menu = false; render(true);
+    scrollToPanel("rockpanel");
+  },
   trait(k, v) { S.traits[k] = S.traits[k] === v ? null : v; render(); },
   resetTraits() { S.traits = blankTraits(); render(); },
   guide(k, v) { S.guide[k] = S.guide[k] === v ? null : v; render(); },
@@ -2129,12 +2353,32 @@ render();
 
 /* Android Chrome's URL bar makes 100vh taller than the screen he can see, so the home block
    measured with 100vh sits low and leaves a dead band under the title. Measure instead. */
+S.chat = chatLoad();
+
 function setVH() {
   try { document.documentElement.style.setProperty("--vh", (window.innerHeight * 0.01) + "px"); } catch (e) { /* nothing to do */ }
 }
 setVH();
 window.addEventListener("resize", setVH);
 window.addEventListener("orientationchange", setVH);
+
+/* the details panel lands under the sticky bar, not behind it */
+function scrollToPanel(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const bar = document.querySelector(".top");
+  const off = (bar ? bar.getBoundingClientRect().height : 52) + 8;
+  const y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+  try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+}
+function onScrollTop() {
+  const b = document.getElementById("totop");
+  if (!b) return;
+  const on = (window.pageYOffset || document.documentElement.scrollTop || 0) > 520;
+  b.classList.toggle("on", on);
+}
+window.addEventListener("scroll", onScrollTop, { passive: true });
+onScrollTop();
 
 
 /* =====================================================================

@@ -236,3 +236,82 @@ body[data-route="home"] .hero .note,body[data-route="capture"] .hero .note{text-
 /* tab bar: a little more air between icon and label */
 nav.tabs button{gap:4px;padding:5px 2px}
 nav.tabs button span{line-height:1.15}
+
+/* library navigation: sticky search block, and a back-to-top control clear of the capsule */
+.libhead{position:sticky;top:0;z-index:12;background:var(--panel);padding-bottom:2px;border-radius:12px}
+.libhead h2{margin-bottom:8px}
+#totop{position:fixed;z-index:31;inset-inline-end:18px;bottom:calc(138px + env(safe-area-inset-bottom));
+  width:44px;height:44px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);
+  color:var(--ink);display:none;align-items:center;justify-content:center;padding:0;
+  box-shadow:0 8px 22px rgba(0,0,0,.45)}
+#totop.on{display:inline-flex}
+#totop svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body[data-route="describe"] #totop{display:none}
+
+/* ===== modern direction: flat surfaces, one hairline, one accent, real type ===== */
+body{line-height:1.7;letter-spacing:0}
+h1{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:0;margin:0 0 8px}
+h2{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:0;margin:0 0 8px}
+h3{font-size:15px;font-weight:600;line-height:1.35;letter-spacing:0}
+p{margin:0 0 12px}
+small,.small{font-size:13px;line-height:1.6}
+.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line);padding:14px 16px 12px}
+.top .title{font-size:20px;font-weight:700;letter-spacing:0}
+main{padding:16px 16px 196px}
+.panel{background:transparent;border:0;border-radius:0;padding:0}
+.panel + .panel{margin-top:24px}
+.panel.flat{background:transparent}
+/* lists read like a phone list: a row, a hairline, nothing filled */
+.item{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start}
+.item:last-child{border-bottom:0}
+.item:hover{background:transparent}
+.item .thumb{width:44px;height:44px;border-radius:10px;flex:0 0 auto}
+.chip{background:var(--panel2);border-radius:999px;padding:9px 14px;font-size:14px}
+/* one accent on the primary action only */
+.btn{background:var(--grad);color:#fff;font-weight:700;border-radius:14px;min-height:52px;box-shadow:none}
+.btn.ghost{background:var(--pill2);color:var(--ink);font-weight:600;border:0}
+.btn.sm{min-height:0;padding:10px 16px;border-radius:12px}
+.note{background:transparent;border-inline-start:3px solid var(--accent);padding:10px 12px;border-radius:0 10px 10px 0}
+[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.drank{border-top:1px solid var(--line);padding:12px 0}
+.drank:first-of-type{border-top:0}
+/* the assistant is a row in the layout, not something floating over the content */
+.capsule{position:fixed;z-index:29;inset-inline:0;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;
+  height:56px;border-radius:0;background:var(--bg);border:0;border-top:1px solid var(--line);
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 16px;font-size:15px;font-weight:600}
+.capsule .chev{display:none}
+.capsule .lbl{flex:1;text-align:start}
+nav.tabs{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:0;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+nav.tabs button{font-size:11px;gap:5px;padding:5px 2px;line-height:1.2}
+#totop{bottom:calc(132px + env(safe-area-inset-bottom))}
+.libhead{background:var(--bg);border-bottom:1px solid var(--line);padding:0 0 12px;border-radius:0}
+.libhead h2{display:none}
+
+/* the assistant thread: full screen, bubbles, composer above the keyboard */
+body[data-route="chat"] .capsule,body[data-route="chat"] nav.tabs,body[data-route="chat"] #totop{display:none}
+body[data-route="chat"] main{padding:0}
+.chatwrap{display:flex;flex-direction:column;height:calc(var(--vh,1vh) * 100 - 56px)}
+.chatscroll{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:86%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.65;white-space:normal;word-break:break-word}
+.bub.me{align-self:flex-end;background:var(--accent);color:#fff;border-end-end-radius:6px}
+.bub.ai{align-self:flex-start;background:var(--panel2);color:var(--ink);border-end-start-radius:6px}
+.bub.err{align-self:flex-start;background:transparent;border:1px solid var(--bad);color:var(--bad);font-size:14px}
+.ctxchip{display:flex;align-items:center;gap:8px;margin:12px 16px 0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted)}
+.ctxchip span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctxchip button{background:transparent;border:0;color:var(--muted);font-size:14px;padding:0 2px}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--bg)}
+.composer textarea{flex:1;background:var(--panel2);border:0;border-radius:18px;color:var(--ink);font:inherit;font-size:16px;
+  line-height:1.5;padding:11px 14px;resize:none;max-height:120px;min-height:44px}
+.composer .send{width:44px;height:44px;border-radius:999px;background:var(--grad);border:0;display:inline-flex;
+  align-items:center;justify-content:center;flex:0 0 auto}
+.composer .send svg{width:20px;height:20px;fill:#fff;stroke:none}
+[dir="rtl"] .composer .send svg{transform:scaleX(-1)}
+
+/* photos of whatever the answer named, under the reply */
+.bubimgs{display:flex;gap:8px;margin-top:10px}
+.bubimgs button{background:transparent;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+.bubimgs img,.bubimgs .thumb.sq{width:64px;height:64px;border-radius:12px;object-fit:cover;display:block}
+.bubimgs span{font-size:12px;color:var(--muted);max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-route="chat"] #backbtn{display:inline-flex}
