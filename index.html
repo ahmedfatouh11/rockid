@@ -8,35 +8,14 @@
 <title>الصخور والمعادن</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161b22'/%3E%3Cpath d='M6 24l7-14 5 9 3-4 5 9z' fill='%23c9a227'/%3E%3C/svg%3E">
 <style>
-  /* the way into the encyclopedia: one row, unmistakably a door */
-  .arrowrow{display:flex;align-items:center;gap:14px;margin:18px 16px 0;padding:16px 18px;
-    border:1px solid var(--line);border-radius:18px;background:rgba(21,21,23,.92);text-decoration:none;
-    color:var(--ink);transition:background .12s ease-out,border-color .12s ease-out,transform .12s ease-out}
-  .arrtxt{flex:1;min-width:0;display:grid;gap:3px;text-align:start}
-  .arrowrow b{font-size:16.5px;font-weight:800;letter-spacing:.1px}
-  .arrsub{font-size:13px;color:var(--muted);line-height:1.5}
-  .arrchev{flex:0 0 auto;width:38px;height:38px;border-radius:999px;background:#1C1C1F;display:grid;place-items:center;color:#B18CFF}
-  .arrchev svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  [dir="rtl"] .arrchev svg{transform:rotate(180deg)}
-  @media (hover:hover) and (pointer:fine){
-    .arrowrow:hover{background:#1C1C1F;border-color:rgba(124,58,237,.55)}
-    .arrowrow:hover .arrchev{background:#2A2A2E}
-  }
-  .arrowrow:active{transform:scale(.995)}
-  @media (min-width:900px){.arrowrow{margin:22px auto 0;max-width:760px;padding:20px 24px}.arrtxt{gap:5px}.arrowrow b{font-size:19px}.arrsub{font-size:14.5px}.arrchev{width:44px;height:44px}}
-  /* the encyclopedia page has its own bar, not a bar floating over a photo */
-  .encpage{padding-bottom:40px}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
-    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6;background:rgba(10,10,11,.92);
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-  .back{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none}
-  .bchev{display:inline-grid;place-items:center;width:26px;height:26px;color:var(--muted)}
-  .bchev svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  [dir="rtl"] .bchev svg{transform:rotate(180deg)}
-  .enc.first{padding-top:14px}
-  .enc.first h1{font-size:27px;margin:0 0 8px}
-
-  :root{--bg:#0A0A0B;--ink:#F2F2F5;--muted:#9A9AA3;--line:rgba(255,255,255,.10);--grad:linear-gradient(135deg,#7C3AED,#E8388F);--panel:#151517}
+  @font-face{font-family:"Limelight";src:url(fonts/Limelight-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Almarai";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Almarai";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Montserrat";src:url(fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:"AlegreyaSC";src:url(fonts/AlegreyaSansSC-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"AlegreyaSC";src:url(fonts/AlegreyaSansSC-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}  :root{--bg:#0A0A0B;--ink:#F2F2F5;--muted:#9A9AA3;--line:rgba(255,255,255,.10);--grad:linear-gradient(135deg,#7C3AED,#E8388F);--panel:#151517}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   html{overflow-x:hidden}
@@ -171,6 +150,151 @@
   .gcta:hover{filter:brightness(1.08)}
   @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13)}}
   @media (prefers-reduced-motion:reduce){.heroimg{animation:none}}
+
+  /* the bar lifts off the page once you scroll, and settles back at the top */
+  .top{box-shadow:0 0 0 rgba(0,0,0,0);transition:box-shadow .24s ease-out,background .24s ease-out}
+  .top.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  @media (min-width:900px){
+    .top.scrolled{background:linear-gradient(180deg,rgba(8,8,10,.97) 0%,rgba(8,8,10,.88) 100%)}
+  }
+
+  /* ---------- desktop: its own composition, the phone below 900px is untouched ---------- */
+  .toplinks,.topacts .login,.rows,.learnmore,#gotop{display:none}
+  @media (min-width:900px){
+    .lp{max-width:none}
+    .glow{display:none}
+    .top{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 40px;gap:16px;background:linear-gradient(180deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.72) 62%,rgba(8,8,10,0) 100%)}
+    .top .brand{font-size:17px;letter-spacing:.2px;text-shadow:none}
+    .toplinks{display:flex;align-items:center;gap:38px;position:absolute;left:50%;transform:translateX(-50%)}
+    .toplinks a{position:relative;font-size:15.5px;font-weight:600;color:#B6B6C0;text-decoration:none;padding:8px 0;
+      transition:color .12s ease-out}
+    .toplinks a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;border-radius:2px;
+      background:var(--grad);transform:scaleX(0);transform-origin:center;transition:transform .16s ease-out}
+    .toplinks a:hover{color:#fff}
+    .toplinks a.on{color:#fff}
+    .toplinks a.on::after{transform:scaleX(1)}
+    .topacts{display:flex;align-items:center;gap:12px}
+    .topacts .login{display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:999px;
+      background:#fff;color:#0A0A0B;font-weight:800;font-size:14px;text-decoration:none;
+      transition:background .12s ease-out,transform .12s ease-out}
+    .burger{display:none}
+    .hero{height:100vh;min-height:660px;border-radius:0}
+    .heroimg{background-position:center 42%;filter:saturate(.92) brightness(.72)}
+    .herograd{background:
+      radial-gradient(58% 46% at 50% 52%,rgba(8,8,10,.88) 0%,rgba(8,8,10,.55) 62%,rgba(8,8,10,.18) 100%),
+      linear-gradient(180deg,rgba(8,8,10,.80) 0%,rgba(8,8,10,.62) 34%,rgba(8,8,10,.80) 70%,var(--bg) 100%)}
+    .herotext{top:50%;bottom:auto;transform:translateY(-50%);max-width:1080px;margin:0 auto;padding:0 40px;
+      display:grid;justify-items:center;gap:0}
+    .herotext h1{font-family:"Limelight",serif;font-weight:400;font-size:clamp(54px,5.1vw,86px);line-height:1.02;
+      letter-spacing:-.8px;text-align:center;max-width:17ch;text-shadow:0 4px 44px rgba(0,0,0,.72)}
+    .herotext p{font-size:19.5px;line-height:1.62;color:#D2D2DB;max-width:620px;margin:26px auto 0;text-align:center}
+    .cta{margin-top:36px}
+    .cta a{display:inline-flex;align-items:center;justify-content:center;min-width:244px;height:62px;padding:0 40px;
+      border-radius:999px;font-size:18px;font-weight:800;text-decoration:none;
+      background:linear-gradient(135deg,#8B3DFF,#E8388F);color:#fff;box-shadow:0 12px 40px rgba(139,61,255,.38);
+      transition:transform .12s ease-out,box-shadow .12s ease-out,filter .12s ease-out}
+    .learnmore{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px;
+      color:#9C9CA8;font-size:14px;font-weight:600;text-decoration:none;transition:color .12s ease-out}
+    .learnmore svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .arrowrow{max-width:880px;margin:56px auto 0;padding:22px 26px}
+    .arrowrow b{font-size:20px}
+    .arrsub{font-size:14.5px}
+    .arrchev{width:46px;height:46px}
+    .rows{display:block;padding:8px 0 20px}
+    .rowsec{margin:0 0 54px}
+    .rowhead{display:flex;align-items:center;justify-content:space-between;gap:24px;
+      max-width:1560px;margin:0 auto 18px;padding:0 40px}
+    .rowhead h2{display:flex;align-items:center;gap:12px;margin:0;font-size:23px;font-weight:800;letter-spacing:-.2px;
+      font-family:inherit}
+    .ricon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(124,58,237,.16);
+      color:#C4A6FF}
+    .ricon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .rowhead>a{font-size:14px;font-weight:700;color:#B18CFF;text-decoration:none;transition:color .12s ease-out}
+    .rowhead>a:hover{color:#fff}
+    .strip{display:grid;grid-auto-flow:column;grid-auto-columns:236px;gap:18px;overflow-x:auto;overflow-y:hidden;
+      padding:4px 40px 22px;scroll-snap-type:x proximity;scrollbar-width:none}
+    .strip::-webkit-scrollbar{display:none}
+    .card{position:relative;display:block;border-radius:16px;overflow:hidden;background:#141416;
+      aspect-ratio:3/4;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
+    .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease-out}
+    .cn{position:absolute;inset-inline:0;bottom:0;display:grid;gap:1px;padding:42px 14px 13px;
+      background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.86) 62%,rgba(8,8,10,.96) 100%)}
+    .ca{font-size:15px;font-weight:800;line-height:1.25}
+    .ci{font-style:normal;font-size:11.5px;color:#A8A8B4;letter-spacing:.02em}
+    /* the rank row: a huge numeral behind each card, the card overlapping it */
+    .strip.rank{grid-auto-columns:300px;gap:26px;padding-top:10px}
+    .rcard{position:relative;display:block;text-decoration:none;color:var(--ink);padding-inline-start:96px}
+    .rcard b{position:absolute;inset-inline-start:0;bottom:-10px;z-index:0;font-family:"Limelight",serif;font-weight:400;
+      font-size:150px;line-height:.8;color:#1B1B1F}
+    .rcard img{position:relative;z-index:1;width:204px;height:272px;object-fit:cover;border-radius:14px;display:block;
+      transition:transform .4s ease-out}
+    .rcard .cn{padding:38px 12px 12px}
+    .appband{display:flex;align-items:center;justify-content:space-between;gap:36px;max-width:1560px;margin:0 auto;
+      padding:26px 32px;border:1px solid var(--line);border-radius:20px;background:rgba(21,21,23,.7)}
+    .appband p{margin:0;max-width:760px;font-size:16px;line-height:1.7;color:#C6C6D0}
+    .appbtn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;
+      background:linear-gradient(135deg,#8B3DFF,#E8388F);color:#fff;font-weight:800;font-size:15px;text-decoration:none;
+      white-space:nowrap;transition:transform .12s ease-out,filter .12s ease-out}
+    .rowsec .appband{margin-inline:40px;max-width:none}
+    .foot{max-width:1560px;margin:0 auto;padding:10px 40px 60px;text-align:start;color:#7E7E8A;font-size:13.5px}
+    #gotop{display:none;position:fixed;z-index:22;inset-inline-end:32px;bottom:32px;width:46px;height:46px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(21,21,23,.9);color:var(--ink);cursor:pointer;place-items:center;
+      -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .12s ease-out,opacity .18s ease-out}
+    #gotop.on{display:grid}
+    #gotop svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    /* motion: fast, subtle, CSS only, never fights the reading */
+    @media (hover:hover) and (pointer:fine){
+      .card:hover img,.rcard:hover img{transform:scale(1.04)}
+      .topacts .login:hover{background:#EDEDF2;transform:translateY(-1px)}
+      .cta a:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(139,61,255,.42)}
+      .appbtn:hover{filter:brightness(1.06)}
+      .learnmore:hover{color:#fff}
+      #gotop:hover{background:#26262B}
+    }
+    @media (prefers-reduced-motion:no-preference){
+      .rowsec,.arrowrow,.appband{opacity:0;transform:translateY(18px);
+        transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+      .rowsec.in,.arrowrow.in,.appband.in{opacity:1;transform:none}
+      .card,.rcard{opacity:0;transform:translateY(10px);
+        transition:opacity .42s ease-out,transform .42s ease-out}
+      .in .card,.in .rcard{opacity:1;transform:none}
+      .strip .card:nth-child(2),.strip.rank .rcard:nth-child(2){transition-delay:.04s}
+      .strip .card:nth-child(3),.strip.rank .rcard:nth-child(3){transition-delay:.08s}
+      .strip .card:nth-child(4),.strip.rank .rcard:nth-child(4){transition-delay:.12s}
+      .strip .card:nth-child(5),.strip.rank .rcard:nth-child(5){transition-delay:.16s}
+      .strip .card:nth-child(6),.strip.rank .rcard:nth-child(6){transition-delay:.2s}
+    }
+  }
+
+  /* the way into the encyclopedia: one row, unmistakably a door */
+  .arrowrow{display:flex;align-items:center;gap:14px;margin:18px 16px 0;padding:16px 18px;
+    border:1px solid var(--line);border-radius:18px;background:rgba(21,21,23,.92);text-decoration:none;
+    color:var(--ink);transition:background .12s ease-out,border-color .12s ease-out,transform .12s ease-out}
+  .arrtxt{flex:1;min-width:0;display:grid;gap:3px;text-align:start}
+  .arrowrow b{font-size:16.5px;font-weight:800;letter-spacing:.1px}
+  .arrsub{font-size:13px;color:var(--muted);line-height:1.5}
+  .arrchev{flex:0 0 auto;width:38px;height:38px;border-radius:999px;background:#1C1C1F;display:grid;place-items:center;color:#B18CFF}
+  .arrchev svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  [dir="rtl"] .arrchev svg{transform:rotate(180deg)}
+  @media (hover:hover) and (pointer:fine){
+    .arrowrow:hover{background:#1C1C1F;border-color:rgba(124,58,237,.55)}
+    .arrowrow:hover .arrchev{background:#2A2A2E}
+  }
+  .arrowrow:active{transform:scale(.995)}
+  @media (min-width:900px){.arrowrow{margin:22px auto 0;max-width:760px;padding:20px 24px}.arrtxt{gap:5px}.arrowrow b{font-size:19px}.arrsub{font-size:14.5px}.arrchev{width:44px;height:44px}}
+  /* the encyclopedia page has its own bar, not a bar floating over a photo */
+  .encpage{padding-bottom:40px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
+    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6;background:rgba(10,10,11,.92);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .back{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none}
+  .bchev{display:inline-grid;place-items:center;width:26px;height:26px;color:var(--muted)}
+  .bchev svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  [dir="rtl"] .bchev svg{transform:rotate(180deg)}
+  .enc.first{padding-top:14px}
+  .enc.first h1{font-size:27px;margin:0 0 8px}
+
 </style>
 </head>
 <body>
@@ -181,14 +305,24 @@
     <div class="herograd"></div>
     <div class="top">
       <span class="brand"><span data-ar="الصخور والمعادن" data-en="Rocks &amp; Minerals">الصخور والمعادن</span></span>
-      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
-        <span></span><span></span><span></span>
-      </button>
+      <nav class="toplinks" aria-label="sections">
+        <a href="enc/" data-ar="الموسوعة" data-en="Encyclopedia">الموسوعة</a>
+        <a href="app/" data-ar="التطبيق" data-en="App">التطبيق</a>
+        <a href="guide/" data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</a>
+      </nav>
+      <div class="topacts">
+        <a class="login" href="#" id="loginTop" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</a>
+        <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
     <div class="herotext">
       <h1 data-ar="حدّد نوع الصخر من صورة واحدة" data-en="Identify the rock type from a single photo">حدّد نوع الصخر من صورة واحدة</h1>
       <p data-ar="صوّر العينة في ضوء النهار، فيقارنها التطبيق بصور المكتبة على جهازك، ويعطيك أقرب الاحتمالات وما يجب اختباره في الحقل." data-en="Photograph the specimen in daylight; the app compares it with the library on your device and gives the closest calls and what to test in the field.">صوّر العينة في ضوء النهار، فيقارنها التطبيق بصور المكتبة على جهازك، ويعطيك أقرب الاحتمالات وما يجب اختباره في الحقل.</p>
       <div class="cta"><a href="app/" data-ar="افتح التطبيق" data-en="Open the app">افتح التطبيق</a></div>
+      <a class="learnmore" href="#rows"><span data-ar="اعرف أكتر" data-en="Learn more">اعرف أكتر</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
     </div>
   </section>
 
@@ -200,9 +334,11 @@
     <span class="arrchev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></span>
   </a>
 
+  <div class="rows" id="rows"><section class="rowsec"><div class="rowhead"><h2><span class="ricon"><svg viewBox="0 0 24 24"><path d="M12 3l7 5-2.6 10H7.6L5 8z"></path><path d="M5 8h14M9.5 8L12 3l2.5 5M12 18l-2.5-10M12 18l2.5-10"></path></svg></span><span data-ar="المعادن" data-en="Minerals">المعادن</span></h2><a href="enc/#minerals" data-ar="كل المعادن" data-en="All minerals">كل المعادن</a></div><div class="strip"><a class="card" href="enc/#m-gold"><img loading="lazy" decoding="async" src="enc/m_gold.jpg" alt="Gold" width="900"><span class="cn"><span class="ca" data-ar="ذهب" data-en="Gold">ذهب</span><i><span class="ci" data-ar="Gold" data-en="ذهب">Gold</span></i></span></a><a class="card" href="enc/#m-copper"><img loading="lazy" decoding="async" src="enc/m_copper.jpg" alt="Copper" width="900"><span class="cn"><span class="ca" data-ar="نحاس" data-en="Copper">نحاس</span><i><span class="ci" data-ar="Copper" data-en="نحاس">Copper</span></i></span></a><a class="card" href="enc/#m-sulfur"><img loading="lazy" decoding="async" src="enc/m_sulfur.jpg" alt="Sulfur" width="900"><span class="cn"><span class="ca" data-ar="كبريت" data-en="Sulfur">كبريت</span><i><span class="ci" data-ar="Sulfur" data-en="كبريت">Sulfur</span></i></span></a><a class="card" href="enc/#m-graphite"><img loading="lazy" decoding="async" src="enc/m_graphite.jpg" alt="Graphite" width="900"><span class="cn"><span class="ca" data-ar="جرافيت" data-en="Graphite">جرافيت</span><i><span class="ci" data-ar="Graphite" data-en="جرافيت">Graphite</span></i></span></a><a class="card" href="enc/#m-pyrite"><img loading="lazy" decoding="async" src="enc/m_pyrite.jpg" alt="Pyrite" width="900"><span class="cn"><span class="ca" data-ar="بيريت" data-en="Pyrite">بيريت</span><i><span class="ci" data-ar="Pyrite" data-en="بيريت">Pyrite</span></i></span></a><a class="card" href="enc/#m-chalcopyrite"><img loading="lazy" decoding="async" src="enc/m_chalcopyrite.jpg" alt="Chalcopyrite" width="900"><span class="cn"><span class="ca" data-ar="كالكوبيريت" data-en="Chalcopyrite">كالكوبيريت</span><i><span class="ci" data-ar="Chalcopyrite" data-en="كالكوبيريت">Chalcopyrite</span></i></span></a><a class="card" href="enc/#m-arsenopyrite"><img loading="lazy" decoding="async" src="enc/m_arsenopyrite.jpg" alt="Arsenopyrite" width="900"><span class="cn"><span class="ca" data-ar="أرسينوبيريت" data-en="Arsenopyrite">أرسينوبيريت</span><i><span class="ci" data-ar="Arsenopyrite" data-en="أرسينوبيريت">Arsenopyrite</span></i></span></a><a class="card" href="enc/#m-galena"><img loading="lazy" decoding="async" src="enc/m_galena.jpg" alt="Galena" width="900"><span class="cn"><span class="ca" data-ar="جالينا" data-en="Galena">جالينا</span><i><span class="ci" data-ar="Galena" data-en="جالينا">Galena</span></i></span></a><a class="card" href="enc/#m-sphalerite"><img loading="lazy" decoding="async" src="enc/m_sphalerite.jpg" alt="Sphalerite" width="900"><span class="cn"><span class="ca" data-ar="سفاليريت" data-en="Sphalerite">سفاليريت</span><i><span class="ci" data-ar="Sphalerite" data-en="سفاليريت">Sphalerite</span></i></span></a><a class="card" href="enc/#m-hematite"><img loading="lazy" decoding="async" src="enc/m_hematite.jpg" alt="Hematite" width="900"><span class="cn"><span class="ca" data-ar="هيماتيت" data-en="Hematite">هيماتيت</span><i><span class="ci" data-ar="Hematite" data-en="هيماتيت">Hematite</span></i></span></a></div></section><section class="rowsec"><div class="rowhead"><h2><span class="ricon"><svg viewBox="0 0 24 24"><path d="M3 16l4-6 4 3 3-5 7 8"></path><path d="M3 20h18"></path></svg></span><span data-ar="الصخور" data-en="Rocks">الصخور</span></h2><a href="enc/#rocks" data-ar="كل الصخور" data-en="All rocks">كل الصخور</a></div><div class="strip"><a class="card" href="enc/#r-granite"><img loading="lazy" decoding="async" src="enc/r_granite.jpg" alt="Granite" width="900"><span class="cn"><span class="ca" data-ar="جرانيت" data-en="Granite">جرانيت</span><i><span class="ci" data-ar="Granite" data-en="جرانيت">Granite</span></i></span></a><a class="card" href="enc/#r-granodiorite"><img loading="lazy" decoding="async" src="enc/r_granodiorite.jpg" alt="Granodiorite" width="900"><span class="cn"><span class="ca" data-ar="جرانوديوريت" data-en="Granodiorite">جرانوديوريت</span><i><span class="ci" data-ar="Granodiorite" data-en="جرانوديوريت">Granodiorite</span></i></span></a><a class="card" href="enc/#r-diorite"><img loading="lazy" decoding="async" src="enc/r_diorite.jpg" alt="Diorite" width="900"><span class="cn"><span class="ca" data-ar="ديوريت" data-en="Diorite">ديوريت</span><i><span class="ci" data-ar="Diorite" data-en="ديوريت">Diorite</span></i></span></a><a class="card" href="enc/#r-gabbro"><img loading="lazy" decoding="async" src="enc/r_gabbro.jpg" alt="Gabbro" width="900"><span class="cn"><span class="ca" data-ar="جابرو" data-en="Gabbro">جابرو</span><i><span class="ci" data-ar="Gabbro" data-en="جابرو">Gabbro</span></i></span></a><a class="card" href="enc/#r-basalt"><img loading="lazy" decoding="async" src="enc/r_basalt.jpg" alt="Basalt" width="900"><span class="cn"><span class="ca" data-ar="بازلت" data-en="Basalt">بازلت</span><i><span class="ci" data-ar="Basalt" data-en="بازلت">Basalt</span></i></span></a><a class="card" href="enc/#r-andesite"><img loading="lazy" decoding="async" src="enc/r_andesite.jpg" alt="Andesite" width="900"><span class="cn"><span class="ca" data-ar="أنديزيت" data-en="Andesite">أنديزيت</span><i><span class="ci" data-ar="Andesite" data-en="أنديزيت">Andesite</span></i></span></a><a class="card" href="enc/#r-rhyolite"><img loading="lazy" decoding="async" src="enc/r_rhyolite.jpg" alt="Rhyolite" width="900"><span class="cn"><span class="ca" data-ar="ريوليت" data-en="Rhyolite">ريوليت</span><i><span class="ci" data-ar="Rhyolite" data-en="ريوليت">Rhyolite</span></i></span></a><a class="card" href="enc/#r-pegmatite"><img loading="lazy" decoding="async" src="enc/r_pegmatite.jpg" alt="Pegmatite" width="900"><span class="cn"><span class="ca" data-ar="بجماتيت" data-en="Pegmatite">بجماتيت</span><i><span class="ci" data-ar="Pegmatite" data-en="بجماتيت">Pegmatite</span></i></span></a><a class="card" href="enc/#r-peridotite"><img loading="lazy" decoding="async" src="enc/r_peridotite.jpg" alt="Peridotite" width="900"><span class="cn"><span class="ca" data-ar="بيريدوتيت" data-en="Peridotite">بيريدوتيت</span><i><span class="ci" data-ar="Peridotite" data-en="بيريدوتيت">Peridotite</span></i></span></a><a class="card" href="enc/#r-syenite"><img loading="lazy" decoding="async" src="enc/r_syenite.jpg" alt="Syenite" width="900"><span class="cn"><span class="ca" data-ar="سيينايت" data-en="Syenite">سيينايت</span><i><span class="ci" data-ar="Syenite" data-en="سيينايت">Syenite</span></i></span></a></div></section><section class="rowsec rankrow"><div class="rowhead"><h2><span class="ricon"><svg viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 8-11h-5z"></path></svg></span><span data-ar="الأصلب في المكتبة" data-en="Hardest in the library">الأصلب في المكتبة</span></h2><a href="enc/#minerals" data-ar="المقياس كله" data-en="The whole scale">المقياس كله</a></div><div class="strip rank"><a class="rcard" href="enc/#m-corundum"><b>١</b><img loading="lazy" decoding="async" src="enc/m_corundum.jpg" alt="Corundum" width="900"><span class="cn"><span class="ca" data-ar="كوراندوم" data-en="Corundum">كوراندوم</span><i><span class="ci" data-ar="Corundum" data-en="كوراندوم">Corundum</span></i></span></a><a class="rcard" href="enc/#m-beryl"><b>٢</b><img loading="lazy" decoding="async" src="enc/m_beryl.jpg" alt="Beryl" width="900"><span class="cn"><span class="ca" data-ar="بيريل" data-en="Beryl">بيريل</span><i><span class="ci" data-ar="Beryl" data-en="بيريل">Beryl</span></i></span></a><a class="rcard" href="enc/#m-topaz"><b>٣</b><img loading="lazy" decoding="async" src="enc/m_topaz.jpg" alt="Topaz" width="900"><span class="cn"><span class="ca" data-ar="توباز" data-en="Topaz">توباز</span><i><span class="ci" data-ar="Topaz" data-en="توباز">Topaz</span></i></span></a><a class="rcard" href="enc/#m-garnet"><b>٤</b><img loading="lazy" decoding="async" src="enc/m_garnet.jpg" alt="Garnet (almandine)" width="900"><span class="cn"><span class="ca" data-ar="جارنت" data-en="Garnet (almandine)">جارنت</span><i><span class="ci" data-ar="Garnet (almandine)" data-en="جارنت">Garnet (almandine)</span></i></span></a><a class="rcard" href="enc/#m-tourmaline"><b>٥</b><img loading="lazy" decoding="async" src="enc/m_tourmaline.jpg" alt="Tourmaline" width="900"><span class="cn"><span class="ca" data-ar="تورمالين" data-en="Tourmaline">تورمالين</span><i><span class="ci" data-ar="Tourmaline" data-en="تورمالين">Tourmaline</span></i></span></a><a class="rcard" href="enc/#m-cassiterite"><b>٦</b><img loading="lazy" decoding="async" src="enc/m_cassiterite.jpg" alt="Cassiterite" width="900"><span class="cn"><span class="ca" data-ar="كاسيتريت" data-en="Cassiterite">كاسيتريت</span><i><span class="ci" data-ar="Cassiterite" data-en="كاسيتريت">Cassiterite</span></i></span></a></div></section><section class="rowsec"><div class="rowhead"><h2><span class="ricon"><svg viewBox="0 0 24 24"><path d="M12 3l7 5-2.6 10H7.6L5 8z"></path><path d="M5 8h14M9.5 8L12 3l2.5 5M12 18l-2.5-10M12 18l2.5-10"></path></svg></span><span data-ar="التطبيق" data-en="The app">التطبيق</span></h2><a href="app/" data-ar="افتح التطبيق" data-en="Open the app">افتح التطبيق</a></div><div class="appband"><p data-ar="صوّر العينة في ضوء النهار، فيقارنها التطبيق بصور المكتبة على جهازك، ويعطيك أقرب الاحتمالات وما يجب اختباره في الحقل. المطابقة تعمل بدون إنترنت." data-en="Photograph the specimen in daylight; the app compares it with the library on your device and gives the closest calls and what to test in the field. Matching runs with no internet.">صوّر العينة في ضوء النهار، فيقارنها التطبيق بصور المكتبة على جهازك، ويعطيك أقرب الاحتمالات وما يجب اختباره في الحقل. المطابقة تعمل بدون إنترنت.</p><a class="appbtn" href="app/" data-ar="افتح التطبيق" data-en="Open the app">افتح التطبيق</a></div></section></div>
   <p class="foot" data-ar="المطابقة تعمل على الجهاز بدون إنترنت، والنتيجة تقدير من صورة لا تحليل معملي. وبياناتك تبقى على جهازك."
      data-en="Matching runs on the device with no internet, and the answer is an estimate from a photo, not a lab result. Your data stays on your device.">المطابقة تعمل على الجهاز بدون إنترنت، والنتيجة تقدير من صورة لا تحليل معملي. وبياناتك تبقى على جهازك.</p>
 </div>
+<button id="gotop" type="button" aria-label="لأول الصفحة"><svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>
 <aside id="drawer" class="drawer" aria-hidden="true"><div class="dhead"><b><span data-ar="الصخور والمعادن" data-en="Rocks &amp; Minerals">الصخور والمعادن</span></b><button class="x" id="dclose" type="button" aria-label="إغلاق">✕</button></div><div class="dhalf"><button class="drow" id="auth" type="button" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</button><a class="drow" href="guide/"><span data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</span><span class="hint"><span data-ar="خطوة بخطوة" data-en="step by step">خطوة بخطوة</span></span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="الموسوعة" data-en="ENCYCLOPEDIA">الموسوعة</span></div><div class="dhalf"><a class="drow big" href="#minerals"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar="٥١" data-en="51">٥١</span></a><a class="drow big" href="#rocks"><span data-ar="الصخور" data-en="Rocks">الصخور</span><span class="hint" data-ar="٢٧" data-en="27">٢٧</span></a><details class="dgrp"><summary><span class="gl" data-ar="عنصر حر" data-en="native element">عنصر حر</span><span class="gc" data-ar="٤" data-en="4">٤</span></summary><div class="dgrid"><a href="#m-gold">ذهب</a><a href="#m-copper">نحاس</a><a href="#m-sulfur">كبريت</a><a href="#m-graphite">جرافيت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="كبريتيد" data-en="sulfide">كبريتيد</span><span class="gc" data-ar="٦" data-en="6">٦</span></summary><div class="dgrid"><a href="#m-pyrite">بيريت</a><a href="#m-chalcopyrite">كالكوبيريت</a><a href="#m-arsenopyrite">أرسينوبيريت</a><a href="#m-galena">جالينا</a><a href="#m-sphalerite">سفاليريت</a><a href="#m-realgar">رهج أحمر</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="أكسيد" data-en="oxide">أكسيد</span><span class="gc" data-ar="٦" data-en="6">٦</span></summary><div class="dgrid"><a href="#m-hematite">هيماتيت</a><a href="#m-magnetite">ماجنتيت</a><a href="#m-ilmenite">إلمنيت</a><a href="#m-chromite">كروميت</a><a href="#m-cassiterite">كاسيتريت</a><a href="#m-corundum">كوراندوم</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="هيدروكسيد" data-en="hydroxide">هيدروكسيد</span><span class="gc" data-ar="٢" data-en="2">٢</span></summary><div class="dgrid"><a href="#m-goethite">جويثيت</a><a href="#m-limonite">ليمونيت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="كربونات" data-en="carbonate">كربونات</span><span class="gc" data-ar="٧" data-en="7">٧</span></summary><div class="dgrid"><a href="#m-calcite">كالسيت</a><a href="#m-dolomite">دولوميت</a><a href="#m-malachite">مالاكيت</a><a href="#m-azurite">أزوريت</a><a href="#m-cerussite">سيروسيت</a><a href="#m-magnesite">ماغنيسيت</a><a href="#m-siderite">سيدريت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="كبريتات" data-en="sulfate">كبريتات</span><span class="gc" data-ar="٣" data-en="3">٣</span></summary><div class="dgrid"><a href="#m-gypsum">جبس</a><a href="#m-anhydrite">أنهيدريت</a><a href="#m-barite">باريت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="هاليد" data-en="halide">هاليد</span><span class="gc" data-ar="٢" data-en="2">٢</span></summary><div class="dgrid"><a href="#m-halite">هاليت</a><a href="#m-fluorite">فلوريت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="سيليكات" data-en="silicate">سيليكات</span><span class="gc" data-ar="١٨" data-en="18">١٨</span></summary><div class="dgrid"><a href="#m-quartz">كوارتز</a><a href="#m-orthoclase">أورثوكلاز</a><a href="#m-plagioclase">بلاجيوكليز</a><a href="#m-muscovite">مسكوفيت</a><a href="#m-biotite">بيوتيت</a><a href="#m-hornblende">هورنبلند</a><a href="#m-augite">أوجيت</a><a href="#m-olivine">أوليفين</a><a href="#m-talc">تلك</a><a href="#m-kaolinite">كاولينيت</a><a href="#m-serpentine">سربنتين</a><a href="#m-chlorite">كلوريت</a><a href="#m-epidote">إيبيدوت</a><a href="#m-garnet">جارنت</a><a href="#m-tourmaline">تورمالين</a><a href="#m-beryl">بيريل</a><a href="#m-topaz">توباز</a><a href="#m-chrysocolla">كريسوكولا</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="فوسفات" data-en="phosphate">فوسفات</span><span class="gc" data-ar="٢" data-en="2">٢</span></summary><div class="dgrid"><a href="#m-turquoise">فيروز</a><a href="#m-apatite">أباتيت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="تنجستات" data-en="tungstate">تنجستات</span><span class="gc" data-ar="١" data-en="1">١</span></summary><div class="dgrid"><a href="#m-wolframite">ولفراميت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="صخور نارية" data-en="igneous rocks">صخور نارية</span><span class="gc" data-ar="١٠" data-en="10">١٠</span></summary><div class="dgrid"><a href="#r-granite">جرانيت</a><a href="#r-granodiorite">جرانوديوريت</a><a href="#r-diorite">ديوريت</a><a href="#r-gabbro">جابرو</a><a href="#r-basalt">بازلت</a><a href="#r-andesite">أنديزيت</a><a href="#r-rhyolite">ريوليت</a><a href="#r-pegmatite">بجماتيت</a><a href="#r-peridotite">بيريدوتيت</a><a href="#r-syenite">سيينايت</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="صخور رسوبية" data-en="sedimentary rocks">صخور رسوبية</span><span class="gc" data-ar="٨" data-en="8">٨</span></summary><div class="dgrid"><a href="#r-sandstone">حجر رملي</a><a href="#r-shale">طفلة</a><a href="#r-siltstone">غرينيت</a><a href="#r-conglomerate">كونجلوميرات</a><a href="#r-limestone">حجر جيري</a><a href="#r-dolostone">دولوستون</a><a href="#r-chert">صوّان</a><a href="#r-coal">فحم</a></div></details><details class="dgrp"><summary><span class="gl" data-ar="صخور متحولة" data-en="metamorphic rocks">صخور متحولة</span><span class="gc" data-ar="٩" data-en="9">٩</span></summary><div class="dgrid"><a href="#r-marble">رخام</a><a href="#r-quartzite">كوارتزايت</a><a href="#r-schist">شست</a><a href="#r-gneiss">نايس</a><a href="#r-slate">اردواز</a><a href="#r-phyllite">فيليت</a><a href="#r-hornfels">هورنفلس</a><a href="#r-serpentinite">سربنتينيت</a><a href="#r-amphibolite">أمفيبوليت</a></div></details></div></aside>
 <div class="scrim" id="scrim"></div>
 
@@ -271,6 +407,22 @@
   if (sheetClose) sheetClose.addEventListener("click", closeSheet);
   if (scrim) scrim.addEventListener("click", function(){ closeDrawer(); closeSheet(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") { closeDrawer(); closeSheet(); } });
+  var gotop = document.getElementById("gotop");
+  if (gotop) {
+    var bar = document.querySelector(".top");
+    window.addEventListener("scroll", function(){
+      gotop.classList.toggle("on", window.pageYOffset > 520);
+      if (bar) bar.classList.toggle("scrolled", window.pageYOffset > 8);
+    }, {passive:true});
+    gotop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { es[i].target.classList.add("in"); io.unobserve(es[i].target); }
+    }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+    var rv = document.querySelectorAll(".rowsec,.arrowrow,.appband");
+    for (var k = 0; k < rv.length; k++) io.observe(rv[k]);
+  }
   var links = document.querySelectorAll("#drawer a[href^='#']");
   for (var j = 0; j < links.length; j++) links[j].addEventListener("click", function(){ closeDrawer(); });
 })();

@@ -1306,12 +1306,16 @@ function viewChat() {
 function viewHome() {
   let h = '<div class="hero">';
   h += '<h1>' + esc(t("home_capture")) + '</h1>';
-  h += '<p>' + esc(t("home_hero_lead")) + '</p>';
+  h += '<div class="btns">';
   h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
-  h += '<label class="btn ghost"><input type="file" accept="image/*" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
+  h += '<label class="btn ghost big"><input type="file" accept="image/*" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
+  h += '</div>';
+  h += '<div class="leadbox">';
+  h += '<p>' + esc(t("home_hero_lead")) + '</p>';
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '<p class="small">' + esc(t("home_hero_note")) + '</p>';
+  h += '</div>';
   h += '</div>';
   h += '<section class="howto"><h2>' + esc(t("how_title")) + '</h2><ol>' +
     '<li><i>1</i><span><b>' + esc(t("how_1b")) + '</b> ' + esc(t("how_1")) + '</span></li>' +

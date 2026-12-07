@@ -497,3 +497,18 @@ h1{font-family:"Limelight","ElMessiri",serif;font-weight:400;letter-spacing:0}
 h2,h3{font-family:"ElMessiri","Montserrat",sans-serif}
 .badge,.howto h2,.libhead h2{font-family:"AlegreyaSC","ElMessiri",sans-serif;letter-spacing:.04em}
 .kv dd,.item .small,.drank .dtx b{font-family:inherit}
+
+/* ===== capture screen: one line of title, two equal buttons, one box of words ===== */
+.top .title{font-family:"Limelight","ElMessiri",serif;font-weight:400;letter-spacing:.1px}
+body[data-route="home"] .hero,body[data-route="capture"] .hero{text-align:start}
+body[data-route="home"] .hero h1,body[data-route="capture"] .hero h1{
+  white-space:nowrap;text-align:start;font-size:clamp(18px,5.7vw,27px);line-height:1.2;letter-spacing:-.2px}
+body[data-route="home"] .hero .btns,body[data-route="capture"] .hero .btns{display:grid;gap:8px;margin:14px 0 0}
+body[data-route="home"] .hero .btns .btn,body[data-route="capture"] .hero .btns .btn{
+  width:100%;min-height:54px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:16.5px;font-weight:700;padding:0 18px;margin:0}
+body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var(--ink);font-weight:700}
+.leadbox{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
+.leadbox p{margin:0;color:var(--ink);line-height:1.65}
+.leadbox p + p{margin-top:10px}
+.leadbox .small{color:var(--muted)}
