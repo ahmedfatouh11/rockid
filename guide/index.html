@@ -6,6 +6,34 @@
 <meta name="color-scheme" content="dark">
 <title>دليل الاستخدام — الصخور والمعادن</title>
 <style>
+  /* the way into the encyclopedia: one row, unmistakably a door */
+  .arrowrow{display:flex;align-items:center;gap:14px;margin:18px 16px 0;padding:16px 18px;
+    border:1px solid var(--line);border-radius:18px;background:rgba(21,21,23,.92);text-decoration:none;
+    color:var(--ink);transition:background .12s ease-out,border-color .12s ease-out,transform .12s ease-out}
+  .arrtxt{flex:1;min-width:0;display:grid;gap:3px;text-align:start}
+  .arrowrow b{font-size:16.5px;font-weight:800;letter-spacing:.1px}
+  .arrsub{font-size:13px;color:var(--muted);line-height:1.5}
+  .arrchev{flex:0 0 auto;width:38px;height:38px;border-radius:999px;background:#1C1C1F;display:grid;place-items:center;color:#B18CFF}
+  .arrchev svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  [dir="rtl"] .arrchev svg{transform:rotate(180deg)}
+  @media (hover:hover) and (pointer:fine){
+    .arrowrow:hover{background:#1C1C1F;border-color:rgba(124,58,237,.55)}
+    .arrowrow:hover .arrchev{background:#2A2A2E}
+  }
+  .arrowrow:active{transform:scale(.995)}
+  @media (min-width:900px){.arrowrow{margin:22px auto 0;max-width:760px;padding:20px 24px}.arrtxt{gap:5px}.arrowrow b{font-size:19px}.arrsub{font-size:14.5px}.arrchev{width:44px;height:44px}}
+  /* the encyclopedia page has its own bar, not a bar floating over a photo */
+  .encpage{padding-bottom:40px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
+    border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6;background:rgba(10,10,11,.92);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .back{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;text-decoration:none}
+  .bchev{display:inline-grid;place-items:center;width:26px;height:26px;color:var(--muted)}
+  .bchev svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  [dir="rtl"] .bchev svg{transform:rotate(180deg)}
+  .enc.first{padding-top:14px}
+  .enc.first h1{font-size:27px;margin:0 0 8px}
+
   :root{--bg:#0A0A0B;--ink:#F2F2F5;--muted:#9A9AA3;--line:rgba(255,255,255,.10);--grad:linear-gradient(135deg,#7C3AED,#E8388F);--panel:#151517}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}

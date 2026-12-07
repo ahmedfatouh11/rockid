@@ -478,3 +478,22 @@ nav.tabs button:active,.topnav button:active,.iconbtn:active,#askdesk:active,#to
   #minpanel .minfacts{grid-column:2;min-width:0}
   #minpanel .thumb.big{max-width:none;width:100%;margin:0 0 12px;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
 }
+
+
+/* ============================================================
+   TYPEFACES (agreed): Limelight for display headings, El Messiri for
+   Arabic headings, Almarai for Arabic body, Montserrat for Latin body,
+   Alegreya Sans SC only on short labels. A formula never takes Alegreya.
+   ============================================================ */
+@font-face{font-family:"Limelight";src:url(fonts/Limelight-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"AlegreyaSC";src:url(fonts/AlegreyaSansSC-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"AlegreyaSC";src:url(fonts/AlegreyaSansSC-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Almarai";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+body{font-family:"Montserrat","Almarai",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+h1{font-family:"Limelight","ElMessiri",serif;font-weight:400;letter-spacing:0}
+h2,h3{font-family:"ElMessiri","Montserrat",sans-serif}
+.badge,.howto h2,.libhead h2{font-family:"AlegreyaSC","ElMessiri",sans-serif;letter-spacing:.04em}
+.kv dd,.item .small,.drank .dtx b{font-family:inherit}
