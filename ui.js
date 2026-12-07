@@ -264,7 +264,7 @@ Object.assign(UI.ar, {
   settings_datause: "الطبقة المجانية: قد تستخدم جوجل ما يُرسل لتحسين منتجاتها."
 });
 Object.assign(UI.en, {
-  desc_title: "Describe it in words", capsule_lbl: "No photo? Describe it",
+  desc_title: "Describe it in words", capsule_lbl: "Smart assistant",
   desc_lead: "Write what you see in your own words: colour, weight, lustre, hardness, streak, where you found it. The more you give it, the closer the answer.",
   desc_ph: "e.g. dark green, shiny, heavy in the hand, scratches glass, pale green streak, found it in the Eastern Desert",
   desc_chips: "Or tap what you know:",
