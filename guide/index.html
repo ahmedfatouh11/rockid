@@ -56,7 +56,10 @@
   .dlabel{padding:10px 16px 4px;color:var(--muted);font-size:11.5px;letter-spacing:.14em;font-weight:700}
   .dgrp{border-top:1px solid rgba(255,255,255,.06)}
   .dgrp>summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:14px;font-weight:600;display:flex;
-    align-items:center;justify-content:space-between;transition:background .13s ease-out}
+    align-items:center;gap:8px;transition:background .13s ease-out}
+  .dgrp>summary .gl{flex:0 1 auto}
+  .dgrp>summary .gc{margin-inline-start:auto;color:var(--muted);font-size:13px;font-weight:600;
+    font-variant-numeric:tabular-nums}
   .dgrp>summary::-webkit-details-marker{display:none}
   .dgrp>summary::after{content:"›";color:var(--muted);font-size:18px;line-height:1;transition:transform .15s ease-out}
   html[dir="rtl"] .dgrp>summary::after{content:"‹"}
