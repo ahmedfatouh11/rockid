@@ -613,6 +613,21 @@ function rankPhoto(f, kind, limit) {
   return out.slice(0, limit || 3);
 }
 
+function modelCard() {
+  const list = S.modelRank || [];
+  if (!list.length) return "";
+  let h = '<section class="panel"><h2>' + esc(t("model_title")) + '</h2><p class="small">' + esc(t("model_note")) + '</p>';
+  for (const c of list) {
+    const o = (c.kind === "r" ? ROCKS : MIN).filter(z => z.id === c.id)[0];
+    const open = "App.open" + (c.kind === "r" ? "Rock" : "Mineral") + "(\'" + c.id + "\')";
+    h += '<div class="rank"><div style="flex:1"><div><a href="#" onclick="' + open + ';return false">' + esc(o ? nm(o) : c.id) + '</a></div>' +
+      (c.reason ? '<div class="small">' + esc(c.reason) + '</div>' : "") +
+      '<div class="bar"><i style="width:' + c.pct + '%"></i></div></div>' +
+      '<span class="small">' + esc(L("ثقة", "confidence")) + ' <span dir="ltr">' + c.pct + '%</span></span></div>';
+  }
+  return h + '</section>';
+}
+
 function matchCard() {
   const m = S.match;
   if (!m) return "";
@@ -620,7 +635,8 @@ function matchCard() {
     const o = (kind === "r" ? ROCKS : MIN).find(z => z.id === id);
     return o ? nm(o) : id;
   };
-  let h = '<section class="panel"><p class="small">' + esc(ms("tone")) + '</p><p><b>' + esc(toneOf(m.f)) + '</b></p>';
+  let h = '<section class="panel"><h2>' + esc(t("local_title")) + '</h2><p class="small">' + esc(t("local_note")) + '</p>' +
+    '<p class="small">' + esc(ms("tone")) + '</p><p><b>' + esc(toneOf(m.f)) + '</b></p>';
   const block = (title, kind, list) => {
     if (!list.length) return "";
     let o = '<h3>' + esc(title) + '</h3>';
@@ -1662,6 +1678,7 @@ function viewResult() {
   }
   h += (S.key ? '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' : "") + '</section>';
   }
+  if (S.modelRank && S.modelRank.length) h += modelCard();
   if (S.match && (S.answer || S.error)) h += matchCard();
   if (S.match && S.shot && S.route === "result") h += saveCard();
   h += '</div>';
@@ -2157,6 +2174,7 @@ function setPhoto(url) {
     thumbOf(jpg, function (t) { if (S.shot) S.shot.thumb = t; });
     S.composition = [];
     S.answer = null;
+    S.modelRank = null;
     S.error = "";
     S.notice = "";
     S.flash = "";
@@ -2184,16 +2202,53 @@ function setPhoto(url) {
 /* ---------- the photo answer ---------- */
 function photoPrompt() {
   const lang = ar() ? "Arabic (Egyptian, as written in Egypt)" : "English";
+  // the product's vocabulary, so the answer cannot invent a species: every type the library holds
+  const names = MIN.map(m => m.en).concat(ROCKS.map(r => r.en)).join(", ");
+  // and the local matcher's own shortlist, with the properties that decide between them
+  let near = "";
+  if (S.match) {
+    const top = (S.match.rocks || []).concat(S.match.minerals || []).slice(0, 6);
+    near = top.map(c => {
+      const o = (ROCKS.concat(MIN)).filter(z => z.id === c.id)[0];
+      if (!o) return "";
+      return o.en + " (hardness " + o.hMin + "-" + o.hMax + ", streak " + (o.streak || []).join("/") + ", lustre " + (o.lustre || []).join("/") + ")";
+    }).filter(Boolean).join("; ");
+  }
   return "You are a field geologist looking at one photo of a rock or mineral specimen.\n" +
     "Answer in " + lang + ".\n" +
+    "The library of this app holds exactly these types: " + names + ".\n" +
+    (near ? "A local photo matcher shortlisted these, with their properties: " + near + ".\n" : "") +
+    "Identify the specimen. Name only types from the list above.\n" +
     "Reply with JSON only, no markdown, in exactly this shape:\n" +
-    '{"rock":"most likely rock or mineral","candidates":[{"name":"candidate","reason":"one short line"}],' +
+    '{"ranked":[{"name":"a type from the list","confidence":0-100,"reason":"one short line why"}],' +
     '"minerals":["mineral you can see"],"checks":["a field test he can do now to confirm"],' +
     '"enough":true,"note":"what the photo cannot tell"}\n' +
-    "Rules: at most three candidates, most likely first. Every reason is one short line. " +
+    "Rules: at most three ranked types, most likely first. Confidence is your own honest estimate, not a number to impress with: " +
+    "if two types are close, their confidences must be close. Every reason is one short line. " +
     "Checks must be things he can do in the field: hardness, streak, acid, magnet, heft, cleavage. " +
     "If the photo alone is not enough to name it, set \"enough\" to false and say plainly in \"note\" what is missing. " +
     "Never pretend to certainty you do not have: this is an estimate from one photo, not a lab result.";
+}
+
+/* The model answers in the library's own names; this maps them back to entries so the same row, the same photo and
+   the same tap work for both answers. Anything it names that the library does not hold is dropped, not shown. */
+function modelRankFrom(ans) {
+  const out = [];
+  const list = (ans && ans.ranked) || [];
+  const low = z => String(z.en || "").toLowerCase().trim();
+  for (const c of list) {
+    const want = String((c && c.name) || "").toLowerCase().trim();
+    if (!want) continue;
+    const hit = MIN.filter(z => low(z) === want)[0] || ROCKS.filter(z => low(z) === want)[0] ||
+                MIN.filter(z => low(z).indexOf(want) >= 0 || want.indexOf(low(z)) >= 0)[0] ||
+                ROCKS.filter(z => low(z).indexOf(want) >= 0 || want.indexOf(low(z)) >= 0)[0];
+    if (!hit) continue;
+    out.push({ id: hit.id, kind: MIN.indexOf(hit) >= 0 ? "m" : "r",
+               pct: Math.max(1, Math.min(99, Math.round(Number(c.confidence) || 0))),
+               reason: String(c.reason || "").slice(0, 160) });
+    if (out.length >= 3) break;
+  }
+  return out;
 }
 
 function parseAnswer(txt) {
@@ -2248,6 +2303,7 @@ async function askGemini(tok) {
       const parts = (cand.content && cand.content.parts) || [];
       const txt = parts.filter(p => !p.thought).map(p => p.text || "").join("");
       S.answer = parseAnswer(txt);
+      S.modelRank = modelRankFrom(S.answer);
       S.busy = false;
       if (model !== S.model) { S.model = model; persist(); }     // remember the one that worked
       render();
