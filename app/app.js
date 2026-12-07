@@ -1423,11 +1423,13 @@ function viewLibrary() {
   const cr = PHOTOS[m.id] ? CREDITS[m.id] : null;
   h += '<section class="panel" id="minpanel">';
   h += '<h2>' + esc(nm(m)) + ' <span class="small">' + esc(ar() ? m.en : m.ar) + '</span></h2>';
+  h += '<div class="minphoto">';
   h += thumb(m.id, "thumb big");
   h += cr ? '<p class="small">' + esc(t("photo_credit", { a: cr[0], l: cr[1] })) + '</p>' +
             '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' +
             '<p class="small">' + esc(t("photo_full_note")) + '</p>'
           : '<p class="small">' + esc(t("no_photo")) + '</p><p class="small">' + esc(t("no_photo_note")) + '</p>';
+  h += '</div><div class="minfacts">';
   h += '<dl class="kv">' + kv(t("library_formula"), m.formula) + kv(t("library_group"), m.group) +
        kvr(t("library_hardness"), m.hMin + (m.hMax !== m.hMin ? " - " + m.hMax : "")) +
        kvr(t("library_sg"), m.sgMin + (m.sgMax !== m.sgMin ? " - " + m.sgMax : "")) +
@@ -1448,7 +1450,7 @@ function viewLibrary() {
     }
     h += '</div>';
   }
-  h += '</section>';
+  h += '</div></section>';
   return h + '</div>';
 }
 
@@ -1910,10 +1912,21 @@ function tabbarHTML() {
   }
   return h + '</nav>';
 }
+function topNavHTML() {
+  const items = [["capture", L("تصوير", "Capture")], ["tree", L("الشجرة", "Tree")],
+                 ["library", L("المكتبة", "Library")], ["more", L("المزيد", "More")]];
+  let h = '<nav class="topnav">';
+  for (const it of items) {
+    h += '<button data-route="' + it[0] + '" aria-current="' + (S.route === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
+         '<span>' + esc(it[1]) + '</span></button>';
+  }
+  return h + '</nav>';
+}
 function shell() {
   return '<header class="top">' +
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
-    '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1><span class="spacer"></span>' +
+    '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1>' + topNavHTML() + '<span class="spacer"></span>' +
+    '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(t("chat_title")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path><path d="M8.6 12.2h6.8"></path></svg>' +
     '</button>' +
@@ -1951,17 +1964,19 @@ const TAB_LABELS = { capture: ["تصوير", "Capture"], tree: ["الشجرة", 
 function syncChrome() {
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
-  document.querySelectorAll("nav.tabs button").forEach(function (b) {
+  document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
     const l = TAB_LABELS[b.dataset.route];
     if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
     b.setAttribute("aria-current", String(b.dataset.route === S.route));
   });
   const cap = document.querySelector(".capsule .lbl");
   if (cap) cap.textContent = t("capsule_lbl");
+  const dcap = document.querySelector("#askdesk .lbl");
+  if (dcap) dcap.textContent = t("capsule_lbl");
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
   if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
-  document.querySelectorAll("nav.tabs button").forEach(b => {
+  document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(b => {
     if (b.dataset.key) { const s = b.querySelector("span"); if (s) s.textContent = t(b.dataset.key); }
     b.setAttribute("aria-current", String(b.dataset.route === S.route));
   });
