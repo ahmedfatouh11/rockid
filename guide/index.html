@@ -335,6 +335,21 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   [data-theme="light"] .glow{display:none}
   /* the phone door card belongs to the phone; at desk width the rows are the way in */
   @media (min-width:900px){.lp .arrowrow{display:none!important}}
+
+  /* ---------- moving between pages ----------
+     A cross-document view transition where the browser has it, and a plain short fade
+     everywhere else. Nothing here can hide the page: the fade starts at full opacity and
+     the transition is off under prefers-reduced-motion, so a browser that ignores all of
+     this still paints the page immediately. */
+  .top,.topbar{view-transition-name:sitebar}
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{navigation:auto}
+    ::view-transition-old(root){animation:vtOut .14s ease-out both}
+    ::view-transition-new(root){animation:vtIn .2s ease-out both}
+    ::view-transition-group(sitebar){animation-duration:.22s}
+    @keyframes vtOut{to{opacity:0}}
+    @keyframes vtIn{from{opacity:0}}
+  }
   [data-theme="light"] .topbar{background:rgba(246,246,247,.94);border-bottom-color:rgba(16,16,20,.10)}
   [data-theme="light"] .back,[data-theme="light"] .enc h1,[data-theme="light"] .enc .nm{color:#111113}
   [data-theme="light"] .ent{background:#FFFFFF;border-color:rgba(16,16,20,.10)}

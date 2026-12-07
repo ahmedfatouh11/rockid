@@ -521,3 +521,14 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
 [data-theme="light"] .top{border-bottom-color:var(--line)}
 [data-theme="light"] .leadbox{background:rgba(16,16,20,.03)}
 [data-theme="light"] .howto{background:rgba(16,16,20,.03)}
+
+/* moving between the app and the reading pages: the bar carries over, the page crossfades */
+.top{view-transition-name:sitebar}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vtOut .14s ease-out both}
+  ::view-transition-new(root){animation:vtIn .2s ease-out both}
+  ::view-transition-group(sitebar){animation-duration:.22s}
+  @keyframes vtOut{to{opacity:0}}
+  @keyframes vtIn{from{opacity:0}}
+}
