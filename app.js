@@ -412,17 +412,17 @@ function kvr(k, v) { return v ? '<dt>' + esc(k) + '</dt><dd><span dir="ltr" styl
 const FW = [1.0, 1.0, 1.0, 0.8, 1.0, 1.2, 1.0, 1.3, 1.0, 1.2, 0.6, 0.6];
 const MS = {
   title: { ar: "النتيجة من الصورة", en: "Result from the photo" },
-  tone: { ar: "اللي اتقرأ من صورتك", en: "What was read from your photo" },
+  tone: { ar: "ما قُرئ من صورتك", en: "What was read from your photo" },
   rocks: { ar: "أقرب الصخور", en: "Closest rocks" },
   mins: { ar: "أقرب المعادن", en: "Closest minerals" },
-  offline: { ar: "دي مطابقة بصرية مع صور المكتبة اللي على الجهاز، مش تحليل معمل. الاختبارات هي اللي تأكد.",
+  offline: { ar: "هذه مطابقة بصرية مع صور المكتبة على الجهاز، وليست تحليلًا معمليًا. الاختبارات هي التي تؤكد.",
              en: "A visual match against the library photos on the device, not a lab analysis. The tests confirm it." },
-  nokey: { ar: "من غير مفتاح، الأبلكيشن بيقارن صورتك بصور المكتبة على الجهاز، والنتيجة بتتغير مع كل صورة. لو حبيت رأي تاني، حط مفتاح Gemini من الإعدادات مرة واحدة.",
+  nokey: { ar: "بدون مفتاح يقارن التطبيق صورتك بصور المكتبة على الجهاز، وتتغير النتيجة مع كل صورة. ولمزيد من الرأي، أضف مفتاح Gemini في الإعدادات مرة واحدة.",
            en: "Without a key the app compares your photo with the library photos on the device, and the result changes with every photo. For a second opinion, add a Gemini key in settings once." },
-  stage1: { ar: "بنقرا الصورة...", en: "Reading the photo..." },
-  stage2: { ar: "بنقيس اللون واللمعان...", en: "Measuring colour and lustre..." },
-  stage3: { ar: "بنقيس الملمس والحبيبات...", en: "Measuring texture and grain..." },
-  stage4: { ar: "بنرتّب الاحتمالات...", en: "Ranking the possibilities..." }
+  stage1: { ar: "جارٍ قراءة الصورة…", en: "Reading the photo..." },
+  stage2: { ar: "جارٍ قياس اللون واللمعان…", en: "Measuring colour and lustre..." },
+  stage3: { ar: "جارٍ قياس الملمس والحبيبات…", en: "Measuring texture and grain..." },
+  stage4: { ar: "جارٍ ترتيب الاحتمالات…", en: "Ranking the possibilities..." }
 };
 const ms = k => ar() ? MS[k].ar : MS[k].en;
 
