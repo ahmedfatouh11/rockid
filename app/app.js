@@ -1034,8 +1034,18 @@ async function descAskGemini(tok) {
    Two doors, one engine. The sparkle in the top bar is general geology; the row above
    the tab bar opens the specimen side (describe in words, or talk about what is on screen). */
 const CHAT_KEY = "rockid.chat.1";
+const SESSION_KEY = "rockid.session.v1";
 
+/* The chat is ephemeral for a guest: it lives in memory for as long as this screen is open and
+   is never written to storage, so a reload or a closed tab loses it. Only a signed-in session
+   is allowed to keep a thread, and until accounts exist that thread is kept on this device and
+   is labelled as such - nothing is claimed to be on a server. */
+function signedIn() {
+  try { const o = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); return !!(o && o.name); }
+  catch (e) { return false; }
+}
 function chatLoad() {
+  if (!signedIn()) return { msgs: [], ctx: null };
   try {
     const o = JSON.parse(localStorage.getItem(CHAT_KEY) || "{}");
     if (o && Array.isArray(o.msgs)) return { msgs: o.msgs.slice(-40), ctx: o.ctx || null };
@@ -1043,6 +1053,7 @@ function chatLoad() {
   return { msgs: [], ctx: null };
 }
 function chatSave() {
+  if (!signedIn()) { try { localStorage.removeItem(CHAT_KEY); } catch (e) { /* nothing */ } return; }
   try { localStorage.setItem(CHAT_KEY, JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
 }
 
@@ -1253,6 +1264,7 @@ function chatFormat(t) {
 function viewChat() {
   const c = S.chat;
   let h = '<div class="chatwrap">';
+  h += '<p class="small chatnote">' + esc(t(signedIn() ? "chat_saved_local" : "chat_ephemeral")) + '</p>';
   if (c.ctx) {
     const o = (c.ctx.kind === "r" ? ROCKS : MIN).filter(z => z.id === c.ctx.id)[0];
     if (o) h += '<div class="ctxchip"><span>' + esc(t("chat_ctx", { n: nm(o) })) + '</span>' +
