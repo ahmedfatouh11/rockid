@@ -988,6 +988,39 @@ function chatCtxBlock() {
   return s;
 }
 
+/* the entries that matter for this turn, not the whole database */
+function chatLibraryContext(text) {
+  const ids = [];
+  const add = function (kind, id) { if (id && ids.filter(z => z.id === id).length === 0) ids.push({ kind: kind, id: id }); };
+  if (S.chat.ctx) add(S.chat.ctx.kind, S.chat.ctx.id);
+  for (const h of chatNameHits(text)) add(h.kind, h.id);
+  if (S.desc && S.desc.ans && S.desc.ans.ranked) {
+    for (const c of S.desc.ans.ranked.slice(0, 2)) add(c.kind, c.id);
+  }
+  const lines = [];
+  for (const z of ids.slice(0, 3)) {
+    const o = (z.kind === "r" ? ROCKS : MIN).filter(q => q.id === z.id)[0];
+    if (!o) continue;
+    const bits = [o.ar + " (" + o.en + ")"];
+    if (o.formula) bits.push("formula " + o.formula);
+    if (o.hMin != null) bits.push("hardness " + o.hMin + (o.hMax !== o.hMin ? "-" + o.hMax : ""));
+    if (o.streak) bits.push("streak " + o.streak.map(k => lab("streak", k)).join("/"));
+    if (o.lustre) bits.push("lustre " + o.lustre.map(k => lab("lustre", k)).join("/"));
+    if (o.sgMin != null) bits.push("specific gravity " + o.sgMin + (o.sgMax !== o.sgMin ? "-" + o.sgMax : ""));
+    if (o.acid) bits.push("acid " + lab("acid", o.acid));
+    if (o.mag != null) bits.push("magnet " + (o.mag >= 1 ? "attracted" : "not attracted"));
+    if (o.fracture) bits.push("fracture " + labs("fracture", o.fracture));
+    if (o.grain) bits.push("grain " + lab("grain", o.grain));
+    if (o.shade) bits.push("shade " + o.shade);
+    if (o.keyMinerals) bits.push("key minerals " + o.keyMinerals.join(", "));
+    const hasPhoto = (z.kind === "r" ? RPHOTOS[z.id] : PHOTOS[z.id]) ? "yes" : "no";
+    bits.push("photo in library " + hasPhoto);
+    const d = (o.descEn || o.descAr || "").slice(0, 240);
+    lines.push("- " + bits.join(", ") + (d ? ". " + d : ""));
+  }
+  return lines.length ? "Library entries that matter here (the app's own reference data):\n" + lines.join("\n") + "\n" : "";
+}
+
 function chatPrompt() {
   const lang = ar() ? "Arabic (formal Modern Standard Arabic, as written in Egypt)" : "English";
   return "You are the earth-science assistant inside RockID, a field app for rocks and minerals.\n" +
@@ -997,6 +1030,9 @@ function chatPrompt() {
     "If he asks what is under him where he is standing, offer to use his device location - only when he asks, never grab it unprompted.\n" +
     "He may ask you anything else too: answer it properly, do not steer him back and do not refuse.\n" +
     "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
+    "Prefer the library data below for anything it covers, and say plainly when you are going beyond it. " +
+    "Never contradict the library: if you believe the library is wrong about a hardness, a streak colour or a formula, say so as a fault to check rather than smoothing it over.\n" +
+    chatLibraryContext((S.chat.msgs.filter(m => m.role === "me").slice(-1)[0] || {}).text || "") +
     chatCtxBlock();
 }
 
