@@ -482,7 +482,12 @@ def rock_article(e):
     dm = cc.get('description')
     body = h + fig + ('<p class="lead">%s%s</p>' % (E(rlead), R.mark(dm['by'], part=dm['status'] == 'partially supported') if dm else '') if rlead else '')
     if lg.get('ref'): body += '<div class="box refb"><b>مدخل مرجعي.</b> %s</div>' % E(lg['ref'])
-    if lg.get('nameTag'): body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(lg['nameTag'])
+    nt = lg.get('nameTag')
+    if nt:
+        if isinstance(nt, list):
+            body += '<div class="box"><b>عن الاسم.</b> %s</div>' % ' '.join('%s%s' % (E(x['t']), R.mark(x.get('k') or [])) for x in nt)
+        else:
+            body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(nt)
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
     for k, a in SECS:
         items = lg.get(k) or ([e['where']] if k == 'where' and not lg.get('where') and e['where'] else [])
