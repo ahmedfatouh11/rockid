@@ -335,13 +335,17 @@ CSS = """
   }
 
   /* the way into the encyclopedia: one row, unmistakably a door */
-  .arrowrow{display:flex;align-items:center;gap:14px;margin:18px 16px 0;padding:16px 18px;
-    border:1px solid var(--line);border-radius:18px;background:rgba(21,21,23,.92);text-decoration:none;
+  .arrowrow{display:flex;align-items:center;gap:14px;margin:14px 16px 0;padding:18px 16px;min-height:96px;
+    border:1px solid rgba(162,49,253,.30);border-radius:22px;
+    background:linear-gradient(180deg,rgba(124,58,237,.20),rgba(124,58,237,.07));
+    box-shadow:0 18px 44px rgba(0,0,0,.48),0 1px 0 rgba(255,255,255,.07) inset;text-decoration:none;
     color:var(--ink);transition:background .12s ease-out,border-color .12s ease-out,transform .12s ease-out}
   .arrtxt{flex:1;min-width:0;display:grid;gap:3px;text-align:start}
   .arrowrow b{font-size:16.5px;font-weight:800;letter-spacing:.1px}
   .arrsub{font-size:13px;color:var(--muted);line-height:1.5}
-  .arrchev{flex:0 0 auto;width:38px;height:38px;border-radius:999px;background:#1C1C1F;display:grid;place-items:center;color:#B18CFF}
+  .arrchev{flex:0 0 auto;width:44px;height:44px;border-radius:16px;
+    background:linear-gradient(135deg,#A231FD,#5563EE);color:#fff;display:grid;place-items:center;
+    box-shadow:0 8px 18px rgba(162,49,253,.38)}
   .arrchev svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   [dir="rtl"] .arrchev svg{transform:rotate(180deg)}
   @media (hover:hover) and (pointer:fine){
