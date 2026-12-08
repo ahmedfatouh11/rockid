@@ -686,9 +686,7 @@ body[data-route="describe"] main{--clear:calc(10px + env(safe-area-inset-bottom)
 .btn.authsecondary{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--ink)}
 .authlink{margin:12px 0 0;text-align:center}
 .linkbtn{background:transparent;border:0;color:var(--accent);font:inherit;font-size:14px;padding:6px;cursor:pointer}
-body[data-route="signin"] #askbtn,body[data-route="signup"] #askbtn,
 body[data-route="signin"] #askdesk,body[data-route="signup"] #askdesk,
-body[data-route="signin"] #accbtn,body[data-route="signup"] #accbtn,
 body[data-route="signin"] .capsule,body[data-route="signup"] .capsule{display:none}
 
 /* capture: intro and tips above, the two actions where a thumb reaches, no hole under them */
@@ -1294,8 +1292,8 @@ nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));bo
   mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 10px,#000 28px)}
 
 /* an affordance inside a field sits on the reading direction's trailing edge: right in English, left in Arabic */
-html[lang="en"] .inwrap .in{padding-inline-end:0;padding-right:64px}
-html[lang="en"] .authcard .inwrap .in{padding-inline-end:0;padding-right:52px}
+html[lang="en"] .inwrap .in{padding-left:14px;padding-right:64px}
+html[lang="en"] .authcard .inwrap .in{padding-left:14px;padding-right:52px}
 html[lang="en"] .inwrap .eye{inset-inline-end:auto;right:6px}
 
   /* the ground is alive: cells drift on their own clock, the layer underneath drifts slower for depth */

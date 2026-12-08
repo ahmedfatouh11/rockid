@@ -2131,12 +2131,14 @@ function screenTitle() {
 }
 function tabbarHTML() {
   const items = [["capture", "cam", L("تصوير", "Capture")], ["enc", "grid", L("الموسوعة", "Encyclopedia")], ["more", "more", L("المزيد", "More")]];
+  /* the auth screens are reached from Profile: the tab the user came from stays marked, never a tab they are not in */
+  const cur = (S.route === "signin" || S.route === "signup") ? "profile" : S.route;
   let h = '<nav class="tabs">';
   for (const it of items) {
-    h += '<button data-route="' + it[0] + '" aria-current="' + (S.route === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
+    h += '<button data-route="' + it[0] + '" aria-current="' + (cur === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
          ICO[it[1]] + '<span>' + esc(it[2]) + '</span></button>';
   }
-  h += '<button class="avatar" data-route="profile" aria-current="' + (S.route === "profile") + '" aria-label="' + esc(L("ملفي الشخصي", "Profile")) + '" onclick="App.go(\'profile\')">' + ICO.user + '<span>' + esc(L("ملفي", "Profile")) + '</span></button>';
+  h += '<button class="avatar" data-route="profile" aria-current="' + (cur === "profile") + '" aria-label="' + esc(L("ملفي الشخصي", "Profile")) + '" onclick="App.go(\'profile\')">' + ICO.user + '<span>' + esc(L("ملفي", "Profile")) + '</span></button>';
   return h + '</nav>';
 }
 function topNavHTML() {
