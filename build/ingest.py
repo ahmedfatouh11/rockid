@@ -24,7 +24,7 @@ def apply(doc, d):
     for en in doc.get("entries", []):
         row = dict(id=en["id"], ar=en["ar"], en=en["en"], cls=en["cls"], qid="", wp="",
                    nameTag=en.get("nameTag", ""), lead=en["lead"], leadEn=en.get("leadEn", ""),
-                   note=en.get("note", ""), caveat=en.get("caveat", ""), usgs=en["usgs"],
+                   note=en.get("note", ""), caveat=en.get("caveat", ""), usgs=en.get("usgs"),
                    refs=en.get("refs") or {})
         if en["id"] in byid: r2[byid[en["id"]]] = row
         else: r2.append(row); byid[en["id"]] = len(r2) - 1

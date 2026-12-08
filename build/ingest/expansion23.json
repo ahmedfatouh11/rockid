@@ -1,0 +1,516 @@
+{
+ "entries": [
+  {
+   "id": "skarn",
+   "ar": "سكارن",
+   "en": "Skarn",
+   "cls": "متحولة",
+   "lead": "السكارن صخر تحوّل تلامسي يتحدد بطريقة تكوّنه لا بقائمة معادن ثابتة.",
+   "leadEn": "Skarn is a contact-metasomatic rock defined by how it formed rather than by a fixed mineral list.",
+   "caveat": "لونه ووزنه النوعي يتغيران بحسب الصخر المضيف، لأن تعريفه قائم على طريقة التكوّن.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Skarn، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Skarn"
+    ]
+   }
+  },
+  {
+   "id": "marl",
+   "ar": "مارل",
+   "en": "Marl",
+   "cls": "رسوبية",
+   "lead": "المارل طين جيري، يقف بين الصخر الضعيف والتربة القوية.",
+   "leadEn": "Marl is a calcareous mud that sits between weak rock and strong soil.",
+   "caveat": "المقال يقول إن الاسم كثيرًا ما يُطلق خطأً على رواسب متصلّبة الأجدر تسميتها مارلستون.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Marl، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Marl"
+    ]
+   }
+  },
+  {
+   "id": "ignimbrite",
+   "ar": "إجنيمبريت",
+   "en": "Ignimbrite",
+   "cls": "بركانية",
+   "lead": "الإجنيمبريت راسب من تيار كثيف من الرماد والغازات البركانية.",
+   "leadEn": "Ignimbrite is the deposit of a pyroclastic density current.",
+   "caveat": "الإجنيمبريت الملتحم قد يشبه اللابة المتدفقة، لكنه راسب تيار كثيف لا صخر سائل.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Ignimbrite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Ignimbrite"
+    ]
+   }
+  },
+  {
+   "id": "quartz_arenite",
+   "ar": "حجر رملي كوارتزي",
+   "en": "Quartz arenite",
+   "cls": "رسوبية",
+   "lead": "الحجر الرملي الكوارتزي حجر رملي ناضج يزيد فيه الكوارتز على ٩٠٪.",
+   "leadEn": "Quartz arenite is a mature sandstone with more than 90 percent quartz.",
+   "caveat": "أنقى أنواع الحجر الرملي، ولا نَعِد له باستعمال لا تذكره المصادر.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Quartz_arenite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Quartz_arenite"
+    ]
+   }
+  },
+  {
+   "id": "blueschist",
+   "ar": "بليوشيست",
+   "en": "Blueschist",
+   "cls": "متحولة",
+   "lead": "البليوشيست صخر متحول بتكوّن في ضغط عالٍ وحرارة منخفضة.",
+   "leadEn": "Blueschist is a metamorphic rock formed at high pressure and low temperature.",
+   "caveat": "لونه الأزرق من معدن الجلوكوفان، وهو علامة غوص صفيحة لا مادة بناء.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Blueschist، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Blueschist"
+    ]
+   }
+  },
+  {
+   "id": "cataclasite",
+   "ar": "كاتاكلازيت",
+   "en": "Cataclasite",
+   "cls": "متحولة",
+   "lead": "الكاتاكلازيت صخر صدعي تكوّن بالتشقق الهش على الصدوع ونطاقات القص.",
+   "leadEn": "Cataclasite is a fault rock formed by brittle fracturing along faults and shear zones.",
+   "caveat": "اسمه من نسيجه المسحوق، فيُعرف بالحبيبات المكسورة والمادة الرابطة الدقيقة لا باللون.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Cataclasite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Cataclasite"
+    ]
+   }
+  },
+  {
+   "id": "anhydrite_rock",
+   "ar": "أنهيدريت",
+   "en": "Anhydrite (rock)",
+   "cls": "رسوبية",
+   "lead": "الأنهيدريت صخر متبخّر من كبريتات الكالسيوم يوجد في طبقات متبخّرة مع الجبس.",
+   "leadEn": "Anhydrite is an evaporite rock of calcium sulfate occurring in evaporite beds with gypsum.",
+   "caveat": "يتهدرت إلى جبس قرب السطح، ولهذا ندرت مكاشفه السطحية.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Anhydrite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Anhydrite"
+    ]
+   }
+  },
+  {
+   "id": "kimberlite",
+   "ar": "كمبرليت",
+   "en": "Kimberlite",
+   "cls": "نارية",
+   "lead": "الكمبرليت صخر ناري فوق مافي غني بالمواد المتطايرة، يكوّن أنابيب بركانية.",
+   "leadEn": "Kimberlite is a volatile-rich ultramafic igneous rock forming volcanic pipes.",
+   "caveat": "بريدوتيت نادر، والقيمة فيما يحمله من ماس وشظايا الوشاح لا في الصخر نفسه.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Kimberlite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Kimberlite"
+    ]
+   }
+  },
+  {
+   "id": "caliche",
+   "ar": "كاليشي",
+   "en": "Caliche",
+   "cls": "رسوبية",
+   "lead": "الكاليشي قشرة كربوناتية تتكوّن في التربة في البيئات الجافة.",
+   "leadEn": "Caliche is a pedogenic carbonate crust formed in arid environments.",
+   "caveat": "قشرة ترابية لا صخر مطبّق، والاسم نفسه يُستعمل في تشيلي لطبقات حاملة للنترات.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Caliche، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Caliche"
+    ]
+   }
+  },
+  {
+   "id": "tillite",
+   "ar": "تيلليت",
+   "en": "Tillite",
+   "cls": "رسوبية",
+   "lead": "التيلليت حصى جليدي (تِل) تحجّر بالدفن.",
+   "leadEn": "Tillite is glacial till hardened into rock by burial.",
+   "caveat": "خليط غير مصنّف من الطين والرمل والجلاميد، وهذا الخليط هو الدليل الحقلي على أصله الجليدي.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Till، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Till"
+    ]
+   }
+  },
+  {
+   "id": "aplite",
+   "ar": "أبليت",
+   "en": "Aplite",
+   "cls": "نارية",
+   "lead": "الأبليت صخر ناري جوفي دقيق الحبيبات من قواطع جرانيتية.",
+   "leadEn": "Aplite is a fine-grained granitic dyke rock.",
+   "caveat": "معادنه كمعادن الجرانيت، لكنه أدقّ حبيبة وأشبه بالسكر، والفرق في حجم الحبيبة وحده.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Aplite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Aplite"
+    ]
+   }
+  },
+  {
+   "id": "phonolite",
+   "ar": "فونوليت",
+   "en": "Phonolite",
+   "cls": "نارية",
+   "lead": "الفونوليت صخر بركاني غير مشبع بالسيليكا غني بالفلسباثويدات.",
+   "leadEn": "Phonolite is a silica-undersaturated volcanic rock rich in feldspathoids.",
+   "caveat": "يرنّ إذا ضُرب، لكن تسميته على وجه اليقين تحتاج كيمياء الفلسباثويدات فيه.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Phonolite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Phonolite"
+    ]
+   }
+  },
+  {
+   "id": "granulite",
+   "ar": "جرانوليت",
+   "en": "Granulite",
+   "cls": "متحولة",
+   "lead": "الجرانوليت صخر متحول عالي الدرجة لا مائي، من القشرة القارية.",
+   "leadEn": "Granulite is a high-grade anhydrous metamorphic rock of the continental crust.",
+   "caveat": "هو درجة تحول بقدر ما هو صخر، ودليله الحقلي صخر حبيبي سكري من الفلسبار والكوارتز مع بيروكسين.",
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Granulite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Granulite"
+    ]
+   }
+  }
+ ],
+ "rocks": [
+  {
+   "id": "skarn",
+   "sections": {
+    "where": [
+     {
+      "t": "تتكوّن معظم السكارنات حيث تقطع التداخلات الجرانيتية الحجر الجيري أو الدولوميت.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "تُعدَّن السكارنات الحاملة للماجنتيت خامَ حديد بدرجة تتراوح بين ٤٠ و٦٠٪.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Skarn، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Skarn"
+    ]
+   }
+  },
+  {
+   "id": "marl",
+   "sections": {
+    "where": [
+     {
+      "t": "يتراكم المارل راسبًا بحيريًّا، وفي مناطق تجلّدت حديثًا حيث الماء قلوي غني بالكالسيوم.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُستعمل المارل محسّنًا للتربة ولمعادلة حموضتها، وفي صناعة الأسمنت.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Marl، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Marl"
+    ]
+   }
+  },
+  {
+   "id": "ignimbrite",
+   "sections": {
+    "where": [
+     {
+      "t": "يكوّن الإجنيمبريت صفائح واسعة حول المراكز البركانية، كما في منطقة هنتر في نيوساوث ويلز.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُقلع الإجنيمبريت الملتحم في نيوزيلندا ويُباع حجرَ تكسية باسم حجر هينويرا.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "وتسمح طباقته بشقّه ألواحًا للأرصفة وتنسيق الحدائق.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Ignimbrite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Ignimbrite"
+    ]
+   }
+  },
+  {
+   "id": "quartz_arenite",
+   "sections": {
+    "where": [
+     {
+      "t": "يتكوّن الحجر الرملي الكوارتزي في الشواطئ وأعلى الوجه الساحلي وفي بيئات ريحية.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Quartz_arenite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Quartz_arenite"
+    ]
+   }
+  },
+  {
+   "id": "blueschist",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد البليوشيست في أحزمة الأوروجين، على صدوع تلامس سحنة الشيست الأخضر أو الإكلوجيت.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Blueschist، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Blueschist"
+    ]
+   }
+  },
+  {
+   "id": "cataclasite",
+   "sections": {
+    "where": [
+     {
+      "t": "الكاتاكلازيت صخر صدعي ينشأ بالتشقق الهش على الصدوع ونطاقات القص.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Cataclasite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Cataclasite"
+    ]
+   }
+  },
+  {
+   "id": "anhydrite_rock",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد الأنهيدريت في طبقات متبخّرة مع الجبس.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُقطع صنف حرشفي حبيبي منه، ويُسمى فولبينيت، ويُصقل حجرًا للزينة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Anhydrite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Anhydrite"
+    ]
+   }
+  },
+  {
+   "id": "kimberlite",
+   "sections": {
+    "where": [
+     {
+      "t": "يكوّن الكمبرليت أنابيب بركانية وقواطع وألواحًا.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "أنابيب الكمبرليت المصدر الرئيسي للماس المعدَّن.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Kimberlite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Kimberlite"
+    ]
+   }
+  },
+  {
+   "id": "caliche",
+   "sections": {
+    "where": [
+     {
+      "t": "يتكوّن الكاليشي وصورته المتصلّبة (كالكلس) في البيئات الجافة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُستعمل الكاليشي في البناء، وقاعدةً للطرق حيث يتوفر محليًّا.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Caliche، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Caliche"
+    ]
+   }
+  },
+  {
+   "id": "tillite",
+   "sections": {
+    "where": [
+     {
+      "t": "التيلليت تِل تحجّر بالدفن.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Till، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Till"
+    ]
+   }
+  },
+  {
+   "id": "aplite",
+   "sections": {
+    "where": [
+     {
+      "t": "توجد قواطع الأبليت وصفائحه حيث توجد التداخلات الجرانيتية.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Aplite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Aplite"
+    ]
+   }
+  },
+  {
+   "id": "phonolite",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد الفونوليت مع الأقاليم النارية القلوية، كما في بيلانسبيرغ والتشيك.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُشقّ الفونوليت ألواحًا ويُستعمل قرميدًا للأسقف بدلًا من الأردواز.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Phonolite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Phonolite"
+    ]
+   }
+  },
+  {
+   "id": "granulite",
+   "sections": {
+    "where": [
+     {
+      "t": "الجرانوليت صخر متحول عالي الدرجة من القشرة القارية، فيه بيروكسين وبلاجيوكليز وغالبًا غارنت.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Granulite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Granulite"
+    ]
+   }
+  }
+ ]
+}
