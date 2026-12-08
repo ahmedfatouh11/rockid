@@ -451,6 +451,8 @@ def rock_article(e):
         else: R.add(s, s, None)
     cit = CIT.get(e['id']); cc = {}
     if cit: R, cc = cit_refs(cit)
+    for key, rv in (lg.get('refs') or {}).items():          # paragraph-level sources, when the entry carries them 
+        R.add(key, rv[0], rv[1] if len(rv) > 1 else None)
     c = lab('cls', r['cls']); st = lab('structure', r['structure']); gr = lab('grain', r['grain']) if r['grain'] != 'any' else {'ar': 'متغيرة'}
     RSTR = {}
     km = [MBY[k] for k in r['keyMinerals'] if k in MBY]
@@ -476,7 +478,8 @@ def rock_article(e):
     for k, a in SECS:
         items = lg.get(k) or ([e['where']] if k == 'where' and not lg.get('where') and e['where'] else [])
         if cit and eg_removed(cit): items = [x2 for x2 in (drop_s(x, EGP) for x in items) if x2]
-        inner = '<div class="txt">%s</div>' % ''.join('<p>%s</p>' % E(x) for x in items) if items else '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
+        marks = (lg.get('psrc') or {}).get(k) or []
+        inner = '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(x), R.mark(marks[i] if i < len(marks) else [])) for i, x in enumerate(items)) if items else '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
         body += acc(k, a, inner)
         if k == 'tell' and lg.get('alabaster'):
             body += '<section class="sec"><h2>عن اسم «الألباستر»</h2><div class="txt">%s</div></section>' % ''.join('<p>%s</p>' % E(x) for x in lg['alabaster'])
@@ -486,7 +489,9 @@ def rock_article(e):
         for z in sp:
             body += '<h3>%s</h3>' % E(z['ar']) + ''.join('<img loading="lazy" decoding="async" src="../../../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in d['sphotos'].get(z['id'], []) if not (u.split('/')[-1] == 's_%s.jpg' % e['id'] and e['id'] not in d['rphotos'])) + '<p>%s</p>' % E(drop_s(z['thisAr'], EGP) if cit and eg_removed(cit) else z['thisAr'])
         body += '</section>'
-    srcn = '<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني دعمًا جزئيًّا. فقرات الأقسام الخمسة لم تُنسب فقرةً فقرة بعد.</p>' if cit else '<p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
+    srcn = ('<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها، وكل فقرة تحمل مرجعها.</p>' if lg.get('psrc') else
+            ('<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني دعمًا جزئيًّا. فقرات الأقسام الخمسة لم تُنسب فقرةً فقرة بعد.</p>' if cit else
+             '<p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'))
     body += '<section class="sec"><h2>المصادر</h2>%s%s</section>' % (srcn, R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>')
     if lg.get('appnote'): body += '<p class="sm mut"><b>ملاحظة عن التطبيق:</b> %s</p>' % E(lg['appnote'])
     rel = [('../../m/%s/' % m['id'], m['ar']) for m in km] + [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:4]
