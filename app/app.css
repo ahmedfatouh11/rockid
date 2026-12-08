@@ -1268,8 +1268,11 @@ body:not([data-route="home"]):not([data-route="capture"]):not([data-route="ident
 /* ---- the nav carries no surface at all: the blur is what separates it from the page, a step heavier
    than anything else, and it darkens what passes under it so the icons stay legible over a photograph ---- */
 nav.tabs{background:transparent;border:0;box-shadow:none;border-radius:0;
-  backdrop-filter:blur(30px) saturate(1.35) brightness(.66);
-  -webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.66)}
+  backdrop-filter:blur(30px) saturate(1.35) brightness(.78);
+  -webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.78);
+  /* the blur fades in at the top edge so it never reads as a strip with a border */
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 12px,#000 34px);
+  mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 12px,#000 34px)}
 /* the four icons have colour of their own, so the bar reads as something made rather than as a toolbar */
 nav.tabs button{color:#B9A7FF;opacity:.6}
 nav.tabs button[data-route="capture"]{color:#C6A4FF}
