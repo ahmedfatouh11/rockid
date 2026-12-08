@@ -6,7 +6,7 @@ import json, re, html, hashlib
 d = json.load(open('app/data.json')); L = d['long']; SPEC = d['specimens']; SP = d['sphotos']; LAB = d['labels']
 E = lambda x: html.escape(x, quote=True)
 s = open('enc/index.html', encoding='utf-8').read()
-SEC = [("made","مم يتكوّن","What it is made of"),("hand","كيف يبدو في اليد","How it looks in the hand"),("tell","كيف تميّزه","How to tell it apart"),("where","أين يوجد","Where it is found"),("use","فيمَ يُستعمل","What it is used for")]
+SEC = [("made","مم يتكوّن","What it is made of"),("hand","كيف يبدو في اليد","How it looks in the hand"),("tell","كيف تميّزه","How to tell it apart"),("alabaster","عن اسم «الألباستر»","About the name alabaster"),("where","أين يوجد","Where it is found"),("use","فيمَ يُستعمل","What it is used for")]
 def longblock(i):
     lg = L.get(i); out = ''
     if lg:
@@ -97,6 +97,8 @@ s = fix_drawer(s, '')
 _n = ar(len(d['minerals']) + len(d['rocks'])) if False else _ar(len(d['minerals']) + len(d['rocks']))
 s = re.sub(r'(<p class="lead" data-ar=")[٠-٩]+ نوعاً، لكل نوع صورته ووصفه', lambda x: x.group(1) + _n + ' نوعاً، لكل نوع وصفه', s, count=1)
 s = re.sub(r'(data-en=")\d+ types, each with its photograph, description', lambda x: x.group(1) + str(len(d['minerals']) + len(d['rocks'])) + ' types, each with its description', s, count=1)
+if 'href="species/"' not in s:
+    s = re.sub(r'(<p class="lead"[^>]*>[^<]*</p>)', lambda x: x.group(1) + '<p class="lead"><a href="species/">فهرس الأنواع المعدنية: ' + _ar(len(json.load(open('app/mineral_index.json'))['items'])) + ' نوعًا (فهرس وليس مقالات)</a></p>', s, count=1)
 nm_, nr_ = len(d['minerals']), len(d['rocks'])
 ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 def counts(t):

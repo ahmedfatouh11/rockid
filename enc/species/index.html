@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فهرس الأنواع المعدنية — ليس مقالات</title>
+<style>
+:root{--bg:#0A0A0B;--ink:#F2F2F5;--muted:#9A9AA3;--line:rgba(255,255,255,.12);--panel:#141417;--acc:#8b5cf6}
+[data-theme="light"]{--bg:#F6F6F7;--ink:#111113;--muted:#61616A;--line:rgba(16,16,20,.14);--panel:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Almarai",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}a{color:var(--acc)}
+h1{font-size:24px;margin:8px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--muted);font-size:14px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin:6px 0}
+.r{padding:10px 2px;border-bottom:1px solid var(--line)}.r b{direction:ltr;unicode-bidi:plaintext}.m{color:var(--muted);font-size:13px;direction:ltr;unicode-bidi:plaintext;text-align:start}
+.st{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-inline-start:6px;color:var(--muted)}
+button{padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;width:100%;margin:12px 0}
+</style>
+</head>
+<body><div class="w">
+<p><a href="../">← الموسوعة</a></p>
+<h1>فهرس الأنواع المعدنية</h1>
+<div class="note"><b>هذا فهرس وليس مقالات.</b> كل سطر اسم نوع معدني وصيغته ونظامه البلوري وحالته عند الجمعية المعدنية الدولية، كما تسجلها بيانات ويكيداتا (ترخيص CC0). لا وصف هنا ولا صور. المقالات المكتوبة هي في الموسوعة: ٥٢ معدنًا و٣٠ صخرًا.</div>
+<div class="note">الأسماء العربية غير معروضة في الفهرس: لا نعرض اسمًا عربيًّا إلا إذا اتفق عليه مصدر ثانٍ، ولا نخترع ترجمة لاسم معدن. الأسماء لاتينية كما هي في المصدر.</div>
+<input id="q" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off">
+<select id="st"><option value="">كل الحالات</option></select>
+<p class="m" id="cnt" style="direction:rtl"></p>
+<div id="list"></div>
+<button id="more" hidden>عرض المزيد</button>
+<p class="note" id="src"></p>
+</div>
+<script>
+(function(){
+var items=[],view=[],shown=0,STEP=150,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function stat(x){return x.ima[0]||""}
+function draw(reset){if(reset){list.innerHTML="";shown=0}
+var end=Math.min(view.length,shown+STEP),h="";
+for(var i=shown;i<end;i++){var x=view[i];h+='<div class="r"><b>'+esc(x.en)+'</b>'+(stat(x)?'<span class="st">'+esc(stat(x).replace(/ \(.*\)$/,""))+'</span>':"")+'<div class="m">'+esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")+" · "+x.q)+'</div></div>'}
+list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=view.length+" من "+items.length+" نوعًا"}
+function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||stat(x)===t)&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0)});draw(true)}
+fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: "+j.source+". الترخيص: "+j.licence+". الاسم المعروض لاتيني، والرمز في آخر كل سطر هو معرّف ويكيداتا للتحقق.";
+var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=s;o.textContent=s;st.appendChild(o)}});filter()});
+q.addEventListener("input",filter);st.addEventListener("change",filter);more.addEventListener("click",function(){draw(false)});
+})();
+</script></body></html>
