@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-2048ed75";
+const BUILD = "b-95b80759";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1468,8 +1468,21 @@ function viewLibrary() {
        '<input id="rockid-lib-q" name="rockid-lib-q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)"></div>' +
        '<div class="list" id="minlist" style="margin-top:10px">' + mineralListHTML(list) + '</div></section>';
 
-  const m = MIN.find(z => z.id === S.mineralId) || list[0];
-  if (!m) return h + '</div>';
+  /* the article must belong to what is on screen now: an empty result set means no article,
+     not the one that happened to be open before the search */
+  const picked = list.filter(z => z.id === S.mineralId)[0];
+  const m = picked || list[0];
+  if (!m) {
+    const q = String(S.search || "").trim();
+    const near = MIN.filter(z => q && (nm(z).indexOf(q) >= 0 || String(z.en).toLowerCase().indexOf(q.toLowerCase()) >= 0)).slice(0, 3);
+    const shown = near.length ? near : MIN.slice(0, 3);
+    h += '<section class="panel" id="minpanel"><h2>' + esc(L("لا مطابقة تامة", "No exact match")) + '</h2>' +
+      '<p class="small">' + esc(L("لا يوجد في المكتبة نوع بهذا الاسم. أقرب ما عندنا:", "Nothing in the library has that name. The nearest entries are:")) + '</p>' +
+      '<div class="list">' + mineralListHTML(shown) + '</div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn ghost" onclick="App.search(&#39;&#39;)">' +
+      esc(L("امسح البحث", "Clear the search")) + '</button></div></section>';
+    return h + '</div>';
+  }
   const cr = PHOTOS[m.id] ? CREDITS[m.id] : null;
   h += '<section class="panel" id="minpanel">';
   h += '<h2>' + esc(nm(m)) + ' <span class="small">' + esc(ar() ? m.en : m.ar) + '</span></h2>';
