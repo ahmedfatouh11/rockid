@@ -1358,3 +1358,9 @@ body .authcard .authlink{text-align:center;justify-content:center}
   background:transparent;border:0;outline:0;box-shadow:none;padding:4px 0;color:var(--ink);resize:none}
 .composer .crow .send,.composer .crow .send[data-empty="1"]{order:-1;flex:0 0 34px;width:34px;height:34px;margin:0}
 .composer .crow .send svg,.composer .crow .send[data-empty="1"] svg{width:17px;height:17px}
+
+/* suggestions, not buttons: a shorter row and smaller words, and the block sits where the eye lands */
+.chips.ideas{gap:6px}
+.chips.ideas .chip.idea{font-size:12.5px;line-height:1.25;padding:7px 11px;border-radius:12px;min-height:0}
+.chatscroll:has(.chips.ideas){justify-content:flex-start;padding-top:12vh}
+.chatscroll:has(.chips.ideas) .small{margin-bottom:10px}
