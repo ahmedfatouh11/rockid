@@ -1448,3 +1448,9 @@ html{scroll-padding-bottom:120px}
 @media (max-height:560px){main{padding-bottom:calc(var(--clear,84px) + 8px)}.fieldwrap .bigfield{max-height:34vh}}
 
 /* update probe */
+
+/* the chat column follows the visual viewport: the list takes the space, the composer sits on the keyboard */
+.chatwrap{height:calc(var(--vvh, 100dvh) - 58px)}
+html.kbopen .chatwrap{height:calc(var(--vvh, 100dvh) - 56px)}
+.chatwrap .chatscroll{flex:1 1 auto;min-height:0;overflow-y:auto}
+.chatwrap .composer{margin-top:auto}

@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-b0a49ac0";
+const BUILD = "b-080ea2dc";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1149,6 +1149,10 @@ function chatPrompt(askText) {
     "You answer about any region in the world, not only Egypt: if he names a country, a region or a place, talk about its geology. " +
     "If he asks what is under him where he is standing, offer to use his device location - only when he asks, never grab it unprompted.\n" +
     "He may ask you anything else too: answer it properly, do not steer him back and do not refuse.\n" +
+    "WHAT YOU CAN DO, and never deny it: you are the assistant inside this app. You read the specimen photo when the app attaches one, " +
+    "and the app prints the library photographs of any type you name directly under your reply. So never say you cannot send, show or display images, " +
+    "never call yourself text-only, and never open with a disclaimer about what you are or what you lack. If he asks what you can do, say that plainly " +
+    "and then answer the question.\n" +
     "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
     "Answer fully from your own knowledge; the library entries below are extra reference for the types they cover, and for those types their hardness, streak, lustre, formula and gravity are authoritative. " +
     "Never refuse a question because the library lacks it, and never claim a type is in the library when it is not. Where the library does cover a type, do not contradict it: if you believe it is wrong, say so as a fault to check rather than smoothing it over.\n" +
@@ -3756,6 +3760,21 @@ function applyUpdate(bar) {
   Promise.all(work).then(go, go);
 }
 document.addEventListener("visibilitychange", function () { if (!document.hidden) { buildChecked = false; checkBuildOnce(); } });
+/* the keyboard changes the visual viewport, not the layout viewport: follow the one that moves,
+   so a composer stays on the keyboard instead of hanging in the middle of the screen */
+(function () {
+  function vv() {
+    const v = window.visualViewport;
+    const h = (v && v.height) ? v.height : window.innerHeight;
+    document.documentElement.style.setProperty("--vvh", Math.round(h) + "px");
+    const open = !!(v && v.height && v.height < window.innerHeight - 80);
+    document.documentElement.classList.toggle("kbopen", open);
+  }
+  vv();
+  if (window.visualViewport) { visualViewport.addEventListener("resize", vv); visualViewport.addEventListener("scroll", vv); }
+  window.addEventListener("resize", vv);
+  window.addEventListener("orientationchange", vv);
+})();
 
 /* ---- the bottom bar steps aside while the page is read downward, and returns on the way up.
    It always returns near the top, at the end of the page, and whenever a screen is drawn. ---- */
