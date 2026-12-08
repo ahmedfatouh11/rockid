@@ -667,3 +667,25 @@ body[data-route="describe"] main{--clear:calc(10px + env(safe-area-inset-bottom)
 .composer .send[data-empty="1"] svg.mic{display:block}
 .composer .send[data-empty="1"] svg.arw{display:none}
 .chatfoot{color:#8696A0;margin:6px 0 2px}
+
+/* ---- the auth screens: one compact block, two equal buttons, links as links ---- */
+.authcard{max-width:420px;margin:0 auto;padding:0}
+.authcard h1{font-size:26px;line-height:1.2;margin:6px 0 6px}
+.authsub{color:var(--muted);font-size:14px;margin:0 0 20px;line-height:1.5}
+.field{margin:0 0 14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+.in{display:block;width:100%;height:48px;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r-ctl);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+.in:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.in.bad{border-color:var(--bad)}
+.inwrap{position:relative}
+.inwrap .in{padding-inline-end:64px}
+.inwrap .eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--accent);font:inherit;font-size:13px;padding:8px 10px;cursor:pointer}
+.btn.authprimary,.btn.authsecondary{display:block;width:100%;height:48px;min-height:48px;border-radius:var(--r-ctl);font-size:16px;font-weight:700}
+.btn.authprimary{background:var(--accent);color:#FFFFFF;border:0}
+.btn.authsecondary{margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.authlink{margin:12px 0 0;text-align:center}
+.linkbtn{background:transparent;border:0;color:var(--accent);font:inherit;font-size:14px;padding:6px;cursor:pointer}
+body[data-route="signin"] #askbtn,body[data-route="signup"] #askbtn,
+body[data-route="signin"] #askdesk,body[data-route="signup"] #askdesk,
+body[data-route="signin"] #accbtn,body[data-route="signup"] #accbtn,
+body[data-route="signin"] .capsule,body[data-route="signup"] .capsule{display:none}

@@ -1891,23 +1891,27 @@ function authField(id, label, type, val, err, ac) {
 function viewSignIn() {
   const A = window.RockAuth; if (!A) return "";
   const s = A.state();
-  let h = '<div class="grid"><section class="panel"><h1>' + esc(L("تسجيل الدخول", "Sign in")) + '</h1>' +
-    '<p class="small">' + esc(L("الحساب لعيّناتك ودفترك. التصوير والتعريف يعملان بلا حساب.",
-      "The account is for your samples and notebook. Capture and identification work without an account.")) + '</p>';
+  let h = '<div class="grid"><section class="authcard">' +
+    '<h1>' + esc(L("تسجيل الدخول", "Sign in")) + '</h1>' +
+    '<p class="authsub">' + esc(L("الحساب لعيّناتك ودفترك على هذا الجهاز.", "The account holds your samples and notebook on this device.")) + '</p>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
-  h += authField("inEmail", L("البريد الإلكتروني", "Email"), "email", S.inEmail, S.inErr.email, "email") +
-    authField("inPass", L("كلمة المرور", "Password"), "password", "", S.inErr.pass, "current-password");
-  if (s.err && !S.inErr.email && !S.inErr.pass) h += '<p class="small" style="color:var(--warn);margin-top:10px">' + esc(authMsg(s.err)) + '</p>';
-  h += '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.authIn()">' + esc(L("تسجيل الدخول", "Sign in")) + '</button></div>' +
-    '<p class="small" style="margin-top:12px"><button class="btn ghost sm" onclick="App.authForgot()">' + esc(L("نسيت كلمة المرور؟", "Forgot password?")) + '</button></p>';
-  if (S.rec) h += '<p class="small" style="margin-top:6px">' + esc(S.rec) + '</p>';
+  h += '<div class="field"><label for="inEmail">' + esc(L("البريد الإلكتروني", "Email")) + '</label>' +
+    '<input id="inEmail" class="in' + (S.inErr.email ? " bad" : "") + '" type="email" autocomplete="email" inputmode="email" value="' + esc(S.inEmail || "") + '">' +
+    fieldErr(S.inErr.email) + '</div>';
+  h += '<div class="field"><label for="inPass">' + esc(L("كلمة المرور", "Password")) + '</label>' +
+    '<div class="inwrap"><input id="inPass" class="in' + (S.inErr.pass ? " bad" : "") + '" type="password" autocomplete="current-password">' +
+    '<button class="eye" type="button" onclick="App.showPass(\'inPass\', this)" aria-label="' + esc(L("إظهار كلمة المرور", "Show the password")) + '">' + esc(L("عرض", "Show")) + '</button></div>' +
+    fieldErr(S.inErr.pass) + '</div>';
+  if (s.err && !S.inErr.email && !S.inErr.pass) h += '<p class="small" style="color:var(--bad);margin:0 0 10px">' + esc(authMsg(s.err)) + '</p>';
+  h += '<button class="btn authprimary" onclick="App.authIn()">' + esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
+    '<button class="btn authsecondary" onclick="App.go(\'signup\')">' + esc(L("إنشاء حساب", "Create an account")) + '</button>' +
+    '<p class="authlink"><button class="linkbtn" onclick="App.authForgot()">' + esc(L("نسيت كلمة المرور؟", "Forgot password?")) + '</button></p>';
+  if (S.rec) h += '<p class="small" style="margin:8px 0 0">' + esc(S.rec) + '</p>';
   if (s.notice === "conf_notice") {
-    h += '<p class="small" style="margin-top:10px">' + esc(authMsg("conf_notice")) + '</p>' +
-      '<button class="btn ghost sm" onclick="App.authResend()"' + (s.wait > 0 ? ' disabled' : '') + '>' +
+    h += '<p class="small" style="margin:10px 0 0">' + esc(authMsg("conf_notice")) + '</p>' +
+      '<button class="btn authsecondary" onclick="App.authResend()"' + (s.wait > 0 ? ' disabled' : '') + '>' +
       esc(s.wait > 0 ? (L("إعادة الإرسال بعد", "Resend in") + " " + s.wait + (ar() ? " ث" : "s")) : L("إعادة إرسال رسالة التأكيد", "Resend the confirmation email")) + '</button>';
   }
-  h += '<p class="small" style="margin-top:16px">' + esc(L("ليس لديك حساب؟", "No account yet?")) + ' ' +
-    '<button class="btn ghost sm" onclick="App.go(\'signup\')">' + esc(L("أنشئ حسابًا", "Create an account")) + '</button></p>';
   return h + '</section></div>';
 }
 function viewSignUp() {
@@ -2397,6 +2401,12 @@ const App = {
   saveProfKey() { const el = document.getElementById("profKey"); S.key = ((el && el.value) || "").trim(); S.keySaved = true; persist(); render(); },
   clearProfKey() { S.key = ""; S.keySaved = false; persist(); render(); },
   lang(l) { S.lang = l; S.langChosen = true; persist(); render(); },
+  showPass(id, btn) {
+    const el = document.getElementById(id); if (!el) return;
+    const on = el.type === "password";
+    el.type = on ? "text" : "password";
+    btn.textContent = on ? (ar() ? "إخفاء" : "Hide") : (ar() ? "عرض" : "Show");
+  },
   toggleEmail() { S.emailFull = S.emailFull !== true; render(); },
   setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
   set(attr, v) {
