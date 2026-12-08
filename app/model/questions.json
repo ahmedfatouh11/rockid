@@ -1,0 +1,82 @@
+{
+ "fizz": {
+  "en": "Does it fizz with vinegar?",
+  "ar": "هل يُحدث فوراناً مع الخل؟",
+  "vals": [
+   "yes",
+   "no",
+   "weak"
+  ]
+ },
+ "magnet": {
+  "en": "Does a magnet stick to it?",
+  "ar": "هل يلتصق به المغناطيس؟",
+  "vals": [
+   "yes",
+   "no"
+  ]
+ },
+ "heft": {
+  "en": "Is it noticeably heavy for its size?",
+  "ar": "هل هو ثقيل بشكل ملحوظ لحجمه؟",
+  "vals": [
+   "heavy",
+   "normal",
+   "light"
+  ]
+ },
+ "hardness2": {
+  "en": "Does it scratch glass, or does a nail scratch it?",
+  "ar": "هل يخدش الزجاج أم يخدشه المسمار؟",
+  "vals": [
+   "scratches_glass",
+   "nail_scratches"
+  ]
+ },
+ "banding": {
+  "en": "Is it banded or layered, or massive?",
+  "ar": "هل هو مُخطّط أو مُطبق أم كتلي؟",
+  "vals": [
+   "banded",
+   "massive"
+  ]
+ },
+ "streak": {
+  "en": "What colour is the powder on unglazed tile?",
+  "ar": "ما لون المسحوق على بلاطة خزفية؟",
+  "vals": [
+   "colourless",
+   "white",
+   "grey",
+   "black",
+   "brown"
+  ]
+ },
+ "crystal": {
+  "en": "Are the visible crystals dark or light?",
+  "ar": "هل البلورات الظاهرة داكنة أم فاتحة؟",
+  "vals": [
+   "dark",
+   "light",
+   "mixed",
+   "none"
+  ]
+ },
+ "feel": {
+  "en": "Does it feel greasy or soapy, or dry and gritty?",
+  "ar": "هل ملمسه دهني أو صابوني أم جاف وخشن؟",
+  "vals": [
+   "greasy",
+   "gritty",
+   "dry"
+  ]
+ },
+ "grainvis": {
+  "en": "Can you see the grains, or are they too fine to see?",
+  "ar": "هل ترى الحبيبات أم أنها أدق من أن تُرى؟",
+  "vals": [
+   "visible",
+   "too_fine"
+  ]
+ }
+}

@@ -66,13 +66,13 @@ async function main(){
     if(famHit)fam1++;
     if(famOrder.slice(0,2).indexOf(truthFam)>=0)fam2++;
     // narrowing loop over the top ten candidates
-    let cands=sibs.slice(0,10);
-    let pool=cands.slice(), qs=0, ans=null;
-    while(qs<4 && pool.length>1){
+    let pool=head.types.map((t,i)=>({type:t,score:best[i]})).filter(c=>PROPS[c.type]&&PROPS[c.type].kind==='rock').sort((a,b)=>b.score-a.score).slice(0,6);
+    let qs=0, ans=null;
+    while(qs<6 && pool.length>1){
       const prop=RockIDIdentify.nextQuestion(pool,PROPS);
       if(!prop) break;
       const truthProps=PROPS[t_];
-      if(!truthProps || truthProps[prop]===undefined) break;
+      if(!truthProps || truthProps[prop]===undefined || truthProps[prop]==='any') break;
       const kept=RockIDIdentify.applyAnswer(pool,PROPS,prop,truthProps[prop]);
       log('   Q '+prop+'='+truthProps[prop]+' pool_before='+pool.map(c=>c.type).join('/')+' after='+(kept?kept.map(c=>c.type).join('/'):'EMPTY'));
       qs++;

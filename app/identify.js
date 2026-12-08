@@ -118,14 +118,14 @@
   }
 
   // narrowing: pick the property that best splits the candidates, drop what the answer rules out
-  var ORDER = ['kind', 'class', 'hardness', 'grain', 'quartz', 'olivine', 'hornblende', 'mica', 'calcite', 'feldspar', 'structure', 'streak', 'magnet', 'acid', 'lustre', 'shade'];
+  var ORDER = ['kind', 'class', 'fizz', 'magnet', 'hardness2', 'banding', 'grainvis', 'crystal', 'feel', 'streak', 'heft', 'hardness', 'grain', 'quartz', 'olivine', 'hornblende', 'mica', 'calcite', 'feldspar', 'structure', 'acid', 'lustre', 'shade'];
   function nextQuestion(cands, props) {
     var best = null;
     for (var i = 0; i < ORDER.length; i++) {
       var p = ORDER[i], groups = {}, n = 0;
       cands.forEach(function (c) {
         var v = props[c.type] && props[c.type][p];
-        if (v === undefined || v === null) return;
+        if (v === undefined || v === null || v === 'any') return;
         groups[v] = (groups[v] || 0) + c.score; n += c.score;
       });
       var keys = Object.keys(groups);
@@ -138,7 +138,11 @@
   }
 
   function applyAnswer(cands, props, prop, answer) {
-    var kept = cands.filter(function (c) { return props[c.type] && props[c.type][prop] === answer; });
+    // 'any' means the question does not discriminate for that type, so it stays whatever the answer
+    var kept = cands.filter(function (c) {
+      var v = props[c.type] && props[c.type][prop];
+      return v === undefined || v === null || v === 'any' || v === answer;
+    });
     return kept.length ? kept : null;
   }
 

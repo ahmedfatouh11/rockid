@@ -11,7 +11,16 @@
   "hornblende": "yes",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "apatite": {
   "kind": "mineral",
@@ -19,7 +28,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "weak",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "basalt": {
   "kind": "rock",
@@ -33,7 +49,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "heavy",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "dark",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "calcite": {
   "kind": "mineral",
@@ -41,7 +66,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "strong",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "chert": {
   "kind": "rock",
@@ -55,7 +87,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "none",
+  "feel": "greasy",
+  "grainvis": "too_fine"
  },
  "chromite": {
   "kind": "mineral",
@@ -63,7 +104,14 @@
   "streak": "coloured",
   "magnet": "yes",
   "acid": "none",
-  "lustre": "metallic"
+  "lustre": "metallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "coal": {
   "kind": "rock",
@@ -77,7 +125,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "light",
+  "hardness2": "nail_scratches",
+  "banding": "banded",
+  "streak": "black",
+  "crystal": "none",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "copper": {
   "kind": "mineral",
@@ -85,7 +142,14 @@
   "streak": "coloured",
   "magnet": "no",
   "acid": "none",
-  "lustre": "metallic"
+  "lustre": "metallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "diorite": {
   "kind": "rock",
@@ -99,7 +163,16 @@
   "hornblende": "yes",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "mixed",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "dolostone": {
   "kind": "rock",
@@ -113,7 +186,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "yes",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "weak",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "nail_scratches",
+  "banding": "massive",
+  "streak": "white",
+  "crystal": "none",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "fluorite": {
   "kind": "mineral",
@@ -121,7 +203,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "gabbro": {
   "kind": "rock",
@@ -135,7 +224,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "heavy",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "dark",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "galena": {
   "kind": "mineral",
@@ -143,7 +241,14 @@
   "streak": "coloured",
   "magnet": "no",
   "acid": "none",
-  "lustre": "metallic"
+  "lustre": "metallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "gneiss": {
   "kind": "rock",
@@ -157,7 +262,16 @@
   "hornblende": "yes",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "banded",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "gold": {
   "kind": "mineral",
@@ -165,7 +279,14 @@
   "streak": "coloured",
   "magnet": "no",
   "acid": "none",
-  "lustre": "metallic"
+  "lustre": "metallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "granite": {
   "kind": "rock",
@@ -179,7 +300,16 @@
   "hornblende": "no",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "granodiorite": {
   "kind": "rock",
@@ -193,7 +323,16 @@
   "hornblende": "yes",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "gypsum": {
   "kind": "mineral",
@@ -201,7 +340,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "halite": {
   "kind": "mineral",
@@ -209,7 +355,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "hornfels": {
   "kind": "rock",
@@ -223,7 +376,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "none",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "limestone": {
   "kind": "rock",
@@ -237,7 +399,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "yes",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "yes",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "nail_scratches",
+  "banding": "massive",
+  "streak": "white",
+  "crystal": "none",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "magnetite": {
   "kind": "mineral",
@@ -245,7 +416,14 @@
   "streak": "coloured",
   "magnet": "yes",
   "acid": "none",
-  "lustre": "metallic"
+  "lustre": "metallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "malachite": {
   "kind": "mineral",
@@ -253,7 +431,14 @@
   "streak": "coloured",
   "magnet": "no",
   "acid": "strong",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "marble": {
   "kind": "rock",
@@ -267,7 +452,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "yes",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "yes",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "nail_scratches",
+  "banding": "massive",
+  "streak": "white",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "muscovite": {
   "kind": "mineral",
@@ -275,7 +469,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "orthoclase": {
   "kind": "mineral",
@@ -283,7 +484,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "pegmatite": {
   "kind": "rock",
@@ -297,7 +505,16 @@
   "hornblende": "no",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "peridotite": {
   "kind": "rock",
@@ -311,7 +528,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "heavy",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "dark",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "phyllite": {
   "kind": "rock",
@@ -325,7 +551,16 @@
   "hornblende": "no",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "nail_scratches",
+  "banding": "banded",
+  "streak": "colourless",
+  "crystal": "none",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "plagioclase": {
   "kind": "mineral",
@@ -333,7 +568,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "pyrite": {
   "kind": "mineral",
@@ -341,7 +583,14 @@
   "streak": "coloured",
   "magnet": "no",
   "acid": "none",
-  "lustre": "metallic"
+  "lustre": "metallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "quartz": {
   "kind": "mineral",
@@ -349,7 +598,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "quartzite": {
   "kind": "rock",
@@ -363,7 +619,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "rhyolite": {
   "kind": "rock",
@@ -377,7 +642,16 @@
   "hornblende": "no",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "light",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "sandstone": {
   "kind": "rock",
@@ -391,7 +665,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "nail_scratches",
+  "banding": "banded",
+  "streak": "white",
+  "crystal": "none",
+  "feel": "gritty",
+  "grainvis": "visible"
  },
  "schist": {
   "kind": "rock",
@@ -405,7 +688,16 @@
   "hornblende": "no",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "banded",
+  "streak": "colourless",
+  "crystal": "mixed",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "serpentinite": {
   "kind": "rock",
@@ -419,7 +711,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "heavy",
+  "hardness2": "nail_scratches",
+  "banding": "massive",
+  "streak": "white",
+  "crystal": "none",
+  "feel": "greasy",
+  "grainvis": "too_fine"
  },
  "shale": {
   "kind": "rock",
@@ -433,7 +734,16 @@
   "hornblende": "no",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "light",
+  "hardness2": "nail_scratches",
+  "banding": "banded",
+  "streak": "grey",
+  "crystal": "none",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "siltstone": {
   "kind": "rock",
@@ -447,7 +757,16 @@
   "hornblende": "no",
   "mica": "no",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "nail_scratches",
+  "banding": "banded",
+  "streak": "white",
+  "crystal": "none",
+  "feel": "gritty",
+  "grainvis": "too_fine"
  },
  "slate": {
   "kind": "rock",
@@ -461,7 +780,16 @@
   "hornblende": "no",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "no"
+  "feldspar": "no",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "nail_scratches",
+  "banding": "banded",
+  "streak": "grey",
+  "crystal": "none",
+  "feel": "dry",
+  "grainvis": "too_fine"
  },
  "sphalerite": {
   "kind": "mineral",
@@ -469,7 +797,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "sulfur": {
   "kind": "mineral",
@@ -477,7 +812,14 @@
   "streak": "colourless",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  },
  "syenite": {
   "kind": "rock",
@@ -491,7 +833,16 @@
   "hornblende": "yes",
   "mica": "yes",
   "calcite": "no",
-  "feldspar": "yes"
+  "feldspar": "yes",
+  "fizz": "no",
+  "magnet": "no",
+  "heft": "normal",
+  "hardness2": "scratches_glass",
+  "banding": "massive",
+  "streak": "colourless",
+  "crystal": "light",
+  "feel": "dry",
+  "grainvis": "visible"
  },
  "wolframite": {
   "kind": "mineral",
@@ -499,6 +850,13 @@
   "streak": "coloured",
   "magnet": "no",
   "acid": "none",
-  "lustre": "nonmetallic"
+  "lustre": "nonmetallic",
+  "fizz": "any",
+  "heft": "any",
+  "hardness2": "any",
+  "banding": "any",
+  "crystal": "any",
+  "feel": "any",
+  "grainvis": "any"
  }
 }
