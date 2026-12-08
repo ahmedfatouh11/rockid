@@ -1367,7 +1367,7 @@ body .authcard .authlink{text-align:center;justify-content:center}
 .chatscroll:has(.chips.ideas) .small{margin-bottom:10px}
 
 /* the drawer is a sheet: opaque, its own header, the page dimmed behind it and its nav out of the way */
-.drawer{background:rgba(5,3,12,.86)}
+.drawer{background:rgba(5,3,12,.92)}
 .drawerpanel{background:#150F28;border-inline-end:1px solid rgba(255,255,255,.07);width:min(304px,84vw);
   padding:0 12px calc(16px + env(safe-area-inset-bottom));gap:2px}
 [data-theme="light"] .drawerpanel{background:#FBFAFE}
@@ -1386,13 +1386,20 @@ body[data-menu="1"] nav.tabs,body[data-menu="1"] .capsule{display:none}
 
 /* frosted glass: a tinted pane with a real blur behind it, a hairline edge that catches light, and the ground
    reading through as a wash. Only the large surfaces get it, because a blur per list row is what stutters. */
-.drawerpanel,.grid>.panel,.authcard,.chatwrap .bub,.composer .crow,.capsule{
+.grid>.panel,.authcard,.chatwrap .bub,.composer .crow,.capsule{
   background:rgba(30,23,52,.62);
   -webkit-backdrop-filter:blur(22px) saturate(1.35);
   backdrop-filter:blur(22px) saturate(1.35);
   border:1px solid rgba(255,255,255,.10);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.28)}
-.drawerpanel{background:rgba(24,17,42,.78)}
+/* the drawer is a surface, not a pane: nothing behind it may read through. Frosted glass fails on phones
+   without backdrop-filter and the page text came through legible, so the panel is opaque and keeps no blur */
+.drawerpanel{background:#150F28;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;
+  border-inline-end:1px solid rgba(255,255,255,.07);box-shadow:0 0 40px rgba(0,0,0,.5);
+  box-sizing:border-box;max-width:100vw;overflow-x:hidden;overflow-y:auto;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.drawerpanel>*{min-width:0;max-width:100%}
+[data-theme="light"] .drawerpanel{background:#FBFAFE}
 .composer .crow{background:rgba(30,23,52,.70)}
 [data-theme="light"] .drawerpanel,[data-theme="light"] .grid>.panel,[data-theme="light"] .authcard,
 [data-theme="light"] .chatwrap .bub,[data-theme="light"] .composer .crow,[data-theme="light"] .capsule{
