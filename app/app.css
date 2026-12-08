@@ -1377,3 +1377,8 @@ body[data-menu="1"] nav.tabs,body[data-menu="1"] .capsule{display:none}
 .drawerbrand img{border-radius:8px;display:block}
 .draweritem{min-height:40px;padding:0 10px;border-radius:12px;display:flex;align-items:center}
 .dgroup{font-size:11px;letter-spacing:.08em;margin:12px 2px 4px;color:#B9AFD8}
+
+/* the "temporary" note says its piece when the chat opens, then gets out of the way */
+@keyframes footfade{0%,62%{opacity:1}100%{opacity:0;visibility:hidden}}
+.chatfoot{pointer-events:none;animation:footfade 3.4s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.chatfoot{animation:none}}
