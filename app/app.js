@@ -1337,10 +1337,6 @@ function viewChat() {
 function viewHome() {
   let h = '<div class="hero">';
   h += '<h1>' + esc(t("home_capture")) + '</h1>';
-  h += '<div class="btns">';
-  h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
-  h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
-  h += '</div>';
   h += '<div class="leadbox">';
   h += '<p>' + esc(t("home_lead_short")) + '</p>';
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
@@ -1352,6 +1348,10 @@ function viewHome() {
     '<li><i>2</i><span><b>' + esc(t("how_2b")) + '</b> ' + esc(t("how_2")) + '</span></li>' +
     '<li><i>3</i><span><b>' + esc(t("how_3b")) + '</b> ' + esc(t("how_3")) + '</span></li>' +
     '</ol></section>';
+  h += '<div class="btns">';
+  h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
+  h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
+  h += '</div>';
   return h;
 }
 
