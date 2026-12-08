@@ -1,8 +1,8 @@
 {
  "meta": {
   "built": "2026-12-08",
-  "entries": 82,
-  "scope": "52 tier-one minerals + 30 rocks (12 tier-two minerals still to come)",
+  "entries": 94,
+  "scope": "52 tier-one minerals + 30 rocks + 12 tier-two minerals = 94 entries",
   "source_priority": [
    "USGS Publications Warehouse",
    "Handbook of Mineralogy",
@@ -15,7 +15,13 @@
    "supported",
    "partially supported",
    "unsupported"
-  ]
+  ],
+  "policies_applied": [
+   "over-wide property ranges narrowed to the Handbook value unless a named source supports the wider span",
+   "Egypt locality claims without a source removed from the entry"
+  ],
+  "notes": "rock strengthening pass 1: second source added only where its title is about that rock type; marginal hits rejected rather than stretched",
+  "usgs_series_pass": "Ran for the eight single-source rocks. Only phyllite gained a source that is genuinely about the rock (J Metamorphic Geology 2007, cleavage in chlorite-biotite phyllites). Nothing on point surfaced for basalt, siltstone, conglomerate, rock salt, coal, quartzite or hornfels: USGS relevance for these names is topical papers and site appraisals, not descriptions of the rock, so those stay at one source rather than borrowing support."
  },
  "entries": {
   "gold": {
@@ -112,11 +118,15 @@
     },
     {
      "claim": "specific gravity 15.6-19.3",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 19.3",
      "by": [
       "handbook:gold"
-     ]
+     ],
+     "library_value": "specific gravity 15.6-19.3",
+     "narrowed_to": "19.3",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak yellow",
@@ -182,6 +192,12 @@
    ],
    "thin": [
     "specific gravity 15.6-19.3"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 15.6-19.3",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "copper": {
@@ -346,7 +362,8 @@
     "streak red",
     "cleavage none"
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "sulfur": {
    "id": "sulfur",
@@ -482,7 +499,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "graphite": {
    "id": "graphite",
@@ -618,7 +636,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "pyrite": {
    "id": "pyrite",
@@ -716,11 +735,15 @@
     },
     {
      "claim": "specific gravity 4.9-5.2",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 5.018",
      "by": [
       "handbook:pyrite"
-     ]
+     ],
+     "library_value": "specific gravity 4.9-5.2",
+     "narrowed_to": "5.018",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak black, green",
@@ -775,6 +798,12 @@
    "unsupported_claims": [],
    "thin": [
     "specific gravity 4.9-5.2"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 4.9-5.2",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "chalcopyrite": {
@@ -911,7 +940,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "arsenopyrite": {
    "id": "arsenopyrite",
@@ -1008,11 +1038,15 @@
     },
     {
      "claim": "specific gravity 5.9-6.3",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 6.07",
      "by": [
       "handbook:arsenopyrite"
-     ]
+     ],
+     "library_value": "specific gravity 5.9-6.3",
+     "narrowed_to": "6.07",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak black",
@@ -1077,6 +1111,12 @@
    ],
    "thin": [
     "specific gravity 5.9-6.3"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 5.9-6.3",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "galena": {
@@ -1156,11 +1196,15 @@
     },
     {
      "claim": "specific gravity 7.4-7.6",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 7.58",
      "by": [
       "handbook:galena"
-     ]
+     ],
+     "library_value": "specific gravity 7.4-7.6",
+     "narrowed_to": "7.58",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak gray, black",
@@ -1215,6 +1259,12 @@
    "unsupported_claims": [],
    "thin": [
     "specific gravity 7.4-7.6"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 7.4-7.6",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "sphalerite": {
@@ -1351,7 +1401,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "hematite": {
    "id": "hematite",
@@ -1441,19 +1492,27 @@
    "claims": [
     {
      "claim": "hardness 5.0-6.5",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 5–6",
      "by": [
       "handbook:hematite"
-     ]
+     ],
+     "library_value": "hardness 5.0-6.5",
+     "narrowed_to": "5–6",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 5.1-5.3",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 5.26",
      "by": [
       "handbook:hematite"
-     ]
+     ],
+     "library_value": "specific gravity 5.1-5.3",
+     "narrowed_to": "5.26",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak red, brown",
@@ -1517,6 +1576,16 @@
    "thin": [
     "hardness 5.0-6.5",
     "specific gravity 5.1-5.3"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 5.0-6.5",
+     "action": "narrow to the source value"
+    },
+    {
+     "claim": "specific gravity 5.1-5.3",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "magnetite": {
@@ -1652,7 +1721,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "goethite": {
    "id": "goethite",
@@ -1731,11 +1801,15 @@
     },
     {
      "claim": "specific gravity 3.8-4.3",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 4.28",
      "by": [
       "handbook:goethite"
-     ]
+     ],
+     "library_value": "specific gravity 3.8-4.3",
+     "narrowed_to": "4.28",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak brown, yellow",
@@ -1790,6 +1864,12 @@
    "unsupported_claims": [],
    "thin": [
     "specific gravity 3.8-4.3"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 3.8-4.3",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "limonite": {
@@ -1840,7 +1920,8 @@
     "mineral properties (hardness, specific gravity, streak, lustre, cleavage)",
     "occurrence: Limonite, a mixture of hydrated iron oxides, earthy yellow brown. Not a single mineral in the strict sense, but a well known field name."
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "ilmenite": {
    "id": "ilmenite",
@@ -1919,11 +2000,15 @@
     },
     {
      "claim": "specific gravity 4.5-5.0",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 4.72",
      "by": [
       "handbook:ilmenite"
-     ]
+     ],
+     "library_value": "specific gravity 4.5-5.0",
+     "narrowed_to": "4.72",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak black",
@@ -1978,6 +2063,12 @@
    "unsupported_claims": [],
    "thin": [
     "specific gravity 4.5-5.0"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 4.5-5.0",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "chromite": {
@@ -2048,11 +2139,15 @@
    "claims": [
     {
      "claim": "hardness 5.5-6.0",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 5.5",
      "by": [
       "handbook:chromite"
-     ]
+     ],
+     "library_value": "hardness 5.5-6.0",
+     "narrowed_to": "5.5",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 4.5-4.8",
@@ -2115,6 +2210,12 @@
    "unsupported_claims": [],
    "thin": [
     "hardness 5.5-6.0"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 5.5-6.0",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "cassiterite": {
@@ -2194,11 +2295,15 @@
     },
     {
      "claim": "specific gravity 6.8-7.1",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 6.98–7.01",
      "by": [
       "handbook:cassiterite"
-     ]
+     ],
+     "library_value": "specific gravity 6.8-7.1",
+     "narrowed_to": "6.98–7.01",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak white, brown",
@@ -2251,16 +2356,25 @@
     },
     {
      "claim": "Egypt-specific locality claim: Cassiterite, the tin ore, dark brown, heavy, with an adamantine lustre. Not common in Egypt, but it occurs in granite districts.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt-specific locality claim: Cassiterite, the tin ore, dark brown, heavy, with an adamantine lustre. Not common in Egypt, but it occurs in granite districts."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "specific gravity 6.8-7.1"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 6.8-7.1",
+     "action": "narrow to the source value"
+    },
+    {
+     "claim": "Egypt-specific locality claim: Cassiterite, the tin ore, dark brown, heavy, with an adamantine lustre. Not common in Egypt, but it occurs in granite districts.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "corundum": {
@@ -2397,7 +2511,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "calcite": {
    "id": "calcite",
@@ -2533,15 +2648,20 @@
     },
     {
      "claim": "Egypt-specific locality claim: Calcite, the main component of limestone, chalk and marble. It fizzes with acid, the easiest test for it. Abundant on the plateaus of eastern and western Egypt.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt-specific locality claim: Calcite, the main component of limestone, chalk and marble. It fizzes with acid, the easiest test for it. Abundant on the plateaus of eastern and western Egypt."
-   ],
-   "thin": []
+   "unsupported_claims": [],
+   "thin": [],
+   "builder_actions": [
+    {
+     "claim": "Egypt-specific locality claim: Calcite, the main component of limestone, chalk and marble. It fizzes with acid, the easiest test for it. Abundant on the plateaus of eastern and western Egypt.",
+     "action": "remove from the entry"
+    }
+   ]
   },
   "dolomite": {
    "id": "dolomite",
@@ -2677,7 +2797,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "malachite": {
    "id": "malachite",
@@ -2813,15 +2934,20 @@
     },
     {
      "claim": "Egypt-specific locality claim: Malachite, a hydrated copper carbonate, distinctly green. It points to an oxidised copper zone, and it is found at the old copper sites of the Eastern Desert and Sinai.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt-specific locality claim: Malachite, a hydrated copper carbonate, distinctly green. It points to an oxidised copper zone, and it is found at the old copper sites of the Eastern Desert and Sinai."
-   ],
-   "thin": []
+   "unsupported_claims": [],
+   "thin": [],
+   "builder_actions": [
+    {
+     "claim": "Egypt-specific locality claim: Malachite, a hydrated copper carbonate, distinctly green. It points to an oxidised copper zone, and it is found at the old copper sites of the Eastern Desert and Sinai.",
+     "action": "remove from the entry"
+    }
+   ]
   },
   "azurite": {
    "id": "azurite",
@@ -2957,7 +3083,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "cerussite": {
    "id": "cerussite",
@@ -3093,7 +3220,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "magnesite": {
    "id": "magnesite",
@@ -3229,7 +3357,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "siderite": {
    "id": "siderite",
@@ -3300,11 +3429,15 @@
    "claims": [
     {
      "claim": "hardness 3.5-4.25",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 3.75–4.25",
      "by": [
       "handbook:siderite"
-     ]
+     ],
+     "library_value": "hardness 3.5-4.25",
+     "narrowed_to": "3.75–4.25",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 3.9-4.0",
@@ -3367,6 +3500,12 @@
    "unsupported_claims": [],
    "thin": [
     "hardness 3.5-4.25"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 3.5-4.25",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "gypsum": {
@@ -3503,7 +3642,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "anhydrite": {
    "id": "anhydrite",
@@ -3659,7 +3799,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "barite": {
    "id": "barite",
@@ -3795,7 +3936,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "halite": {
    "id": "halite",
@@ -3931,15 +4073,20 @@
     },
     {
      "claim": "Egypt-specific locality claim: Halite, rock salt. Cubes, a salty taste, and very soft. It occurs in the Red Sea salt flats, Wadi El Natrun and Siwa.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt-specific locality claim: Halite, rock salt. Cubes, a salty taste, and very soft. It occurs in the Red Sea salt flats, Wadi El Natrun and Siwa."
-   ],
-   "thin": []
+   "unsupported_claims": [],
+   "thin": [],
+   "builder_actions": [
+    {
+     "claim": "Egypt-specific locality claim: Halite, rock salt. Cubes, a salty taste, and very soft. It occurs in the Red Sea salt flats, Wadi El Natrun and Siwa.",
+     "action": "remove from the entry"
+    }
+   ]
   },
   "fluorite": {
    "id": "fluorite",
@@ -4075,7 +4222,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "quartz": {
    "id": "quartz",
@@ -4218,7 +4366,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "orthoclase": {
    "id": "orthoclase",
@@ -4354,7 +4503,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "plagioclase": {
    "id": "plagioclase",
@@ -4528,7 +4678,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "muscovite": {
    "id": "muscovite",
@@ -4599,11 +4750,15 @@
    "claims": [
     {
      "claim": "hardness 2.0-2.5",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 2.5",
      "by": [
       "handbook:muscovite"
-     ]
+     ],
+     "library_value": "hardness 2.0-2.5",
+     "narrowed_to": "2.5",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 2.7-3.0",
@@ -4666,6 +4821,12 @@
    "unsupported_claims": [],
    "thin": [
     "hardness 2.0-2.5"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 2.0-2.5",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "biotite": {
@@ -4802,7 +4963,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "hornblende": {
    "id": "hornblende",
@@ -4975,7 +5137,8 @@
     "streak white, gray",
     "lustre vitreous"
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "augite": {
    "id": "augite",
@@ -5111,7 +5274,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "olivine": {
    "id": "olivine",
@@ -5220,19 +5384,27 @@
    "claims": [
     {
      "claim": "hardness 6.5-7.0",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 7",
      "by": [
       "handbook:forsterite"
-     ]
+     ],
+     "library_value": "hardness 6.5-7.0",
+     "narrowed_to": "7",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 3.2-4.4",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 3.275",
      "by": [
       "handbook:forsterite"
-     ]
+     ],
+     "library_value": "specific gravity 3.2-4.4",
+     "narrowed_to": "3.275",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak white",
@@ -5288,6 +5460,16 @@
    "thin": [
     "hardness 6.5-7.0",
     "specific gravity 3.2-4.4"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 6.5-7.0",
+     "action": "narrow to the source value"
+    },
+    {
+     "claim": "specific gravity 3.2-4.4",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "talc": {
@@ -5424,7 +5606,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "kaolinite": {
    "id": "kaolinite",
@@ -5561,7 +5744,8 @@
    "unsupported_claims": [
     "streak white"
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "serpentine": {
    "id": "serpentine",
@@ -5669,11 +5853,15 @@
    "claims": [
     {
      "claim": "hardness 2.5-4.0",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 2.5–3.5",
      "by": [
       "handbook:antigorite"
-     ]
+     ],
+     "library_value": "hardness 2.5-4.0",
+     "narrowed_to": "2.5–3.5",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 2.5-2.7",
@@ -5736,6 +5924,12 @@
    "unsupported_claims": [],
    "thin": [
     "hardness 2.5-4.0"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 2.5-4.0",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "chlorite": {
@@ -5872,7 +6066,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "epidote": {
    "id": "epidote",
@@ -6009,7 +6204,8 @@
    "unsupported_claims": [
     "streak white, gray"
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "garnet": {
    "id": "garnet",
@@ -6118,19 +6314,27 @@
    "claims": [
     {
      "claim": "hardness 6.5-7.5",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 7–7.5",
      "by": [
       "handbook:almandine"
-     ]
+     ],
+     "library_value": "hardness 6.5-7.5",
+     "narrowed_to": "7–7.5",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 4.0-4.3",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 4.318",
      "by": [
       "handbook:almandine"
-     ]
+     ],
+     "library_value": "specific gravity 4.0-4.3",
+     "narrowed_to": "4.318",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak white",
@@ -6186,6 +6390,16 @@
    "thin": [
     "hardness 6.5-7.5",
     "specific gravity 4.0-4.3"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 6.5-7.5",
+     "action": "narrow to the source value"
+    },
+    {
+     "claim": "specific gravity 4.0-4.3",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "tourmaline": {
@@ -6314,19 +6528,27 @@
    "claims": [
     {
      "claim": "hardness 7.0-7.5",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 7",
      "by": [
       "handbook:schorl"
-     ]
+     ],
+     "library_value": "hardness 7.0-7.5",
+     "narrowed_to": "7",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "specific gravity 3.0-3.2",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 3.18–3.22",
      "by": [
       "handbook:schorl"
-     ]
+     ],
+     "library_value": "specific gravity 3.0-3.2",
+     "narrowed_to": "3.18–3.22",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak white",
@@ -6383,6 +6605,16 @@
    "thin": [
     "hardness 7.0-7.5",
     "specific gravity 3.0-3.2"
+   ],
+   "builder_actions": [
+    {
+     "claim": "hardness 7.0-7.5",
+     "action": "narrow to the source value"
+    },
+    {
+     "claim": "specific gravity 3.0-3.2",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "beryl": {
@@ -6538,7 +6770,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "topaz": {
    "id": "topaz",
@@ -6675,7 +6908,8 @@
    "unsupported_claims": [
     "streak white"
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "chrysocolla": {
    "id": "chrysocolla",
@@ -6810,7 +7044,8 @@
     "cleavage none",
     "crystal system orthorhombic"
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "turquoise": {
    "id": "turquoise",
@@ -6907,11 +7142,15 @@
     },
     {
      "claim": "specific gravity 2.6-2.9",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 2.86",
      "by": [
       "handbook:turquoise"
-     ]
+     ],
+     "library_value": "specific gravity 2.6-2.9",
+     "narrowed_to": "2.86",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak white, blue",
@@ -6976,6 +7215,12 @@
    ],
    "thin": [
     "specific gravity 2.6-2.9"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 2.6-2.9",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "apatite": {
@@ -7177,7 +7422,8 @@
    "unsupported_claims": [
     "streak white"
    ],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "wolframite": {
    "id": "wolframite",
@@ -7293,11 +7539,15 @@
     },
     {
      "claim": "specific gravity 7.1-7.5",
-     "status": "partially supported",
+     "status": "supported",
      "source_states": "Handbook: 7.58",
      "by": [
       "handbook:ferberite"
-     ]
+     ],
+     "library_value": "specific gravity 7.1-7.5",
+     "narrowed_to": "7.58",
+     "action": "narrow to the source value",
+     "note": "Library range was wider than any source states. Default applied: the Handbook value, shown alone, with the source beside it."
     },
     {
      "claim": "streak brown, red",
@@ -7352,6 +7602,12 @@
    "unsupported_claims": [],
    "thin": [
     "specific gravity 7.1-7.5"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 7.1-7.5",
+     "action": "narrow to the source value"
+    }
    ]
   },
   "realgar": {
@@ -7508,7 +7764,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "orpiment": {
    "id": "orpiment",
@@ -7664,7 +7921,8 @@
     }
    ],
    "unsupported_claims": [],
-   "thin": []
+   "thin": [],
+   "builder_actions": []
   },
   "granite": {
    "id": "granite",
@@ -7739,18 +7997,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert and south Sinai, and Aswan (the famous Aswan granite).",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert and south Sinai, and Aswan (the famous Aswan granite)."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure crystalline; grain coarse; shade light",
     "key minerals: quartz, orthoclase, muscovite, biotite",
     "description: A plutonic igneous rock, coarse grained, with interlocking crystals of quartz, feldspar and mica. Usually light, pink or grey."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert and south Sinai, and Aswan (the famous Aswan granite).",
+     "action": "remove from the entry"
+    }
    ]
   },
   "granodiorite": {
@@ -7826,18 +8089,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure crystalline; grain medium; shade light",
     "key minerals: quartz, plagioclase, hornblende, biotite",
     "description: A plutonic rock between granite and diorite: less quartz and more plagioclase feldspar, and lighter than diorite."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "diorite": {
@@ -7913,18 +8181,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert and Sinai.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert and Sinai."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure crystalline; grain medium; shade light",
     "key minerals: plagioclase, hornblende, biotite",
     "description: A medium plutonic igneous rock, clearly black and white: pale plagioclase and dark hornblende."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert and Sinai.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "gabbro": {
@@ -8000,18 +8273,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert, and ophiolite complexes.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert, and ophiolite complexes."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure crystalline; grain coarse; shade dark",
     "key minerals: plagioclase, augite, olivine, magnetite",
     "description: A dark plutonic igneous rock, coarse grained, rich in pyroxene and plagioclase. The plutonic equivalent of basalt."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert, and ophiolite complexes.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "basalt": {
@@ -8067,18 +8345,23 @@
     },
     {
      "claim": "Egypt locality: Gilf Kebir plateau, parts of the Western Desert, and Sinai.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Gilf Kebir plateau, parts of the Western Desert, and Sinai."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure massive; grain fine; shade dark",
     "key minerals: plagioclase, augite, olivine, magnetite",
     "description: A dark volcanic igneous rock, fine grained, cools quickly, sometimes with bubbles (vesicular)."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Gilf Kebir plateau, parts of the Western Desert, and Sinai.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "andesite": {
@@ -8103,6 +8386,24 @@
      "resolves": true,
      "supports": [
       "petrogenesis: andesite genesis in an island-arc volcanic centre"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1016/j.epsl.2024.118791",
+     "type": "article",
+     "authors": "Elena Melekhova; Jon Blundy",
+     "year": 2024,
+     "title": "Generation of mantle-derived basaltic andesites in volcanic arcs",
+     "journal": "Earth and Planetary Science Letters",
+     "volume": "641",
+     "issue": null,
+     "pages": "118791-118791",
+     "doi": "10.1016/j.epsl.2024.118791",
+     "url": "https://doi.org/10.1016/j.epsl.2024.118791",
+     "resolves": true,
+     "supports": [
+      "petrogenesis: basaltic andesites in volcanic arcs derive from mantle sources"
      ],
      "support_basis": "title"
     }
@@ -8134,18 +8435,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure massive; grain fine; shade dark",
     "key minerals: plagioclase, hornblende, biotite",
     "description: A medium volcanic rock, grey or dark green, fine grained with small visible crystals."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "rhyolite": {
@@ -8170,6 +8476,24 @@
      "resolves": true,
      "supports": [
       "petrogenesis: rhyolite genesis from evolved silicic magma"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1016/j.gsf.2020.06.011",
+     "type": "article",
+     "authors": "Mahesh Halder; Debajyoti Paul; Sarajit Sensarma",
+     "year": 2020,
+     "title": "Rhyolites in continental mafic Large Igneous Provinces: Petrology, geochemistry and petrogenesis",
+     "journal": "Geoscience Frontiers",
+     "volume": "12",
+     "issue": "1",
+     "pages": "53-80",
+     "doi": "10.1016/j.gsf.2020.06.011",
+     "url": "https://doi.org/10.1016/j.gsf.2020.06.011",
+     "resolves": true,
+     "supports": [
+      "petrogenesis: rhyolites of continental large igneous provinces - petrology, geochemistry and petrogenesis"
      ],
      "support_basis": "title"
     }
@@ -8201,18 +8525,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure massive; grain fine; shade light",
     "key minerals: quartz, orthoclase, muscovite",
     "description: A light volcanic rock, fine grained, sometimes with flow bands. The volcanic equivalent of granite."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "pegmatite": {
@@ -8288,18 +8617,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert, especially the granite districts.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert, especially the granite districts."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure crystalline; grain coarse; shade light",
     "key minerals: quartz, orthoclase, muscovite, tourmaline, beryl",
     "description: A plutonic igneous rock with very large grains, sometimes centimetres across, carrying rare minerals such as beryl and tourmaline."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert, especially the granite districts.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "peridotite": {
@@ -8375,18 +8709,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert, in ophiolite complexes.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert, in ophiolite complexes."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure crystalline; grain coarse; shade dark",
     "key minerals: olivine, augite, chromite",
     "description: A very dark plutonic igneous rock, rich in olivine. It alters to serpentinite with water."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert, in ophiolite complexes.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "syenite": {
@@ -8411,6 +8750,24 @@
      "resolves": true,
      "supports": [
       "composition: syenite is an alkali-feldspar-rich plutonic rock"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1590/2317-4889201820170092",
+     "type": "article",
+     "authors": "Pedro Augusto da Silva Rosa; Excelso Ruberti",
+     "year": 2018,
+     "title": "Nepheline syenites to syenites and granitic rocks of the Itatiaia Alkaline Massif, Southeastern Brazil: new geological insights into a migratory ring Complex",
+     "journal": "Brazilian Journal of Geology",
+     "volume": "48",
+     "issue": "2",
+     "pages": "347-372",
+     "doi": "10.1590/2317-4889201820170092",
+     "url": "https://doi.org/10.1590/2317-4889201820170092",
+     "resolves": true,
+     "supports": [
+      "composition: syenite and nepheline syenite of the Itatiaia alkaline massif"
      ],
      "support_basis": "title"
     }
@@ -8442,18 +8799,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: نارية; structure crystalline; grain coarse; shade light",
     "key minerals: orthoclase, hornblende, biotite",
     "description: Like granite but with very little quartz and more potassium feldspar."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "sandstone": {
@@ -8529,18 +8891,23 @@
     },
     {
      "claim": "Egypt locality: Nubian sandstone in the Western Desert, southern Egypt and Sinai.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Nubian sandstone in the Western Desert, southern Egypt and Sinai."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: رسوبية; structure clastic; grain medium; shade light",
     "key minerals: quartz, hematite, kaolinite",
     "description: A clastic sedimentary rock of packed sand grains, usually quartz, with iron oxide giving it a red or yellow colour."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Nubian sandstone in the Western Desert, southern Egypt and Sinai.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "shale": {
@@ -8616,18 +8983,23 @@
     },
     {
      "claim": "Egypt locality: Northern Egypt and the oases.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Northern Egypt and the oases."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: رسوبية; structure clastic; grain fine; shade dark",
     "key minerals: kaolinite, quartz, muscovite",
     "description: A very fine grained sedimentary rock that splits into thin layers, usually dark. Where organic matter collects."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Northern Egypt and the oases.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "siltstone": {
@@ -8687,7 +9059,8 @@
     "class: رسوبية; structure clastic; grain fine; shade any",
     "key minerals: quartz, kaolinite",
     "description: A sedimentary rock with grains between sand and clay: coarser than shale and finer than sandstone."
-   ]
+   ],
+   "builder_actions": []
   },
   "conglomerate": {
    "id": "conglomerate",
@@ -8746,7 +9119,8 @@
     "class: رسوبية; structure clastic; grain coarse; shade any",
     "key minerals: quartz, calcite",
     "description: A sedimentary rock with rounded pebbles in a cementing matrix, formed in old river channels."
-   ]
+   ],
+   "builder_actions": []
   },
   "limestone": {
    "id": "limestone",
@@ -8770,6 +9144,24 @@
      "resolves": true,
      "supports": [
       "classification: limestones and dolomites are classified by depositional texture (carbonate rock classification)"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1306/7834d4a4-1721-11d7-8645000102c1865d",
+     "type": "article",
+     "authors": "F. Jerry Lucia",
+     "year": 1995,
+     "title": "Rock-Fabric/Petrophysical Classification of Carbonate Pore Space for Reservoir Characterization",
+     "journal": "AAPG Bulletin",
+     "volume": "79",
+     "issue": "9",
+     "pages": "1275-1300",
+     "doi": "10.1306/7834d4a4-1721-11d7-8645000102c1865d",
+     "url": "https://doi.org/10.1306/7834d4a4-1721-11d7-8645000102c1865d",
+     "resolves": true,
+     "supports": [
+      "classification: rock-fabric and petrophysical classification of carbonate (limestone) pore space"
      ],
      "support_basis": "title"
     }
@@ -8801,18 +9193,23 @@
     },
     {
      "claim": "Egypt locality: The plateaus of the Western and Eastern Deserts, Mokattam, and Sinai.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: The plateaus of the Western and Eastern Deserts, Mokattam, and Sinai."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: رسوبية; structure massive; grain fine; shade light",
     "key minerals: calcite, chert, gypsum",
     "description: A carbonate sedimentary rock that fizzes with acid. It contains fossils and sometimes chert nodules."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: The plateaus of the Western and Eastern Deserts, Mokattam, and Sinai.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "dolostone": {
@@ -8837,6 +9234,24 @@
      "resolves": true,
      "supports": [
       "classification: dolostones are described and classified by texture and crystal size"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1073/pnas.1916673117",
+     "type": "article",
+     "authors": "Biao Chang; Chao Li; Deng Liu; Ian S. Foster; Aradhna Tripati; Max K. Lloyd et al.",
+     "year": 2020,
+     "title": "Massive formation of early diagenetic dolomite in the Ediacaran ocean: Constraints on the “dolomite problem”",
+     "journal": "Proceedings of the National Academy of Sciences",
+     "volume": "117",
+     "issue": "25",
+     "pages": "14005-14014",
+     "doi": "10.1073/pnas.1916673117",
+     "url": "https://doi.org/10.1073/pnas.1916673117",
+     "resolves": true,
+     "supports": [
+      "formation: massive early diagenetic dolomite formed in the Ediacaran ocean"
      ],
      "support_basis": "title"
     }
@@ -8872,7 +9287,8 @@
     "class: رسوبية; structure massive; grain fine; shade light",
     "key minerals: dolomite, calcite, chert",
     "description: A carbonate rock rich in dolomite, reacting more weakly than limestone with acid."
-   ]
+   ],
+   "builder_actions": []
   },
   "rock_salt": {
    "id": "rock_salt",
@@ -8931,7 +9347,8 @@
     "class: رسوبية; structure crystalline; grain coarse; shade light",
     "key minerals: halite",
     "description: An evaporite sedimentary rock made mainly of the mineral halite (table salt). It tastes salty and is soft."
-   ]
+   ],
+   "builder_actions": []
   },
   "gypsum_rock": {
    "id": "gypsum_rock",
@@ -8955,6 +9372,24 @@
      "resolves": true,
      "supports": [
       "occurrence: evaporites including rock salt and gypsum form in marine and continental basins under tectonic and climatic control"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1007/s10712-010-9107-x",
+     "type": "article",
+     "authors": "Ander Guinea; Elisabet Playà; Lluis Rivero; Mahjoub Himi; Ricard Bosch",
+     "year": 2010,
+     "title": "Geoelectrical Classification of Gypsum Rocks",
+     "journal": "Surveys in Geophysics",
+     "volume": "31",
+     "issue": "6",
+     "pages": "557-580",
+     "doi": "10.1007/s10712-010-9107-x",
+     "url": "https://doi.org/10.1007/s10712-010-9107-x",
+     "resolves": true,
+     "supports": [
+      "characterisation: geoelectrical classification of gypsum rocks"
      ],
      "support_basis": "title"
     }
@@ -8990,7 +9425,8 @@
     "class: رسوبية; structure crystalline; grain fine; shade light",
     "key minerals: gypsum, anhydrite",
     "description: An evaporite sedimentary rock made of the mineral gypsum, so soft that a fingernail scratches it. Alabaster is a variety of it: the compact, fine-grained gypsum."
-   ]
+   ],
+   "builder_actions": []
   },
   "chert": {
    "id": "chert",
@@ -9069,7 +9505,8 @@
     "class: رسوبية; structure massive; grain fine; shade any",
     "key minerals: quartz",
     "description: Very fine silica, hard, with conchoidal fracture, appearing as nodules or beds inside limestone."
-   ]
+   ],
+   "builder_actions": []
   },
   "coal": {
    "id": "coal",
@@ -9124,18 +9561,23 @@
     },
     {
      "claim": "Egypt locality: ",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: "
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: رسوبية; structure massive; grain fine; shade dark",
     "key minerals: graphite",
     "description: An organic rock, black and light, and it burns. In Egypt it occurs in limited amounts in Sinai (El Jifjafa and El Maghara)."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: ",
+     "action": "remove from the entry"
+    }
    ]
   },
   "marble": {
@@ -9160,6 +9602,24 @@
      "resolves": true,
      "supports": [
       "origin: marble is metamorphosed carbonate rock"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1016/s1367-9120(01)00030-x",
+     "type": "article",
+     "authors": "M. J. Le Bas; Karumuri Venkata Subbarao; J. Nicholas Walsh",
+     "year": 2002,
+     "title": "Metacarbonatite or marble? — the case of the carbonate, pyroxenite, calcite–apatite rock complex at Borra, Eastern Ghats, India",
+     "journal": "Journal of Asian Earth Sciences",
+     "volume": "20",
+     "issue": "2",
+     "pages": "127-140",
+     "doi": "10.1016/s1367-9120(01)00030-x",
+     "url": "https://doi.org/10.1016/s1367-9120(01)00030-x",
+     "resolves": true,
+     "supports": [
+      "identification: distinguishing marble from metacarbonatite in carbonate-rich rock"
      ],
      "support_basis": "title"
     }
@@ -9191,18 +9651,23 @@
     },
     {
      "claim": "Egypt locality: Eastern Desert (Zaafarana, Gebel Rokham) and Sinai.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Eastern Desert (Zaafarana, Gebel Rokham) and Sinai."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: متحولة; structure crystalline; grain medium; shade light",
     "key minerals: calcite, dolomite",
     "description: Limestone altered by heat and pressure, with interlocking calcite crystals; it fizzes with acid."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Eastern Desert (Zaafarana, Gebel Rokham) and Sinai.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "quartzite": {
@@ -9262,7 +9727,8 @@
     "class: متحولة; structure crystalline; grain fine; shade light",
     "key minerals: quartz",
     "description: Altered sandstone: interlocking quartz, very hard, with conchoidal fracture, and it scratches glass."
-   ]
+   ],
+   "builder_actions": []
   },
   "schist": {
    "id": "schist",
@@ -9286,6 +9752,24 @@
      "resolves": true,
      "supports": [
       "mineralogy: pelitic schists are defined by their metamorphic mineral assemblage"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1180/minmag.1926.021.113.02",
+     "type": "article",
+     "authors": "Cecil Edgar Tilley",
+     "year": 1926,
+     "title": "Some mineralogical transformations in crystalline schists",
+     "journal": "Mineralogical Magazine and Journal of the Mineralogical Society",
+     "volume": "21",
+     "issue": "113",
+     "pages": "34-46",
+     "doi": "10.1180/minmag.1926.021.113.02",
+     "url": "https://doi.org/10.1180/minmag.1926.021.113.02",
+     "resolves": true,
+     "supports": [
+      "mineralogy: mineralogical transformations in crystalline schists"
      ],
      "support_basis": "title"
     }
@@ -9321,7 +9805,8 @@
     "class: متحولة; structure foliated; grain medium; shade any",
     "key minerals: muscovite, biotite, quartz, chlorite, garnet",
     "description: A foliated metamorphic rock with visible shiny mica and parallel layers."
-   ]
+   ],
+   "builder_actions": []
   },
   "gneiss": {
    "id": "gneiss",
@@ -9396,18 +9881,23 @@
     },
     {
      "claim": "Egypt locality: Basement rocks of the Eastern Desert and Sinai.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: Basement rocks of the Eastern Desert and Sinai."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: متحولة; structure banded; grain coarse; shade any",
     "key minerals: orthoclase, quartz, biotite, hornblende",
     "description: A high grade metamorphic rock with clear light and dark bands: feldspar and quartz against mica and amphibole."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: Basement rocks of the Eastern Desert and Sinai.",
+     "action": "remove from the entry"
+    }
    ]
   },
   "slate": {
@@ -9432,6 +9922,24 @@
      "resolves": true,
      "supports": [
       "nature: slate is a metamorphic rock with pervasive cleavage"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1016/0031-9201(76)90078-9",
+     "type": "article",
+     "authors": "František Hrouda",
+     "year": 1976,
+     "title": "The origin of cleavage in the light of magnetic anisotropy investigations",
+     "journal": "Physics of The Earth and Planetary Interiors",
+     "volume": "13",
+     "issue": "2",
+     "pages": "132-142",
+     "doi": "10.1016/0031-9201(76)90078-9",
+     "url": "https://doi.org/10.1016/0031-9201(76)90078-9",
+     "resolves": true,
+     "supports": [
+      "fabric: origin of slaty cleavage"
      ],
      "support_basis": "title"
     }
@@ -9467,7 +9975,8 @@
     "class: متحولة; structure foliated; grain fine; shade dark",
     "key minerals: chlorite, muscovite, quartz",
     "description: A very fine grained metamorphic rock that splits into thin sheets, formed from shale."
-   ]
+   ],
+   "builder_actions": []
   },
   "phyllite": {
    "id": "phyllite",
@@ -9493,6 +10002,24 @@
       "grade: phyllite is a low-grade metamorphic rock between slate and schist"
      ],
      "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1111/j.1525-1314.2007.00734.x",
+     "type": "article",
+     "authors": "Cory K. McWilliams; Robert P. Wintsch; Michael J. Kunk",
+     "year": 2007,
+     "title": "Scales of equilibrium and disequilibrium during cleavage formation in chlorite and biotite‐grade phyllites, SE Vermont",
+     "journal": "Journal of Metamorphic Geology",
+     "volume": "25",
+     "issue": "8",
+     "pages": "895-913",
+     "doi": "10.1111/j.1525-1314.2007.00734.x",
+     "url": "https://doi.org/10.1111/j.1525-1314.2007.00734.x",
+     "resolves": true,
+     "supports": [
+      "fabric: cleavage in chlorite- and biotite-grade phyllites develops by pressure solution during crenulation"
+     ],
+     "support_basis": "abstract"
     }
    ],
    "claims": [
@@ -9519,6 +10046,14 @@
      "by": [
       "doi:10.1016/j.lithos.2011.12.003"
      ]
+    },
+    {
+     "claim": "fabric: slaty/phyllitic cleavage is a pressure-solution fabric",
+     "status": "supported",
+     "source_states": "crenulated phyllites, SE Vermont: grain-scale zoning and sympathetic zoning in adjacent phyllosilicates record pressure-solution cleavage development",
+     "by": [
+      "doi:10.1111/j.1525-1314.2007.00734.x"
+     ]
     }
    ],
    "unsupported_claims": [],
@@ -9526,7 +10061,8 @@
     "class: متحولة; structure foliated; grain fine; shade any",
     "key minerals: muscovite, chlorite, quartz",
     "description: Between slate and schist: smooth shiny surfaces with a silky sheen."
-   ]
+   ],
+   "builder_actions": []
   },
   "hornfels": {
    "id": "hornfels",
@@ -9585,7 +10121,8 @@
     "class: متحولة; structure massive; grain fine; shade dark",
     "key minerals: quartz, mica, garnet",
     "description: A rock baked by heat from a nearby granite: fine grained, hard and not foliated."
-   ]
+   ],
+   "builder_actions": []
   },
   "serpentinite": {
    "id": "serpentinite",
@@ -9664,7 +10201,8 @@
     "class: متحولة; structure massive; grain fine; shade dark",
     "key minerals: serpentine, talc, magnesite, chromite",
     "description: A mottled green rock formed from peridotite, with a waxy, soft feel."
-   ]
+   ],
+   "builder_actions": []
   },
   "amphibolite": {
    "id": "amphibolite",
@@ -9688,6 +10226,24 @@
      "resolves": true,
      "supports": [
       "nature: amphibolite is the amphibole-plagioclase rock of amphibolite-facies metamorphism"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1111/j.1525-1314.1988.tb00431.x",
+     "type": "article",
+     "authors": "Sorena Svea Sorensen",
+     "year": 1988,
+     "title": "Petrology of amphibolite‐facies mafic and ultramafic rocks from the Catalina Schist, southern California: metasomatism and migmatization in a subduction zone metamorphic setting",
+     "journal": "Journal of Metamorphic Geology",
+     "volume": "6",
+     "issue": "4",
+     "pages": "405-435",
+     "doi": "10.1111/j.1525-1314.1988.tb00431.x",
+     "url": "https://doi.org/10.1111/j.1525-1314.1988.tb00431.x",
+     "resolves": true,
+     "supports": [
+      "petrology: amphibolite-facies mafic and ultramafic rocks of the Catalina Schist"
      ],
      "support_basis": "title"
     }
@@ -9723,7 +10279,8 @@
     "class: متحولة; structure foliated; grain medium; shade dark",
     "key minerals: hornblende, plagioclase, garnet",
     "description: A dark metamorphic rock rich in hornblende and plagioclase."
-   ]
+   ],
+   "builder_actions": []
   },
   "granofels": {
    "id": "granofels",
@@ -9798,19 +10355,1222 @@
     },
     {
      "claim": "Egypt locality: The library holds no specific Egyptian locality for it.",
-     "status": "unsupported",
+     "status": "removed",
      "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": []
+     "by": [],
+     "action": "remove from the entry"
     }
    ],
-   "unsupported_claims": [
-    "Egypt locality: The library holds no specific Egyptian locality for it."
-   ],
+   "unsupported_claims": [],
    "thin": [
     "class: متحولة; structure massive; grain any; shade any",
     "key minerals: quartz, plagioclase",
     "description: A granular metamorphic rock, even grained, with no bands and no direction it splits along. The name describes the texture, not one composition, so it can be made of quartz and feldspar or of other minerals."
+   ],
+   "builder_actions": [
+    {
+     "claim": "Egypt locality: The library holds no specific Egyptian locality for it.",
+     "action": "remove from the entry"
+    }
    ]
+  },
+  "albite": {
+   "id": "albite",
+   "name_en": "Albite",
+   "name_ar": "ألبيت",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q182264",
+   "sources": [
+    {
+     "key": "handbook:albite",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Albite",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/albite.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 6–6.5",
+      "specific gravity 2.60–2.65",
+      "streak White",
+      "lustre Vitreous, typically pearly on cleavages",
+      "cleavage Perfect on f001g, very good on f010g, imperfect on f110g",
+      "crystal system Triclinic"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "Na1:0¡0:9 Ca0:0¡0:1 Al1:0¡1:1 Si3:0¡2:9 O8",
+      "hardness": "6–6.5",
+      "sg_meas": "2.60–2.65",
+      "streak": "White",
+      "luster": "Vitreous, typically pearly on cleavages",
+      "cleavage": "Perfect on f001g, very good on f010g, imperfect on f110g",
+      "system": "Triclinic"
+     }
+    },
+    {
+     "key": "doi:10.1002/2015jb012736",
+     "type": "article",
+     "authors": "Joanna M. Brown; Ross John Angel; Nancy L. Ross",
+     "year": 2016,
+     "title": "Elasticity of plagioclase feldspars",
+     "journal": "Journal of Geophysical Research Solid Earth",
+     "volume": "121",
+     "issue": "2",
+     "pages": "663-675",
+     "doi": "10.1002/2015jb012736",
+     "url": "https://doi.org/10.1002/2015jb012736",
+     "resolves": true,
+     "supports": [
+      "composition: albite is the sodium end-member of the plagioclase series"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 6-6.5",
+     "status": "supported",
+     "source_states": "Handbook: 6–6.5",
+     "by": [
+      "handbook:albite"
+     ]
+    },
+    {
+     "claim": "specific gravity 2.6-2.65",
+     "status": "supported",
+     "source_states": "Handbook: 2.60–2.65",
+     "by": [
+      "handbook:albite"
+     ]
+    },
+    {
+     "claim": "description: الألبيت فلسبار الصوديوم، NaAlSi₃O₈، ويتبلور في النظام ثلاثي الميل. صلادته 6 إلى 6.5 ووزنه النوعي 2.60 إلى 2.65، ومخدشه أبيض. انفصاله كامل في اتجاه، وجيد جدًّا في آخر، وكسره غير مستوٍ إلى محاري. لمعانه زجاجي ويكون لؤلؤيًّا على أسطح الانفصال.",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.1002/2015jb012736"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "description: الألبيت فلسبار الصوديوم، NaAlSi₃O₈، ويتبلور في النظام ثلاثي الميل. صلادته 6 إلى 6.5 ووزنه النوعي 2.60 إلى 2.65، ومخدشه أبيض. انفصاله كامل في اتجاه، وجيد جدًّا في آخر، وكسره غير مستوٍ إلى محاري. لمعانه زجاجي ويكون لؤلؤيًّا على أسطح الانفصال."
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q182264",
+    "https://www.handbookofmineralogy.org/pdfs/albite.pdf",
+    "https://en.wikipedia.org/wiki/Albite"
+   ],
+   "builder_actions": []
+  },
+  "andalusite": {
+   "id": "andalusite",
+   "name_en": "Andalusite",
+   "name_ar": "أندلسيت",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q192637",
+   "sources": [
+    {
+     "key": "handbook:andalusite",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Andalusite",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/andalusite.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 6.5–7.5",
+      "specific gravity 3.13–3.16",
+      "streak White",
+      "lustre Vitreous",
+      "cleavage Good on f110g, poor on f100g",
+      "crystal system Orthorhombic"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "Al2 SiO5",
+      "hardness": "6.5–7.5",
+      "sg_meas": "3.13–3.16",
+      "streak": "White",
+      "luster": "Vitreous",
+      "cleavage": "Good on f110g, poor on f100g",
+      "system": "Orthorhombic"
+     }
+    },
+    {
+     "key": "doi:10.3133/ofr92298",
+     "type": "report",
+     "authors": "Bruch S. Hemingway",
+     "year": 1992,
+     "title": "On the Al2SiO5 triple point and the natural occurrence of two Al2SiO5 polymorphs under the same P-T conditions",
+     "journal": "Antarctica A Keystone in a Changing World",
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": "10.3133/ofr92298",
+     "url": "https://doi.org/10.3133/ofr92298",
+     "resolves": true,
+     "supports": [
+      "polymorphism: andalusite is one of the three Al2SiO5 polymorphs, with a triple point in P-T space"
+     ],
+     "support_basis": "abstract"
+    },
+    {
+     "key": "doi:10.1016/j.lithos.2010.05.005",
+     "type": "article",
+     "authors": "Hyeong Soo Kim; Jin‐Han Ree",
+     "year": 2010,
+     "title": "P–T modeling of kyanite and sillimanite paramorphs growth after andalusite in late Paleozoic Pyeongan Supergroup, South Korea: Implication for metamorphism during the Mesozoic tectonic evolution",
+     "journal": "Lithos",
+     "volume": "118",
+     "issue": "3-4",
+     "pages": "269-286",
+     "doi": "10.1016/j.lithos.2010.05.005",
+     "url": "https://doi.org/10.1016/j.lithos.2010.05.005",
+     "resolves": true,
+     "supports": [
+      "relation: andalusite is replaced by kyanite and sillimanite with changing P-T"
+     ],
+     "support_basis": "title"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 6.5-7.5",
+     "status": "supported",
+     "source_states": "Handbook: 6.5–7.5",
+     "by": [
+      "handbook:andalusite"
+     ]
+    },
+    {
+     "claim": "specific gravity 3.13-3.17",
+     "status": "partially supported",
+     "source_states": "Handbook: 3.13–3.16",
+     "by": [
+      "handbook:andalusite"
+     ],
+     "action": "narrow to the source value",
+     "narrowed_to": "3.13–3.16",
+     "library_value": "specific gravity 3.13-3.17"
+    },
+    {
+     "claim": "description: الأندلسيت سيليكات الألومنيوم، Al₂SiO₅، ويتبلور في النظام المعيني القائم. صلادته 6.5 إلى 7.5 ووزنه النوعي 3.13 إلى 3.17، ومخدشه أبيض. يظهر في بلورات عمودية مقطعها شبه مربع، وله انفصال جيد في اتجاه واحد وضعيف في آخر، وكسره غير مستوٍ إلى تحت محاري.",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.3133/ofr92298",
+      "doi:10.1016/j.lithos.2010.05.005"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "specific gravity 3.13-3.17",
+    "description: الأندلسيت سيليكات الألومنيوم، Al₂SiO₅، ويتبلور في النظام المعيني القائم. صلادته 6.5 إلى 7.5 ووزنه النوعي 3.13 إلى 3.17، ومخدشه أبيض. يظهر في بلورات عمودية مقطعها شبه مربع، وله انفصال جيد في اتجاه واحد وضعيف في آخر، وكسره غير مستوٍ إلى تحت محاري."
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q192637",
+    "https://www.handbookofmineralogy.org/pdfs/andalusite.pdf",
+    "https://en.wikipedia.org/wiki/Andalusite"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 3.13-3.17",
+     "action": "narrow to the source value"
+    }
+   ]
+  },
+  "aragonite": {
+   "id": "aragonite",
+   "name_en": "Aragonite",
+   "name_ar": "أراجونيت",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q23775",
+   "sources": [
+    {
+     "key": "handbook:aragonite",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Aragonite",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/aragonite.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 3.5–4",
+      "specific gravity 2.95",
+      "streak White",
+      "lustre Vitreous, resinous on fracture surfaces",
+      "cleavage –010–, distinct; –110– and –011–, imperfect",
+      "crystal system Orthorhombic, pseudohexagonal"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "CaCO3",
+      "hardness": "3.5–4",
+      "sg_meas": "2.95",
+      "streak": "White",
+      "luster": "Vitreous, resinous on fracture surfaces",
+      "cleavage": "–010–, distinct; –110– and –011–, imperfect",
+      "system": "Orthorhombic, pseudohexagonal"
+     }
+    },
+    {
+     "key": "doi:10.1021/jp973210f",
+     "type": "article",
+     "authors": "Nora Henriette de Leeuw; Stephen C. Parker",
+     "year": 1998,
+     "title": "Surface Structure and Morphology of Calcium Carbonate Polymorphs Calcite, Aragonite, and Vaterite: An Atomistic Approach",
+     "journal": "The Journal of Physical Chemistry B",
+     "volume": "102",
+     "issue": "16",
+     "pages": "2914-2922",
+     "doi": "10.1021/jp973210f",
+     "url": "https://doi.org/10.1021/jp973210f",
+     "resolves": true,
+     "supports": [
+      "polymorphism: aragonite is a calcium carbonate polymorph distinct from calcite"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 3.5-4",
+     "status": "supported",
+     "source_states": "Handbook: 3.5–4",
+     "by": [
+      "handbook:aragonite"
+     ]
+    },
+    {
+     "claim": "specific gravity 2.93-2.95",
+     "status": "partially supported",
+     "source_states": "Handbook: 2.95",
+     "by": [
+      "handbook:aragonite"
+     ],
+     "action": "narrow to the source value",
+     "narrowed_to": "2.95",
+     "library_value": "specific gravity 2.93-2.95"
+    },
+    {
+     "claim": "description: الأراجونيت كربونات الكالسيوم، CaCO₃. صيغته هي صيغة الكالسيت نفسها المسجَّلة في المكتبة، لكن الكالسيت ثلاثي والأراجونيت معيني قائم، فالصيغة وحدها لا تفرّق بينهما. صلادته 3.5 إلى 4 ووزنه النوعي 2.93 إلى 2.95، ومخدشه أبيض. انفصاله واضح في اتجاه واحد، وكسره تحت محاري. يقول Handbook of Mineralogy إنه يتح",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.1021/jp973210f"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "specific gravity 2.93-2.95",
+    "description: الأراجونيت كربونات الكالسيوم، CaCO₃. صيغته هي صيغة الكالسيت نفسها المسجَّلة في المكتبة، لكن الكالسيت ثلاثي والأراجونيت معيني قائم، فالصيغة وحدها لا تفرّق بينهما. صلادته 3.5 إلى 4 ووزنه النوعي 2.93 إلى 2.95، ومخدشه أبيض. انفصاله واضح في اتجاه واحد، وكسره تحت محاري. يقول Handbook of Mineralogy إنه يتح"
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q23775",
+    "https://www.handbookofmineralogy.org/pdfs/aragonite.pdf",
+    "https://en.wikipedia.org/wiki/Aragonite"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 2.93-2.95",
+     "action": "narrow to the source value"
+    }
+   ]
+  },
+  "chrysoberyl": {
+   "id": "chrysoberyl",
+   "name_en": "Chrysoberyl",
+   "name_ar": "كريسوبيريل",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q422179",
+   "sources": [
+    {
+     "key": "handbook:chrysoberyl",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Chrysoberyl",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/chrysoberyl.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 8.5",
+      "specific gravity 3.75",
+      "streak White",
+      "lustre Vitreous",
+      "cleavage Distinct on –110–, imperfect on –010–, poor on –001–",
+      "crystal system Orthorhombic"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "BeAl2 O4",
+      "hardness": "8.5",
+      "sg_meas": "3.75",
+      "streak": "White",
+      "luster": "Vitreous",
+      "cleavage": "Distinct on –110–, imperfect on –010–, poor on –001–",
+      "system": "Orthorhombic"
+     }
+    },
+    {
+     "key": "doi:10.1098/rspa.1926.0003",
+     "type": "article",
+     "authors": "William Lawrence Bragg; G. Burniston Brown",
+     "year": 1926,
+     "title": "The crystalline structure of chrysoberyl",
+     "journal": "Proceedings of the Royal Society of London Series A Containing Papers of a Mathematical and Physical Character",
+     "volume": "110",
+     "issue": "753",
+     "pages": "34-63",
+     "doi": "10.1098/rspa.1926.0003",
+     "url": "https://doi.org/10.1098/rspa.1926.0003",
+     "resolves": true,
+     "supports": [
+      "structure: chrysoberyl is BeAl2O4, structurally analogous to spinel"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 8.5-8.5",
+     "status": "supported",
+     "source_states": "Handbook: 8.5",
+     "by": [
+      "handbook:chrysoberyl"
+     ]
+    },
+    {
+     "claim": "specific gravity 3.69-3.75",
+     "status": "partially supported",
+     "source_states": "Handbook: 3.75",
+     "by": [
+      "handbook:chrysoberyl"
+     ],
+     "action": "narrow to the source value",
+     "narrowed_to": "3.75",
+     "library_value": "specific gravity 3.69-3.75"
+    },
+    {
+     "claim": "description: الكريسوبيريل أكسيد البريليوم والألومنيوم، BeAl₂O₄، ويتبلور في النظام المعيني القائم. صلادته 8.5 ووزنه النوعي 3.69 إلى 3.75. اسمه يشبه اسم البيريل لكنه ليس هو: صيغة البيريل المسجَّلة في المكتبة Be₃Al₂Si₆O₁₈ وهي سيليكات، أما الكريسوبيريل فأكسيد بلا سيليكون. مخدشه أبيض ولمعانه زجاجي، وله انفصال واضح في",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.1098/rspa.1926.0003"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "specific gravity 3.69-3.75",
+    "description: الكريسوبيريل أكسيد البريليوم والألومنيوم، BeAl₂O₄، ويتبلور في النظام المعيني القائم. صلادته 8.5 ووزنه النوعي 3.69 إلى 3.75. اسمه يشبه اسم البيريل لكنه ليس هو: صيغة البيريل المسجَّلة في المكتبة Be₃Al₂Si₆O₁₈ وهي سيليكات، أما الكريسوبيريل فأكسيد بلا سيليكون. مخدشه أبيض ولمعانه زجاجي، وله انفصال واضح في"
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q422179",
+    "https://www.handbookofmineralogy.org/pdfs/chrysoberyl.pdf",
+    "https://en.wikipedia.org/wiki/Chrysoberyl"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 3.69-3.75",
+     "action": "narrow to the source value"
+    }
+   ]
+  },
+  "cinnabar": {
+   "id": "cinnabar",
+   "name_en": "Cinnabar",
+   "name_ar": "زنجفر",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q104614",
+   "sources": [
+    {
+     "key": "handbook:cinnabar",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Cinnabar",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/cinnabar.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 2–2.5",
+      "specific gravity 8.176",
+      "streak Scarlet",
+      "lustre Adamantine, inclining to metallic when dark; dull in",
+      "cleavage –1010–, perfect",
+      "crystal system Hexagonal"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "HgS",
+      "hardness": "2–2.5",
+      "sg_meas": "8.176",
+      "streak": "Scarlet",
+      "luster": "Adamantine, inclining to metallic when dark; dull in",
+      "cleavage": "–1010–, perfect",
+      "system": "Hexagonal"
+     }
+    },
+    {
+     "key": "doi:10.2113/gsecongeo.85.3.482",
+     "type": "article",
+     "authors": "Francis Saupé",
+     "year": 1990,
+     "title": "Geology of the Almaden mercury deposit, Province of Ciudad Real, Spain",
+     "journal": "Economic Geology",
+     "volume": "85",
+     "issue": "3",
+     "pages": "482-510",
+     "doi": "10.2113/gsecongeo.85.3.482",
+     "url": "https://doi.org/10.2113/gsecongeo.85.3.482",
+     "resolves": true,
+     "supports": [
+      "ore status: cinnabar is the ore mineral of the Almaden mercury deposit, in strata-bound lenses"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 2-2.5",
+     "status": "supported",
+     "source_states": "Handbook: 2–2.5",
+     "by": [
+      "handbook:cinnabar"
+     ]
+    },
+    {
+     "claim": "specific gravity 8.1-8.2",
+     "status": "partially supported",
+     "source_states": "Handbook: 8.176",
+     "by": [
+      "handbook:cinnabar"
+     ],
+     "action": "narrow to the source value",
+     "narrowed_to": "8.176",
+     "library_value": "specific gravity 8.1-8.2"
+    },
+    {
+     "claim": "description: الزنجفر كبريتيد الزئبق، HgS، ويتبلور في النظام الثلاثي. صلادته 2 إلى 2.5، ووزنه النوعي نحو 8.1 إلى 8.2، وهو ثقيل لحجمه. مخدشه قرمزي. له انفصال كامل موازٍ للمنشور، وكسره تحت محاري إلى غير مستوٍ.",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.2113/gsecongeo.85.3.482"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "specific gravity 8.1-8.2",
+    "description: الزنجفر كبريتيد الزئبق، HgS، ويتبلور في النظام الثلاثي. صلادته 2 إلى 2.5، ووزنه النوعي نحو 8.1 إلى 8.2، وهو ثقيل لحجمه. مخدشه قرمزي. له انفصال كامل موازٍ للمنشور، وكسره تحت محاري إلى غير مستوٍ."
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q104614",
+    "https://www.handbookofmineralogy.org/pdfs/cinnabar.pdf",
+    "https://en.wikipedia.org/wiki/Cinnabar"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 8.1-8.2",
+     "action": "narrow to the source value"
+    }
+   ]
+  },
+  "diamond": {
+   "id": "diamond",
+   "name_en": "Diamond",
+   "name_ar": "ألماس",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q5283",
+   "sources": [
+    {
+     "key": "handbook:diamond",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Diamond",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/diamond.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 10",
+      "specific gravity 3.511",
+      "lustre Adamantine to greasy",
+      "cleavage –111–, perfect",
+      "crystal system Cubic"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "C",
+      "hardness": "10",
+      "sg_meas": "3.511",
+      "streak": null,
+      "luster": "Adamantine to greasy",
+      "cleavage": "–111–, perfect",
+      "system": "Cubic"
+     }
+    },
+    {
+     "key": "doi:10.2138/rmg.2022.88.03",
+     "type": "article",
+     "authors": "Dorrit E. Jacob; Sami Mikhail",
+     "year": 2022,
+     "title": "Polycrystalline Diamonds from Kimberlites: Snapshots of Rapid and Episodic Diamond Formation in the Lithospheric Mantle",
+     "journal": "Reviews in Mineralogy and Geochemistry",
+     "volume": "88",
+     "issue": "1",
+     "pages": "167-189",
+     "doi": "10.2138/rmg.2022.88.03",
+     "url": "https://doi.org/10.2138/rmg.2022.88.03",
+     "resolves": true,
+     "supports": [
+      "occurrence: diamond is carried to the surface in kimberlites"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 10-10",
+     "status": "supported",
+     "source_states": "Handbook: 10",
+     "by": [
+      "handbook:diamond"
+     ]
+    },
+    {
+     "claim": "specific gravity 3.511-3.515",
+     "status": "partially supported",
+     "source_states": "Handbook: 3.511",
+     "by": [
+      "handbook:diamond"
+     ],
+     "action": "narrow to the source value",
+     "narrowed_to": "3.511",
+     "library_value": "specific gravity 3.511-3.515"
+    },
+    {
+     "claim": "description: الألماس شكل بلوري للكربون صيغته C، ويتبلور في النظام المكعب. صلادته 10 على مقياس موس، وهي أعلى درجة فيه، وتصفه ويكيبيديا بأنه المعدن المحدِّد لها. له انفصال كامل في أربعة اتجاهات موازية لأوجه ثماني الأوجه، ومخدشه عديم اللون ولمعانه ألماسي إلى دهني.",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.2138/rmg.2022.88.03"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "specific gravity 3.511-3.515",
+    "description: الألماس شكل بلوري للكربون صيغته C، ويتبلور في النظام المكعب. صلادته 10 على مقياس موس، وهي أعلى درجة فيه، وتصفه ويكيبيديا بأنه المعدن المحدِّد لها. له انفصال كامل في أربعة اتجاهات موازية لأوجه ثماني الأوجه، ومخدشه عديم اللون ولمعانه ألماسي إلى دهني."
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q5283",
+    "https://www.handbookofmineralogy.org/pdfs/diamond.pdf",
+    "https://en.wikipedia.org/wiki/Diamond"
+   ],
+   "builder_actions": [
+    {
+     "claim": "specific gravity 3.511-3.515",
+     "action": "narrow to the source value"
+    }
+   ]
+  },
+  "opal": {
+   "id": "opal",
+   "name_en": "Opal",
+   "name_ar": "أوبال",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q171058",
+   "sources": [
+    {
+     "key": "doi:10.1111/gbi.12553",
+     "type": "article",
+     "authors": "Gabriela Farfán; David A. McKeown; Jeffrey E. Post",
+     "year": 2023,
+     "title": "Mineralogical characterization of biosilicas versus geological analogs",
+     "journal": "Geobiology",
+     "volume": "21",
+     "issue": "4",
+     "pages": "520-533",
+     "doi": "10.1111/gbi.12553",
+     "url": "https://doi.org/10.1111/gbi.12553",
+     "resolves": true,
+     "supports": [
+      "nature: opal is a non-crystalline silica mineraloid, not a crystalline mineral species"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "mineral properties (hardness, specific gravity, streak, lustre, cleavage)",
+     "status": "unsupported",
+     "source_states": "no Handbook of Mineralogy species entry exists for this name - opal is a mineraloid, not a species",
+     "by": []
+    },
+    {
+     "claim": "description: الأوبال سيليكا مائية، صيغتها SiO₂·nH₂O، ولا ينتظم في بلورات: تعدّه ويكيبيديا غير متبلور. صلادته 5.5 إلى 6 وهو أطرى من الكوارتز المسجّل في المكتبة بصلادة 7. وزنه النوعي المسجَّل 2.09، وليس له انفصال، وكسره محاري إلى غير مستوٍ. مخدشه أبيض، ولمعانه تحت زجاجي إلى شمعي. يظهر في عروق غير منتظمة وكتل وعُقَ",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.1111/gbi.12553"
+     ]
+    }
+   ],
+   "unsupported_claims": [
+    "mineral properties (hardness, specific gravity, streak, lustre, cleavage)"
+   ],
+   "thin": [
+    "description: الأوبال سيليكا مائية، صيغتها SiO₂·nH₂O، ولا ينتظم في بلورات: تعدّه ويكيبيديا غير متبلور. صلادته 5.5 إلى 6 وهو أطرى من الكوارتز المسجّل في المكتبة بصلادة 7. وزنه النوعي المسجَّل 2.09، وليس له انفصال، وكسره محاري إلى غير مستوٍ. مخدشه أبيض، ولمعانه تحت زجاجي إلى شمعي. يظهر في عروق غير منتظمة وكتل وعُقَ"
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q171058",
+    "https://en.wikipedia.org/wiki/Opal"
+   ],
+   "builder_actions": []
+  },
+  "rutile": {
+   "id": "rutile",
+   "name_en": "Rutile",
+   "name_ar": "روتيل",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q320603",
+   "sources": [
+    {
+     "key": "handbook:rutile",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Rutile",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/rutile.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 6–6.5",
+      "specific gravity 4.23",
+      "streak Pale brown, yellowish brown",
+      "lustre Adamantine to submetallic",
+      "cleavage –110–, good; –100–, moderate; –111–, in traces",
+      "crystal system Tetragonal"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "TiO2",
+      "hardness": "6–6.5",
+      "sg_meas": "4.23",
+      "streak": "Pale brown, yellowish brown",
+      "luster": "Adamantine to submetallic",
+      "cleavage": "–110–, good; –100–, moderate; –111–, in traces",
+      "system": "Tetragonal"
+     }
+    },
+    {
+     "key": "doi:10.3390/nano13040704",
+     "type": "review",
+     "authors": "Diana Rakhmawaty Eddy; Muhamad Diki Permana; Lintang Kumoro Sakti; Geometry Amal Nur Sheha; Solihudin Solihudin; Sahrul Hidayat et al.",
+     "year": 2023,
+     "title": "Heterophase Polymorph of TiO2 (Anatase, Rutile, Brookite, TiO2 (B)) for Efficient Photocatalyst: Fabrication and Activity",
+     "journal": "Nanomaterials",
+     "volume": "13",
+     "issue": "4",
+     "pages": "704-None",
+     "doi": "10.3390/nano13040704",
+     "url": "https://doi.org/10.3390/nano13040704",
+     "resolves": true,
+     "supports": [
+      "polymorphism: rutile is one of the TiO2 polymorphs (with anatase and brookite)"
+     ],
+     "support_basis": "abstract"
+    },
+    {
+     "key": "doi:10.1126/science.1062342",
+     "type": "article",
+     "authors": "A. El Goresy; Ming Chen; Leonid Dubrovinsky; Philippe Gillet; G. Graup",
+     "year": 2001,
+     "title": "An Ultradense Polymorph of Rutile with Seven-Coordinated Titanium from the Ries Crater",
+     "journal": "Science",
+     "volume": "293",
+     "issue": "5534",
+     "pages": "1467-1470",
+     "doi": "10.1126/science.1062342",
+     "url": "https://doi.org/10.1126/science.1062342",
+     "resolves": true,
+     "supports": [
+      "structure: rutile has a dense TiO2 structure that transforms at high pressure"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 6-6.5",
+     "status": "supported",
+     "source_states": "Handbook: 6–6.5",
+     "by": [
+      "handbook:rutile"
+     ]
+    },
+    {
+     "claim": "specific gravity 4.23-4.23",
+     "status": "supported",
+     "source_states": "Handbook: 4.23",
+     "by": [
+      "handbook:rutile"
+     ]
+    },
+    {
+     "claim": "description: الروتيل ثاني أكسيد التيتانيوم، TiO₂، ويتبلور في النظام الرباعي. صلادته 6 إلى 6.5 ووزنه النوعي نحو 4.23، ويزداد مع ارتفاع النيوبيوم والتانتالوم. مخدشه بني باهت إلى بني مصفر، ولمعانه ألماسي إلى تحت معدني. له انفصال جيد على {110} ومتوسط على {100}، وبلوراته إبرية إلى منشورية مخططة.",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.3390/nano13040704",
+      "doi:10.1126/science.1062342"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "description: الروتيل ثاني أكسيد التيتانيوم، TiO₂، ويتبلور في النظام الرباعي. صلادته 6 إلى 6.5 ووزنه النوعي نحو 4.23، ويزداد مع ارتفاع النيوبيوم والتانتالوم. مخدشه بني باهت إلى بني مصفر، ولمعانه ألماسي إلى تحت معدني. له انفصال جيد على {110} ومتوسط على {100}، وبلوراته إبرية إلى منشورية مخططة."
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q320603",
+    "https://www.handbookofmineralogy.org/pdfs/rutile.pdf",
+    "https://en.wikipedia.org/wiki/Rutile"
+   ],
+   "builder_actions": []
+  },
+  "spinel": {
+   "id": "spinel",
+   "name_en": "Spinel",
+   "name_ar": "سبينل (تعريب صوتي)",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q191310",
+   "sources": [
+    {
+     "key": "doi:10.1016/j.gca.2009.10.015",
+     "type": "article",
+     "authors": "Geoffrey David Bromiley; Fabrizio Nestola; Simon A. T. Redfern; Ming Zhang",
+     "year": 2009,
+     "title": "Water incorporation in synthetic and natural MgAl2O4 spinel",
+     "journal": "Geochimica et Cosmochimica Acta",
+     "volume": "74",
+     "issue": "2",
+     "pages": "705-718",
+     "doi": "10.1016/j.gca.2009.10.015",
+     "url": "https://doi.org/10.1016/j.gca.2009.10.015",
+     "resolves": true,
+     "supports": [
+      "composition: spinel sensu stricto is MgAl2O4"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "mineral properties (hardness, specific gravity, streak, lustre, cleavage)",
+     "status": "unsupported",
+     "source_states": "no Handbook of Mineralogy species entry exists for this name",
+     "by": []
+    },
+    {
+     "claim": "description: السبينل أكسيد المغنيسيوم والألومنيوم، MgAl₂O₄، ويتبلور في النظام المكعب. تسجّل ويكيداتا صلادته 8، وتذكر ويكيبيديا مدى 7.5 إلى 8. وزنه النوعي نحو 3.58 إلى 3.61، ويرتفع إلى 4.40 في النوع الغني بالزنك بحسب ويكيبيديا. لا انفصال له، وكسره محاري، ومخدشه أبيض. ألوانه كثيرة، وبلوراته ثمانية الأوجه أو ألواح ",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.1016/j.gca.2009.10.015"
+     ]
+    }
+   ],
+   "unsupported_claims": [
+    "mineral properties (hardness, specific gravity, streak, lustre, cleavage)"
+   ],
+   "thin": [
+    "description: السبينل أكسيد المغنيسيوم والألومنيوم، MgAl₂O₄، ويتبلور في النظام المكعب. تسجّل ويكيداتا صلادته 8، وتذكر ويكيبيديا مدى 7.5 إلى 8. وزنه النوعي نحو 3.58 إلى 3.61، ويرتفع إلى 4.40 في النوع الغني بالزنك بحسب ويكيبيديا. لا انفصال له، وكسره محاري، ومخدشه أبيض. ألوانه كثيرة، وبلوراته ثمانية الأوجه أو ألواح "
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q191310",
+    "https://en.wikipedia.org/wiki/Spinel"
+   ],
+   "builder_actions": []
+  },
+  "stibnite": {
+   "id": "stibnite",
+   "name_en": "Stibnite",
+   "name_ar": "إستبنيت",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q421831",
+   "sources": [
+    {
+     "key": "handbook:stibnite",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Stibnite",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/stibnite.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 2",
+      "specific gravity 4.63",
+      "streak Lead-gray",
+      "lustre Metallic, splendent on cleavage surfaces",
+      "cleavage Perfect and easy on –010–; imperfect on –100– and –110–",
+      "crystal system Orthorhombic"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "Sb2 S3",
+      "hardness": "2",
+      "sg_meas": "4.63",
+      "streak": "Lead-gray",
+      "luster": "Metallic, splendent on cleavage surfaces",
+      "cleavage": "Perfect and easy on –010–; imperfect on –100– and –110–",
+      "system": "Orthorhombic"
+     }
+    },
+    {
+     "key": "doi:10.3133/b969f",
+     "type": "report",
+     "authors": "John Roberts Cooper",
+     "year": 1951,
+     "title": "Geology of the tungsten, antimony, and gold deposits near Stibnite, Idaho",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": "10.3133/b969f",
+     "url": "https://doi.org/10.3133/b969f",
+     "resolves": true,
+     "supports": [
+      "ore status: stibnite is the antimony ore mineral of the Stibnite district, Idaho (USGS Bulletin 969-F)"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 2-2",
+     "status": "supported",
+     "source_states": "Handbook: 2",
+     "by": [
+      "handbook:stibnite"
+     ]
+    },
+    {
+     "claim": "specific gravity 4.63-4.63",
+     "status": "supported",
+     "source_states": "Handbook: 4.63",
+     "by": [
+      "handbook:stibnite"
+     ]
+    },
+    {
+     "claim": "description: الإستبنيت كبريتيد الأنتيمون، Sb₂S₃، ويتبلور في النظام المعيني القائم. صلادته 2 فهو طري، ووزنه النوعي 4.63. مخدشه رصاصي رمادي ولمعانه معدني. له انفصال كامل وسهل في اتجاه واحد، ويكون مرنًا غير مرتد، أي ينثني ولا يعود إلى شكله، بحسب المرجع.",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.3133/b969f"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "description: الإستبنيت كبريتيد الأنتيمون، Sb₂S₃، ويتبلور في النظام المعيني القائم. صلادته 2 فهو طري، ووزنه النوعي 4.63. مخدشه رصاصي رمادي ولمعانه معدني. له انفصال كامل وسهل في اتجاه واحد، ويكون مرنًا غير مرتد، أي ينثني ولا يعود إلى شكله، بحسب المرجع."
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q421831",
+    "https://www.handbookofmineralogy.org/pdfs/stibnite.pdf",
+    "https://en.wikipedia.org/wiki/Stibnite"
+   ],
+   "builder_actions": []
+  },
+  "uraninite": {
+   "id": "uraninite",
+   "name_en": "Uraninite",
+   "name_ar": "يورانينيت",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q206467",
+   "sources": [
+    {
+     "key": "handbook:uraninite",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Uraninite",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/uraninite.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 5–6",
+      "specific gravity 10.63–10.95",
+      "streak Brownish black, gray, olive-green, shining",
+      "lustre Submetallic to greasy,",
+      "crystal system Cubic"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "UO2",
+      "hardness": "5–6",
+      "sg_meas": "10.63–10.95",
+      "streak": "Brownish black, gray, olive-green, shining",
+      "luster": "Submetallic to greasy,",
+      "cleavage": null,
+      "system": "Cubic"
+     }
+    },
+    {
+     "key": "doi:10.2113/gssgfbull.185.2.75",
+     "type": "article",
+     "authors": "Michel Cuney",
+     "year": 2014,
+     "title": "Felsic magmatism and uranium deposits",
+     "journal": "Bulletin de la Société Géologique de France",
+     "volume": "185",
+     "issue": "2",
+     "pages": "75-92",
+     "doi": "10.2113/gssgfbull.185.2.75",
+     "url": "https://doi.org/10.2113/gssgfbull.185.2.75",
+     "resolves": true,
+     "supports": [
+      "occurrence: uranium concentrates in felsic magmas and their deposits, where uraninite is the ore mineral"
+     ],
+     "support_basis": "abstract"
+    },
+    {
+     "key": "doi:10.1016/0022-3115(92)90083-w",
+     "type": "article",
+     "authors": "Robert J. Finch; Rodney Charles Ewing",
+     "year": 1992,
+     "title": "The corrosion of uraninite under oxidizing conditions",
+     "journal": "Journal of Nuclear Materials",
+     "volume": "190",
+     "issue": null,
+     "pages": "133-156",
+     "doi": "10.1016/0022-3115(92)90083-w",
+     "url": "https://doi.org/10.1016/0022-3115(92)90083-w",
+     "resolves": true,
+     "supports": [
+      "behaviour: uraninite is unstable under oxidising conditions, which governs its persistence in deposits"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 5-6",
+     "status": "supported",
+     "source_states": "Handbook: 5–6",
+     "by": [
+      "handbook:uraninite"
+     ]
+    },
+    {
+     "claim": "specific gravity 10.63-10.95",
+     "status": "supported",
+     "source_states": "Handbook: 10.63–10.95",
+     "by": [
+      "handbook:uraninite"
+     ]
+    },
+    {
+     "claim": "description: اليورانينيت أكسيد اليورانيوم (IV)، UO₂، ويتبلور في النظام المكعب. يقول Handbook of Mineralogy إنه مشعّ. صلادته 5 إلى 6. وزنه النوعي مرتفع جدًّا، من 10.63 إلى 10.95، وينخفض كثيرًا مع التأكسد بحسب المرجع. مخدشه بني مسود أو رمادي أو أخضر زيتوني، ولمعانه تحت معدني إلى دهني. كسره غير مستوٍ إلى محاري، وان",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.2113/gssgfbull.185.2.75",
+      "doi:10.1016/0022-3115(92)90083-w"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "description: اليورانينيت أكسيد اليورانيوم (IV)، UO₂، ويتبلور في النظام المكعب. يقول Handbook of Mineralogy إنه مشعّ. صلادته 5 إلى 6. وزنه النوعي مرتفع جدًّا، من 10.63 إلى 10.95، وينخفض كثيرًا مع التأكسد بحسب المرجع. مخدشه بني مسود أو رمادي أو أخضر زيتوني، ولمعانه تحت معدني إلى دهني. كسره غير مستوٍ إلى محاري، وان"
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q206467",
+    "https://www.handbookofmineralogy.org/pdfs/uraninite.pdf",
+    "https://en.wikipedia.org/wiki/Uraninite"
+   ],
+   "builder_actions": []
+  },
+  "zircon": {
+   "id": "zircon",
+   "name_en": "Zircon",
+   "name_ar": "زركون",
+   "tier": 2,
+   "kind": "mineral",
+   "wikidata": "Q178928",
+   "sources": [
+    {
+     "key": "handbook:zircon",
+     "type": "handbook",
+     "authors": "Mineralogical Society of America",
+     "year": null,
+     "title": "Handbook of Mineralogy: Zircon",
+     "journal": null,
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": null,
+     "url": "https://www.handbookofmineralogy.org/pdfs/zircon.pdf",
+     "publisher": "Mineralogical Society of America (Mineral Data Publishing)",
+     "resolves": true,
+     "supports": [
+      "hardness 7.5",
+      "specific gravity 4.6–4.7",
+      "streak White",
+      "lustre Vitreous to",
+      "cleavage Indistinct on f110g and f111g"
+     ],
+     "support_basis": "full entry text (PDF downloaded and parsed)",
+     "stated_values": {
+      "formula": "ZrSiO4",
+      "hardness": "7.5",
+      "sg_meas": "4.6–4.7",
+      "streak": "White",
+      "luster": "Vitreous to",
+      "cleavage": "Indistinct on f110g and f111g",
+      "system": null
+     }
+    },
+    {
+     "key": "doi:10.1515/9781501509322",
+     "type": "book",
+     "authors": "John M. Hanchar; Paul W. O. Hoskin",
+     "year": 2003,
+     "title": "Zircon",
+     "journal": "De Gruyter eBooks",
+     "volume": null,
+     "issue": null,
+     "pages": null,
+     "doi": "10.1515/9781501509322",
+     "url": "https://doi.org/10.1515/9781501509322",
+     "resolves": true,
+     "supports": [
+      "reference: Zircon, Reviews in Mineralogy and Geochemistry vol. 53 - the standard reference on zircon"
+     ],
+     "support_basis": "title"
+    },
+    {
+     "key": "doi:10.1146/annurev-earth-050212-124012",
+     "type": "review",
+     "authors": "George E. Gehrels",
+     "year": 2014,
+     "title": "Detrital Zircon U-Pb Geochronology Applied to Tectonics",
+     "journal": "Annual Review of Earth and Planetary Sciences",
+     "volume": "42",
+     "issue": "1",
+     "pages": "127-149",
+     "doi": "10.1146/annurev-earth-050212-124012",
+     "url": "https://doi.org/10.1146/annurev-earth-050212-124012",
+     "resolves": true,
+     "supports": [
+      "use: detrital zircon U-Pb geochronology applied to tectonics"
+     ],
+     "support_basis": "abstract"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "hardness 7.5-7.5",
+     "status": "supported",
+     "source_states": "Handbook: 7.5",
+     "by": [
+      "handbook:zircon"
+     ]
+    },
+    {
+     "claim": "specific gravity 4.6-4.7",
+     "status": "supported",
+     "source_states": "Handbook: 4.6–4.7",
+     "by": [
+      "handbook:zircon"
+     ]
+    },
+    {
+     "claim": "description: الزركون سيليكات الزركونيوم، ZrSiO₄، ويتبلور في النظام الرباعي. صلادته 7.5، أي أعلى من الكوارتز، ووزنه النوعي 4.6 إلى 4.7 فهو ثقيل. مخدشه أبيض. انفصاله غير واضح، وكسره محاري. لمعانه زجاجي إلى ألماسي، ويصير دهنيًّا حين يتلف بنيانه الداخلي، وهي حالة تسميها المراجع «ميتاميكتي».",
+     "status": "partially supported",
+     "source_states": "attached sources cover the mineral at the level their titles/abstracts state",
+     "by": [
+      "doi:10.1515/9781501509322",
+      "doi:10.1146/annurev-earth-050212-124012"
+     ]
+    }
+   ],
+   "unsupported_claims": [],
+   "thin": [
+    "description: الزركون سيليكات الزركونيوم، ZrSiO₄، ويتبلور في النظام الرباعي. صلادته 7.5، أي أعلى من الكوارتز، ووزنه النوعي 4.6 إلى 4.7 فهو ثقيل. مخدشه أبيض. انفصاله غير واضح، وكسره محاري. لمعانه زجاجي إلى ألماسي، ويصير دهنيًّا حين يتلف بنيانه الداخلي، وهي حالة تسميها المراجع «ميتاميكتي»."
+   ],
+   "existing_library_sources": [
+    "https://www.wikidata.org/wiki/Q178928",
+    "https://www.handbookofmineralogy.org/pdfs/zircon.pdf",
+    "https://en.wikipedia.org/wiki/Zircon"
+   ],
+   "builder_actions": []
   }
  }
 }
