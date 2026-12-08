@@ -1347,3 +1347,6 @@ body .authcard .authlink{text-align:center;justify-content:center}
 /* the example questions are a hint, not the screen */
 .chips.ideas .chip.idea{font-size:13px;padding:9px 13px;border-radius:14px}
 .chips.ideas{gap:7px}
+
+.composer .send[data-empty="1"]{width:34px;height:34px}
+.composer .send[data-empty="1"] svg{width:17px;height:17px}
