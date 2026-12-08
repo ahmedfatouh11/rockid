@@ -1508,3 +1508,6 @@ html.kbopen body[data-route="describe"] .panel .small{display:none}
 
 /* light theme too: the drawer stays a solid surface in both themes */
 [data-theme="light"] .drawerpanel{background:#FBFAFE;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* drawer group labels and rows both start at the reading edge, in either direction */
+.drawerpanel .dgroup,.drawerpanel .draweritem{text-align:start}

@@ -1244,12 +1244,19 @@ function chatScroll() {
   if (el) el.scrollTop = el.scrollHeight;
 }
 
-const CHAT_IDEAS = [
-  ["ما الفرق بين الجرانيت والريوليت؟", "What is the difference between granite and rhyolite?"],
-  ["كيف يتكوّن الملاكيت؟", "How does malachite form?"],
-  ["لماذا تحدث الزلازل؟", "Why do earthquakes happen?"],
-  ["ما معنى الانفصال البلوري؟", "What does cleavage mean?"],
-  ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
+const CHAT_IDEA_GROUPS = [
+  { id: "specimen", items: [
+    ["ما الفرق بين الجرانيت والريوليت؟", "What is the difference between granite and rhyolite?"],
+    ["كيف أفرّق بين الكالسيت والكوارتز بالعين؟", "How do I tell calcite from quartz by eye?"]
+  ] },
+  { id: "tests", items: [
+    ["كيف أختبر القساوة في الحقل؟", "How do I test hardness in the field?"],
+    ["ما معنى الانفصال البلوري؟", "What does cleavage mean?"]
+  ] },
+  { id: "library", items: [
+    ["كيف يتكوّن الملاكيت؟", "How does malachite form?"],
+    ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
+  ] }
 ];
 
 /* What the model writes is shown as text a person reads: maths markup that still slips through is reduced to its
@@ -1280,7 +1287,8 @@ function viewChat() {
   h += '<div class="chatscroll" id="chatscroll">';
   if (!c.msgs.length) {
     h += '<p class="small">' + esc(t("chat_empty")) + '</p><div class="chips" style="margin-top:12px">';
-    for (const q of CHAT_IDEAS) h += '<button class="chip" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
+    const g = S.chat.ctx ? CHAT_IDEA_GROUPS[0] : (S.backRoute === "identify" ? CHAT_IDEA_GROUPS[1] : CHAT_IDEA_GROUPS[2]);
+    for (const q of g.items) h += '<button class="chip idea" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
     h += '</div>';
   }
   for (const m of c.msgs) {
