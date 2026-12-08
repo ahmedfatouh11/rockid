@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-38936b4a";
+const BUILD = "b-9fbe2904";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -3765,9 +3765,11 @@ document.addEventListener("visibilitychange", function () { if (!document.hidden
 (function () {
   function vv() {
     const v = window.visualViewport;
-    const h = (v && v.height) ? v.height : window.innerHeight;
-    document.documentElement.style.setProperty("--vvh", Math.round(h) + "px");
+    /* only a viewport that has clearly shrunk is a keyboard. Some in-app browsers report a
+       permanently short visual viewport, and following that leaves a dead band under the composer. */
     const open = !!(v && v.height && v.height < window.innerHeight - 80);
+    const h = open ? v.height : window.innerHeight;
+    document.documentElement.style.setProperty("--vvh", Math.round(h) + "px");
     document.documentElement.classList.toggle("kbopen", open);
   }
   vv();
