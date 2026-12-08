@@ -2277,6 +2277,7 @@ function setPhoto(url) {
     S.stage = 0;
     S.route = "result";
     S.busy = true;
+    startRock(tok, img, sm.w, sm.h);   // the model load does not wait on the library measurement
     render();
     // the staged lines, so the wait is filled instead of a spinner on a blank screen
     [1, 2, 3].forEach(k => setTimeout(function () {
@@ -2286,7 +2287,6 @@ function setPhoto(url) {
     if (tok !== S.req) return;
     const f = featFromImg(img);
     S.match = { f: f, rocks: rankPhoto(f, "r", 3), minerals: rankPhoto(f, "m", 3) };
-    startRock(tok, img, sm.w, sm.h);
     S.busy = !!S.key;
     render();
     if (S.key) askGemini(tok);

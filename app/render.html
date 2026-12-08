@@ -77,16 +77,20 @@
 (async function(){
   const qs = new URLSearchParams(location.search);
   const stage = qs.get('stage') || 'capture';
+  const hold = () => new Promise(res => { const i = new Image(); i.onload = i.onerror = () => setTimeout(res, 30); i.src = '/hold.png?' + Math.random(); document.body.appendChild(i); });
   const wait = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms||120000)) { try { if (fn()) return true; } catch(e){} await new Promise(r=>setTimeout(r,150)); } return false; };
-  if (stage === 'capture') return;
+  if (stage === 'capture') { await hold(); return; }
+  if (qs.get('crops')) { const n = +qs.get('crops'); const orig = RockIDIdentify.cropPlan; RockIDIdentify.cropPlan = function(w,h){ return orig(w,h).slice(0,n); }; }
   const file = qs.get('photo') === 'granofels' ? '_render/granofels.jpg' : '_render/gabbro.jpg';
   const truth = qs.get('photo') === 'granofels' ? 'granofels' : 'gabbro';
   const blob = await (await fetch(file)).blob();
   const url = await new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result)); f.readAsDataURL(blob); });
-  await wait(() => window.RockModel && window.S && typeof setPhoto === 'function');
+  setInterval(function(){ try { document.body.dataset.dbg = ['S=' + (typeof S), 'rock=' + (S && !!S.rock), 'load=' + (S && S.rock && S.rock.loading), 'pct=' + (S && S.rock && S.rock.pct), 'q=' + (S && S.rock && S.rock.q), 'out=' + (S && S.rock && S.rock.outcome), 'fail=' + (S && S.rock && S.rock.failed), 'route=' + (S && S.route), 'ready=' + (typeof RockModel !== 'undefined' && RockModel.ready && RockModel.ready())].join('|'); } catch(e) { document.body.dataset.dbg = 'err ' + e.message; } }, 100);
+  await wait(() => typeof RockModel !== 'undefined' && typeof setPhoto === 'function' && typeof S !== 'undefined');
   setPhoto(url);
-  await wait(() => S.rock && (S.rock.q || S.rock.outcome), 180000);
-  if (stage === 'question') return;
+  const okRock = await wait(() => S.rock && (S.rock.q || S.rock.outcome), 150000);
+  document.body.dataset.dbg = ['rock=' + !!S.rock, 'q=' + (S.rock && S.rock.q), 'out=' + (S.rock && S.rock.outcome), 'fail=' + (S.rock && S.rock.failed), 'pct=' + (S.rock && S.rock.pct), 'waited=' + okRock].join('|');
+  if (stage === 'question') { await hold(); return; }
   const props = RockModel.props();
   for (let i = 0; i < 8; i++) {
     if (!S.rock || !S.rock.q) break;
@@ -98,6 +102,7 @@
   }
   await wait(() => S.rock && S.rock.outcome, 20000);
   document.title = 'stage=' + stage + ' outcome=' + (S.rock && S.rock.outcome);
+  await hold();
 })();
 </script>
 </body>
