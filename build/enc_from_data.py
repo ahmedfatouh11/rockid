@@ -95,11 +95,17 @@ def fix_drawer(t, prefix):
     k = a.index('<details class="dgrp">'); return t[:i] + a[:k] + drawer_groups(prefix) + '</div>' + t[j:]
 s = fix_drawer(s, '')
 _n = ar(len(d['minerals']) + len(d['rocks'])) if False else _ar(len(d['minerals']) + len(d['rocks']))
-s = re.sub(r'(<p class="lead" data-ar=")[٠-٩]+ نوعاً، لكل نوع صورته ووصفه', lambda x: x.group(1) + _n + ' نوعاً، لكل نوع وصفه', s, count=1)
-s = re.sub(r'(data-en=")\d+ types, each with its photograph, description', lambda x: x.group(1) + str(len(d['minerals']) + len(d['rocks'])) + ' types, each with its description', s, count=1)
+_ln = len(d['minerals']) + len(d['rocks'])
+_lead = '<p class="lead" data-ar="%s نوعاً، لكل نوع وصفه وخصائصه وكيف تعرفه في اليد. اقرأ قبل أن تصوّر، ثم افتح التطبيق ليقارن صورتك بالمكتبة على جهازك." data-en="%d types, each with its description, properties and how to recognise it in the hand. Read before you photograph, then open the app to compare your photo with the library on your device.">%s نوعاً، لكل نوع وصفه وخصائصه وكيف تعرفه في اليد.</p>' % (_n, _ln, _n)
+s = re.sub(r'<p class="lead" data-ar="[^"]*نوعاً[^"]*"\s+data-en="[^"]*">[^<]*</p>', lambda x: _lead, s, count=1)
 if 'href="species/"' not in s:
     s = re.sub(r'(<p class="lead"[^>]*>[^<]*</p>)', lambda x: x.group(1) + '<p class="lead"><a href="species/">فهرس الأنواع المعدنية: ' + _ar(len(json.load(open('app/mineral_index.json'))['items'])) + ' نوعًا (فهرس وليس مقالات)</a></p>', s, count=1)
 
+if d.get('tier2'):
+    _ml = '<p class="lead"><a href="more/">المعادن الموسّعة: %s معدنًا بمقالات قصيرة (خصائص مع مصدرها، دون صور)</a></p>' % _ar(len(d['tier2']))
+    s = re.sub(r'<p class="lead"><a href="more/">.*?</a></p>', '', s, flags=re.S)
+    s = re.sub(r'(<p class="lead"><a href="species/">.*?</a></p>)', lambda x: x.group(1) + _ml, s, count=1, flags=re.S)
+    import subprocess; subprocess.run(['python3', 'build/tier2_page.py'], check=True)
 # index entry points and the library overlap map for the species index page
 _nidx = len(json.load(open('app/mineral_index.json'))['items'])
 def _drow(href):
@@ -111,6 +117,7 @@ def _put_drow(t, rocks_href, href):
 s = s.replace('href="../#minerals"', 'href="#minerals"').replace('href="../#rocks"', 'href="#rocks"')
 s = _put_drow(s, '#rocks', 'species/')
 _lib = {m['qid']: [m['id'], m['ar']] for m in d['minerals'] if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
+for _m in d.get('tier2', []): _lib[_m['qid']] = [_m['id'], _m['ar'], 'more']
 _sp = open('enc/species/index.html', encoding='utf-8').read()
 _sp = re.sub(r'var LIB=.*?;/\*LIB\*/', lambda x: 'var LIB=' + json.dumps(_lib, ensure_ascii=False, separators=(',', ':')) + ';/*LIB*/', _sp, count=1, flags=re.S)
 open('enc/species/index.html', 'w', encoding='utf-8').write(_sp)
@@ -137,6 +144,6 @@ for pg in ('enc/index.html', 'index.html'):
 if '.ent .long' not in s: s = s.replace('</style>', '  .ent .long,.ent .spec{margin-top:14px}\n  .ent .long h4,.ent .spec h4{margin:16px 0 6px;font-size:15px;font-weight:700}\n  .ent .long p,.ent .spec p{margin:0 0 10px;font-size:15px;line-height:1.95}\n  .ent .long .src,.ent .long .appnote{font-size:13px;color:var(--muted)}\n  .ent .spec h5{margin:12px 0 6px;font-size:15px}\n  .ent .spec img{width:100%;max-width:520px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin:0 0 8px}\n</style>', 1)
 s = s.replace('  .drawer.on{transform:none;visibility:visible}', '  .drawer.on,html[dir] .drawer.on{transform:none;visibility:visible}', 1)
 open('enc/index.html', 'w', encoding='utf-8').write(s)
-w = open('sw.js').read(); h = hashlib.sha256(open('index.html','rb').read()+open('enc/index.html','rb').read()+open('app/data.json','rb').read()).hexdigest()[:10]
+w = open('sw.js').read(); w = w.replace(' "enc/index.html",\n', ' "enc/index.html",\n "enc/more/index.html",\n', 1) if 'enc/more/index.html' not in w else w; h = hashlib.sha256(open('index.html','rb').read()+open('enc/index.html','rb').read()+open('app/data.json','rb').read()).hexdigest()[:10]
 open('sw.js','w').write(re.sub(r"var CACHE = 'rockid-root-[0-9a-f]+';", "var CACHE = 'rockid-root-%s';" % h, w, 1))
 print('enc regenerated', nm_, nr_)
