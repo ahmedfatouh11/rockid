@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-3e7ff034";
+const BUILD = "b-e8f146a9";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -95,9 +95,9 @@ function nm(o) { return o ? (ar() ? o.ar : o.en) : ""; }
 function body(o, field) { return o ? (ar() ? o[field + "Ar"] : o[field + "En"]) || "" : ""; }
 /* values that exist in the data but are not something he can pick: shown, never offered as a choice */
 const EXTRA = { fracture: {
-  elastic: { ar: "مرن (الرقائق بتنثني وترجع)", en: "elastic (flakes bend and spring back)" },
+  elastic: { ar: "مرن (تنثني الرقائق ثم تعود)", en: "elastic (flakes bend and spring back)" },
   flaky: { ar: "رقائقي", en: "flaky" },
-  micaceous: { ar: "رقائقي (زي الميكا)", en: "micaceous" } } };
+  micaceous: { ar: "رقائقي (مثل الميكا)", en: "micaceous" } } };
 function lab(kind, key) {
   const g = (LAB[kind] && LAB[kind][key]) || (EXTRA[kind] && EXTRA[kind][key]);
   return g ? (ar() ? g.ar : g.en) : (key || "");
@@ -428,7 +428,7 @@ const MS = {
   tone: { ar: "ما قُرئ من صورتك", en: "What was read from your photo" },
   rocks: { ar: "أقرب الصخور", en: "Closest rocks" },
   mins: { ar: "أقرب المعادن", en: "Closest minerals" },
-  offline: { ar: "هذه مطابقة بصرية مع صور المكتبة على الجهاز، وليست تحليلًا معمليًا. الاختبارات هي التي تؤكد.",
+  offline: { ar: "هذه مطابقة بصرية مع صور المكتبة على الجهاز، وليست تحليلًا مخبريًا. الاختبارات هي التي تؤكد.",
              en: "A visual match against the library photos on the device, not a lab analysis. The tests confirm it." },
   nokey: { ar: "بدون مفتاح يقارن التطبيق صورتك بصور المكتبة على الجهاز، وتتغير النتيجة مع كل صورة. ولمزيد من الرأي، أضف مفتاح Gemini في الإعدادات مرة واحدة.",
            en: "Without a key the app compares your photo with the library photos on the device, and the result changes with every photo. For a second opinion, add a Gemini key in settings once." },
@@ -794,13 +794,13 @@ function dlabel(a) {
     return L("الصلابة", "Hardness") + ": " + txt;
   }
   if (a.key === "heft") return L("الوزن", "Weight") + ": " +
-    ({ veryheavy: L("تقيل جداً", "very heavy"), heavy: L("تقيل", "heavy"), light: L("خفيف", "light"), average: L("متوسط", "average") })[a.v];
+    ({ veryheavy: L("ثقيل جدًا", "very heavy"), heavy: L("ثقيل", "heavy"), light: L("خفيف", "light"), average: L("متوسط", "average") })[a.v];
   if (a.key === "lustre") return L("اللمعان", "Lustre") + ": " + a.v.map(v => v === "shiny" ? L("لامع", "shiny") : lab("lustre", v)).join(" / ");
   if (a.key === "streak") return L("المخدش", "Streak") + ": " + lab("streak", a.v);
-  if (a.key === "acid") return L("الحمض", "Acid") + ": " + (a.v === "none" ? L("مفيش تفاعل", "no reaction") : L("بيفور", "fizzes"));
-  if (a.key === "magnet") return L("المغناطيس", "Magnet") + ": " + (a.v ? L("بيجذب", "attracted") : L("مش بيجذب", "not attracted"));
+  if (a.key === "acid") return L("الحمض", "Acid") + ": " + (a.v === "none" ? L("لا يتفاعل", "no reaction") : L("يفور", "fizzes"));
+  if (a.key === "magnet") return L("المغناطيس", "Magnet") + ": " + (a.v ? L("ينجذب", "attracted") : L("لا ينجذب", "not attracted"));
   if (a.key === "grain") return L("الحبيبات", "Grain") + ": " + lab("grain", a.v);
-  if (a.key === "structure") return L("التركيب", "Structure") + ": " + lab("structure", a.v);
+  if (a.key === "structure") return L("البنية", "Structure") + ": " + lab("structure", a.v);
   if (a.key === "place") return L("المكان", "Place") + ": " + a.v.join(" / ");
   return a.key;
 }
@@ -915,7 +915,7 @@ function viewDescribe() {
   const micOK = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
   h += '<div class="fieldwrap"><textarea id="rockid-desc" name="rockid-desc" class="bigfield" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
        esc(t("desc_ph")) + '">' + esc(d.text) + '</textarea>' +
-       (micOK ? '<button class="fmic" type="button" aria-label="' + esc(L("الإدخال بالصوت", "Speak the description")) + '" onclick="App.descMic()">' +
+       (micOK ? '<button class="fmic" type="button" aria-label="' + esc(L("تكلّم بالوصف", "Speak the description")) + '" onclick="App.descMic()">' +
          '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' : '') +
        '</div>';
   h += '<p class="small" style="margin-top:12px">' + esc(t("desc_chips")) + '</p><div class="chips">';
@@ -1377,7 +1377,7 @@ function viewIdentify() {
   for (const a of ["streak", "lustre", "acid", "magnet", "heft", "fracture"]) {
     if (recorded(x, a) == null && attrDistinct(a, r.ranked) < 2) {
       tests += '<p class="small" style="margin-top:10px">' + esc(t("q_" + a)) + ': ' +
-        esc(L("مش بنسأل عنه، كل الاحتمالات الباقية زي بعض فيه.", "not asked: the remaining candidates all agree on it.")) + '</p>';
+        esc(L("لا نسأل عنه: كل الاحتمالات الباقية متساوية فيه.", "not asked: the remaining candidates all agree on it.")) + '</p>';
       continue;
     }
     tests += '<label class="f">' + esc(t("q_" + a)) + '</label><div class="chips">';
@@ -1695,7 +1695,7 @@ function viewGuided() {
   const st = steps[i];
   let h = '<div class="grid">';
   h += '<section class="panel" style="grid-column:1/-1"><h2>' + esc(t("guided_title")) + '</h2><p class="small">' + esc(t("guided_intro", { n: i + 1, t: steps.length })) + '</p>' +
-    (skipped.length ? '<div class="note">' + esc(skipped.indexOf(1) >= 0 ? L("تخطينا حجم الحبيبات: الصخرة مش فتاتية فمالهاش حجم حبيبات.", "Grain size skipped: this is not a clastic rock, so grain size does not apply.") : L("تخطينا خطوة مش منطبقة على اللي اخترته.", "Skipped a step that does not apply to what you picked.")) + '</div>' : "") +
+    (skipped.length ? '<div class="note">' + esc(skipped.indexOf(1) >= 0 ? L("تُخطّي حجم الحبيبات: الصخر غير فتاتي، فلا ينطبق عليه حجم الحبيبات.", "Grain size skipped: this is not a clastic rock, so grain size does not apply.") : L("تُخطّيت خطوة لا تنطبق على ما اخترته.", "Skipped a step that does not apply to what you picked.")) + '</div>' : "") +
     '<div class="steps">';
   for (let k = 0; k < steps.length; k++) h += '<i class="' + (k <= i ? "on" : "") + '"></i>';
   h += '</div></section>';
@@ -1937,7 +1937,7 @@ function viewSignUp() {
   const A = window.RockAuth; if (!A) return "";
   const s = A.state(), e = S.suErr || {};
   let h = '<div class="grid"><section class="panel"><h1>' + esc(L("إنشاء حساب", "Create an account")) + '</h1>' +
-    '<p class="small">' + esc(L("الحساب لعيّناتك ودفترك على هذا الجهاز، ويُزامَن مع هذا الحساب وحده. التصوير والتعريف يعملان بلا حساب.",
+    '<p class="small">' + esc(L("الحساب لعيّناتك ودفترك على هذا الجهاز، ويتزامن مع هذا الحساب فقط. التصوير والتعريف يعملان بلا حساب.",
       "The account is for your samples and notebook on this device, and syncs to this account only. Capture and identification work without an account.")) + '</p>' +
     authField("suFirst", L("الاسم الأول", "First name"), "text", S.su.first, e.first, "given-name") +
     authField("suLast", L("الاسم الأخير", "Last name"), "text", S.su.last, e.last, "family-name") +
@@ -1947,7 +1947,7 @@ function viewSignUp() {
   if (s.err) h += '<p class="small" style="color:var(--warn);margin-top:10px">' + esc(authMsg(s.err)) + '</p>';
   h += '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.authUp()">' + esc(L("إنشاء الحساب", "Create the account")) + '</button></div>' +
     '<p class="small" style="margin-top:16px">' + esc(L("لديك حساب؟", "Already have an account?")) + ' ' +
-    '<button class="btn ghost sm" onclick="App.go(\'signin\')">' + esc(L("سجّل الدخول", "Sign in")) + '</button></p>';
+    '<button class="btn ghost sm" onclick="App.go(\'signin\')">' + esc(L("تسجيل الدخول", "Sign in")) + '</button></p>';
   return h + '</section></div>';
 }
 function profRow(r, label, sub, opts) {
@@ -3257,7 +3257,7 @@ function saveCard() {
   const top = kind === "m" ? (S.match.minerals[0] || {}) : (S.match.rocks[0] || {});
   const nmTop = top.id ? rankName(kind, top.id) : "";
   return '<section class="panel"><h2>' + esc(L("علّم العينة", "Label this sample")) + '</h2>' +
-    '<p class="small">' + esc(L("الصورة تتخزن على جهازك، وبتتحسب كمرجع للنوع اللي تختاره. مش بتترفع لأي حتة.",
+    '<p class="small">' + esc(L("تُحفظ الصورة على جهازك، وتُحتسب مرجعًا للنوع الذي تختاره. ولا تُرفع إلى أي مكان.",
       "The photo stays on your device and counts as a reference for the type you pick. Nothing is uploaded.")) + '</p>' +
     (nmTop ? '<button class="btn" onclick="App.openSave(\'' + kind + '\',\'' + esc(top.id) + '\')">' +
       esc(L("هي " + nmTop + "؟ احفظها", "It is " + nmTop + "? Save it")) + '</button>' : "") +
@@ -3299,11 +3299,11 @@ function viewSave() {
     const list = kind === "m" ? MIN : ROCKS;
     const cands = [];
     if (S.match) for (const c of (kind === "m" ? S.match.minerals : S.match.rocks)) cands.push(c.id);
-    h += '<p class="small" style="margin-top:12px">' + esc(L("اختار النوع", "Pick the type")) + '</p><div class="chips">';
+    h += '<p class="small" style="margin-top:12px">' + esc(L("اختر النوع", "Pick the type")) + '</p><div class="chips">';
     for (const id of cands) h += '<button class="chip' + (sp.target === id ? " on" : "") + '" onclick="App.saveTarget(\'' + id + '\')">' +
       esc(rankName(kind, id)) + '</button>';
     h += '</div>';
-    h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("دوّر على نوع تاني", "Search another type")) +
+    h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("ابحث عن نوع آخر", "Search another type")) +
       '" value="' + esc(sp.q || "") + '" oninput="App.saveSearch(this.value)" style="margin-top:10px">';
     const q = (sp.q || "").trim().toLowerCase();
     const hits = list.filter(o => !q || (o.ar + " " + o.en + " " + o.id).toLowerCase().indexOf(q) >= 0).slice(0, q ? 12 : 8);
@@ -3311,12 +3311,12 @@ function viewSave() {
     for (const o of hits) h += '<button class="item" onclick="App.saveTarget(\'' + o.id + '\')"><span><b>' + esc(nm(o)) +
       '</b><br><span class="small">' + esc(ar() ? o.en : o.ar) + '</span></span></button>';
     h += '</div>';
-    h += '<p class="small">' + esc(sp.target ? L("المختار: ", "Selected: ") + rankName(kind, sp.target) : L("لسه مفيش نوع مختار", "No type picked yet")) + '</p>';
+    h += '<p class="small">' + esc(sp.target ? L("المختار: ", "Selected: ") + rankName(kind, sp.target) : L("لم يُختر نوع بعد", "No type picked yet")) + '</p>';
   } else {
     h += '<p class="small" style="margin-top:12px">' + esc(L("الاسم", "Name")) + '</p>' +
       '<input id="rockid-nar" name="rockid-nar" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("الاسم بالعربي", "Arabic name")) + '" value="' + esc(sp.nameAr || "") + '" oninput="App.saveField(\'nameAr\',this.value)">' +
       '<input id="rockid-nen" name="rockid-nen" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("الاسم بالإنجليزي", "English name")) + '" value="' + esc(sp.nameEn || "") + '" oninput="App.saveField(\'nameEn\',this.value)" style="margin-top:8px">';
-    h += '<p class="small" style="margin-top:12px">' + esc(L("بيانات العينة، زي وضع الخبير. سيب اللي مش عارفه فاضي.",
+    h += '<p class="small" style="margin-top:12px">' + esc(L("بيانات العينة، مثل وضع الخبير. اترك ما لا تعرفه فارغًا.",
       "Sample data, same fields as expert mode. Leave what you do not know empty.")) + '</p>';
     const pair = (a, b, arL, enL, step) => {
       const lab = esc(L(arL, enL));
@@ -3330,7 +3330,7 @@ function viewSave() {
       '" value="' + esc(fnum(sp, k)) + '" oninput="App.saveField(\'' + k + '\',this.value)">';
     h += one("streak", "المخدش", "Streak", L("لون المخدش", "streak colour"));
     h += one("lustre", "اللمعان", "Lustre", L("زجاجي، معدني...", "vitreous, metallic..."));
-    h += one("acid", "التفاعل مع الحمض", "Acid reaction", L("بيفور، ما بيفورش", "fizzes, no reaction"));
+    h += one("acid", "التفاعل مع الحمض", "Acid reaction", L("يفور، لا يتفاعل", "fizzes, no reaction"));
     h += one("magnet", "المغناطيس", "Magnet", L("بينجذب، ما بينجذبش", "attracted, not attracted"));
     h += one("fracture", "المكسر", "Fracture", L("محاري، غير منتظم...", "conchoidal, uneven..."));
     h += one("colours", "الألوان", "Colours", L("أبيض، رمادي...", "white, grey..."));
@@ -3349,11 +3349,11 @@ function viewMyLib() {
   const sc = looScore();
   let h = '<div class="grid"><section class="panel"><h2>' + esc(L("مكتبتي", "My library")) + '</h2>';
   if (!ULIB.entries.length) {
-    h += '<p class="small">' + esc(L("لسه مفيش عينات. صوّر حاجة، وفي نتيجة التصوير دوس «علّم العينة».",
+    h += '<p class="small">' + esc(L("لا توجد عينات بعد. صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير.",
       "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p></section></div>';
     return h;
   }
-  h += '<p class="small">' + esc(L("كل صورة بتضيفها بتتحسب كمرجع في المطابقة. العينات بتتخزن على الجهاز بس.",
+  h += '<p class="small">' + esc(L("كل صورة تضيفها تُحتسب مرجعًا في المطابقة. والعينات تُحفظ على الجهاز فقط.",
     "Every photo you add counts as a reference in the match. Samples are stored on this device only.")) + '</p>';
   for (const e of ULIB.entries) {
     h += '<div class="rank" style="align-items:center">' +
@@ -3369,25 +3369,25 @@ function viewMyLib() {
       '<button class="btn ghost sm" onclick="App.delEntry(\'' + e.id + '\')">' + esc(L("حذف", "Delete")) + '</button></div>';
   }
   h += '</section>';
-  h += '<section class="panel"><h2>' + esc(L("قد إيه بقى أدق على عيناتك", "How much better on your own samples")) + '</h2>';
+  h += '<section class="panel"><h2>' + esc(L("مدى تحسّن الدقة على عيناتك", "How much better on your own samples")) + '</h2>';
   if (sc.n === 0) {
-    h += '<p class="small">' + esc(L("محتاج صورتين على الأقل لنفس النوع عشان يبقى في رقم. بعينة واحدة مفيش قياس.",
+    h += '<p class="small">' + esc(L("يلزم صورتان على الأقل للنوع نفسه قبل ظهور رقم. والعينة الواحدة لا تعطي قياسًا.",
       "You need at least two photos of the same type before there is a number. One sample proves nothing.")) + '</p>';
   } else {
     const p1 = Math.round(100 * sc.top1 / sc.n), p3 = Math.round(100 * sc.top3 / sc.n);
     h += '<p><b>' + esc(L("النوع الأول صح: ", "Right type first: ") + p1 + "%") + '</b> · ' +
       esc(L("داخل أول ٣: ", "in the top three: ") + p3 + "%") + ' <span class="small">(' +
       esc(L("من ", "out of ") + sc.n + L(" عينة", " samples")) + ')</span></p>';
-    h += '<p class="small">' + esc(L("الرقم ده بيتحسب بإن كل عينة تتشال وهي محسوبة، وبعدين نشوف نوعها بيطلع فين. مش نسبة ثقة ولا منحنى تعلّم.",
+    h += '<p class="small">' + esc(L("يُحسب هذا الرقم باستبعاد كل عينة على حدة، وإعادة تشغيل المطابقة، ثم رؤية أين يظهر نوعها. وهو ليس نسبة ثقة ولا منحنى تعلّم.",
       "This is measured by leaving each sample out, re-running the match, and seeing where its type lands. It is not a confidence score and not a learning curve.")) + '</p>';
-    if (sc.n < 6) h += '<p class="small">' + esc(L("العدد صغير، فالرقم بيتحرك بسرعة ومش معناها حاجة على صخور مالهاش عينة هنا.",
+    if (sc.n < 6) h += '<p class="small">' + esc(L("العدد صغير، فالرقم يتغير بسرعة ولا يعني شيئًا بشأن صخور لا توجد لها عينة هنا.",
       "The count is small, so the number moves fast and says little about rocks you have no samples of.")) + '</p>';
     h += '<div class="list" style="margin-top:10px">';
     for (const r of sc.per) {
       h += '<div class="rank"><div style="flex:1"><div>' + esc(r.name) + ' <span class="small">' +
         esc(r.count + L(" عينة", " samples")) + '</span></div>' +
         (r.scored ? '<div class="bar"><i style="width:' + Math.round(100 * r.top1 / r.scored) + '%"></i></div>' : '') + '</div>' +
-        '<span class="small">' + (r.scored ? Math.round(100 * r.top1 / r.scored) + "%" : esc(L("محتاج ٢+", "needs 2+"))) + '</span></div>';
+        '<span class="small">' + (r.scored ? Math.round(100 * r.top1 / r.scored) + "%" : esc(L("يلزم ٢+", "needs 2+"))) + '</span></div>';
     }
     h += '</div>';
   }
@@ -3442,8 +3442,8 @@ Object.assign(App, {
     const sp = S.save || blankSave();
     const kind = sp.kind === "m" ? "m" : "r";
     const f = S.match && S.match.f;
-    if (!f) { S.flash = L("مفيش صورة محسوبة نحفظها.", "There is no measured photo to save."); render(); return; }
-    if (sp.mode === "attach" && !sp.target) { S.flash = L("اختار النوع الأول.", "Pick the type first."); render(); return; }
+    if (!f) { S.flash = L("لا توجد صورة محسوبة يمكن حفظها.", "There is no measured photo to save."); render(); return; }
+    if (sp.mode === "attach" && !sp.target) { S.flash = L("اختر النوع أولًا.", "Pick the type first."); render(); return; }
     const fields = cleanFields(sp.fields);
     if (sp.editing) {
       const e = entryById(sp.editing);
@@ -3453,7 +3453,7 @@ Object.assign(App, {
         e.nameEn = String(sp.nameEn || "").trim().slice(0, 60);
         e.fields = fields;
         ulibStore();
-        S.flash = L("اتعدلت.", "Updated.");
+        S.flash = L("تم التعديل.", "Updated.");
       }
     } else {
       ULIB.entries.push({
@@ -3468,7 +3468,7 @@ Object.assign(App, {
         added: Date.now()
       });
       ulibStore();
-      S.flash = L("اتحفظت في مكتبتك، وبقت مرجع في المطابقة.", "Saved to your library and now a reference in the match.");
+      S.flash = L("تم الحفظ في مكتبتك، وأصبحت مرجعًا في المطابقة.", "Saved to your library and now a reference in the match.");
     }
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
     S.save = blankSave();
@@ -3496,7 +3496,7 @@ Object.assign(App, {
     ULIB.entries = ULIB.entries.filter(z => z.id !== id);
     ulibStore();
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
-    S.flash = L("اتمسحت.", "Deleted.");
+    S.flash = L("تم الحذف.", "Deleted.");
     render(true);
   }
 });
@@ -3607,7 +3607,7 @@ function rockCard() {
     // after the bytes are in, the model still has to be prepared on the device: say so instead of sitting at 100%
     const line = pct >= 100
       ? esc(rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…"))
-      : esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون إنترنت", "The model downloads once (about 25 MB), then works offline"));
+      : esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline"));
     return '<section class="panel"><h3>' + line + '</h3>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p></section>';
   }
@@ -3680,7 +3680,7 @@ function viewRock() {
     h += '<p class="small">' + esc(rk("لم يكتمل تحميل نموذج التعرّف. يمكنك المحاولة مرة أخرى.", "The identification model did not load. You can try again.")) + '</p>';
   } else if (R.loading) {
     const pct = Math.round((R.pct || 0) * 100);
-    h += '<h3>' + esc(pct >= 100 ? rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…") : rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون إنترنت", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
+    h += '<h3>' + esc(pct >= 100 ? rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…") : rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p>';
   } else if (R.outcome === "answer" && R.pool && R.pool[0]) {
     const t0 = R.pool[0].type, fam = rockFamily(t0);
