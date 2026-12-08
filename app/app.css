@@ -1492,3 +1492,9 @@ h1,h2,h3,.top .title,.drawerbrand,.authcard h1{
 /* with the keyboard up, the describe field gives its height back so the primary button stays visible */
 html.kbopen body[data-route="describe"] .fieldwrap .bigfield{max-height:20vh}
 html.kbopen body[data-route="describe"] .panel .small{display:none}
+
+/* the tree's class rows are controls that hold a heading, a count and a chevron */
+.treehead.treebtn{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;
+  padding:0;color:inherit;text-align:start;cursor:pointer}
+.treehead.treebtn h2{margin:0;flex:1 1 auto}
+.treehead.treebtn .chev{flex:0 0 auto;transition:transform .16s ease}

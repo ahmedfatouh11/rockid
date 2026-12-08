@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-24d603ea";
+const BUILD = "b-6bc6c0d7";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1543,16 +1543,7 @@ function rockThumbHTML(id) {
 
 
 /* ---------- tree: the rock families, grouped by class ---------- */
-/* every class in the data, not a fixed three: a volcanic rock was in the data and in no node */
-const TREE_CLASSES = (function () {
-  const pref = ["نارية", "رسوبية", "متحولة"];
-  const seen = [];
-  for (const r of ROCKS_ALL) if (r.cls && seen.indexOf(r.cls) < 0) seen.push(r.cls);
-  return seen.sort(function (a, b) {
-    const ia = pref.indexOf(a), ib = pref.indexOf(b);
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-  });
-})();
+const TREE_CLASSES = ["نارية", "رسوبية", "متحولة"];   /* the fourth class waits for the classification spec */
 function viewTree() {
   /* an accordion, not a jump: a class opens where it stands, a type opens inside its class, and
      the reader never leaves the branch he came from */
@@ -2255,7 +2246,7 @@ function menuHTML() {
   h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(L("الرئيسية", "Home")) + '</button>';
   const GROUPS = [
-    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"]]],
+    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
     [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["about", "about_title"]]],
     [L("حسابي", "My account"), [["profile", "nav_profile"]]]
   ];
@@ -3116,7 +3107,7 @@ restore();
   try {
     const h = String(location.hash || "").replace(/^#/, "");
     const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
-      "regions","settings","about","profile","signin","signup","describe","chat","result"];
+      "regions","settings","about","profile","signin","signup","describe","chat","result","tree"];
     if (h && ok.indexOf(h) >= 0) S.route = h;
   } catch (e) { /* no hash: the default route stands */ }
 })();
