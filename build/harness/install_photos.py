@@ -30,9 +30,9 @@ def square(im, size=900):
         x0, x1, y0, y1 = x0 * sx, x1 * sx, y0 * sy, y1 * sy
         cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
         side = max(x1 - x0, y1 - y0) * 1.22
-    side = min(side, min(W, H))
-    l = max(0, min(W - side, cx - side / 2.0)); t = max(0, min(H - side, cy - side / 2.0))
-    return im.crop((int(l), int(t), int(l + side), int(t + side))).resize((size, size), Image.LANCZOS)
+    # the whole frame is the specimen: no crop. The list square crops with object-fit, the entry page shows this frame whole.
+    s = size / float(max(W, H))
+    return im.resize((max(1, int(round(W * s))), max(1, int(round(H * s)))), Image.LANCZOS)
 
 for tid, i in PICK.items():
     r = rows[i]
@@ -51,7 +51,7 @@ for tid, i in PICK.items():
         out.save(dest, quality=88)
     records[tid] = {'kind': kind, 'author': r['author'], 'licence': r['lic'],
                     'source': r['page'], 'file': r['title'], 'width': r['w'], 'height': r['h'],
-                    'used': 'specimen photo, cropped square', 'changes': 'cropped and resized to 900px'}
+                    'used': 'specimen photo, full frame', 'changes': 'resized to 900px long side, not cropped'}
     print('%-12s %s | %s | %s' % (tid, r['author'][:30], r['lic'], r['page']))
 
 json.dump(records, open('/tmp/new_records.json', 'w'), ensure_ascii=False, indent=1)
