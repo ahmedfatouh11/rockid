@@ -1,6 +1,6 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-95b80759';
+var CACHE = 'rockid-302a1f22';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
@@ -44,6 +44,7 @@ var PRECACHE = [
  "fonts/Montserrat-latin.woff2",
  "fonts/Plex-Bold.woff2",
  "fonts/Plex-Regular.woff2",
+ "fonts/Fraunces-latin.woff2",
  "fonts/Plex-SemiBold.woff2",
  "photos/t/t_m_anhydrite.jpg",
  "photos/t/t_m_apatite.jpg",
