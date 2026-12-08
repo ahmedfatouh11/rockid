@@ -674,8 +674,6 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   @media (prefers-reduced-motion:reduce){.cta a{animation:none}}
 
   /* the photograph sits in a card, inset from the page edges, clipped to its own rounded shape */
-  .heroimg{width:auto;margin:0 14px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.10);
-    box-shadow:0 16px 34px rgba(0,0,0,.45);background-position:center 38%}
   /* the row is not a link: only the arrow is, and it keeps a comfortable target */
   .arrowrow{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
   .arrowrow .arrtxt{flex:1;min-width:0}
@@ -688,6 +686,10 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   /* narrow and short screens: the photograph gives way so the two cards still end on the first screen */
   @media (max-width:360px){.arrowrow{padding:16px 18px}.arrowrow b{font-size:15.5px}.arrsub{font-size:11.5px}}
   @media (max-height:660px){.herotext h1{margin-top:6px}.cta{margin-top:14px}}
+
+  /* the smallest phones: everything gives a little so the second card still lands on the first screen */
+  @media (max-width:340px){.heroimg{height:118px}.cta a{min-height:46px;padding:12px 22px;font-size:14.5px}
+    .arrowrow{padding:14px 16px}.herotext h1{font-size:22px;line-height:1.35}}
 </style>
 </head>
 <body data-build="r2-1216c">
