@@ -2253,16 +2253,34 @@ function authDo(which) {
   });
 }
 
+
+/* ---------- history: one entry per screen, so the phone's back button walks back through them ---------- */
+const ROUTES = ["home","capture","identify","rocks","guided","kit","regions","map","mylib","notebook",
+                "settings","about","profile","signin","signup","result","rock","save","describe","chat"];
+function histPush(r) { try { history.pushState({ r: r }, "", "#" + (r || "home")); } catch (e) {} }
+function histPushOverlay() { try { history.pushState({ ov: 1 }, "", location.hash || ("#" + S.route)); } catch (e) {} }
+window.addEventListener("popstate", function () {
+  if (S.menu) { S.menu = false; render(true); return; }
+  if (S.profOpen) { S.profOpen = null; render(true); return; }
+  if (S.route === "home") return;
+  const r = (S.backRoute && S.backRoute !== S.route) ? S.backRoute : "home";
+  S.backRoute = "home"; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
+});
+
 const App = {
   go(r) {
     if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
-      S.route = "signin"; S.menu = false; S.inErr = {};
       S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
+      histPush("signin");
+      S.backRoute = S.route; S.route = "signin"; S.menu = false; S.profOpen = null; S.inErr = {};
       render(true); return;
     }
-    S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; render(true);
+    if (r === S.route && !S.menu) return;
+    if (r !== "home") histPush(r);
+    S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
   },
-  back() { const r = S.backRoute || "home"; S.route = r; render(true); },
+  /* the header arrow and the phone's own back button do the same thing */
+  back() { if (history.length > 1) history.back(); else { S.route = "home"; render(true); } },
   describe() { S.backRoute = S.route; S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; S.route = "describe"; render(true); },
   chat(ctx) {
     S.backRoute = S.route === "chat" ? S.backRoute : S.route;
@@ -2327,16 +2345,22 @@ const App = {
 
   tab(r) {
     if (r === "enc") { location.href = "../enc/"; return; }
-    if (r === "more") { S.menu = true; render(); return; }
+    if (r === "more") { S.menu = true; histPushOverlay(); render(); return; }
     /* capture and identification are open to everyone; the account gates only personal things */
     if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
-      S.route = "signin"; S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
+      histPush("signin");
+      S.backRoute = S.route; S.route = "signin"; S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
       render(true); return;
     }
     App.go(r);
   },
   refreshAuth() { render(); },
-  profToggle(k) { S.profOpen = (S.profOpen === k ? null : k); render(); },
+  profToggle(k) {
+    const was = S.profOpen;
+    S.profOpen = (S.profOpen === k ? null : k);
+    if (S.profOpen && S.profOpen !== was) histPushOverlay();   // back closes the open group first
+    render();
+  },
   authUp() { authDo("up"); },
   authIn() { authDo("in"); },
   authForgot() {
