@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1209d";
+const BUILD = "r2-1209e";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2149,6 +2149,7 @@ function topNavHTML() {
 function shell() {
   return '<header class="top">' +
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
+    '<img class="hdmark" src="icon-192.png" alt="" width="22" height="22">' +
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1>' + topNavHTML() + '<span class="spacer"></span>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="langbtn" class="iconbtn langpill" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '">' +

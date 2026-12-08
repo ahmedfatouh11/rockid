@@ -792,3 +792,4 @@ html[lang="en"] .howto li>span{text-align:start}
     color:var(--ink);font-weight:600}
 }
 html[lang="en"] body[data-route="capture"] .caps li{direction:ltr}
+.hdmark{width:22px;height:22px;border-radius:6px;flex:none;display:block}
