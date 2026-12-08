@@ -1893,12 +1893,15 @@ function viewSignIn() {
     '<h1>' + esc(L("تسجيل الدخول", "Sign in")) + '</h1>' +
     '<p class="authsub">' + esc(L("الحساب لعيّناتك ودفترك على هذا الجهاز.", "The account holds your samples and notebook on this device.")) + '</p>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
-  h += '<div class="field"><label for="inEmail">' + esc(L("البريد الإلكتروني", "Email")) + '</label>' +
-    '<input id="inEmail" class="in' + (S.inErr.email ? " bad" : "") + '" type="email" autocomplete="email" inputmode="email" value="' + esc(S.inEmail || "") + '">' +
+  /* no labels above the fields: the label is the placeholder and the accessible name */
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle><path d="M4 20L20 4"></path></svg>';
+  h += '<div class="field">' +
+    '<input id="inEmail" class="in' + (S.inErr.email ? " bad" : "") + '" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(L("البريد الإلكتروني", "Email")) + '" aria-label="' + esc(L("البريد الإلكتروني", "Email")) + '" value="' + esc(S.inEmail || "") + '">' +
     fieldErr(S.inErr.email) + '</div>';
-  h += '<div class="field"><label for="inPass">' + esc(L("كلمة المرور", "Password")) + '</label>' +
-    '<div class="inwrap"><input id="inPass" class="in' + (S.inErr.pass ? " bad" : "") + '" type="password" autocomplete="current-password">' +
-    '<button class="eye" type="button" onclick="App.showPass(\'inPass\', this)" aria-label="' + esc(L("إظهار كلمة المرور", "Show the password")) + '">' + esc(L("عرض", "Show")) + '</button></div>' +
+  h += '<div class="field">' +
+    '<div class="inwrap"><input id="inPass" class="in' + (S.inErr.pass ? " bad" : "") + '" type="password" autocomplete="current-password" placeholder="' + esc(L("كلمة المرور", "Password")) + '" aria-label="' + esc(L("كلمة المرور", "Password")) + '">' +
+    '<button class="eye" type="button" onclick="App.showPass(\'inPass\', this)" aria-label="' + esc(L("إظهار كلمة المرور", "Show the password")) + '">' + EYE + '</button></div>' +
     fieldErr(S.inErr.pass) + '</div>';
   if (s.err && !S.inErr.email && !S.inErr.pass) h += '<p class="small" style="color:var(--bad);margin:0 0 10px">' + esc(authMsg(s.err)) + '</p>';
   h += '<button class="btn authprimary" onclick="App.authIn()">' + esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
@@ -2467,7 +2470,11 @@ const App = {
     const el = document.getElementById(id); if (!el) return;
     const on = el.type === "password";
     el.type = on ? "text" : "password";
-    btn.textContent = on ? (ar() ? "إخفاء" : "Hide") : (ar() ? "عرض" : "Show");
+    /* the control is an eye that switches state, not the word Show sitting in the field */
+    btn.innerHTML = on
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle><path d="M4 20L20 4"></path></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg>';
+    btn.setAttribute("aria-label", on ? L("إخفاء كلمة المرور", "Hide the password") : L("إظهار كلمة المرور", "Show the password"));
   },
   toggleEmail() { S.emailFull = S.emailFull !== true; render(); },
   setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
