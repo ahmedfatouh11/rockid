@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-0d42f13a";
+const BUILD = "b-d9b3116e";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1887,12 +1887,16 @@ function authMsg(k) {
 function fieldErr(k) {
   return k ? '<p class="small" style="color:var(--warn);margin:4px 0 0">' + esc(authMsg(k)) + '</p>' : '';
 }
-function authField(id, label, type, val, err, ac) {
+function authField(id, label, type, val, err, ac, extra) {
   return '<label class="small" for="' + id + '" style="display:block;margin:12px 0 0">' + esc(label) + '</label>' +
     '<input id="' + id + '" type="' + type + '" autocomplete="' + (ac || "off") + '" value="' + esc(val || "") + '"' +
+    (extra ? " " + extra : "") +
     ' style="background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--ink);margin:5px 0 0;padding:14px 16px;font-size:15px;width:100%">' +
     fieldErr(err);
 }
+/* passwords are never written to storage, but they do have to survive a redraw: a re-render used to
+   put an empty box back and the submit then read nothing, which is what "too short" really was */
+var SUP = { p1: "", p2: "" };
 function viewSignIn() {
   const A = window.RockAuth; if (!A) return "";
   const s = A.state();
@@ -1931,8 +1935,8 @@ function viewSignUp() {
     authField("suFirst", L("الاسم الأول", "First name"), "text", S.su.first, e.first, "given-name") +
     authField("suLast", L("الاسم الأخير", "Last name"), "text", S.su.last, e.last, "family-name") +
     authField("suEmail", L("البريد الإلكتروني", "Email"), "email", S.su.email, e.email, "email") +
-    authField("suPass", L("كلمة المرور", "Password"), "password", "", e.pass, "new-password") +
-    authField("suPass2", L("تأكيد كلمة المرور", "Confirm password"), "password", "", e.pass2, "new-password");
+    authField("suPass", L("كلمة المرور", "Password"), "password", SUP.p1, e.pass, "new-password", 'oninput="SUP.p1=this.value"') +
+    authField("suPass2", L("تأكيد كلمة المرور", "Confirm password"), "password", SUP.p2, e.pass2, "new-password", 'oninput="SUP.p2=this.value"');
   if (s.err) h += '<p class="small" style="color:var(--warn);margin-top:10px">' + esc(authMsg(s.err)) + '</p>';
   h += '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.authUp()">' + esc(L("إنشاء الحساب", "Create the account")) + '</button></div>' +
     '<p class="small" style="margin-top:16px">' + esc(L("لديك حساب؟", "Already have an account?")) + ' ' +
@@ -2271,7 +2275,9 @@ function authDo(which) {
   const val = id => ((document.getElementById(id) || {}).value || "");
   if (which === "up") {
     const first = val("suFirst").trim(), last = val("suLast").trim(), email = val("suEmail").trim();
-    const p1 = val("suPass"), p2 = val("suPass2");
+    /* the field is the truth; the mirror covers a redraw that happened between typing and submit */
+    const p1 = val("suPass") || SUP.p1, p2 = val("suPass2") || SUP.p2;
+    SUP.p1 = p1; SUP.p2 = p2;
     S.su = { first: first, last: last, email: email };
     const e = {};
     if (!first) e.first = "f_first";
@@ -2282,7 +2288,7 @@ function authDo(which) {
     S.suErr = e;
     if (Object.keys(e).length) { render(); return; }   // nothing leaves the device until every field passes
     A.signUp(email, p1, first, last).then(function (st) {
-      if (st.user) { S.route = "profile"; S.suErr = {}; S.su = { first: "", last: "", email: "" }; render(true); }
+      if (st.user) { S.route = "profile"; S.suErr = {}; S.su = { first: "", last: "", email: "" }; SUP = { p1: "", p2: "" }; render(true); }
       else render();
     });
     return;

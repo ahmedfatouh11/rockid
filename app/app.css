@@ -1476,3 +1476,9 @@ html body[data-route="chat"] main{padding-bottom:0 !important}
   align-items:center;justify-content:center;border-radius:14px}
 .top .iconbtn svg,.top .avatar svg{width:22px;height:22px}
 .top .title{flex:1 1 auto;min-width:0;text-align:center;font-size:17px}
+
+/* the auth screens sit above the tab bar, and the inline "Sign in" stays in its sentence */
+body[data-route="signin"] main,body[data-route="signup"] main{
+  padding-bottom:calc(var(--tabs-h,76px) + 28px + env(safe-area-inset-bottom))}
+main p.small > .btn.sm{display:inline-flex;align-items:center;vertical-align:middle;position:static;
+  margin:0;margin-inline-start:6px;min-height:36px;padding:6px 14px}
