@@ -4,7 +4,7 @@
 (function (root) {
   'use strict';
   var I = root.RockIDIdentify || (typeof require === 'function' ? require('./identify.js') : null);
-  var DIR = 'model/';
+  var DIR = new URL('model/', location.href).href;   // absolute: ort dynamic-imports <wasmPaths>ort-wasm-simd-threaded.mjs
   var S = { ready: null, session: null, head: null, props: null, questions: null, names: null, types: null, mean: null };
 
   function get(url, as) {
@@ -66,7 +66,7 @@
       })
       .then(function (buf) { return root.ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); })
       .then(function (sess) { S.session = sess; return true; })
-      .catch(function () { return false; });
+      .catch(function (e) { try { console.error('RockID model load failed:', e); } catch (_) {} return false; });
     return S.ready;
   }
 
