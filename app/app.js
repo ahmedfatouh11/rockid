@@ -913,8 +913,12 @@ function viewDescribe() {
   if (d.ans) return viewDescAnswer();
   let h = '<div class="grid wide"><section class="panel">';
   h += '<h2>' + esc(t("desc_title")) + '</h2><p class="small">' + esc(t("desc_lead")) + '</p>';
-  h += '<textarea id="rockid-desc" name="rockid-desc" class="bigfield" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
-       esc(t("desc_ph")) + '">' + esc(d.text) + '</textarea>';
+  const micOK = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  h += '<div class="fieldwrap"><textarea id="rockid-desc" name="rockid-desc" class="bigfield" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
+       esc(t("desc_ph")) + '">' + esc(d.text) + '</textarea>' +
+       (micOK ? '<button class="fmic" type="button" aria-label="' + esc(L("الإدخال بالصوت", "Speak the description")) + '" onclick="App.descMic()">' +
+         '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' : '') +
+       '</div>';
   h += '<p class="small" style="margin-top:12px">' + esc(t("desc_chips")) + '</p><div class="chips">';
   for (const c of DESC_CHIPS) h += '<button class="chip" onclick="App.dchip(\'' + c[0] + '\')">' + esc(L(c[0], c[1])) + '</button>';
   h += '</div>';
@@ -2404,6 +2408,26 @@ const App = {
     chatAskGemini(++S.req);
   },
   descText(v) { S.desc.text = v; },
+  /* the mic writes into the field itself, so it never floats over the working area */
+  descMic() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    try {
+      const r = new SR();
+      r.lang = ar() ? "ar-EG" : "en-US";
+      r.interimResults = false; r.maxAlternatives = 1;
+      r.onresult = function (e) {
+        const said = (e.results[0] && e.results[0][0] ? e.results[0][0].transcript : "").trim();
+        if (!said) return;
+        const ta = document.getElementById("rockid-desc");
+        if (!ta) return;
+        ta.value = ta.value ? ta.value + " " + said : said;
+        S.desc.text = ta.value;
+        ta.focus();
+      };
+      r.start();
+    } catch (e) { /* no microphone or no permission: the field still works by typing */ }
+  },
   dchip(label) {
     const el = document.getElementById("rockid-desc");
     const cur = S.desc.text || "";
@@ -3693,10 +3717,9 @@ function checkBuildOnce() {
     const bar = document.createElement("button");
     bar.id = "newbuild";
     bar.textContent = L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
-    bar.setAttribute("style", "display:block;width:100%;margin:0;padding:11px 14px;border:0;border-radius:12px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.28)");
+    bar.setAttribute("style", "position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline:16px;z-index:80;display:block;margin:0;padding:11px 14px;border:0;border-radius:14px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.34)");
     bar.onclick = function () { location.reload(); };
-    var host = document.querySelector("main") || document.body;
-    host.insertBefore(bar, host.firstChild);
+    document.body.appendChild(bar);
   }).catch(function () { });
 }
 document.addEventListener("visibilitychange", function () { if (!document.hidden) checkBuildOnce(); });
