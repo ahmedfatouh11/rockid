@@ -1485,6 +1485,8 @@ main p.small > .btn.sm{display:inline-flex;align-items:center;vertical-align:mid
 /* the phone's own typeface: San Francisco and SF Arabic on iOS, Roboto and Noto on Android.
    No webfont for the interface, so Arabic and Latin resolve to the same family on the same screen. */
 :root{--font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic",system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+/* not Apple: the shipped pair, which carries both scripts, so nothing falls through to a third family */
+html:not(.apple){--font-ui:"PlexArabic","Noto Sans Arabic",system-ui,sans-serif}
 html,body,.top .title,.top .ailbl,main h1,main h2,main h3,main h4,main p,main span,main b,main strong,
 main li,main label,main button,main input,main textarea,main select,main .small,main .chip,main .item,
 nav.tabs button,.capsule,.drawerpanel,.drawerpanel *{font-family:var(--font-ui)}
