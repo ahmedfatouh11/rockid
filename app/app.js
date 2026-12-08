@@ -2,6 +2,8 @@
 /* RockID web — one file, no network, no dependencies. */
 const D = window.__DATA__;
 const MIN = D.minerals, ROCKS = D.rocks, UNITS = D.formations, LAB = D.labels;
+/* the matcher reads ROCKS (the measured set). ROCKS_ALL is everything the library lists and searches. */
+const ROCKS_ALL = D.rocks.concat(D.rocks2 || []);
 /* An image only counts when it is a real data URL. The text source carries the token __IMG__ in its place,
    and an <img> pointing at that token would be a broken picture. */
 const okImg = u => typeof u === "string" && (u.indexOf("data:image/") === 0 || /^photos\/[\w.-]+\.jpg$/.test(u));
@@ -330,7 +332,7 @@ function nextQuestion(x, ranked) {
 
 /* ---------- rock classification ---------- */
 function classify(traits) {
-  const scored = ROCKS.filter(rt => !rt.ref).map(rt => {
+  const scored = ROCKS.map(rt => {
     let s = 0;
     if (traits.structure) s += rt.structure === traits.structure ? 2.5 : -1;
     if (traits.grain) { if (rt.grain === "any") s += 0; else if (rt.grain === traits.grain) s += 1.5; else s -= .5; }
@@ -1419,7 +1421,7 @@ function mineralFiltered() {
 }
 function rockFiltered() {
   const q = normQ(S.search);
-  return q ? ROCKS.filter(r => normQ(r.ar + " " + r.en + " " + r.id).indexOf(q) >= 0) : [];
+  return q ? ROCKS_ALL.filter(r => normQ(r.ar + " " + r.en + " " + r.id).indexOf(q) >= 0) : [];
 }
 function mineralListHTML(list) {
   let h = "";
@@ -1481,7 +1483,14 @@ function viewLibrary() {
 
 function longHTML(id) {
   const lg = LONG[id];
-  if (!lg || !ar()) return "";
+  if (!lg) {                                  /* rocks2 entries keep their sections on the entry, not in long */
+    const r2 = (D.rocks2 || []).find(x => x.id === id);
+    if (!r2 || !r2.secs || !ar()) return "";
+    const sc = r2.secs;
+    return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["where", "long_where"], ["use", "long_use"]]
+      .filter(x => (sc[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + (sc[x[0]] || []).map(y => '<p>' + esc(y) + '</p>').join("")).join("") + '</section>';
+  }
+  if (!ar()) return "";
   const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
   return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["alabaster", "long_alabaster"], ["where", "long_where"], ["use", "long_use"]]
     .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
@@ -1501,7 +1510,7 @@ const TREE_CLASSES = ["نارية", "رسوبية", "متحولة"];
 function viewTree() {
   let h = '<div class="grid">';
   for (const cls of TREE_CLASSES) {
-    const list = ROCKS.filter(r => r.cls === cls);
+    const list = ROCKS_ALL.filter(r => r.cls === cls);
     if (!list.length) continue;
     h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) + '</h2>' +
          '<span class="badge">' + list.length + '</span></div><div class="list">';
@@ -1549,12 +1558,12 @@ function viewRocks() {
         '<p><a class="btn ghost sm" href="' + esc(rc[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '') : '') +
     '<p class="small">' + esc(lab("cls", r.cls)) + '</p>' +
     (r.ref ? '<p class="small"><b>' + esc(ar() ? 'مدخل مرجعي.' : 'Reference entry.') + '</b> ' + esc(r.ref) + '</p>' : '') +
-    '<p>' + esc(body(r, "desc")) + '</p>' +
+    '<p>' + esc(body(r, "desc") || r.lead || "") + '</p>' +
     '<dl class="kv">' + kv(t("rocks_structure"), lab("structure", r.structure)) + kv(t("rocks_grain"), r.grain === "any" ? t("variable") : lab("grain", r.grain)) +
     kv(t("rocks_acid"), r.acid === "any" ? t("variable") : lab("acid", r.acid)) + kv(t("rocks_shade"), r.shade === "any" ? t("variable") : lab("shade", r.shade)) +
     kv(t("rocks_where"), body(r, "where")) + '</dl>' +
     '<h3>' + esc(t("rocks_keyminerals")) + '</h3><div class="chips">' +
-    r.keyMinerals.map(id => { const m = MIN.find(z => z.id === id); return m
+    (r.keyMinerals || []).map(id => { const m = MIN.find(z => z.id === id); return m
       ? '<a class="chip" href="#" onclick="App.openMineral(\'' + id + '\');return false">' + esc(nm(m)) + '</a>' : ''; }).join("") +
     '</div></section>';
   h += longHTML(r.id);
