@@ -1192,6 +1192,10 @@ body:has(#minpanel) #totop{display:none}
 /* ---- the Capture screen sits on the same crystal ground as the landing page, blurred and darkened so it
    reads as depth behind the cards rather than as a picture. The scrim keeps the body text and the
    how-it-works rows at the contrast they already had. ---- */
+/* the ground sits above the page colour and below the content: the body goes transparent on these two
+   screens and the colour moves to the root, so a fixed layer can live underneath everything else */
+html{background:#0E0B18}
+body[data-route="home"],body[data-route="capture"]{background:transparent}
 #cground{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
 body[data-route="capture"] #cground,body[data-route="home"] #cground{display:block}
 #cground svg{width:100%;height:100%;display:block;filter:blur(12px) saturate(.95);transform:scale(1.1)}
