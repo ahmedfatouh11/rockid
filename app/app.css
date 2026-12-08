@@ -1204,6 +1204,6 @@ body[data-route="capture"] #cground,body[data-route="home"] #cground{display:blo
 #cground svg path{stroke:rgba(167,139,250,.55);stroke-width:2.4;fill-opacity:.5}
 #cground svg line{stroke:rgba(140,150,255,.42);stroke-width:2.2}
 #cground::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 80% at 50% 0%,rgba(14,11,24,.42),rgba(14,11,24,.62) 60%,rgba(14,11,24,.78) 100%)}
+  background:radial-gradient(120% 80% at 50% 0%,rgba(14,11,24,.26),rgba(14,11,24,.40) 60%,rgba(14,11,24,.54) 100%)}
 @media (prefers-reduced-motion:no-preference){#cground svg{animation:cgIn .5s ease-out both}}
 @keyframes cgIn{from{opacity:0}to{opacity:1}}
