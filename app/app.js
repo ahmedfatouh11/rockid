@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-51b39d7b";
+const BUILD = "b-587f6655";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -94,10 +94,16 @@ const ar = () => S.lang === "ar";
 function nm(o) { return o ? (ar() ? o.ar : o.en) : ""; }
 function body(o, field) { return o ? (ar() ? o[field + "Ar"] : o[field + "En"]) || "" : ""; }
 /* values that exist in the data but are not something he can pick: shown, never offered as a choice */
-const EXTRA = { fracture: {
-  elastic: { ar: "مرن (تنثني الرقائق ثم تعود)", en: "elastic (flakes bend and spring back)" },
-  flaky: { ar: "رقائقي", en: "flaky" },
-  micaceous: { ar: "رقائقي (مثل الميكا)", en: "micaceous" } } };
+const EXTRA = {
+  fracture: {
+    elastic: { ar: "مرن (تنثني الرقائق ثم تعود)", en: "elastic (flakes bend and spring back)" },
+    flaky: { ar: "رقائقي", en: "flaky" },
+    micaceous: { ar: "رقائقي (مثل الميكا)", en: "micaceous" }
+  },
+  cls: {
+    بركانية: { ar: "بركانية", en: "Volcanic" }
+  }
+};
 function lab(kind, key) {
   const g = (LAB[kind] && LAB[kind][key]) || (EXTRA[kind] && EXTRA[kind][key]);
   return g ? (ar() ? g.ar : g.en) : (key || "");
@@ -1543,53 +1549,24 @@ function rockThumbHTML(id) {
 
 
 /* ---------- tree: the rock families, grouped by class ---------- */
-const TREE_CLASSES = ["نارية", "رسوبية", "متحولة"];   /* the fourth class waits for the classification spec */
+const TREE_CLASSES = Array.from(new Set(ROCKS_ALL.map(r => r.cls).filter(Boolean)));
 function viewTree() {
-  /* an accordion, not a jump: a class opens where it stands, a type opens inside its class, and
-     the reader never leaves the branch he came from */
-  if (!S.treeOpen) S.treeOpen = {};
-  if (S.treeType == null) S.treeType = null;
   let h = '<div class="grid">';
   for (const cls of TREE_CLASSES) {
     const list = ROCKS_ALL.filter(r => r.cls === cls);
     if (!list.length) continue;
-    const open = S.treeOpen[cls] === true;
-    const noPhoto = list.filter(r => !RPHOTOS[r.id]).length;
-    h += '<section class="panel"><button class="treehead treebtn" aria-expanded="' + open + '" onclick="App.treeToggle(\'' + cls + '\')">' +
-         '<h2>' + esc(lab("cls", cls)) + '</h2>' +
-         '<span class="badge">' + list.length + '</span>' +
-         '<span class="chev"' + (open ? ' style="transform:rotate(90deg)"' : '') + '>' + ICO.chev + '</span></button>';
-    if (open) {
-      h += '<div class="list">';
-      for (const r of list) {
-        const on = S.treeType === r.id;
-        const photo = !!RPHOTOS[r.id];
-        h += '<button class="item" aria-expanded="' + on + '" onclick="App.treeType(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
-          '<span style="flex:1"><b>' + esc(nm(r)) + '</b><br><span class="small">' +
-          esc(ar() ? r.en : r.ar) +
-          /* a missing photo is stated, so the row reads as a known gap rather than a broken one */
-          (photo ? '' : ' · ' + esc(L("بلا صورة بعد", "no photo yet"))) +
-          (r.ref ? ' · ' + esc(L("مدخل مرجعي", "reference entry")) : '') +
-          '</span></span><span class="chev"' + (on ? ' style="transform:rotate(90deg)"' : '') + '>' + ICO.chev + '</span></button>';
-        if (on) {
-          h += '<div class="pbody">' +
-            (photo ? '<img class="shot" src="' + esc(RPHOTOS[r.id]) + '" alt="">' : '<p class="small">' + esc(L("لا توجد صورة لهذا النوع في المكتبة بعد.", "The library has no photo of this type yet.")) + '</p>') +
-            '<dl class="kv">' +
-            kv(t("rocks_structure"), r.structure === "any" ? t("variable") : lab("structure", r.structure)) +
-            kv(t("rocks_grain"), r.grain === "any" ? t("variable") : lab("grain", r.grain)) +
-            kv(t("rocks_acid"), r.acid === "any" ? t("variable") : lab("acid", r.acid)) +
-            kv(t("rocks_shade"), r.shade === "any" ? t("variable") : lab("shade", r.shade)) +
-            '</dl>' +
-            '<p>' + esc(body(r, "desc") || r.lead || "") + '</p>' +
-            (r.ref ? '<p class="small"><b>' + esc(L("مدخل مرجعي.", "Reference entry.")) + '</b> ' + esc(r.ref) + '</p>' : '') +
-            '<button class="btn ghost sm" onclick="App.openRock(\'' + r.id + '\')">' + esc(L("افتح المدخل الكامل", "Open the full entry")) + '</button>' +
-            '</div>';
-        }
-      }
-      h += '</div>';
+    h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) +
+      '</h2><span class="badge">' + list.length + '</span></div><div class="list">';
+    for (const r of list) {
+      h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
+        '<span style="flex:1"><b>' + esc(nm(r)) +
+        (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') +
+        '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) +
+        /* a missing photo is stated, so the row reads as a known gap rather than a broken one */
+        (RPHOTOS[r.id] ? '' : ' · ' + esc(L("بلا صورة بعد", "no photo yet"))) +
+        '</span></span><span class="chev">' + ICO.chev + '</span></button>';
     }
-    if (!open && noPhoto) h += '<p class="small">' + esc(L("منها " + noPhoto + " بلا صورة بعد.", noPhoto + " of them have no photo yet.")) + '</p>';
-    h += '</section>';
+    h += '</div></section>';
   }
   return h + '</div>';
 }
