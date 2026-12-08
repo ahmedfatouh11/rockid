@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1213b";
+const BUILD = "r2-1214a";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2003,7 +2003,8 @@ function routeView() {
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
     case "chat": return viewChat();
-    case "library": case "tree": case "enc": setTimeout(function () { location.replace("../enc/"); }, 0); return "";
+    case "library": case "tree": setTimeout(function () { location.replace("../enc/"); }, 0); return "";
+    case "enc": return viewLibrary();
     case "more": setTimeout(function () { if (!S.menu) { S.menu = true; render(); } }, 0); return viewHome();
     case "rocks": return viewRocks();
     case "tree": return viewTree();
@@ -2173,7 +2174,7 @@ function shell() {
 function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
   h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
-  h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(t("home_capture")) + '</button>';
+  h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(L("الرئيسية", "Home")) + '</button>';
   const GROUPS = [
     [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"]]],
     [L("إعدادات", "Settings"), [["regions", "region_title"], ["settings", "nav_settings"], ["about", "about_title"]]],
@@ -2432,7 +2433,6 @@ const App = {
   },
 
   tab(r) {
-    if (r === "enc") { location.href = "../enc/"; return; }
     if (r === "more") { S.menu = true; histPushOverlay(); render(); return; }
     /* capture and identification are open to everyone; the account gates only personal things */
     if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {

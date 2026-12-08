@@ -938,3 +938,10 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
   body[data-route="capture"] .caps li::before{flex:0 0 auto;width:22px;height:22px;margin:0;font-size:11px;
     border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);font-weight:600}
 }
+
+/* ---- drawer: one edge for the group labels and the items, and the current row is text, not a pill ---- */
+.drawerpanel .dgroup{text-align:end;margin:14px 0 4px;color:var(--muted)}
+.drawerpanel .draweritem{text-align:end}
+.drawerpanel .draweritem.on{background:transparent;color:var(--accent2);font-weight:600}
+/* the assistant pill belongs on the encyclopedia screen too, now that it is inside the app */
+body[data-route="enc"] .capsule{display:flex}
