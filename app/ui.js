@@ -332,7 +332,7 @@ Object.assign(UI.ar, {
   chat_ctx: "الحديث عن: {n}", chat_ctx_clear: "إزالة السياق", chat_about: "اسأل عن العينة",
   chat_nokey: "لا يوجد مفتاح Gemini محفوظ. أضفه في الإعدادات مرة واحدة، وبعدها يستطيع المساعد الرد.",
   chat_ephemeral: "هذه المحادثة لا تُحفظ. تُمسح بمجرد إغلاقها أو تحديث الصفحة، ولا تبقى على الجهاز.",
-  chat_saved_local: "المحادثة محفوظة على هذا الجهاز فقط، لأن الحساب غير مفعّل بعد. لا شيء يُرسل إلى خادم باسمك."
+  chat_saved_local: "المحادثة محفوظة على هذا الجهاز فقط. لا شيء يُرسل إلى خادم باسمك."
 });
 Object.assign(UI.en, {
   chat_title: "Smart assistant", chat_ph: "Type your question…", chat_send: "Send",
@@ -341,5 +341,5 @@ Object.assign(UI.en, {
   chat_ctx: "Talking about: {n}", chat_ctx_clear: "Drop the context", chat_about: "Ask about this specimen",
   chat_nokey: "No Gemini key saved. Add one in Settings once, then the assistant can answer.",
   chat_ephemeral: "This conversation is not saved. It is wiped when you close it or reload, and nothing stays on the device.",
-  chat_saved_local: "This conversation is kept on this device only, because accounts are not live yet. Nothing is sent to a server under your name."
+  chat_saved_local: "This conversation is kept on this device only. Nothing is sent to a server under your name."
 });

@@ -27,11 +27,11 @@ const UI = {
     library_props: "الخواص", library_desc: "الوصف", library_tests: "كيف تتأكد", library_assoc: "المعادن المصاحبة",
     library_hardness: "الصلابة", library_streak: "المخدش", library_lustre: "اللمعان", library_cleavage: "الانفصال",
     library_fracture: "الكسر", library_habit: "شكل البلورة", library_colours: "الألوان", library_sg: "الوزن النوعي",
-    library_acid: "الحمض", library_magnet: "المغناطيس", library_formula: "الصيغة", library_group: "التصنيف",
+    library_acid: "الحمض", library_magnet: "المغناطيس", library_formula: "الصيغة", library_system: "النظام البلوري", long_wd: "مرجع التحقق", long_alabaster: "عن اسم «الألباستر»", library_group: "التصنيف",
     photo_credit: "الصورة: {a} — {l}", photo_page: "صفحة الصورة", no_photo: "لا توجد صورة مرخّصة — رسم تقريبي للون فقط",
     no_photo_note: "لا توجد صورة حقيقية مرخّصة لهذا المعدن، لذلك نعرض رسمًا تقريبيًا بدلًا من صورة قد تكون خاطئة.",
     rocks_title: "تصنيف الصخور", rocks_intro: "أجب عمّا تعرفه، واترك الباقي فارغًا.",
-    rocks_classify: "صنّف", rocks_reset: "إعادة الضبط", rocks_where: "في مصر", rocks_keyminerals: "المعادن الأساسية",
+    rocks_classify: "صنّف", rocks_reset: "إعادة الضبط", rocks_where: "في مصر", spec_title: "عيّناتك", long_made: "مم يتكوّن", long_hand: "كيف يبدو في اليد", long_tell: "كيف تميّزه", long_where: "أين يوجد", long_use: "فيمَ يُستعمل", long_appnote: "ملاحظة عن التطبيق", long_src: "المصادر", rocks_keyminerals: "المعادن الأساسية",
     rocks_structure: "البنية", rocks_grain: "حجم الحبيبات", rocks_acid: "تفاعل الحمض", rocks_shade: "اللون العام",
     rocks_criteria: "معايير التصنيف", rocks_result: "النتيجة", rocks_openlib: "افتح صفحة الصخر",
     rocks_none: "لا توجد إجابات بعد.", rocks_notsure: "الفرق غير واضح. أضف إجابة أو اقرأ معايير التصنيف.",
@@ -80,11 +80,11 @@ const UI = {
     library_props: "Properties", library_desc: "Description", library_tests: "How to confirm", library_assoc: "Associated minerals",
     library_hardness: "Hardness", library_streak: "Streak", library_lustre: "Lustre", library_cleavage: "Cleavage",
     library_fracture: "Fracture", library_habit: "Crystal habit", library_colours: "Colours", library_sg: "Specific gravity",
-    library_acid: "Acid", library_magnet: "Magnet", library_formula: "Formula", library_group: "Class",
+    library_acid: "Acid", library_magnet: "Magnet", library_formula: "Formula", library_system: "Crystal system", long_wd: "Check at", long_alabaster: "About the name alabaster", library_group: "Class",
     photo_credit: "Photo: {a} — {l}", photo_page: "Photo page", no_photo: "No licensed photo — a colour sketch only",
     no_photo_note: "There is no licensed real photo of this mineral, so we show a sketch rather than a picture that might be wrong.",
     rocks_title: "Rock classification", rocks_intro: "Answer what you know and leave the rest blank.",
-    rocks_classify: "Classify", rocks_reset: "Reset", rocks_where: "In Egypt", rocks_keyminerals: "Key minerals",
+    rocks_classify: "Classify", rocks_reset: "Reset", rocks_where: "In Egypt", spec_title: "Your specimens",  rocks_keyminerals: "Key minerals",
     rocks_structure: "Structure", rocks_grain: "Grain size", rocks_acid: "Acid reaction", rocks_shade: "Overall colour",
     rocks_criteria: "Classification criteria", rocks_result: "Result", rocks_openlib: "Open the rock page",
     rocks_none: "No answers yet.", rocks_notsure: "The difference is not clear. Add an answer or read the criteria.",
@@ -265,8 +265,8 @@ Object.assign(UI.en, {
   settings_free: "Use the free tier only. If the quota runs out the app says so and you carry on with the tests."
 });
 
-Object.assign(UI.ar, { photo_full: "الصورة الأصلية بدقة كاملة", photo_full_note: "تُفتح في تبويب جديد وتحتاج شبكة. الصورة أعلاه تعمل دون اتصال." });
-Object.assign(UI.en, { photo_full: "The original image at full resolution", photo_full_note: "Opens in a new tab and needs a network. The photo above works offline." });
+Object.assign(UI.ar, { photo_full: "صفحة الصورة الأصلية على ويكيميديا", photo_full_note: "تُفتح في تبويب جديد وتحتاج شبكة. الصورة أعلاه تعمل دون اتصال." });
+Object.assign(UI.en, { photo_full: "The original image page on Wikimedia", photo_full_note: "Opens in a new tab and needs a network. The photo above works offline." });
 
 
 Object.assign(UI.ar, {
@@ -332,7 +332,7 @@ Object.assign(UI.ar, {
   chat_ctx: "الحديث عن: {n}", chat_ctx_clear: "إزالة السياق", chat_about: "اسأل عن العينة",
   chat_nokey: "لا يوجد مفتاح Gemini محفوظ. أضفه في الإعدادات مرة واحدة، وبعدها يستطيع المساعد الرد.",
   chat_ephemeral: "هذه المحادثة لا تُحفظ. تُمسح بمجرد إغلاقها أو تحديث الصفحة، ولا تبقى على الجهاز.",
-  chat_saved_local: "المحادثة محفوظة على هذا الجهاز فقط، لأن الحساب غير مفعّل بعد. لا شيء يُرسل إلى خادم باسمك."
+  chat_saved_local: "المحادثة محفوظة على هذا الجهاز فقط. لا شيء يُرسل إلى خادم باسمك."
 });
 Object.assign(UI.en, {
   chat_title: "Smart assistant", chat_ph: "Type your question…", chat_send: "Send",
@@ -341,5 +341,5 @@ Object.assign(UI.en, {
   chat_ctx: "Talking about: {n}", chat_ctx_clear: "Drop the context", chat_about: "Ask about this specimen",
   chat_nokey: "No Gemini key saved. Add one in Settings once, then the assistant can answer.",
   chat_ephemeral: "This conversation is not saved. It is wiped when you close it or reload, and nothing stays on the device.",
-  chat_saved_local: "This conversation is kept on this device only, because accounts are not live yet. Nothing is sent to a server under your name."
+  chat_saved_local: "This conversation is kept on this device only. Nothing is sent to a server under your name."
 });
