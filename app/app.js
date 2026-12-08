@@ -2170,6 +2170,8 @@ const TAB_LABELS = { capture: ["تصوير", "Capture"], enc: ["الموسوعة
 function syncChrome() {
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
+  const cs = document.getElementById("chatscroll");
+  if (cs) requestAnimationFrame(function(){ cs.scrollTop = cs.scrollHeight; });
   const acc = document.getElementById("accbtn");
   if (acc) acc.setAttribute("data-on", (window.RockAuth && window.RockAuth.user()) ? "1" : "0");
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
