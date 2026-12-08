@@ -3136,7 +3136,9 @@ function rockCard() {
     const Q = rkQ(R.q), QS = (window.RockModel && RockModel.questions()) || {}, vals = R.conf ? [R.conf.expected, "__other"] : ((QS[R.q] || {}).vals || ["yes", "no"]);
     let b = '<section class="panel"><h3>' + esc(Q.q) + '</h3>' + (Q.why ? '<p class="small">' + esc(Q.why) + '</p>' : '');
     for (const v of vals) {
-      const label = v === "__other" ? rk("لا", "No") : rkv(v);
+      // the second button must name the answer it actually is, not repeat the first button's word
+      const alt = v === "__other" ? (((QS[R.q] || {}).vals || []).filter(function (x) { return x !== R.conf.expected; })[0] || "no") : null;
+      const label = v === "__other" ? rkv(alt) : rkv(v);
       b += '<button class="btn" onclick="App.rockAnswer(\'' + R.q + '\',\'' + v + '\')">' + esc(label) + '</button>';
     }
     b += '<button class="btn ghost" onclick="App.rockSkip()">' + esc(rk("لا أعرف", "I don't know")) + '</button></section>';
@@ -3204,11 +3206,18 @@ function viewRock() {
       '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
   } else if (R.q) {
     const Q = rkQ(R.q), QS = (window.RockModel && RockModel.questions()) || {};
-    if (!Q.q) { R.q = null; R.outcome = "decline"; return viewRock(); }   // no readable question: skip rather than print an id
+    if (!Q.q) {
+      // the question text has not arrived yet (or failed): show a neutral line, never the raw property key
+      h += '<p class="small">' + esc(rk("جارٍ تحضير السؤال…", "Preparing the question…")) + '</p>';
+      h += '</section></div>';
+      return h;
+    }
     const vals = R.conf ? [R.conf.expected, "__other"] : ((QS[R.q] || {}).vals || ["yes", "no"]);
     h += '<h3 style="margin:14px 0 6px">' + esc(Q.q) + '</h3>' + (Q.why ? '<p class="small">' + esc(Q.why) + '</p>' : "");
     for (const v of vals) {
-      const label = v === "__other" ? rk("لا", "No") : rkv(v);
+      // the second button must name the answer it actually is, not repeat the first button's word
+      const alt = v === "__other" ? (((QS[R.q] || {}).vals || []).filter(function (x) { return x !== R.conf.expected; })[0] || "no") : null;
+      const label = v === "__other" ? rkv(alt) : rkv(v);
       h += '<button class="btn" style="margin-top:8px" onclick="App.rockAnswer(\'' + R.q + '\',\'' + v + '\')">' + esc(label) + '</button>';
     }
     h += '<button class="btn ghost" style="margin-top:8px" onclick="App.rockSkip()">' + esc(rk("لا أعرف", "I don't know")) + '</button>';

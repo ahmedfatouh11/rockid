@@ -54,9 +54,13 @@
     S.ready = Promise.all([get('head.json'), get('head_W.f32', 'buf'), get('head_b.f32', 'buf'), get('feat_mean.f32', 'buf'), get('props.json'), get('questions.json'), get('names.json')])
       .then(function (a) {
         var hj = a[0];
-        S.head = { types: hj.types, D: hj.dim || 384, K: hj.types.length, W: f32(a[1]), b: f32(a[2]) };
+        S.head = { types: hj.types, dim: hj.dim || 384, K: hj.types.length, W: f32(a[1]), b: f32(a[2]) };
         S.mean = f32(a[3]); S.props = a[4]; S.questions = a[5]; S.names = a[6];
         S.types = Object.keys(S.props).filter(function (t) { return S.head.types.indexOf(t) >= 0; });
+        // the choosers may only use properties that actually have question text: the texted set is the vocabulary
+        var QK = Object.keys(S.questions || {}).filter(function (k) { return S.questions[k] && S.questions[k].vals; });
+        S.qprops = {};
+        Object.keys(S.props).forEach(function (t) { var o = {}; QK.forEach(function (k) { if (S.props[t][k] !== undefined) o[k] = S.props[t][k]; }); S.qprops[t] = o; });
         return root.ort ? null : loadScript(DIR + 'ort.min.js');
       })
       .then(function () {
@@ -114,9 +118,9 @@
     questions: function () { return S.questions; },
     names: function () { return S.names; },
     nameOf: function (t, lang) { var n = S.names && (S.names[t] || S.names[('rock:' + t)]); return n ? (n[lang] || n.ar || n.en || t) : t; },
-    next: function (cands, asked) { return I.nextQuestion(cands, S.props, asked); },
+    next: function (cands, asked) { return I.nextQuestion(cands, S.qprops || S.props, asked); },
     apply: function (cands, prop, answer) { return I.applyAnswer(cands, S.props, prop, answer); },
-    confirm: function (survivor, asked) { return I.confirmQuestion(survivor, S.props, asked, S.types); },
+    confirm: function (survivor, asked) { return I.confirmQuestion(survivor, S.qprops || S.props, asked, S.types); },
     ready: function () { return !!S.session; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -96,5 +96,55 @@
   ],
   "why_ar": "قرّب الحجر من عينك في ضوء جيد.",
   "why_en": "Hold the stone close to your eye in good light."
+ },
+ "shade": {
+  "en": "Is its overall colour dark or light?",
+  "ar": "هل لونه العام داكن أم فاتح؟",
+  "vals": [
+   "dark",
+   "light"
+  ],
+  "why_ar": "انظر إلى الحجر ككل في ضوء النهار، لا إلى بقعة واحدة.",
+  "why_en": "Look at the stone as a whole in daylight, not at one patch."
+ },
+ "feldspar": {
+  "en": "Do you see pink or white blocky crystals?",
+  "ar": "هل ترى بلورات وردية أو بيضاء مستوية الوجوه؟",
+  "vals": [
+   "yes",
+   "no"
+  ],
+  "why_ar": "في الصخور الخشنة، الفلدسبار هو البلورات الفاتحة الوردية أو البيضاء المستوية الوجوه.",
+  "why_en": "In coarse rocks the feldspar is the pale pink or white crystals with flat faces."
+ },
+ "quartz": {
+  "en": "Do you see glassy grey or clear grains?",
+  "ar": "هل ترى حبيبات زجاجية رمادية أو شفافة؟",
+  "vals": [
+   "yes",
+   "no"
+  ],
+  "why_ar": "الكوارتز زجاجي المظهر، رمادي أو شفاف، ولا يتقشر.",
+  "why_en": "Quartz looks glassy, grey or clear, and does not peel in sheets."
+ },
+ "mica": {
+  "en": "Do you see shiny flakes that peel off?",
+  "ar": "هل ترى رقائق لامعة تتقشّر؟",
+  "vals": [
+   "yes",
+   "no"
+  ],
+  "why_ar": "الميكا رقائق لامعة يمكن رفعها بطرف الظفر.",
+  "why_en": "Mica is shiny flakes you can lift with a fingernail."
+ },
+ "olivine": {
+  "en": "Do you see olive-green grains?",
+  "ar": "هل ترى حبيبات خضراء زيتونية؟",
+  "vals": [
+   "yes",
+   "no"
+  ],
+  "why_ar": "حبيبات خضراء زيتونية صغيرة، غالباً في صخر داكن.",
+  "why_en": "Small olive-green grains, usually in a dark rock."
  }
 }
