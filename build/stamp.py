@@ -5,8 +5,6 @@ import hashlib, re, pathlib
 app = pathlib.Path(__file__).resolve().parent.parent / "app"
 h = hashlib.sha256()
 for f in sorted(list(app.glob("*.js")) + list(app.glob("*.css"))):
-    if f.name == "sw.js":
-        continue
     h.update(f.name.encode()); h.update(f.read_bytes())
 ver = h.hexdigest()[:8]
 idx = app / "index.html"; s = idx.read_text()

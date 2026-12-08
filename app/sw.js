@@ -1,6 +1,6 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-a7c6295e';
+var CACHE = 'rockid-3cb0a041';
 var PRECACHE = [
  "index.html",
  "app.css",
@@ -104,6 +104,8 @@ var PRECACHE = [
 ];
 
 self.addEventListener('install', function(e){
+  // take over as soon as the new worker is ready: a returning visitor must not sit on the old build
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){
     return c.addAll(PRECACHE.map(function(p){ return new Request(p, {cache:'reload'}); }));
   }).catch(function(){ /* a missing file must not block the install */ }));
