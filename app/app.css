@@ -820,3 +820,28 @@ body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){color:#fff}
 body[data-route="capture"] .panel.cap h1{font-family:"Montserrat","PlexArabic",system-ui,sans-serif;font-weight:800}
 /* the floating assistant pill never covers content: reserve its height (74 offset + 50 pill + 24 air) */
 body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+
+/* ---- capture at 392, compact: the last instruction must clear the floating assistant pill ---- */
+@media (max-width:899px){
+  body[data-route="capture"] main{padding-top:20px;gap:14px}
+  body[data-route="capture"] .panel.cap{gap:14px}
+  body[data-route="capture"] .panel.cap h1{font-size:22px;line-height:1.22}
+  body[data-route="capture"] .caplead{max-width:40ch;font-size:14.5px;line-height:1.55}
+  body[data-route="capture"] .caps{padding:12px 14px}
+  body[data-route="capture"] .caps h2{margin:0 0 8px}
+  body[data-route="capture"] .caps ol{gap:7px}
+  body[data-route="capture"] .caps li{font-size:13px;line-height:1.5;gap:4px}
+  body[data-route="capture"] .caps li::before{width:20px;height:20px;font-size:10.5px}
+}
+/* short phones: the same block has to clear the pill without scrolling */
+@media (max-width:899px) and (max-height:700px){
+  body[data-route="capture"] main{padding-top:12px;gap:10px}
+  body[data-route="capture"] .panel.cap{gap:10px}
+  body[data-route="capture"] .panel.cap h1{font-size:20px}
+  body[data-route="capture"] .caplead{font-size:13.5px;line-height:1.5}
+  body[data-route="capture"] .panel.cap .btns{gap:8px}
+  body[data-route="capture"] .panel.cap .btns .btn{min-height:48px;font-size:16px}
+  body[data-route="capture"] .caps{padding:10px 12px}
+  body[data-route="capture"] .caps li{font-size:12.5px;line-height:1.45}
+  body[data-route="capture"] .caps li::before{width:18px;height:18px;font-size:10px}
+}
