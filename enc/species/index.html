@@ -1,51 +1,77 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
-<head>
-<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فهرس الأنواع المعدنية — ليس مقالات</title>
-<style>
-:root{--bg:#0A0A0B;--ink:#F2F2F5;--muted:#9A9AA3;--line:rgba(255,255,255,.12);--panel:#141417;--acc:#8b5cf6}
-[data-theme="light"]{--bg:#F6F6F7;--ink:#111113;--muted:#61616A;--line:rgba(16,16,20,.14);--panel:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Almarai",sans-serif}
-.w{max-width:760px;margin:0 auto;padding:16px}a{color:var(--acc)}
-h1{font-size:24px;margin:8px 0}.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;color:var(--muted);font-size:14px}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin:6px 0}
-.r{padding:10px 2px;border-bottom:1px solid var(--line)}.r b{direction:ltr;unicode-bidi:plaintext}.m{color:var(--muted);font-size:13px;direction:ltr;unicode-bidi:plaintext;text-align:start}
-.st{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-inline-start:6px;color:var(--muted)}
-button{padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;width:100%;margin:12px 0}
-</style>
-</head>
-<body><div class="w">
-<p><a href="../">← الموسوعة</a></p>
-<h1>فهرس الأنواع المعدنية</h1>
-<div class="note"><b>هذا فهرس وليس مقالات.</b> كل سطر اسم نوع معدني وصيغته ونظامه البلوري وحالته عند الجمعية المعدنية الدولية، كما تسجلها بيانات ويكيداتا (ترخيص CC0). لا وصف هنا. تظهر صورة مصغّرة لكل نوع له صورة في المكتبة، وتبقى الأسطر الأخرى نصًّا فقط. المقالات المكتوبة في الموسوعة: ٥٢ معدنًا و٣٠ صخرًا، ومعها ١٢ مقالًا قصيرًا للمعادن الموسّعة.</div>
-<div class="note">الأسماء العربية غير معروضة في الفهرس: لا نعرض اسمًا عربيًّا إلا إذا اتفق عليه مصدر ثانٍ، ولا نخترع ترجمة لاسم معدن. الأسماء لاتينية كما هي في المصدر.</div>
-<input id="q" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off">
-<select id="st"><option value="valid">الأنواع القائمة: معتمدة أو موروثة أو معاد تعريفها أو مغيّرة الاسم (الافتراضي)</option><option value="">كل الحالات، وتشمل الملغاة والمشكوك فيها</option></select>
-<p class="m" style="direction:rtl;margin:0">يُعرض افتراضيًّا ما هو قائم عند الجمعية المعدنية الدولية (ويشمل المعادن المعروفة منذ القدم المسجّلة كموروثة). للبحث عن اسم قديم أو ملغى اختر «كل الحالات»، أو اكتب الاسم فيتسع البحث تلقائيًّا إذا لم يوجد في القائم.</p>
-<p class="m" id="cnt" style="direction:rtl"></p>
-<div id="list"></div>
-<button id="more" hidden>عرض المزيد</button>
-<p class="note">هذا الفهرس يحتاج اتصالًا بالشبكة ولا يعمل دون اتصال.</p>
-<p class="note" id="src"></p>
-</div>
-<script>
-(function(){
-var LIB={"Q898406":["gold","ذهب",0,"photos/t/t_m_gold.jpg"],"Q583353":["copper","نحاس",0,"photos/t/t_m_copper.jpg"],"Q1157552":["sulfur","كبريت",0,"photos/t/t_m_sulfur.jpg"],"Q5309":["graphite","جرافيت",0,"photos/t/t_m_graphite.jpg"],"Q50769":["pyrite","بيريت",0,"photos/t/t_m_pyrite.jpg"],"Q111044":["chalcopyrite","كالكوبيريت",0,"photos/t/t_m_chalcopyrite.jpg"],"Q191939":["arsenopyrite","أرسينوبيريت",0,"photos/t/t_m_arsenopyrite.jpg"],"Q37559":["galena","جالينا",0,"photos/t/t_m_galena.jpg"],"Q105006":["sphalerite","سفاليريت",0,"photos/t/t_m_sphalerite.jpg"],"Q103223":["hematite","هيماتيت",0,"photos/t/t_m_hematite.jpg"],"Q181395":["magnetite","ماجنتيت",0,"photos/t/t_m_magnetite.jpg"],"Q189703":["goethite","جويثيت",0,"photos/t/t_m_goethite.jpg"],"Q193565":["limonite","ليمونيت",0,"photos/t/t_m_limonite.jpg"],"Q190729":["ilmenite","إلمنيت",0,"photos/t/t_m_ilmenite.jpg"],"Q107172":["chromite","كروميت",0,"photos/t/t_m_chromite.jpg"],"Q191222":["cassiterite","كاسيتريت",0,"photos/t/t_m_cassiterite.jpg"],"Q131777":["corundum","كوراندوم",0,"photos/t/t_m_corundum.jpg"],"Q171917":["calcite","كالسيت",0,"photos/t/t_m_calcite.jpg"],"Q167741":["dolomite","دولوميت",0,"photos/t/t_m_dolomite.jpg"],"Q164411":["malachite","مالاكيت",0,"photos/t/t_m_malachite.jpg"],"Q108212":["azurite","أزوريت",0,"photos/t/t_m_azurite.jpg"],"Q409122":["cerussite","سيروسيت",0,"photos/t/t_m_cerussite.jpg"],"Q425450":["magnesite","ماغنيسيت",0,"photos/t/t_m_magnesite.jpg"],"Q192669":["siderite","سيدريت",0,"photos/t/t_m_siderite.jpg"],"Q82658":["gypsum","جبس",0,"photos/t/t_m_gypsum.jpg"],"Q105439":["anhydrite","أنهيدريت",0,"photos/t/t_m_anhydrite.jpg"],"Q184196":["barite","باريت",0,"photos/t/t_m_barite.jpg"],"Q5314":["halite","هاليت",0,"photos/t/t_m_halite.jpg"],"Q102151":["fluorite","فلوريت",0,"photos/t/t_m_fluorite.jpg"],"Q43010":["quartz","كوارتز",0,"photos/t/t_m_quartz.jpg"],"Q21813710":["orthoclase","أورثوكلاز",0,"photos/t/t_m_orthoclase.jpg"],"Q714830":["plagioclase","بلاجيوكليز",0,"photos/t/t_m_plagioclase.jpg"],"Q106532":["muscovite","مسكوفيت",0,"photos/t/t_m_muscovite.jpg"],"Q105794":["biotite","بيوتيت",0,"photos/t/t_m_biotite.jpg"],"Q1057300":["hornblende","هورنبلند",0,"photos/t/t_m_hornblende.jpg"],"Q192141":["augite","أوجيت",0,"photos/t/t_m_augite.jpg"],"Q22693":["olivine","أوليفين",0,"photos/t/t_m_olivine.jpg"],"Q134583":["talc","تلك",0,"photos/t/t_m_talc.jpg"],"Q223197":["kaolinite","كاولينيت",0,"photos/t/t_m_kaolinite.jpg"],"Q335249":["serpentine","سربنتين",0,"photos/t/t_m_serpentine.jpg"],"Q427254":["chlorite","كلوريت",0,"photos/t/t_m_chlorite.jpg"],"Q272844":["epidote","إيبيدوت",0,"photos/t/t_m_epidote.jpg"],"Q103480":["beryl","بيريل",0,"photos/t/t_m_beryl.jpg"],"Q134985":["topaz","توباز",0,"photos/t/t_m_topaz.jpg"],"Q407485":["chrysocolla","كريسوكولا",0,"photos/t/t_m_chrysocolla.jpg"],"Q165254":["turquoise","فيروز",0,"photos/t/t_m_turquoise.jpg"],"Q178397":["apatite","أباتيت",0,"photos/t/t_m_apatite.jpg"],"Q541128":["wolframite","ولفراميت",0,"photos/t/t_m_wolframite.jpg"],"Q109746":["realgar","رهج أحمر",0,"photos/t/t_m_realgar.jpg"],"Q419183":["orpiment","رهج أصفر",0,"photos/t/t_m_orpiment.jpg"],"Q182264":["albite","ألبيت","more",""],"Q192637":["andalusite","أندلسيت","more",""],"Q23775":["aragonite","أراجونيت","more",""],"Q422179":["chrysoberyl","كريسوبيريل","more",""],"Q104614":["cinnabar","زنجفر","more",""],"Q5283":["diamond","ألماس","more",""],"Q171058":["opal","أوبال","more",""],"Q320603":["rutile","روتيل","more",""],"Q191310":["spinel","سبينل (تعريب صوتي)","more",""],"Q421831":["stibnite","إستبنيت","more",""],"Q206467":["uraninite","يورانينيت","more",""],"Q178928":["zircon","زركون","more",""]};/*LIB*/
-var items=[],view=[],shown=0,STEP=150,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>فهرس الأنواع المعدنية — الموسوعة</title><style>
+@font-face{font-family:"Almarai";src:url(../../fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(../../fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(../../fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../../fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0B0B0D;--ink:#F3F3F6;--muted:#A2A2AC;--line:rgba(255,255,255,.11);--card:#151518;--card2:#1B1B1F;--acc:#A78BFA;--accbg:rgba(139,92,246,.16);--warn:#F5B76B;--warnbg:rgba(245,183,107,.10)}
+[data-theme="light"]{--bg:#F6F5F8;--ink:#17171B;--muted:#5E5E69;--line:rgba(23,23,27,.13);--card:#FFFFFF;--card2:#F0EFF4;--acc:#6D3FD6;--accbg:rgba(109,63,214,.10);--warn:#8A4B00;--warnbg:rgba(176,100,0,.09)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Almarai","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.95;overflow-x:hidden}
+a{color:var(--acc);text-underline-offset:3px}
+.w{max-width:680px;margin:0 auto;padding:0 18px 56px}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:0 -18px;background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}
+.bar a{text-decoration:none;color:var(--muted)}.bar a:hover{color:var(--acc)}.bar .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1,h2,h3{font-family:"ElMessiri","Almarai",serif;font-weight:600;line-height:1.5;margin:0}
+h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
+.lat{font-family:"Montserrat",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mut{color:var(--muted)}.sm{font-size:14.5px;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack>*+*{margin-top:22px}
+.sec{margin-top:30px}.sec>h2{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec h2 .n{font-family:"Almarai";font-size:15px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:999px;padding:1px 12px;margin-inline-start:10px;vertical-align:middle}
+/* door */
+.hero{padding:34px 0 10px}.hero p{margin:8px 0 0;color:var(--muted)}
+.search{display:block;width:100%;margin:22px 0 8px;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.res{margin:0;padding:0;list-style:none}.res li a{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res .k{font-size:12.5px;color:var(--acc);background:var(--accbg);border-radius:999px;padding:0 10px;flex:none}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.way{display:block;text-decoration:none;color:var(--ink);padding:24px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.way:hover{border-color:var(--acc)}.way h2{font-size:27px}.way .c{display:block;margin-top:8px;color:var(--acc);font-weight:700}.way .s{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.7}
+.foot{margin-top:26px;color:var(--muted);font-size:14px}
+/* indexes */
+.row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.row:last-child{border-bottom:0}.row:hover .an{color:var(--acc)}
+.row img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--card2)}
+.row .tx{flex:1;min-width:0}.row .an{display:block;font-weight:700;font-size:18px;line-height:1.6}.row .en{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+.row .fm{font-size:13.5px;color:var(--muted);flex:none;max-width:42%;text-align:end;overflow-wrap:anywhere}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-top:12px}
+.note{background:var(--accbg);border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.8;margin:14px 0}
+.note a{font-weight:700}
+.empty{display:none;color:var(--muted);padding:16px 4px}
+/* article */
+.head{padding:18px 0 4px}.head h1{margin:0}.head .en{display:block;font-size:19px;color:var(--muted);margin-top:2px}.head .fm{display:block;font-size:17px;margin-top:6px;color:var(--ink)}
+.alias{font-size:14.5px;color:var(--muted);margin-top:6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badge{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 12px;color:var(--muted);background:var(--card)}
+.ph{margin:18px 0 0}.ph img{display:block;width:100%;height:auto;border-radius:18px;background:var(--card2)}.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.lead{font-size:18.5px;line-height:2.05;margin:20px 0 0}
+.box{border-radius:14px;padding:12px 16px;margin:16px 0;font-size:15.5px;line-height:1.9;background:var(--card2)}
+.box.warn{background:var(--warnbg);border:1px solid var(--warn);color:var(--ink)}.box b{color:var(--warn)}
+.props{margin:0;display:grid;gap:0}.pr{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.8}.pr:last-child{border-bottom:0}
+.pr dt{color:var(--muted)}.pr dd{margin:0;overflow-wrap:anywhere}.pr dd.l{direction:ltr;unicode-bidi:isolate;text-align:start;font-family:"Montserrat",sans-serif;font-size:15px}
+.txt p{margin:0 0 13px}.pending{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0}
+.rf{font-size:11px;line-height:0;vertical-align:super;white-space:nowrap}.rf a{text-decoration:none;font-weight:700;padding:0 1px}.rf .ne{color:var(--warn)}
+.srcs{margin:10px 0 0;padding-inline-start:1.5em;font-size:14.5px;line-height:1.85}.srcs li:target{background:var(--accbg);border-radius:8px}.srcs li{margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 14px;text-decoration:none;font-size:15px}
+.spec img{width:100%;height:auto;border-radius:14px;margin:8px 0}
+details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;color:var(--acc)}details.chk li{margin:6px 0}
+@media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
+</style></head><body><div class="w"><div class="bar"><div class="crumb"><a href="../">الموسوعة</a><span class="mut">›</span><a href="../minerals/">المعادن</a><span class="mut">›</span><span>فهرس الأنواع</span></div><a href="../../app/">فتح التطبيق ←</a></div><div class="hero"><h1>فهرس الأنواع المعدنية</h1><p>٦٣٢٨ نوعًا: أسماء وصيغ ونظام بلوري وحالة الاعتماد، وليست مقالات. المعادن التي لها مقال في الموسوعة تظهر أولًا وتفتح مقالها.</p></div><div class="note">يحتاج هذا الفهرس إلى اتصال بالشبكة ولا يعمل دونه. الأسماء العربية لا تُعرض إلا لمعادن الموسوعة، فلا نعرض اسمًا عربيًّا ما لم يتفق عليه مصدر ثانٍ.</div><input id="q" class="search" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off"><select id="st" class="search" style="padding:12px 16px"><option value="valid">الأنواع القائمة (معتمدة أو موروثة أو معاد تعريفها أو مغيّرة الاسم)</option><option value="">كل الحالات، وتشمل الملغاة والمشكوك فيها</option></select><p class="sm mut" id="cnt"></p><div class="grp" id="list" style="padding:6px 14px"></div><button id="more" hidden class="search" style="text-align:center;cursor:pointer">عرض المزيد</button><p class="sm mut" id="src"></p></div><script>(function(){function nz(s){return String(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")} var LIB={"Q898406":["gold","ذهب",0,"photos/t/t_m_gold.jpg"],"Q583353":["copper","نحاس",0,"photos/t/t_m_copper.jpg"],"Q1157552":["sulfur","كبريت",0,"photos/t/t_m_sulfur.jpg"],"Q5309":["graphite","جرافيت",0,"photos/t/t_m_graphite.jpg"],"Q50769":["pyrite","بيريت",0,"photos/t/t_m_pyrite.jpg"],"Q111044":["chalcopyrite","كالكوبيريت",0,"photos/t/t_m_chalcopyrite.jpg"],"Q191939":["arsenopyrite","أرسينوبيريت",0,"photos/t/t_m_arsenopyrite.jpg"],"Q37559":["galena","جالينا",0,"photos/t/t_m_galena.jpg"],"Q105006":["sphalerite","سفاليريت",0,"photos/t/t_m_sphalerite.jpg"],"Q103223":["hematite","هيماتيت",0,"photos/t/t_m_hematite.jpg"],"Q181395":["magnetite","ماجنتيت",0,"photos/t/t_m_magnetite.jpg"],"Q189703":["goethite","جويثيت",0,"photos/t/t_m_goethite.jpg"],"Q193565":["limonite","ليمونيت",0,"photos/t/t_m_limonite.jpg"],"Q190729":["ilmenite","إلمنيت",0,"photos/t/t_m_ilmenite.jpg"],"Q107172":["chromite","كروميت",0,"photos/t/t_m_chromite.jpg"],"Q191222":["cassiterite","كاسيتريت",0,"photos/t/t_m_cassiterite.jpg"],"Q131777":["corundum","كوراندوم",0,"photos/t/t_m_corundum.jpg"],"Q171917":["calcite","كالسيت",0,"photos/t/t_m_calcite.jpg"],"Q167741":["dolomite","دولوميت",0,"photos/t/t_m_dolomite.jpg"],"Q164411":["malachite","مالاكيت",0,"photos/t/t_m_malachite.jpg"],"Q108212":["azurite","أزوريت",0,"photos/t/t_m_azurite.jpg"],"Q409122":["cerussite","سيروسيت",0,"photos/t/t_m_cerussite.jpg"],"Q425450":["magnesite","ماغنيسيت",0,"photos/t/t_m_magnesite.jpg"],"Q192669":["siderite","سيدريت",0,"photos/t/t_m_siderite.jpg"],"Q82658":["gypsum","جبس",0,"photos/t/t_m_gypsum.jpg"],"Q105439":["anhydrite","أنهيدريت",0,"photos/t/t_m_anhydrite.jpg"],"Q184196":["barite","باريت",0,"photos/t/t_m_barite.jpg"],"Q5314":["halite","هاليت",0,"photos/t/t_m_halite.jpg"],"Q102151":["fluorite","فلوريت",0,"photos/t/t_m_fluorite.jpg"],"Q43010":["quartz","كوارتز",0,"photos/t/t_m_quartz.jpg"],"Q21813710":["orthoclase","أورثوكلاز",0,"photos/t/t_m_orthoclase.jpg"],"Q714830":["plagioclase","بلاجيوكليز",0,"photos/t/t_m_plagioclase.jpg"],"Q106532":["muscovite","مسكوفيت",0,"photos/t/t_m_muscovite.jpg"],"Q105794":["biotite","بيوتيت",0,"photos/t/t_m_biotite.jpg"],"Q1057300":["hornblende","هورنبلند",0,"photos/t/t_m_hornblende.jpg"],"Q192141":["augite","أوجيت",0,"photos/t/t_m_augite.jpg"],"Q22693":["olivine","أوليفين",0,"photos/t/t_m_olivine.jpg"],"Q134583":["talc","تلك",0,"photos/t/t_m_talc.jpg"],"Q223197":["kaolinite","كاولينيت",0,"photos/t/t_m_kaolinite.jpg"],"Q335249":["serpentine","سربنتين",0,"photos/t/t_m_serpentine.jpg"],"Q427254":["chlorite","كلوريت",0,"photos/t/t_m_chlorite.jpg"],"Q272844":["epidote","إيبيدوت",0,"photos/t/t_m_epidote.jpg"],"Q103480":["beryl","بيريل",0,"photos/t/t_m_beryl.jpg"],"Q134985":["topaz","توباز",0,"photos/t/t_m_topaz.jpg"],"Q407485":["chrysocolla","كريسوكولا",0,"photos/t/t_m_chrysocolla.jpg"],"Q165254":["turquoise","فيروز",0,"photos/t/t_m_turquoise.jpg"],"Q178397":["apatite","أباتيت",0,"photos/t/t_m_apatite.jpg"],"Q541128":["wolframite","ولفراميت",0,"photos/t/t_m_wolframite.jpg"],"Q109746":["realgar","رهج أحمر",0,"photos/t/t_m_realgar.jpg"],"Q419183":["orpiment","رهج أصفر",0,"photos/t/t_m_orpiment.jpg"],"Q182264":["albite","ألبيت",0,"photos/t/t_m_albite.jpg"],"Q192637":["andalusite","أندلسيت",0,"photos/t/t_m_andalusite.jpg"],"Q23775":["aragonite","أراجونيت",0,"photos/t/t_m_aragonite.jpg"],"Q422179":["chrysoberyl","كريسوبيريل",0,"photos/t/t_m_chrysoberyl.jpg"],"Q104614":["cinnabar","زنجفر",0,"photos/t/t_m_cinnabar.jpg"],"Q5283":["diamond","ألماس",0,"photos/t/t_m_diamond.jpg"],"Q171058":["opal","أوبال",0,"photos/t/t_m_opal.jpg"],"Q320603":["rutile","روتيل",0,"photos/t/t_m_rutile.jpg"],"Q191310":["spinel","إسبينل",0,"photos/t/t_m_spinel.jpg"],"Q421831":["stibnite","إستبنيت",0,"photos/t/t_m_stibnite.jpg"],"Q206467":["uraninite","يورانينيت",0,"photos/t/t_m_uraninite.jpg"],"Q178928":["zircon","زركون",0,"photos/t/t_m_zircon.jpg"]},STAT={"approved mineral and/or valid name (A)":"معتمد","grandfathered mineral (G)":"موروث من قبل الجمعية","redefined mineral (Rd)":"أُعيد تعريفه","renamed mineral (Rn)":"غُيّر اسمه","questionable (Q)":"مشكوك فيه","discredited mineral (D)":"ملغى","published without approval (N)":"نُشر دون اعتماد","hypothetical mineral (H)":"افتراضي","unnamed - invalid":"بلا اسم، غير صالح"};
+var items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function AD(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
 function stat(x){return x.ima[0]||""}
 function valid(x){return /\((A|G|Rd|Rn)\)$/.test(stat(x))}
 function rank(x){return LIB[x.q]?0:(valid(x)?1:2)}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
-for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q];var T=L&&L[3]?'<img src="../../app/'+L[3]+'" alt="" width="56" height="56" loading="lazy" decoding="async" style="width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;margin-inline-end:12px">':'';h+='<div class="r"'+(T?' style="display:flex;align-items:center"':'')+'>'+T+(T?'<div style="min-width:0;flex:1">':'')+(L?'<a href="'+(L[2]?'../more/':'../')+'#m-'+L[0]+'" style="direction:rtl;display:block;font-weight:700">'+esc(L[1])+(L[2]?' (مقال قصير)':' (مقال في الموسوعة)')+'</a>':"")+'<b>'+esc(x.en)+'</b>'+(stat(x)?'<span class="st">'+esc(stat(x).replace(/ \(.*\)$/,""))+'</span>':"")+'<div class="m">'+esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")+" · "+x.q)+'</div>'+(T?'</div>':'')+'</div>'}
-list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=view.length+" من "+items.length+" نوعًا"}
-function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):stat(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0)});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
-fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: "+j.source+". الترخيص: "+j.licence+". الاسم المعروض لاتيني، والرمز في آخر كل سطر هو معرّف ويكيداتا للتحقق.";
-var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=s;o.textContent=s;st.appendChild(o)}});st.value="valid";filter()});
-q.addEventListener("input",filter);st.addEventListener("change",filter);more.addEventListener("click",function(){draw(false)});
-})();
-</script></body></html>
+for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[3]?'<img src="../../app/'+L[3]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
+var meta=esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")),sl=STAT[stat(x)]||"";
+var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+' · '+x.q+'</span></span>'+(sl?'<span class="badge" style="flex:none">'+sl+'</span>':"");
+h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
+list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=AD(view.length)+" من "+AD(items.length)+" نوعًا"}
+function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):stat(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0||(LIB[x.q]&&nz(LIB[x.q][1]).indexOf(nz(s))>=0))});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: ويكيداتا (CC0). الاسم المعروض لاتيني، والرمز في آخر كل سطر هو معرّف ويكيداتا للتحقق.";
+var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=s;o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
+q.addEventListener("input",filter);st.addEventListener("change",filter);more.addEventListener("click",function(){draw(false)});})();</script></body></html>

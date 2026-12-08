@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark"><head><script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>شست (Schist) — الموسوعة</title><style>
+@font-face{font-family:"Almarai";src:url(../../../fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(../../../fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(../../../fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../../../fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0B0B0D;--ink:#F3F3F6;--muted:#A2A2AC;--line:rgba(255,255,255,.11);--card:#151518;--card2:#1B1B1F;--acc:#A78BFA;--accbg:rgba(139,92,246,.16);--warn:#F5B76B;--warnbg:rgba(245,183,107,.10)}
+[data-theme="light"]{--bg:#F6F5F8;--ink:#17171B;--muted:#5E5E69;--line:rgba(23,23,27,.13);--card:#FFFFFF;--card2:#F0EFF4;--acc:#6D3FD6;--accbg:rgba(109,63,214,.10);--warn:#8A4B00;--warnbg:rgba(176,100,0,.09)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Almarai","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.95;overflow-x:hidden}
+a{color:var(--acc);text-underline-offset:3px}
+.w{max-width:680px;margin:0 auto;padding:0 18px 56px}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:0 -18px;background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}
+.bar a{text-decoration:none;color:var(--muted)}.bar a:hover{color:var(--acc)}.bar .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1,h2,h3{font-family:"ElMessiri","Almarai",serif;font-weight:600;line-height:1.5;margin:0}
+h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
+.lat{font-family:"Montserrat",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mut{color:var(--muted)}.sm{font-size:14.5px;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack>*+*{margin-top:22px}
+.sec{margin-top:30px}.sec>h2{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec h2 .n{font-family:"Almarai";font-size:15px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:999px;padding:1px 12px;margin-inline-start:10px;vertical-align:middle}
+/* door */
+.hero{padding:34px 0 10px}.hero p{margin:8px 0 0;color:var(--muted)}
+.search{display:block;width:100%;margin:22px 0 8px;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.res{margin:0;padding:0;list-style:none}.res li a{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res .k{font-size:12.5px;color:var(--acc);background:var(--accbg);border-radius:999px;padding:0 10px;flex:none}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.way{display:block;text-decoration:none;color:var(--ink);padding:24px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.way:hover{border-color:var(--acc)}.way h2{font-size:27px}.way .c{display:block;margin-top:8px;color:var(--acc);font-weight:700}.way .s{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.7}
+.foot{margin-top:26px;color:var(--muted);font-size:14px}
+/* indexes */
+.row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.row:last-child{border-bottom:0}.row:hover .an{color:var(--acc)}
+.row img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--card2)}
+.row .tx{flex:1;min-width:0}.row .an{display:block;font-weight:700;font-size:18px;line-height:1.6}.row .en{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+.row .fm{font-size:13.5px;color:var(--muted);flex:none;max-width:42%;text-align:end;overflow-wrap:anywhere}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-top:12px}
+.note{background:var(--accbg);border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.8;margin:14px 0}
+.note a{font-weight:700}
+.empty{display:none;color:var(--muted);padding:16px 4px}
+/* article */
+.head{padding:18px 0 4px}.head h1{margin:0}.head .en{display:block;font-size:19px;color:var(--muted);margin-top:2px}.head .fm{display:block;font-size:17px;margin-top:6px;color:var(--ink)}
+.alias{font-size:14.5px;color:var(--muted);margin-top:6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badge{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 12px;color:var(--muted);background:var(--card)}
+.ph{margin:18px 0 0}.ph img{display:block;width:100%;height:auto;border-radius:18px;background:var(--card2)}.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.lead{font-size:18.5px;line-height:2.05;margin:20px 0 0}
+.box{border-radius:14px;padding:12px 16px;margin:16px 0;font-size:15.5px;line-height:1.9;background:var(--card2)}
+.box.warn{background:var(--warnbg);border:1px solid var(--warn);color:var(--ink)}.box b{color:var(--warn)}
+.props{margin:0;display:grid;gap:0}.pr{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.8}.pr:last-child{border-bottom:0}
+.pr dt{color:var(--muted)}.pr dd{margin:0;overflow-wrap:anywhere}.pr dd.l{direction:ltr;unicode-bidi:isolate;text-align:start;font-family:"Montserrat",sans-serif;font-size:15px}
+.txt p{margin:0 0 13px}.pending{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0}
+.rf{font-size:11px;line-height:0;vertical-align:super;white-space:nowrap}.rf a{text-decoration:none;font-weight:700;padding:0 1px}.rf .ne{color:var(--warn)}
+.srcs{margin:10px 0 0;padding-inline-start:1.5em;font-size:14.5px;line-height:1.85}.srcs li:target{background:var(--accbg);border-radius:8px}.srcs li{margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 14px;text-decoration:none;font-size:15px}
+.spec img{width:100%;height:auto;border-radius:14px;margin:8px 0}
+details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;color:var(--acc)}details.chk li{margin:6px 0}
+@media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
+</style></head><body><div class="w"><div class="bar"><div class="crumb"><a href="../../">الموسوعة</a><span class="mut">›</span><a href="../../rocks/">الصخور</a><span class="mut">›</span><span>شست</span></div><a href="../../../app/">فتح التطبيق ←</a></div><div class="head"><h1>شست</h1><span class="en lat">Schist</span></div><figure class="ph"><img src="../../r_schist.jpg" alt="Schist" width="900" height="900" style="aspect-ratio:900/900" decoding="async"><figcaption>صورة: <a href="https://commons.wikimedia.org/wiki/File:Chlorite_schist_(Pelona_Schist,_Cretaceous_or_Paleocene_(%3F);_San_Antonio_Canyon,_San_Gabiel_Mountains,_California,_USA)_35.jpg" rel="noopener">James St. John</a> · الترخيص: <span class="lat">CC BY 2.0</span></figcaption></figure><p class="lead">صخر متحول متورّق فيه ميكا واضحة تلمع وطبقات متوازية.</p><section class="sec"><h2>الخصائص</h2><dl class="props"><div class="pr"><dt>الصنف</dt><dd>صخر متحول</dd></div><div class="pr"><dt>النسيج</dt><dd>متطبق</dd></div><div class="pr"><dt>الحبيبات</dt><dd>متوسط</dd></div><div class="pr"><dt>اللون العام</dt><dd>متغير</dd></div><div class="pr"><dt>التفاعل مع الحمض</dt><dd>لا تفاعل</dd></div><div class="pr"><dt>المعادن الأساسية</dt><dd><a href="../../m/muscovite/">مسكوفيت</a>، <a href="../../m/biotite/">بيوتيت</a>، <a href="../../m/quartz/">كوارتز</a>، <a href="../../m/chlorite/">كلوريت</a>، <a href="../../m/garnet/">جارنت</a></dd></div></dl></section><section class="sec"><h2>مم يتكوّن</h2><div class="txt"><p>الشيست صخر متحول متوسط الدرجة، ينشأ من الطفلة أو صخور أخرى حين يتحول الطين تحت حرارة وضغط أعلى مما يتعرض له الأردواز والفيليت، فتكبر بلورات الميكا حتى تُرى وتتوازى. اسمه يتبع المعدن البارز: شيست ميكائي، وشيست كلوريتي، وشيست غارنتي.</p></div></section><section class="sec"><h2>كيف يبدو في اليد</h2><div class="txt"><p>يظهر فيه ورقية واضحة: صفائح ميكا لامعة متوازية تنفصل بسهولة، وسطح يلمع كالحرير أو الفضة. حبيباته متوسطة، وقد تتناثر فيه بلورات غارنت أو أخرى أكبر من الأرضية. يتكسر إلى صفائح غير منتظمة وحاد الحافة، ولا يتفاعل مع الحمض.</p></div></section><section class="sec"><h2>كيف تميّزه</h2><div class="txt"><p>النايس أخشن وفيه شرائط فاتحة وداكنة من الفلسبار والميكا ولا ينفلق صفائح. والفيليت أنعم ولمعته حريرية أقل. والأردواز أنعم ويعطي ألواحًا مستوية. وتتدرج هذه الصخور بين بعضها، فالحد غالبًا تقريبي.</p></div></section><section class="sec"><h2>أين يوجد</h2><p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p></section><section class="sec"><h2>فيمَ يُستعمل</h2><div class="txt"><p>يُستعمل في التزيين والتبليط حين يكون صلبًا، ويدل على بيئة تحول متوسطة. وبعض أنواعه تحتضن الأحجار الكريمة كالغارنت.</p></div></section><section class="sec"><h2>المصادر</h2><p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p><p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p></section><section class="sec"><h2>مقالات متصلة</h2><div class="chips"><a href="../../m/muscovite/">مسكوفيت</a><a href="../../m/biotite/">بيوتيت</a><a href="../../m/quartz/">كوارتز</a><a href="../../m/chlorite/">كلوريت</a><a href="../../m/garnet/">جارنت</a><a href="../marble/">رخام</a><a href="../quartzite/">كوارتزايت</a><a href="../gneiss/">نايس</a></div></section></div></body></html>

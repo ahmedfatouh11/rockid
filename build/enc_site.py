@@ -1,0 +1,381 @@
+# -*- coding: utf-8 -*-
+"""Generates the whole encyclopedia from app/data.json (run from the repo root, after build/tier2/*.py merged the tier2 key):
+  enc/index.html            front door: search + two ways in
+  enc/minerals/index.html   minerals grouped by chemical class
+  enc/rocks/index.html      rocks grouped igneous / sedimentary / metamorphic
+  enc/m/<id>/index.html     one article per mineral (library minerals and tier-two minerals alike)
+  enc/r/<id>/index.html     one article per rock
+  enc/more/index.html       redirect to the minerals index
+The identifier never reads d['tier2']; only this site does."""
+import json, re, html, os, shutil
+d = json.load(open('app/data.json'))
+E = lambda x: html.escape(str(x), quote=True)
+AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+def an(t): return re.sub(r'\d+(?:\.\d+)?', lambda m: m.group(0).translate(AR).replace('.', '٫'), str(t))
+def num(v): return an('%g' % v)
+def rng(a, b):
+    if a is None or b is None: return None
+    return num(a) if a == b else num(a) + ' إلى ' + num(b)
+def rngen(a, b):
+    if a is None or b is None: return None
+    return '%g' % a if a == b else '%g–%g' % (a, b)
+LAB = d['labels']; L = d['long']; T2 = d.get('tier2', [])
+FRAC = {'conchoidal': ('محاري', 'conchoidal'), 'uneven': ('غير مستوٍ', 'uneven'), 'splintery': ('شظوي', 'splintery'), 'hackly': ('مسنّن', 'hackly'), 'earthy': ('ترابي', 'earthy')}
+def lab(kind, k): return LAB.get(kind, {}).get(k, {'ar': k, 'en': k})
+CLASSES = [('silicates', 'السيليكات', 'Silicates', ['سيليكات']), ('carbonates', 'الكربونات', 'Carbonates', ['كربونات']),
+           ('oxides', 'الأكاسيد والهيدروكسيدات', 'Oxides and hydroxides', ['أكسيد', 'هيدروكسيد', 'سيليكا مائية (شبه معدن)']),
+           ('sulfides', 'الكبريتيدات', 'Sulfides', ['كبريتيد']), ('sulfates', 'الكبريتات', 'Sulfates', ['كبريتات']),
+           ('halides', 'الهاليدات', 'Halides', ['هاليد']), ('phosphates', 'الفوسفات', 'Phosphates', ['فوسفات']),
+           ('tungstates', 'التنجستات', 'Tungstates', ['تنجستات']), ('native', 'العناصر الحرة', 'Native elements', ['عنصر حر'])]
+RCLS = [('نارية', 'الصخور النارية', 'Igneous rocks'), ('رسوبية', 'الصخور الرسوبية', 'Sedimentary rocks'), ('متحولة', 'الصخور المتحولة', 'Metamorphic rocks')]
+# ---------------------------------------------------------------- normalised entries
+def mineral_lib(m):
+    st = [lab('streak', k) for k in m['streak']]; lu = [lab('lustre', k) for k in m['lustre']]
+    fr = FRAC.get(m['fracture'])
+    return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m['formula'], group=m['group'], qid=m.get('qid'), tier2=False, alias=None,
+        props=[('الصنف', m['group']), ('الصيغة', m['formula']), ('النظام البلوري', m.get('system')), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])),
+               ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])), ('اللون', m['coloursAr']), ('المخدش', '، '.join(x['ar'] for x in st)), ('اللمعان', '، '.join(x['ar'] for x in lu)),
+               ('الانفصال', m.get('cleavageAr')), ('الكسر', fr[0] if fr else None), ('الهيئة', m['habitAr']), ('معرّف ويكيداتا', m.get('qid'))],
+        lead=m.get('descAr'), tests=m.get('testsAr'), related=m.get('assoc', []))
+RN = {'formula', 'معرّف ويكيداتا'}
+def mineral_t2(m):
+    return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m['formula'], group=m['group'], qid=m['qid'], tier2=True, alias=m.get('alias'), mineraloid=m.get('kind') == 'mineraloid',
+        props=[('الصنف', m['group']), ('الصيغة', m['formula']), ('النظام البلوري', m['system']), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])), ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])),
+               ('اللون', m['colours']), ('المخدش', m['streak']), ('اللمعان', m['lustre']), ('الانفصال', m['cleavage']), ('الكسر', m['fracture']), ('الهيئة', m['habit']), ('معرّف ويكيداتا', m['qid'])],
+        lead=None, tests=None, related=[], t2=m)
+MINS = [mineral_lib(m) for m in d['minerals']] + [mineral_t2(m) for m in T2]
+MBY = {m['id']: m for m in MINS}
+def rock(r):
+    km = [k for k in r['keyMinerals']]
+    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], keym=km, lead=r.get('descAr'), where=r.get('whereAr'), raw=r)
+ROCKS = [rock(r) for r in d['rocks']]
+RBY = {r['id']: r for r in ROCKS}
+def thumb_of(e):
+    t = d['thumbs'].get(e['id'])
+    return t if t and (e['kind'] == 'm' or e['id'] in d['rphotos'] or True) else None
+def photo_of(e):
+    if e['kind'] == 'm':
+        if e['id'] in d['photos']: return ('m_%s.jpg' % e['id'])
+    elif e['id'] in d['rphotos']: return ('r_%s.jpg' % e['id'])
+    return None
+from PIL import Image
+def dims(name):
+    for base in ('enc/', 'app/photos/'):
+        if os.path.exists(base + name):
+            w, h = Image.open(base + name).size; return w, h
+    return 900, 900
+PHNOTE = {
+ 'diamond': 'بلورة ألماس صغيرة داخل صخر الكمبرلايت (أنبوب مير)، وليست عيّنة يدوية منفصلة.',
+ 'opal': 'يظهر في الصورة مقياس رسم محروق بطول ١ سم.',
+ 'rutile': 'يظهر في الصورة مقياس رسم محروق بطول ١ سم.',
+ 'uraninite': 'الصورة للصنف البلوري الرمادي، وليست للبتشبلند الأسود. يظهر مقياس رسم محروق بطول ١ سم.',
+ 'stibnite': 'الصورة منزوعة التشبّع اللوني، فألوانها أقل من ألوان العيّنة الحقيقية.',
+}
+def note_of(e): return PHNOTE.get(e['id'], '') if e['kind'] == 'm' else ''
+def credit_of(e):
+    return (d['credits'] if e['kind'] == 'm' else d['rcredits']).get(e['id'])
+# ---------------------------------------------------------------- shared page parts
+CSS = '''
+@font-face{font-family:"Almarai";src:url(FDIRfonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(FDIRfonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(FDIRfonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(FDIRfonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0B0B0D;--ink:#F3F3F6;--muted:#A2A2AC;--line:rgba(255,255,255,.11);--card:#151518;--card2:#1B1B1F;--acc:#A78BFA;--accbg:rgba(139,92,246,.16);--warn:#F5B76B;--warnbg:rgba(245,183,107,.10)}
+[data-theme="light"]{--bg:#F6F5F8;--ink:#17171B;--muted:#5E5E69;--line:rgba(23,23,27,.13);--card:#FFFFFF;--card2:#F0EFF4;--acc:#6D3FD6;--accbg:rgba(109,63,214,.10);--warn:#8A4B00;--warnbg:rgba(176,100,0,.09)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Almarai","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.95;overflow-x:hidden}
+a{color:var(--acc);text-underline-offset:3px}
+.w{max-width:680px;margin:0 auto;padding:0 18px 56px}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:0 -18px;background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}
+.bar a{text-decoration:none;color:var(--muted)}.bar a:hover{color:var(--acc)}.bar .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1,h2,h3{font-family:"ElMessiri","Almarai",serif;font-weight:600;line-height:1.5;margin:0}
+h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
+.lat{font-family:"Montserrat",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mut{color:var(--muted)}.sm{font-size:14.5px;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack>*+*{margin-top:22px}
+.sec{margin-top:30px}.sec>h2{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec h2 .n{font-family:"Almarai";font-size:15px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:999px;padding:1px 12px;margin-inline-start:10px;vertical-align:middle}
+/* door */
+.hero{padding:34px 0 10px}.hero p{margin:8px 0 0;color:var(--muted)}
+.search{display:block;width:100%;margin:22px 0 8px;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.res{margin:0;padding:0;list-style:none}.res li a{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res .k{font-size:12.5px;color:var(--acc);background:var(--accbg);border-radius:999px;padding:0 10px;flex:none}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.way{display:block;text-decoration:none;color:var(--ink);padding:24px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.way:hover{border-color:var(--acc)}.way h2{font-size:27px}.way .c{display:block;margin-top:8px;color:var(--acc);font-weight:700}.way .s{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.7}
+.foot{margin-top:26px;color:var(--muted);font-size:14px}
+/* indexes */
+.row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.row:last-child{border-bottom:0}.row:hover .an{color:var(--acc)}
+.row img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--card2)}
+.row .tx{flex:1;min-width:0}.row .an{display:block;font-weight:700;font-size:18px;line-height:1.6}.row .en{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+.row .fm{font-size:13.5px;color:var(--muted);flex:none;max-width:42%;text-align:end;overflow-wrap:anywhere}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-top:12px}
+.note{background:var(--accbg);border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.8;margin:14px 0}
+.note a{font-weight:700}
+.empty{display:none;color:var(--muted);padding:16px 4px}
+/* article */
+.head{padding:18px 0 4px}.head h1{margin:0}.head .en{display:block;font-size:19px;color:var(--muted);margin-top:2px}.head .fm{display:block;font-size:17px;margin-top:6px;color:var(--ink)}
+.alias{font-size:14.5px;color:var(--muted);margin-top:6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badge{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 12px;color:var(--muted);background:var(--card)}
+.ph{margin:18px 0 0}.ph img{display:block;width:100%;height:auto;border-radius:18px;background:var(--card2)}.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.lead{font-size:18.5px;line-height:2.05;margin:20px 0 0}
+.box{border-radius:14px;padding:12px 16px;margin:16px 0;font-size:15.5px;line-height:1.9;background:var(--card2)}
+.box.warn{background:var(--warnbg);border:1px solid var(--warn);color:var(--ink)}.box b{color:var(--warn)}
+.props{margin:0;display:grid;gap:0}.pr{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.8}.pr:last-child{border-bottom:0}
+.pr dt{color:var(--muted)}.pr dd{margin:0;overflow-wrap:anywhere}.pr dd.l{direction:ltr;unicode-bidi:isolate;text-align:start;font-family:"Montserrat",sans-serif;font-size:15px}
+.txt p{margin:0 0 13px}.pending{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0}
+.rf{font-size:11px;line-height:0;vertical-align:super;white-space:nowrap}.rf a{text-decoration:none;font-weight:700;padding:0 1px}.rf .ne{color:var(--warn)}
+.srcs{margin:10px 0 0;padding-inline-start:1.5em;font-size:14.5px;line-height:1.85}.srcs li:target{background:var(--accbg);border-radius:8px}.srcs li{margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 14px;text-decoration:none;font-size:15px}
+.spec img{width:100%;height:auto;border-radius:14px;margin:8px 0}
+details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;color:var(--acc)}details.chk li{margin:6px 0}
+@media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
+'''
+THEME = '<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>'
+def page(title, body, depth, extra_head='', script=''):
+    f = '../' * depth
+    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + '</style>' + extra_head + '</head><body><div class="w">' + body + '</div>' + script + '</body></html>\n'
+def bar(depth, crumbs):
+    f = '../' * depth
+    c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
+    return '<div class="bar"><div class="crumb">%s</div><a href="%sapp/">فتح التطبيق ←</a></div>' % (c.replace('</a><a', '</a><span class="mut">›</span><a').replace('</a><span>', '</a><span class="mut">›</span><span>'), f)
+def norm_js(): return 'function nz(s){return String(s||"").toLowerCase().replace(/[\\u064B-\\u0652\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}'
+# ---------------------------------------------------------------- rows
+def row(e, depth):
+    f = '../' * depth
+    t = thumb_of(e)
+    img = '<img src="%sapp/%s" alt="" width="56" height="56" loading="lazy" decoding="async">' % (f, E(t)) if t else ''
+    href = '%s%s/%s/' % (f if depth == 0 else '', 'm' if e['kind'] == 'm' else 'r', e['id']) if depth == 0 else '../%s/%s/' % ('m' if e['kind'] == 'm' else 'r', e['id'])
+    fm = '<span class="fm lat">%s</span>' % E(e['formula']) if e['kind'] == 'm' and e.get('formula') else ''
+    s = an(e['ar']) + ' ' + e['en'] + ' ' + (e.get('formula') or '') + ' ' + (e.get('alias') or '')
+    return '<a class="row" href="%s" data-s="%s">%s<span class="tx"><span class="an">%s</span><span class="en lat">%s</span></span>%s</a>' % (href, E(s), img, E(e['ar']), E(e['en']), fm)
+def group_of(e):
+    for k, a, en, gs in CLASSES:
+        if e['group'] in gs: return k
+    return 'other:' + e['group']
+def mineral_groups():
+    out = []
+    for k, a, en, gs in CLASSES:
+        items = sorted([m for m in MINS if m['group'] in gs], key=lambda m: m['en'].lower())
+        if items: out.append((k, a, en, items))
+    known = {g for c in CLASSES for g in c[3]}
+    for g in sorted({m['group'] for m in MINS} - known):
+        out.append(('other', g, g, sorted([m for m in MINS if m['group'] == g], key=lambda m: m['en'].lower())))
+    return out
+FILTER_JS = '<script>(function(){%s var q=document.getElementById("q"),secs=[].slice.call(document.querySelectorAll("[data-grp]")),none=document.getElementById("none");function go(){var s=nz(q.value.trim()),any=false;secs.forEach(function(g){var n=0;[].forEach.call(g.querySelectorAll(".row"),function(r){var ok=!s||nz(r.getAttribute("data-s")).indexOf(s)>=0;r.style.display=ok?"":"none";if(ok)n++});g.style.display=n?"":"none";var c=g.querySelector(".n");if(c)c.textContent=String(n).replace(/\\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]});if(n)any=true});none.style.display=any?"none":"block"}q.addEventListener("input",go)})();</script>' % norm_js()
+def minerals_index():
+    gs = mineral_groups(); total = len(MINS)
+    body = bar(2, [('../', 'الموسوعة'), (None, 'المعادن')])
+    body += '<div class="hero"><h1>المعادن</h1><p>%s معدنًا، مجموعة بحسب الصنف الكيميائي. اضغط على أي معدن لتقرأ مقاله.</p></div>' % an(total)
+    body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي أو الصيغة" autocomplete="off">'
+    body += '<div class="note">القائمة الكاملة لأسماء الأنواع المعدنية (%s اسمًا، أسماء وصيغ فقط وليست مقالات) في <a href="../species/">فهرس الأنواع المعدنية</a>. يحتاج اتصالًا بالشبكة.</div>' % an(len(json.load(open('app/mineral_index.json'))['items']))
+    for k, a, en, items in gs:
+        body += '<section class="sec" data-grp="%s"><h2>%s<span class="n">%s</span></h2><div class="grp">%s</div></section>' % (k, E(a), an(len(items)), ''.join(row(m, 2) for m in items))
+    body += '<p id="none" class="empty">لا يوجد معدن بهذا الاسم في المكتبة. جرّب «فهرس الأنواع المعدنية».</p>'
+    return page('المعادن — الموسوعة', body, 2, script=FILTER_JS)
+def rocks_index():
+    body = bar(2, [('../', 'الموسوعة'), (None, 'الصخور')])
+    body += '<div class="hero"><h1>الصخور</h1><p>%s صخرًا، مجموعة بحسب نشأتها.</p></div>' % an(len(ROCKS))
+    body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي" autocomplete="off">'
+    for c, a, en in RCLS:
+        items = sorted([r for r in ROCKS if r['cls'] == c], key=lambda r: r['en'].lower())
+        if items: body += '<section class="sec" data-grp="%s"><h2>%s<span class="n">%s</span></h2><div class="grp">%s</div></section>' % (c, E(a), an(len(items)), ''.join(row(r, 2) for r in items))
+    body += '<p id="none" class="empty">لا يوجد صخر بهذا الاسم في المكتبة.</p>'
+    return page('الصخور — الموسوعة', body, 2, script=FILTER_JS)
+def door():
+    idx = [dict(k=e['kind'], i=e['id'], a=e['ar'], e=e['en'], f=e.get('formula') or '', s=(e.get('alias') or '')) for e in MINS + ROCKS]
+    js = ('<script>(function(){%s var IDX=%s;var h=location.hash;if(/^#m-/.test(h))location.replace("m/"+h.slice(3)+"/");else if(/^#r-/.test(h))location.replace("r/"+h.slice(3)+"/");else if(h==="#minerals")location.replace("minerals/");else if(h==="#rocks")location.replace("rocks/");'
+          'var q=document.getElementById("q"),res=document.getElementById("res"),AD="٠١٢٣٤٥٦٧٨٩";q.addEventListener("input",function(){var s=nz(q.value.trim());if(!s){res.innerHTML="";return}var o=[];for(var i=0;i<IDX.length&&o.length<24;i++){var x=IDX[i];if(nz(x.a+" "+x.e+" "+x.f+" "+x.s).indexOf(s)>=0)o.push(x)}res.innerHTML=o.length?o.map(function(x){return\'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}).join(""):\'<li class="mut" style="padding:12px 4px">لا نتيجة في المكتبة.</li>\'})})();</script>') % (norm_js(), json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+    body = '<div class="bar"><div class="crumb"><a href="../">← الرئيسية</a></div><a href="../app/">فتح التطبيق ←</a></div>'
+    body += '<div class="hero"><h1>موسوعة الصخور والمعادن</h1><p>%s مادة، لكل منها مقال بمصادره.</p></div>' % an(len(MINS) + len(ROCKS))
+    body += '<input id="q" class="search" type="search" placeholder="ابحث عن معدن أو صخر" autocomplete="off"><ul id="res" class="res"></ul>'
+    body += '<div class="ways"><a class="way" href="minerals/"><h2>معادن</h2><span class="c">%s</span><span class="s">مجموعة بحسب الصنف الكيميائي</span></a><a class="way" href="rocks/"><h2>صخور</h2><span class="c">%s</span><span class="s">نارية ورسوبية ومتحولة</span></a></div>' % (an(len(MINS)), an(len(ROCKS)))
+    return page('موسوعة الصخور والمعادن', body, 1, script=js)
+# ---------------------------------------------------------------- articles
+SECS = [('made', 'مم يتكوّن'), ('hand', 'كيف يبدو في اليد'), ('tell', 'كيف تميّزه'), ('where', 'أين يوجد'), ('use', 'فيمَ يُستعمل')]
+class Refs:
+    def __init__(s): s.items = []; s.ix = {}
+    def add(s, key, text, url=None):
+        if key not in s.ix: s.items.append((key, text, url)); s.ix[key] = len(s.items)
+        return s.ix[key]
+    def mark(s, keys, ne=False):
+        if not keys: return ''
+        a = ''.join('<a href="#s%d">[%s]</a>' % (s.ix[k], an(s.ix[k])) for k in keys if k in s.ix)
+        return '<sup class="rf">%s%s</sup>' % (a, '<a class="ne" href="#chk" title="اختلفت المصادر">≠</a>' if ne else '')
+    def html(s):
+        return '<ol class="srcs">%s</ol>' % ''.join('<li id="s%d">%s</li>' % (i + 1, ('<a href="%s" rel="noopener">%s</a>' % (E(u), E(t)) if u else E(t))) for i, (k, t, u) in enumerate(s.items))
+XC = {}
+if os.path.exists('/tmp/xcheck.json'): XC = json.load(open('/tmp/xcheck.json'))
+LIBDIS = {'kaolinite': ['الصلابة'], 'apatite': ['الصلابة']}
+def mineral_article(e):
+    R = Refs(); t2 = e.get('t2'); ne_rows = set(); row_refs = {}; para_refs = {}; chk = []
+    if t2:
+        for sdef in t2['src']: R.add(sdef['c'], sdef['n'] + ' (' + sdef['f'] + ')', sdef['u'])
+        hb = 'h' in R.ix; base = ['h'] if hb else ['p']
+        rr = {'الصنف': ['w'], 'الصيغة': ['w'], 'النظام البلوري': ['w'], 'معرّف ويكيداتا': ['w'], 'الصلابة (موس)': base, 'الوزن النوعي': base, 'المخدش': base, 'اللمعان': base, 'الانفصال': base, 'الكسر': base, 'اللون': ['p'], 'الهيئة': ['p']}
+        if 'm' in R.ix:
+            for k in ('الصلابة (موس)', 'الوزن النوعي', 'اللمعان', 'اللون'): rr[k] = ['m']
+            rr['النظام البلوري'] = ['p']; rr['الصنف'] = ['m']
+        if e['id'] == 'spinel':
+            rr['الصلابة (موس)'] = ['w', 'p']; rr['الوزن النوعي'] = ['p']
+        row_refs = rr; chk = list(t2.get('check', []))
+        KW = {'الصلابة (موس)': ('صلادة',), 'الوزن النوعي': ('كثافة', 'وزن'), 'المخدش': ('مخدش',), 'الكسر': ('كسر',), 'الانفصال': ('انفصال', 'الانفصال')}
+        for k, ws in KW.items():
+            if any(any(w in c and 'اعتُمد' in c for w in ws) for c in chk): ne_rows.add(k)
+    else:
+        lg = L.get(e['id'], {})
+        wd = [s for s in lg.get('src', []) if s.startswith('Wikidata')]
+        for s in lg.get('src', []):
+            m = re.match(r'Wikidata (Q\d+)', s)
+            if m: R.add('w', 'ويكيداتا %s (الصيغة والنظام البلوري، وتحقق متقاطع من الصلابة والوزن النوعي)' % m.group(1), 'https://www.wikidata.org/wiki/' + m.group(1))
+            else: R.add(s, s, None)
+        if 'w' in R.ix:
+            for k in ('الصيغة', 'النظام البلوري', 'معرّف ويكيداتا'): row_refs[k] = ['w']
+            if e['id'] not in LIBDIS:
+                row_refs['الصلابة (موس)'] = ['w']; row_refs['الوزن النوعي'] = ['w']
+            else:
+                row_refs['الصلابة (موس)'] = ['w']; ne_rows.add('الصلابة (موس)')
+                chk.append('الصلابة في ويكيداتا تخالف ما في المكتبة لهذا المعدن. تحقق المكتبة المتقاطع سجّل هذا الخلاف ولم يُحسم بمرجع ثالث، فالقيمة المعروضة هي قيمة المكتبة.')
+    dl = ''
+    for k, v in e['props']:
+        if not v: continue
+        l = k in RN
+        dl += '<div class="pr"><dt>%s</dt><dd%s>%s%s</dd></div>' % (E(k), ' class="l"' if l else '', E(v), R.mark(row_refs.get(k), k in ne_rows))
+    # header
+    alias = '<div class="alias">اسم بديل: %s</div>' % E(e['alias']) if e.get('alias') else ''
+    badges = ''
+    if e.get('mineraloid'): badges += '<span class="badge">شبه معدن (mineraloid)</span>'
+    if t2 and t2['short']: badges += '<span class="badge">مقال قصير</span>'
+    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><span class="fm lat">%s</span>%s<div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), E(e['formula']), alias, badges)
+    ph = photo_of(e); cr = credit_of(e); fig = ''
+    if ph:
+        capt = ''
+        if cr: capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '')
+        w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
+    lead = e['lead']
+    if t2: lead = 'مقال قصير. فيه اسم المعدن وصيغته ونظامه البلوري وخصائصه المقيسة مع مصدر كل منها، وفقرة موجزة. الأقسام التي لم يُعثر لها على مصدر لم تُكتب بعد.'
+    body = h + fig + ('<p class="lead">%s</p>' % E(lead) if lead else '')
+    if e.get('tests'): body += '<div class="box"><b>للتأكد بسرعة:</b> %s</div>' % E(e['tests'])
+    if t2 and t2.get('caution'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(an(t2['caution']))
+    body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
+    # five sections
+    secs = {}
+    if t2:
+        pr = []
+        for ptxt in t2['desc']:
+            tx, _, codes = ptxt.partition('§')
+            pr.append((tx, list(codes)))
+        secs['made'] = [pr[0]] if pr else []
+        secs['hand'] = pr[1:]
+        if t2.get('groupNote'): secs['made'] = secs.get('made', []) + [(t2['groupNote'], ['w'] if 'albite' not in e['id'] else ['p'])]
+        if t2.get('where'): secs['where'] = [(t2['where'], ['h'])]
+    else:
+        lg = L.get(e['id'], {})
+        for k, _ in SECS: secs[k] = [(x, []) for x in lg.get(k, [])]
+    for k, a in SECS:
+        items = secs.get(k) or []
+        if items: inner = '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(an(x) if t2 else x), R.mark([c for c in cs if c in R.ix])) for x, cs in items)
+        else: inner = '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
+        body += '<section class="sec"><h2>%s</h2>%s</section>' % (a, inner)
+        if k == 'tell' and not t2 and L.get(e['id'], {}).get('alabaster'):
+            body += '<section class="sec"><h2>عن اسم «الألباستر»</h2><div class="txt">%s</div></section>' % ''.join('<p>%s</p>' % E(x) for x in L[e['id']]['alabaster'])
+    # sources
+    srcn = ''
+    if t2: srcn = '<p class="sm mut">العلامات [١] وما بعدها تشير إلى مصدر كل خاصية وكل فقرة. العلامة ≠ تعني أن مصدرين اختلفا واعتمدنا أحدهما، والتفصيل في «مراجعة المصادر».</p>'
+    else: srcn = '<p class="sm mut">العلامات [١] تشير إلى مصدر الخاصية المعلَّمة وحدها. الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
+    sh = R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>'
+    chkh = ('<details class="chk" id="chk"><summary>مراجعة المصادر لهذا المعدن</summary><ul>%s</ul></details>' % ''.join('<li>%s</li>' % E(an(c)) for c in chk)) if chk else ''
+    body += '<section class="sec"><h2>المصادر</h2>%s%s%s</section>' % (srcn, sh, chkh)
+    lg = L.get(e['id'], {})
+    if lg.get('appnote'): body += '<p class="sm mut"><b>ملاحظة عن التطبيق:</b> %s</p>' % E(lg['appnote'])
+    # related
+    rel = [x for x in e['related'] if x in MBY and x != e['id']]
+    for m in MINS:
+        if len(rel) >= 6: break
+        if m['group'] == e['group'] and m['id'] != e['id'] and m['id'] not in rel: rel.append(m['id'])
+    rel = rel[:6]
+    body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="../%s/">%s</a>' % (x, E(MBY[x]['ar'])) for x in rel)
+    return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../minerals/', 'المعادن'), (None, e['ar'])]) + body, 3)
+def rock_article(e):
+    r = e['raw']; R = Refs(); lg = L.get(e['id'], {})
+    for s in lg.get('src', []):
+        m = re.match(r'Wikidata (Q\d+)', s)
+        if m: R.add('w', 'ويكيداتا ' + m.group(1), 'https://www.wikidata.org/wiki/' + m.group(1))
+        else: R.add(s, s, None)
+    c = lab('cls', r['cls']); st = lab('structure', r['structure']); gr = lab('grain', r['grain']) if r['grain'] != 'any' else {'ar': 'متغيرة'}
+    RSTR = {}
+    km = [MBY[k] for k in r['keyMinerals'] if k in MBY]
+    dl = ''
+    ACID = {'none': 'لا تفاعل', 'weak': 'فوران ضعيف', 'strong': 'فوران قوي'}; SHADE = {'light': 'فاتح', 'dark': 'غامق', 'any': 'متغير'}
+    for k, v in [('الصنف', {'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول'}.get(r['cls'], r['cls'])), ('النسيج', st['ar']), ('الحبيبات', gr['ar']), ('اللون العام', SHADE.get(r['shade'])), ('التفاعل مع الحمض', ACID.get(r['acid']))]:
+        if not v: continue
+        dl += '<div class="pr"><dt>%s</dt><dd>%s</dd></div>' % (E(k), E(v))
+    if km: dl += '<div class="pr"><dt>المعادن الأساسية</dt><dd>%s</dd></div>' % '، '.join('<a href="../../m/%s/">%s</a>' % (m['id'], E(m['ar'])) for m in km)
+    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span></div>' % (E(e['ar']), E(e['en']))
+    ph = photo_of(e); cr = credit_of(e); fig = ''
+    if ph:
+        capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
+        w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
+    body = h + fig + ('<p class="lead">%s</p>' % E(e['lead']) if e['lead'] else '')
+    body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
+    for k, a in SECS:
+        items = lg.get(k) or ([e['where']] if k == 'where' and not lg.get('where') and e['where'] else [])
+        inner = '<div class="txt">%s</div>' % ''.join('<p>%s</p>' % E(x) for x in items) if items else '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
+        body += '<section class="sec"><h2>%s</h2>%s</section>' % (a, inner)
+        if k == 'tell' and lg.get('alabaster'):
+            body += '<section class="sec"><h2>عن اسم «الألباستر»</h2><div class="txt">%s</div></section>' % ''.join('<p>%s</p>' % E(x) for x in lg['alabaster'])
+    sp = [z for z in d['specimens'] if z['rock'] == e['id']]
+    if sp:
+        body += '<section class="sec spec"><h2>عيّناتك</h2>'
+        for z in sp:
+            body += '<h3>%s</h3>' % E(z['ar']) + ''.join('<img loading="lazy" decoding="async" src="../../../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in d['sphotos'].get(z['id'], []) if not (u.split('/')[-1] == 's_%s.jpg' % e['id'] and e['id'] not in d['rphotos'])) + '<p>%s</p>' % E(z['thisAr'])
+        body += '</section>'
+    srcn = '<p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
+    body += '<section class="sec"><h2>المصادر</h2>%s%s</section>' % (srcn, R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>')
+    if lg.get('appnote'): body += '<p class="sm mut"><b>ملاحظة عن التطبيق:</b> %s</p>' % E(lg['appnote'])
+    rel = [('../../m/%s/' % m['id'], m['ar']) for m in km] + [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:4]
+    body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="%s">%s</a>' % (h_, E(t)) for h_, t in rel[:8])
+    return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../rocks/', 'الصخور'), (None, e['ar'])]) + body, 3)
+STAT = {'approved mineral and/or valid name (A)': 'معتمد', 'grandfathered mineral (G)': 'موروث من قبل الجمعية', 'redefined mineral (Rd)': 'أُعيد تعريفه', 'renamed mineral (Rn)': 'غُيّر اسمه', 'questionable (Q)': 'مشكوك فيه', 'discredited mineral (D)': 'ملغى', 'published without approval (N)': 'نُشر دون اعتماد', 'hypothetical mineral (H)': 'افتراضي', 'unnamed - invalid': 'بلا اسم، غير صالح'}
+SPJS = '''<script>(function(){%NZ% var LIB=%LIB%,STAT=%STAT%;
+var items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function AD(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function stat(x){return x.ima[0]||""}
+function valid(x){return /\((A|G|Rd|Rn)\)$/.test(stat(x))}
+function rank(x){return LIB[x.q]?0:(valid(x)?1:2)}
+function draw(reset){if(reset){list.innerHTML="";shown=0}
+var end=Math.min(view.length,shown+STEP),h="";
+for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[3]?'<img src="../../app/'+L[3]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
+var meta=esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")),sl=STAT[stat(x)]||"";
+var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+' · '+x.q+'</span></span>'+(sl?'<span class="badge" style="flex:none">'+sl+'</span>':"");
+h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
+list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=AD(view.length)+" من "+AD(items.length)+" نوعًا"}
+function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):stat(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0||(LIB[x.q]&&nz(LIB[x.q][1]).indexOf(nz(s))>=0))});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: ويكيداتا (CC0). الاسم المعروض لاتيني، والرمز في آخر كل سطر هو معرّف ويكيداتا للتحقق.";
+var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=s;o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
+q.addEventListener("input",filter);st.addEventListener("change",filter);more.addEventListener("click",function(){draw(false)});})();</script>'''
+def species():
+    lib = {m['qid']: [m['id'], m['ar'], 0, d['thumbs'].get(m['id'], '')] for m in MINS if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
+    n = len(json.load(open('app/mineral_index.json'))['items'])
+    body = bar(2, [('../', 'الموسوعة'), ('../minerals/', 'المعادن'), (None, 'فهرس الأنواع')])
+    body += '<div class="hero"><h1>فهرس الأنواع المعدنية</h1><p>%s نوعًا: أسماء وصيغ ونظام بلوري وحالة الاعتماد، وليست مقالات. المعادن التي لها مقال في الموسوعة تظهر أولًا وتفتح مقالها.</p></div>' % an(n)
+    body += '<div class="note">يحتاج هذا الفهرس إلى اتصال بالشبكة ولا يعمل دونه. الأسماء العربية لا تُعرض إلا لمعادن الموسوعة، فلا نعرض اسمًا عربيًّا ما لم يتفق عليه مصدر ثانٍ.</div>'
+    body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off"><select id="st" class="search" style="padding:12px 16px"><option value="valid">الأنواع القائمة (معتمدة أو موروثة أو معاد تعريفها أو مغيّرة الاسم)</option><option value="">كل الحالات، وتشمل الملغاة والمشكوك فيها</option></select>'
+    body += '<p class="sm mut" id="cnt"></p><div class="grp" id="list" style="padding:6px 14px"></div><button id="more" hidden class="search" style="text-align:center;cursor:pointer">عرض المزيد</button><p class="sm mut" id="src"></p>'
+    js = SPJS.replace('%NZ%', norm_js()).replace('%LIB%', json.dumps(lib, ensure_ascii=False, separators=(',', ':'))).replace('%STAT%', json.dumps(STAT, ensure_ascii=False, separators=(',', ':')))
+    return page('فهرس الأنواع المعدنية — الموسوعة', body, 2, script=js)
+def write(p, t):
+    os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(t)
+def build():
+    for sub in ('m', 'r'): shutil.rmtree('enc/' + sub, ignore_errors=True)
+    write('enc/species/index.html', species()); write('enc/index.html', door()); write('enc/minerals/index.html', minerals_index()); write('enc/rocks/index.html', rocks_index())
+    for e in MINS: write('enc/m/%s/index.html' % e['id'], mineral_article(e))
+    for e in ROCKS: write('enc/r/%s/index.html' % e['id'], rock_article(e))
+    write('enc/more/index.html', '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../minerals/"><title>المعادن</title></head><body><a href="../minerals/">المعادن</a></body></html>')
+    return ['enc/index.html', 'enc/minerals/index.html', 'enc/rocks/index.html'] + ['enc/m/%s/index.html' % e['id'] for e in MINS] + ['enc/r/%s/index.html' % e['id'] for e in ROCKS]
+if __name__ == '__main__':
+    pages = build(); print('enc site', len(MINS), 'minerals', len(ROCKS), 'rocks', len(pages), 'pages')

@@ -3,7 +3,7 @@ import json, sys, os
 from PIL import Image
 pack = sys.argv[1]; man = json.load(open(pack + '/manifest.json')); d = json.load(open('app/data.json'))
 lic = json.load(open('photo_licences.json'))
-mid = {m['id'] for m in d['minerals']}; rid = {r['id'] for r in d['rocks']}
+mid = {m['id'] for m in d['minerals']} | {m['id'] for m in d.get('tier2',[])}; rid = {r['id'] for r in d['rocks']}
 done, skipped, changed = [], [], []
 for im in man['images']:
     i = im['id']; k = 'm' if i in mid else 'r' if i in rid else None
@@ -13,7 +13,7 @@ for im in man['images']:
     ph = d['photos'] if k == 'm' else d['rphotos']
     rel = 'photos/%s_%s.jpg' % (k, i)
     if im['status'] in ('replaced', 'new') or i not in ph:
-        img = Image.open('%s/images/%s' % (pack, im['file'])).convert('RGB')
+        img = Image.open((pack + '/images/' + im['file']) if os.path.exists(pack + '/images/' + im['file']) else (pack + '/' + im['file'])).convert('RGB')
         w, h = img.size; s = 900 / max(w, h)
         big = img.resize((round(w * s), round(h * s)), Image.LANCZOS) if s < 1 else img
         big.save('app/' + rel, 'JPEG', quality=84, optimize=True)
