@@ -1408,17 +1408,28 @@ function viewIdentify() {
   return notice + '<div class="grid">' + tests + res + nq + '</div>';
 }
 
+function normQ(x) {
+  return String(x || "").toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").trim();
+}
 function mineralFiltered() {
-  const q = S.search.trim().toLowerCase();
-  return MIN.filter(m => !q || (m.ar + " " + m.en + " " + m.formula + " " + m.id).toLowerCase().indexOf(q) >= 0);
+  const q = normQ(S.search);
+  return MIN.filter(m => !q || normQ(m.ar + " " + m.en + " " + m.formula + " " + m.id).indexOf(q) >= 0);
+}
+function rockFiltered() {
+  const q = normQ(S.search);
+  return q ? ROCKS.filter(r => normQ(r.ar + " " + r.en + " " + r.id).indexOf(q) >= 0) : [];
 }
 function mineralListHTML(list) {
   let h = "";
   for (const m of list) {
     h += '<button class="item" onclick="App.openMineral(\'' + m.id + '\')">' + thumb(m.id, "thumb") +
-      '<span><b>' + esc(nm(m)) + '</b><br><span class="small">' + esc(ar() ? m.en : m.ar) + ' · ' + esc(m.formula) + '</span></span></button>';
+      '<span><b>' + esc(nm(m)) + '</b><br><span class="small">' + esc(ar() ? m.en : m.ar) + ' \u00b7 ' + esc(m.formula) + '</span></span></button>';
   }
-  if (!list.length) h += '<p class="small">—</p>';
+  for (const r of rockFiltered()) {
+    h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
+      '<span><b>' + esc(nm(r)) + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span></button>';
+  }
+  if (!h) h += '<p class="small">\u2014</p>';
   return h;
 }
 

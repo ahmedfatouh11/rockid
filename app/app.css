@@ -542,3 +542,8 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
 
 /* visually hidden, not display:none, so the input stays in the DOM and can be given a file */
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* list thumbnails large enough to tell stones apart by sight */
+.item .thumb,.item .thumb.sq{width:76px;height:76px;border-radius:12px}
+.item{padding-block:10px;gap:14px}
+@media (max-width:480px){.item .thumb,.item .thumb.sq{width:72px;height:72px}}

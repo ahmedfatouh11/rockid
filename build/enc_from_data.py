@@ -12,16 +12,16 @@ def longblock(i):
     if lg:
         out += '<div class="long" lang="ar" dir="rtl">'
         for k, a, e in SEC:
-            if lg.get(k): out += '<h4 data-ar="%s" data-en="%s">%s</h4>' % (E(a), E(e), E(a)) + ''.join('<p>%s</p>' % E(x) for x in lg[k])
-        if lg.get('src'): out += '<p class="src"><b data-ar="المصادر" data-en="Sources">المصادر</b>: %s</p>' % E('؛ '.join(lg['src']))
-        if lg.get('appnote'): out += '<p class="appnote"><b data-ar="ملاحظة عن التطبيق" data-en="A note about the app">ملاحظة عن التطبيق</b>: %s</p>' % E(lg['appnote'])
+            if lg.get(k): out += '<h4>%s</h4>' % E(a) + ''.join('<p>%s</p>' % E(x) for x in lg[k])
+        if lg.get('src'): out += '<p class="src"><b>المصادر</b>: %s</p>' % E('؛ '.join(lg['src']))
+        if lg.get('appnote'): out += '<p class="appnote"><b>ملاحظة عن التطبيق</b>: %s</p>' % E(lg['appnote'])
         out += '</div>'
     sp = [z for z in SPEC if z['rock'] == i]
     if sp:
         out += '<div class="spec"><h4 data-ar="عيّناتك" data-en="Your specimens">عيّناتك</h4>'
         for z in sp:
             out += '<h5><span data-ar="%s" data-en="%s">%s</span></h5>' % (E(z['ar']), E(z['en']), E(z['ar']))
-            out += ''.join('<img loading="lazy" decoding="async" src="../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in SP.get(z['id'], []))
+            out += ''.join('<img loading="lazy" decoding="async" src="../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in SP.get(z['id'], []) if not (u.split('/')[-1] == 's_%s.jpg' % i and i not in d['rphotos']))
             out += '<p data-ar="%s" data-en="%s">%s</p>' % (E(z['thisAr']), E(z['thisEn']), E(z['thisAr']))
         out += '</div>'
     return out
@@ -71,6 +71,23 @@ for r in d['rocks']:
       lambda x: x.group(1)+E(r['descAr'])+x.group(2)+E(r['descEn'])+x.group(3)+E(r['descAr'])+x.group(4)+E(r.get('whereAr',''))+x.group(5)+E(r.get('whereEn',''))+x.group(6)+E(r.get('whereAr',''))+x.group(7), a, flags=re.S)
     a2 = a2.replace('</article>', longblock(r['id']) + '</article>')
     s = s.replace(mm.group(0), a2)
+GEN = {'عنصر حر':'native element','كبريتيد':'sulfide','أكسيد':'oxide','هيدروكسيد':'hydroxide','كربونات':'carbonate','كبريتات':'sulfate','هاليد':'halide','سيليكات':'silicate','فوسفات':'phosphate','تنجستات':'tungstate'}
+RGEN = [('نارية','صخور نارية','igneous rocks'),('رسوبية','صخور رسوبية','sedimentary rocks'),('متحولة','صخور متحولة','metamorphic rocks')]
+def _ar(n): return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+def drawer_groups(prefix):
+    out = ''
+    def grp(ar_, en_, items):
+        return '<details class="dgrp"><summary><span class="gl" data-ar="%s" data-en="%s">%s</span><span class="gc" data-ar="%s" data-en="%d">%s</span></summary><div class="dgrid">%s</div></details>' % (E(ar_), E(en_), E(ar_), _ar(len(items)), len(items), _ar(len(items)), ''.join('<a href="%s#%s-%s">%s</a>' % (prefix, k, i['id'], E(i['ar'])) for k, i in items))
+    order = []
+    for m in d['minerals']:
+        if m['group'] not in order: order.append(m['group'])
+    for g in order: out += grp(g, GEN.get(g, g), [('m', m) for m in d['minerals'] if m['group'] == g])
+    for c, a_, e_ in RGEN: out += grp(a_, e_, [('r', r) for r in d['rocks'] if r['cls'] == c])
+    return out
+def fix_drawer(t, prefix):
+    i = t.index('<aside id="drawer"'); j = t.index('</aside>', i); a = t[i:j]
+    k = a.index('<details class="dgrp">'); return t[:i] + a[:k] + drawer_groups(prefix) + '</div>' + t[j:]
+s = fix_drawer(s, '')
 nm_, nr_ = len(d['minerals']), len(d['rocks'])
 ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 def counts(t):
@@ -83,9 +100,13 @@ for pg in ('enc/index.html', 'index.html'):
     t = re.sub(r'(href="[^"]*#minerals"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar=")[٠-٩]+(" data-en=")\d+(">)[٠-٩]+', lambda x: x.group(1)+ar(nm_)+x.group(2)+str(nm_)+x.group(3)+ar(nm_), t)
     t = re.sub(r'(<a href="#minerals"><b data-ar="المعادن" data-en="Minerals">المعادن</b><span data-ar=")[٠-٩]+( نوعاً" data-en=")\d+( types">)[٠-٩]+( نوعاً)', lambda x: x.group(1)+ar(nm_)+x.group(2)+str(nm_)+x.group(3)+ar(nm_)+x.group(4), t)
     if 'r-granofels' not in t.split('<aside id="drawer"')[-1] if pg == 'index.html' else False: pass
+    if pg == 'index.html':
+        t = fix_drawer(t, 'enc/')
+        t = re.sub(r'<span class="arrsub" data-ar="[^"]*" data-en="[^"]*">[^<]*</span>', '<span class="arrsub" data-ar="%s نوعاً، لكل نوع وصفه وخصائصه" data-en="%d types, each described and listed">%s نوعاً، لكل نوع وصفه وخصائصه</span>' % (ar(nm_+nr_), nm_+nr_, ar(nm_+nr_)), t, count=1)
     if pg == 'enc/index.html': s = t
     else: open(pg, 'w', encoding='utf-8').write(t)
 if '.ent .long' not in s: s = s.replace('</style>', '  .ent .long,.ent .spec{margin-top:14px}\n  .ent .long h4,.ent .spec h4{margin:16px 0 6px;font-size:15px;font-weight:700}\n  .ent .long p,.ent .spec p{margin:0 0 10px;font-size:15px;line-height:1.95}\n  .ent .long .src,.ent .long .appnote{font-size:13px;color:var(--muted)}\n  .ent .spec h5{margin:12px 0 6px;font-size:15px}\n  .ent .spec img{width:100%;max-width:520px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin:0 0 8px}\n</style>', 1)
+s = s.replace('  .drawer.on{transform:none;visibility:visible}', '  .drawer.on,html[dir] .drawer.on{transform:none;visibility:visible}', 1)
 open('enc/index.html', 'w', encoding='utf-8').write(s)
 w = open('sw.js').read(); h = hashlib.sha256(open('index.html','rb').read()+open('enc/index.html','rb').read()+open('app/data.json','rb').read()).hexdigest()[:10]
 open('sw.js','w').write(re.sub(r"var CACHE = 'rockid-root-[0-9a-f]+';", "var CACHE = 'rockid-root-%s';" % h, w, 1))
