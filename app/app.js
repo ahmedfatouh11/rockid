@@ -2132,7 +2132,7 @@ function screenTitle() {
 function tabbarHTML() {
   const items = [["capture", "cam", L("تصوير", "Capture")], ["enc", "grid", L("الموسوعة", "Encyclopedia")], ["more", "more", L("المزيد", "More")]];
   /* the auth screens are reached from Profile: the tab the user came from stays marked, never a tab they are not in */
-  const cur = (S.route === "signin" || S.route === "signup") ? "profile" : S.route;
+  const cur = activeTab();
   let h = '<nav class="tabs">';
   for (const it of items) {
     h += '<button data-route="' + it[0] + '" aria-current="' + (cur === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
@@ -2192,6 +2192,9 @@ function menuHTML() {
   return h;
 }
 
+/* the tab the page belongs to: the auth screens are reached from Profile, so Profile stays marked there and no
+   tab is ever marked for a page the user is not on */
+function activeTab() { return (S.route === "signin" || S.route === "signup") ? "profile" : S.route; }
 const TAB_LABELS = { capture: ["تصوير", "Capture"], enc: ["الموسوعة", "Encyclopedia"], rocks: ["تصنيف الصخور", "Rock class"], more: ["المزيد", "More"] };
 function syncChrome() {
   const brand = document.getElementById("brand");
@@ -2203,7 +2206,7 @@ function syncChrome() {
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
     const l = TAB_LABELS[b.dataset.route];
     if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
-    b.setAttribute("aria-current", String(b.dataset.route === S.route));
+    b.setAttribute("aria-current", String(b.dataset.route === activeTab()));
   });
   const cap = document.querySelector(".capsule .lbl");
   if (cap) cap.textContent = t("capsule_lbl");
@@ -2218,7 +2221,7 @@ function syncChrome() {
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(b => {
     if (b.dataset.key) { const s = b.querySelector("span"); if (s) s.textContent = t(b.dataset.key); }
-    b.setAttribute("aria-current", String(b.dataset.route === S.route));
+    b.setAttribute("aria-current", String(b.dataset.route === activeTab()));
   });
 }
 
