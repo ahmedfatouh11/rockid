@@ -845,3 +845,30 @@ body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc
   body[data-route="capture"] .caps li{font-size:12.5px;line-height:1.45}
   body[data-route="capture"] .caps li::before{width:18px;height:18px;font-size:10px}
 }
+
+/* ---- the assistant bar reads as raised, with an LED travelling its edge ---- */
+@property --led { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ledspin { to { --led: 360deg; } }
+.capsule .ledring{display:none}
+@media (max-width:899px){
+  .capsule{inset-inline:64px;height:46px;border:0;background:none;border-radius:999px;overflow:visible;
+    padding:0 18px;gap:0;box-shadow:0 20px 38px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
+  .capsule::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--panel);z-index:1}
+  .capsule::after{content:"";position:absolute;inset:0;top:3px;border-radius:inherit;border:1.5px solid transparent;
+    background:linear-gradient(90deg,#8B5CF6,#3B82F6) border-box;
+    -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;z-index:0}
+  .capsule .ledring{display:block;position:absolute;inset:-1px;border-radius:inherit;z-index:2;
+    pointer-events:none;padding:1.5px;
+    background:conic-gradient(from var(--led),rgba(167,139,250,0) 0deg 316deg,#8B5CF6 338deg,#F5F3FF 354deg,rgba(167,139,250,0) 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    animation:ledspin 6s linear infinite}
+  .capsule .chipicon{display:none}
+  .capsule .lbl{position:relative;z-index:3;flex:1;text-align:center}
+  .capsule .chev{position:absolute;inset-inline-end:16px;top:50%;margin-top:-9px;z-index:3;opacity:.45;
+    transform:scale(.8)}
+  [data-theme="light"] .capsule{background:none;box-shadow:0 16px 30px rgba(16,16,20,.18)}
+  [data-theme="light"] .capsule::before{background:#fff}
+}
+@media (prefers-reduced-motion: reduce){ .capsule .ledring{animation:none} }

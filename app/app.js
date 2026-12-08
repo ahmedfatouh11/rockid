@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1210a";
+const BUILD = "r2-1210b";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -73,9 +73,8 @@ function persist() {
 function restore() {
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
-    const d = detectLang();
-    if (d === "ar") S.lang = "ar";
-    else S.lang = (r.langChosen === true && r.lang) ? r.lang : "ar";
+    /* an explicit choice wins over the device language, on every load and every route */
+    S.lang = (r.langChosen === true && r.lang === "en") ? "en" : "ar";
     S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
     S.langChosen = r.langChosen === true;
     if (Array.isArray(r.specimens)) S.specimens = r.specimens;
@@ -2165,7 +2164,7 @@ function shell() {
     '<div class="shell"><main id="app"></main></div>' +
     '<button id="totop" onclick="App.top()" aria-label="' + esc(L("لأول الصفحة", "Back to top")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>' +
-    '<button class="capsule" onclick="App.describe()"><span class="chipicon">' + ICO.spark + '</span>' +
+    '<button class="capsule" onclick="App.describe()"><span class="ledring" aria-hidden="true"></span><span class="chipicon">' + ICO.spark + '</span>' +
     '<span class="lbl">' + esc(t("capsule_lbl")) + '</span>' +
     '<span class="chev">' + ICO.chev + '</span></button>' + tabbarHTML();
 }
