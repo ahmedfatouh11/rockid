@@ -973,3 +973,8 @@ html[dir="rtl"][lang="ar"] body[data-route="enc"] #app{text-align:right}
 /* English encyclopedia: the label column and the row thumbnail move to the leading left edge too */
 html[lang="en"] body[data-route="enc"] #app .kv{direction:ltr}
 html[lang="en"] body[data-route="enc"] #app .item{direction:ltr}
+
+/* English encyclopedia: the back-to-top button moves to the side away from the label column,
+   and the photo credit gets a margin so it does not run to the edge */
+html[lang="en"] body[data-route="enc"] #totop{inset-inline-start:18px;inset-inline-end:auto}
+body[data-route="enc"] .minphoto p.small{padding-inline:2px 10px;margin-inline-end:2px}
