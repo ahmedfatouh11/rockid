@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1211b";
+const BUILD = "r2-1211c";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2228,6 +2228,7 @@ function render(top) {
   document.documentElement.setAttribute("data-theme", curTheme());
   document.getElementById("app").innerHTML = view();
   document.body.dataset.route = S.route;
+  if (window.__navReset) window.__navReset();
   document.body.dataset.menu = S.menu ? "1" : "0";
   markNames();
   syncChrome();
@@ -3667,3 +3668,30 @@ function checkBuildOnce() {
   }).catch(function () { });
 }
 document.addEventListener("visibilitychange", function () { if (!document.hidden) checkBuildOnce(); });
+
+/* ---- the bottom bar steps aside while the page is read downward, and returns on the way up.
+   It always returns near the top, at the end of the page, and whenever a screen is drawn. ---- */
+(function () {
+  var last = 0, acc = 0, hidden = false;
+  function set(v) {
+    if (v === hidden) return;
+    hidden = v;
+    document.body.setAttribute("data-nav", v ? "0" : "1");
+  }
+  function reset() {
+    last = window.scrollY || document.documentElement.scrollTop || 0;
+    acc = 0;
+    set(false);
+  }
+  window.__navReset = reset;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+    var dy = y - last;
+    last = y;
+    var room = document.documentElement.scrollHeight - window.innerHeight - y;
+    if (y < 48 || room < 64) { acc = 0; set(false); return; }
+    acc = dy > 0 ? Math.max(0, acc) + dy : Math.min(0, acc) + dy;
+    if (acc > 36) set(true);
+    else if (acc < -18) set(false);
+  }, { passive: true });
+})();
