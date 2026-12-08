@@ -3039,6 +3039,17 @@ const RKV = {
 };
 function rk(a, e) { return ar() ? a : e; }
 function rkv(v) { const p = RKV[v] || [v, v]; return rk(p[0], p[1]); }
+/* answers belong to the question that asked them: the same value word means different things under different
+   properties, so shade gets its own dark and light rather than borrowing the crystal wording */
+const RKV_BY = {
+  shade: { dark: ["داكن", "Dark"], light: ["فاتح", "Light"] },
+  crystal: { dark: ["بلورات داكنة", "Dark crystals"], light: ["بلورات فاتحة", "Light crystals"], mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"] },
+  heft: { heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"] }
+};
+function rkvFor(prop, v) {
+  const o = RKV_BY[prop] && RKV_BY[prop][v];
+  return o ? rk(o[0], o[1]) : rkv(v);
+}
 function rkQ(prop) {
   const q = window.RockModel && RockModel.questions();
   const o = q && q[prop];
@@ -3088,6 +3099,7 @@ function rockAnswer(prop, val) {
   if (R.conf && R.conf.prop === prop) {
     R.outcome = (val === R.conf.expected) ? "answer" : "decline";
     R.outside = (R.outcome === "decline");
+    R.confAsked = true;                       // the person answered this one too
     R.q = null; R.conf = null; render(); return;
   }
   R.asked.push(prop);
@@ -3138,7 +3150,7 @@ function rockCard() {
     for (const v of vals) {
       // the second button must name the answer it actually is, not repeat the first button's word
       const alt = v === "__other" ? (((QS[R.q] || {}).vals || []).filter(function (x) { return x !== R.conf.expected; })[0] || "no") : null;
-      const label = v === "__other" ? rkv(alt) : rkv(v);
+      const label = rkvFor(R.q, v === "__other" ? alt : v);
       b += '<button class="btn" onclick="App.rockAnswer(\'' + R.q + '\',\'' + v + '\')">' + esc(label) + '</button>';
     }
     b += '<button class="btn ghost" onclick="App.rockSkip()">' + esc(rk("لا أعرف", "I don't know")) + '</button></section>';
@@ -3192,7 +3204,7 @@ function viewRock() {
     const t0 = R.pool[0].type, fam = rockFamily(t0);
     h += '<h1 style="font-size:40px;line-height:1.15;margin:16px 0 2px;font-weight:800">' + esc(rkName(t0)) + '</h1>';
     if (fam) h += '<p style="margin:0 0 8px;font-size:15px;opacity:.75">' + esc(fam) + '</p>';
-    const nq = (R.asked || []).length, start = R.startPool || nq + 1;
+    const nq = (R.asked || []).length + (R.confAsked ? 1 : 0), start = R.startPool || nq + 1;
     const how = nq >= 3
       ? rk("ضيّقت الصورة الاحتمال إلى " + start + " أنواع، وحسمتها إجاباتك عن " + nq + " أسئلة.",
            "The photo narrowed it to " + start + " types, and your answers to " + nq + " questions settled it.")
@@ -3223,7 +3235,7 @@ function viewRock() {
     for (const v of vals) {
       // the second button must name the answer it actually is, not repeat the first button's word
       const alt = v === "__other" ? (((QS[R.q] || {}).vals || []).filter(function (x) { return x !== R.conf.expected; })[0] || "no") : null;
-      const label = v === "__other" ? rkv(alt) : rkv(v);
+      const label = rkvFor(R.q, v === "__other" ? alt : v);
       h += '<button class="btn" style="margin-top:8px" onclick="App.rockAnswer(\'' + R.q + '\',\'' + v + '\')">' + esc(label) + '</button>';
     }
     h += '<button class="btn ghost" style="margin-top:8px" onclick="App.rockSkip()">' + esc(rk("لا أعرف", "I don't know")) + '</button>';
