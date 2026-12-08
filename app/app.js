@@ -3127,7 +3127,7 @@ function rockCard() {
     const outside = R.outside ? '<p class="small">' + esc(rk("هذا النوع قد لا يكون ضمن المكتبة.", "This type may not be in the library.")) + '</p>' : "";
     const cands = (R.pool && R.pool.length ? R.pool : (R.top3 || []).map(function (t) { return { type: t }; })).slice(0, 3);
     return '<section class="panel"><h3>' + esc(rk("لم تحسمه الصورة ولا الأسئلة", "The photo and the questions did not settle it")) + '</h3>' +
-      outside + '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة، ولم تكفِ إجاباتك للفصل بينها. هذه أقرب الاحتمالات، وصورة أوضح في ضوء النهار قد تحسمها.", "The photo narrowed it to a few types and your answers could not separate them. These are the closest candidates; a clearer photo in daylight may settle it.")) + '</p>' +
+      outside + '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة، ولم تكفِ إجاباتك للفصل بينها. هذه أقرب الاحتمالات، ويمكن أن تحسمها صورة أوضح في ضوء النهار.", "The photo narrowed it to a few types and your answers could not separate them. These are the closest candidates; a clearer photo in daylight may settle it.")) + '</p>' +
       '<p>' + esc(rk("أقرب الاحتمالات", "Closest candidates")) + ': ' + cands.map(function (c) { return esc(rkName(c.type)); }).join(" · ") + '</p>' +
       '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></section>';
   }
