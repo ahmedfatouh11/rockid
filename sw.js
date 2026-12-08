@@ -1,6 +1,6 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-b07d4a8cbc';
+var CACHE = 'rockid-root-09d890ef87';
 var PRECACHE = [
  "index.html",
  "enc/index.html",
@@ -118,6 +118,7 @@ var PRECACHE = [
  "enc/hero-1400.jpg"
 ];
 self.addEventListener('install', function(e){
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){
     return c.addAll(PRECACHE.map(function(p){ return new Request(p, {cache:'reload'}); }));
   }).catch(function(){}));

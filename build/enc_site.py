@@ -135,9 +135,31 @@ details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;
 @media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
 '''
 THEME = '<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>'
+
+import hashlib
+DVER = hashlib.sha256(open('app/data.json','rb').read()).hexdigest()[:8]
+def acc(k, a, inner):
+    return '<details class="acc" id="s-%s" open><summary><span>%s</span><i class="chev" aria-hidden="true"></i></summary><div class="accb">%s</div></details>' % (k, a, inner)
+ACC_CSS = """.acc{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;font-size:21px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.chev{flex:none;width:10px;height:10px;border-inline-end:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg);transition:transform .2s;margin-inline-end:4px}
+.acc[open]>summary .chev{transform:rotate(-135deg)}
+.acc[open]>summary{border-bottom:1px solid var(--line)}
+.accb{padding:6px 18px 16px}
+.ver{margin:36px 0 8px;font-size:12px;color:var(--muted);text-align:center}
+"""
+ACC_JS = """<script>(function(){var ds=[].slice.call(document.querySelectorAll("details.acc"));if(!ds.length)return;var key="enc-open:"+location.pathname;function openOnly(d){ds.forEach(function(x){x.open=(x===d)})}
+function fromHash(){var h=decodeURIComponent(location.hash.slice(1));var d=h&&document.getElementById(h);return d&&d.classList&&d.classList.contains("acc")?d:null}
+var st=null;try{st=sessionStorage.getItem(key)}catch(e){}
+var t=fromHash()||(st&&document.getElementById(st));ds.forEach(function(x){x.open=false});if(t&&t.classList.contains("acc")){t.open=true;if(fromHash())setTimeout(function(){t.scrollIntoView()},0)}
+ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open){ds.forEach(function(x){if(x!==d)x.open=false});try{sessionStorage.setItem(key,d.id)}catch(e){}}else{try{if(sessionStorage.getItem(key)===d.id)sessionStorage.removeItem(key)}catch(e){}}})});
+addEventListener("hashchange",function(){var d=fromHash();if(d){openOnly(d);d.scrollIntoView()}})})();</script>"""
+SW_JS = '<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register(SWPATH,{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>'
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
-    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + '</style>' + extra_head + '</head><body><div class="w">' + body + '</div>' + script + '</body></html>\n'
+    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + '</style>' + extra_head + '</head><body><div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
 def bar(depth, crumbs):
     f = '../' * depth
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
@@ -279,7 +301,7 @@ def mineral_article(e):
         items = secs.get(k) or []
         if items: inner = '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(an(x) if t2 else x), R.mark([c for c in cs if c in R.ix])) for x, cs in items)
         else: inner = '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
-        body += '<section class="sec"><h2>%s</h2>%s</section>' % (a, inner)
+        body += acc(k, a, inner)
         if k == 'tell' and not t2 and L.get(e['id'], {}).get('alabaster'):
             body += '<section class="sec"><h2>عن اسم «الألباستر»</h2><div class="txt">%s</div></section>' % ''.join('<p>%s</p>' % E(x) for x in L[e['id']]['alabaster'])
     # sources
@@ -324,7 +346,7 @@ def rock_article(e):
     for k, a in SECS:
         items = lg.get(k) or ([e['where']] if k == 'where' and not lg.get('where') and e['where'] else [])
         inner = '<div class="txt">%s</div>' % ''.join('<p>%s</p>' % E(x) for x in items) if items else '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
-        body += '<section class="sec"><h2>%s</h2>%s</section>' % (a, inner)
+        body += acc(k, a, inner)
         if k == 'tell' and lg.get('alabaster'):
             body += '<section class="sec"><h2>عن اسم «الألباستر»</h2><div class="txt">%s</div></section>' % ''.join('<p>%s</p>' % E(x) for x in lg['alabaster'])
     sp = [z for z in d['specimens'] if z['rock'] == e['id']]

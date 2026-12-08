@@ -543,6 +543,6 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   for (var j = 0; j < links.length; j++) links[j].addEventListener("click", function(){ closeDrawer(); });
 })();
 </script>
-<script>/* rockid-root-sw */ if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>/* rockid-root-sw */ if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
 </body>
 </html>
