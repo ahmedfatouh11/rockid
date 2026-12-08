@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1209b";
+const BUILD = "r2-1209c";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1344,8 +1344,8 @@ function viewHome() {
   h += '</div>';
   h += '</div>';
   h += '<div class="btns">';
-  h += '<label class="btn big" onclick="event.preventDefault();this.querySelector('input').click()"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
-  h += '<label class="btn ghost big" onclick="event.preventDefault();this.querySelector('input').click()"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
+  h += '<label class="btn big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
+  h += '<label class="btn ghost big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
   h += '</div>';
   h += '</div>';
   h += '<section class="howto"><h2>' + esc(t("how_title")) + '</h2><ol>' +
@@ -2885,8 +2885,8 @@ function viewCapture() {
   h += '<h1>' + esc(t("capture_title")) + '</h1>';
   h += '<p class="caplead">' + esc(t("capture_lead")) + '</p>';
   h += '<div class="btns">' +
-    '<label class="btn big" onclick="event.preventDefault();this.querySelector('input').click()"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>' +
-    '<label class="btn ghost big" onclick="event.preventDefault();this.querySelector('input').click()"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>' +
+    '<label class="btn big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>' +
+    '<label class="btn ghost big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>' +
     '</div>';
   h += '<div class="caps"><h2>' + esc(t("how_title")) + '</h2><ol>';
   for (const s of steps) h += '<li><span>' + esc(t(s)) + '</span></li>';
