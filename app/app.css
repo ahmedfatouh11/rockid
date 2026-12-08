@@ -1184,3 +1184,7 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
   border-top:1px solid rgba(255,255,255,.08)}
 #app .kv dd{grid-column:2;justify-self:end;text-align:end;margin:0;padding:10px 0;
   border-top:1px solid rgba(255,255,255,.08);overflow-wrap:anywhere}
+
+/* an article fills both edges of the panel with its label and value columns, so the floating back-to-top
+   would sit on top of a value wherever it lands: it steps aside while an article is open */
+body:has(#minpanel) #totop{display:none}
