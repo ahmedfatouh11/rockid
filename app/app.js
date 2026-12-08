@@ -2277,7 +2277,7 @@ function setPhoto(url) {
     S.stage = 0;
     S.route = "result";
     S.busy = true;
-    startRock(tok, img, sm.w, sm.h);   // the model load does not wait on the library measurement
+    startRock(tok, img, img.naturalWidth, img.naturalHeight);   // crop plan from the real image, not the screen copy
     render();
     // the staged lines, so the wait is filled instead of a spinner on a blank screen
     [1, 2, 3].forEach(k => setTimeout(function () {

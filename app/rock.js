@@ -80,7 +80,7 @@
      rock types only: the library claims rocks here, and a mineral was never the cause of a miss. */
   function identify(img, w, h) {
     if (!S.session) return Promise.reject(new Error('no session'));
-    var plan = I.cropPlan(w, h);
+    var plan = I.cropPlan(w, h).slice(0, 9);   // the nine crops the head was measured with
     var input = S.session.inputNames[0];
     var best = null, scores = null;
     var chain = Promise.resolve();
@@ -93,7 +93,7 @@
           var o = out[S.session.outputNames[0]];
           var dims = o.dims, n = dims[dims.length - 1], nTok = o.data.length / n;
           var cls = o.data.subarray(0, n);                    // CLS token at index 0
-          var v = I.l2norm(I.centre(Array.prototype.slice.call(cls), S.mean));
+          var v = I.centre(Array.prototype.slice.call(cls), S.mean);   // exactly what the harness feeds the head
           var l = I.logits(v, S.head);
           if (!best) { best = new Float32Array(l.length); best.set(l); }
           else for (var k = 0; k < l.length; k++) if (l[k] > best[k]) best[k] = l[k];
