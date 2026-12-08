@@ -2994,7 +2994,9 @@ restore();
 /* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can
    finish on screen and it can fade itself out instead of being wiped with the old body */
 const __bootEl = document.getElementById("boot");
+const __cground = document.getElementById("cground");
 document.body.innerHTML = shell();
+if (__cground) document.body.appendChild(__cground);
 if (__bootEl) document.body.appendChild(__bootEl);
 render();
 /* the first screen is painted: the opening has done its job and gets out of the way */
