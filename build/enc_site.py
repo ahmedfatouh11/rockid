@@ -117,6 +117,8 @@ h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
 .row .tx{flex:1;min-width:0}.row .an{display:block;font-weight:700;font-size:18px;line-height:1.6}.row .en{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
 .row .fm{font-size:13.5px;color:var(--muted);flex:none;max-width:42%;text-align:end;overflow-wrap:anywhere}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-top:12px}
+.box.refb{border-color:var(--acc);background:var(--accbg)}
+.badge.refb{background:var(--accbg);color:var(--acc);border:1px solid var(--acc)}
 .note{background:var(--accbg);border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.8;margin:14px 0}
 .note a{font-weight:700}
 .empty{display:none;color:var(--muted);padding:16px 4px}
@@ -420,7 +422,7 @@ def rock2_article(e):
     rrefs = r.get('refs') or {}
     for key, rv in rrefs.items(): R.add(key, rv[0], rv[1] if len(rv) > 1 else None)
     lead_keys = (['w1'] if 'w1' in rrefs else []) or (['u'] if u else (['p'] if r.get('wp') else []))
-    badges = '<span class="badge">مقال قصير</span>'
+    badges = '<span class="badge">مقال قصير</span>' + ('<span class="badge refb">مدخل مرجعي</span>' if r.get('ref') else '')
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), badges)
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
@@ -428,6 +430,7 @@ def rock2_article(e):
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     else: fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
     body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(lead_keys))
+    if r.get('ref'): body += '<div class="box refb"><b>مدخل مرجعي.</b> %s</div>' % E(r['ref'])
     if r.get('caveat'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(r['caveat'])
     if r.get('nameTag'): body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(r['nameTag'])
     if r.get('note'): body += '<div class="box"><b>ملاحظة.</b> %s</div>' % E(r['note'])
@@ -468,7 +471,7 @@ def rock_article(e):
         dl += '<div class="pr"><dt>%s</dt><dd>%s%s</dd></div>' % (E(k), E(v), R.mark(cl['by'], part=cl['status'] == 'partially supported') if cl else '')
     kc = cc.get('key')
     if km: dl += '<div class="pr"><dt>المعادن الأساسية</dt><dd>%s%s</dd></div>' % ('، '.join('<a href="../../m/%s/">%s</a>' % (m['id'], E(m['ar'])) for m in km), R.mark(kc['by'], part=kc['status'] == 'partially supported') if kc else '')
-    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span></div>' % (E(e['ar']), E(e['en']))
+    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span>%s</div>' % (E(e['ar']), E(e['en']), ('<div class="badges"><span class="badge refb">مدخل مرجعي</span></div>' if lg.get('ref') else ''))
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
@@ -478,6 +481,7 @@ def rock_article(e):
     if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)
     dm = cc.get('description')
     body = h + fig + ('<p class="lead">%s%s</p>' % (E(rlead), R.mark(dm['by'], part=dm['status'] == 'partially supported') if dm else '') if rlead else '')
+    if lg.get('ref'): body += '<div class="box refb"><b>مدخل مرجعي.</b> %s</div>' % E(lg['ref'])
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
     for k, a in SECS:
         items = lg.get(k) or ([e['where']] if k == 'where' and not lg.get('where') and e['where'] else [])

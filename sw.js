@@ -1,6 +1,6 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-df9f72c1fe';
+var CACHE = 'rockid-root-e3048cd4f7';
 var PRECACHE = [
  "index.html",
  "enc/index.html",
