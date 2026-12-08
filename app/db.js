@@ -92,7 +92,7 @@
         thumb: (data.thumbs || {})[o.id] || "",
         props: kind === "m"
           ? { hardness: [o.hMin, o.hMax], gravity: [o.sgMin, o.sgMax], streak: o.streak, lustre: o.lustre, cleavage: o.cleavage, fracture: o.fracture, colours: o.colours, habit: o.habit, system: o.system, group: o.group, formula: o.formula }
-          : { cls: o.cls, structure: o.structure, grain: o.grain, shade: o.shade, keyMinerals: o.keyMinerals },
+          : { cls: o.cls, structure: o.structure, grain: o.grain, shade: o.shade, keyMinerals: o.keyMinerals, ref: o.ref || "" },
         sections: kind === "m"
           ? (o.desc ? { made: [o.desc[0]], hand: o.desc.slice(1) } : longSections(data, o.id))
           : longSections(data, o.id),

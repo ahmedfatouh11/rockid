@@ -330,7 +330,7 @@ function nextQuestion(x, ranked) {
 
 /* ---------- rock classification ---------- */
 function classify(traits) {
-  const scored = ROCKS.map(rt => {
+  const scored = ROCKS.filter(rt => !rt.ref).map(rt => {
     let s = 0;
     if (traits.structure) s += rt.structure === traits.structure ? 2.5 : -1;
     if (traits.grain) { if (rt.grain === "any") s += 0; else if (rt.grain === traits.grain) s += 1.5; else s -= .5; }
@@ -1429,7 +1429,7 @@ function mineralListHTML(list) {
   }
   for (const r of rockFiltered()) {
     h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
-      '<span><b>' + esc(nm(r)) + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span></button>';
+      '<span><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span></button>';
   }
   if (!h) h += '<p class="small">\u2014</p>';
   return h;
@@ -1507,7 +1507,7 @@ function viewTree() {
          '<span class="badge">' + list.length + '</span></div><div class="list">';
     for (const r of list) {
       h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
-        '<span style="flex:1"><b>' + esc(nm(r)) + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span>' +
+        '<span style="flex:1"><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span>' +
         '<span class="chev">' + ICO.chev + '</span></button>';
     }
     h += '</div></section>';
@@ -1547,7 +1547,9 @@ function viewRocks() {
     (rp ? '<img class="shot" src="' + rp + '" alt="">' +
       (rc ? '<p class="small">' + esc(t("photo_credit", { a: rc[0], l: rc[1] })) + '</p>' +
         '<p><a class="btn ghost sm" href="' + esc(rc[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '') : '') +
-    '<p class="small">' + esc(lab("cls", r.cls)) + '</p><p>' + esc(body(r, "desc")) + '</p>' +
+    '<p class="small">' + esc(lab("cls", r.cls)) + '</p>' +
+    (r.ref ? '<p class="small"><b>' + esc(ar() ? 'مدخل مرجعي.' : 'Reference entry.') + '</b> ' + esc(r.ref) + '</p>' : '') +
+    '<p>' + esc(body(r, "desc")) + '</p>' +
     '<dl class="kv">' + kv(t("rocks_structure"), lab("structure", r.structure)) + kv(t("rocks_grain"), r.grain === "any" ? t("variable") : lab("grain", r.grain)) +
     kv(t("rocks_acid"), r.acid === "any" ? t("variable") : lab("acid", r.acid)) + kv(t("rocks_shade"), r.shade === "any" ? t("variable") : lab("shade", r.shade)) +
     kv(t("rocks_where"), body(r, "where")) + '</dl>' +
