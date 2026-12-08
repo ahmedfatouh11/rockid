@@ -470,7 +470,9 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   a.wordmark{display:block;text-decoration:none;border-radius:10px}
   a.wordmark:focus-visible{outline:2px solid #A78BFA;outline-offset:6px}
   /* the page ground carries crystal forms: static, low contrast, behind everything */
-  .facet{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .facet{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.16) 100%);
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.16) 100%)}
   .facet svg{width:100%;height:100%;display:block}
   .lp{position:relative;z-index:1}
 </style>
