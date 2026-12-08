@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-66c315a3";
+const BUILD = "b-18585707";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1554,7 +1554,7 @@ function longHTML(id) {
 function rockThumbHTML(id) {
   const p = RPHOTOS[id];
   return p ? '<img class="thumb sq" src="' + (THUMBS[id] || p) + '" alt="" loading="lazy" decoding="async">'
-    : '<span class="thumb sq ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 18.5h15"></path><path d="M8 15.5 12 6l4 9.5"></path></svg></span>';
+    : '<span class="thumb sq ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2.6"></rect><circle cx="9.2" cy="10.2" r="1.3"></circle><path d="M5.4 16.2l3.9-3.9 2.9 2.9 2.3-2.3 4.1 4.1"></path></svg></span>';
 }
 
 
@@ -1602,7 +1602,7 @@ function viewTree() {
     '<span class="tile">' +
     (RPHOTOS[r.id]
       ? '<img src="' + esc(THUMBS[r.id] || RPHOTOS[r.id]) + '" alt="" loading="lazy" decoding="async">'
-      : '<span class="tnone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 18.5h15"></path><path d="M8 15.5 12 6l4 9.5"></path></svg></span>') +
+      : '<span class="tnone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2.6"></rect><circle cx="9.2" cy="10.2" r="1.3"></circle><path d="M5.4 16.2l3.9-3.9 2.9 2.9 2.3-2.3 4.1 4.1"></path></svg></span>') +
     '<span class="tlabel">' + esc(nm(r)) + '</span></span></button>';
 
   let h = seg + '<div class="grid">';
