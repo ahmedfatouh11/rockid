@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-e8f146a9";
+const BUILD = "b-cb541de8";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -3778,16 +3778,6 @@ function applyUpdate(bar) {
   Promise.all(work).then(go, go);
 }
 document.addEventListener("visibilitychange", function () { if (!document.hidden) { buildChecked = false; checkBuildOnce(); } });
-/* Apple devices keep their own San Francisco and SF Arabic; everything else gets the shipped pair,
-   so Arabic and Latin on one screen never come from two different families */
-(function () {
-  try {
-    const ua = navigator.userAgent || "";
-    const apple = /iPhone|iPad|iPod|Macintosh/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    document.documentElement.classList.toggle("apple", !!apple);
-  } catch (e) { /* no user agent: the shipped pair stands */ }
-})();
-
 /* the keyboard changes the visual viewport, not the layout viewport: follow the one that moves,
    so a composer stays on the keyboard instead of hanging in the middle of the screen */
 (function () {
