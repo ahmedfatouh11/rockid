@@ -48,7 +48,9 @@ MBY = {m['id']: m for m in MINS}
 def rock(r):
     km = [k for k in r['keyMinerals']]
     return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], keym=km, lead=r.get('descAr'), where=r.get('whereAr'), raw=r)
-ROCKS = [rock(r) for r in d['rocks']]
+def rock2(r):
+    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], keym=[], lead=r['lead'], where=None, raw=None, r2=r)
+ROCKS = [rock(r) for r in d['rocks']] + [rock2(r) for r in d.get('rocks2', [])]
 RBY = {r['id']: r for r in ROCKS}
 def thumb_of(e):
     t = d['thumbs'].get(e['id'])
@@ -71,7 +73,9 @@ PHNOTE = {
  'uraninite': 'الصورة للصنف البلوري الرمادي، وليست للبتشبلند الأسود. يظهر مقياس رسم محروق بطول ١ سم.',
  'stibnite': 'الصورة منزوعة التشبّع اللوني، فألوانها أقل من ألوان العيّنة الحقيقية.',
 }
-def note_of(e): return PHNOTE.get(e['id'], '') if e['kind'] == 'm' else ''
+CROPNOTE = 'قُصَّت حافة الصورة لإزالة ملصق أو بطاقة تعريف، ولم يُعدَّل شيء من محتواها.'
+for _i in ('diabase', 'monzonite', 'mudstone', 'phosphorite', 'dacite'): PHNOTE[_i] = CROPNOTE
+def note_of(e): return PHNOTE.get(e['id'], '')
 def credit_of(e):
     return (d['credits'] if e['kind'] == 'm' else d['rcredits']).get(e['id'])
 # ---------------------------------------------------------------- shared page parts
@@ -406,7 +410,31 @@ def mineral_article(e):
     rel = rel[:6]
     body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="../%s/">%s</a>' % (x, E(MBY[x]['ar'])) for x in rel)
     return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../minerals/', 'المعادن'), (None, e['ar'])]) + body, 3)
+def rock2_article(e):
+    r = e['r2']; R = Refs()
+    R.add('w', 'ويكيداتا %s (التصنيف والاسم العربي)' % r['qid'], 'https://www.wikidata.org/wiki/' + r['qid'])
+    R.add('p', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية، مترجمة إلى العربية' % r['en'], r['wp'])
+    badges = '<span class="badge">مقال قصير</span>'
+    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), badges)
+    ph = photo_of(e); cr = credit_of(e); fig = ''
+    if ph:
+        capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
+        w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
+    else: fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
+    body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(['p']))
+    if r.get('nameTag'): body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(r['nameTag'])
+    if r.get('note'): body += '<div class="box"><b>ملاحظة.</b> %s</div>' % E(r['note'])
+    dl = '<div class="pr"><dt>الصنف</dt><dd>%s%s</dd></div>' % (E({'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول'}[r['cls']]), R.mark(['w']))
+    dl += '<div class="pr"><dt>معرّف ويكيداتا</dt><dd class="l">%s</dd></div>' % E(r['qid'])
+    body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
+    for k, a in SECS:
+        body += acc(k, a, '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>')
+    body += '<section class="sec"><h2>المصادر</h2><p class="sm mut">مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية فقط، ولم تُربط به أوراق محكَّمة بعد. العلامة [١] بجانب المعلومة تفتح مرجعها.</p>%s</section>' % R.html()
+    rel = [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:6]
+    body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="%s">%s</a>' % (h_, E(t)) for h_, t in rel)
+    return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../rocks/', 'الصخور'), (None, e['ar'])]) + body, 3)
 def rock_article(e):
+    if e.get('r2'): return rock2_article(e)
     r = e['raw']; R = Refs(); lg = L.get(e['id'], {})
     for s in lg.get('src', []):
         m = re.match(r'Wikidata (Q\d+)', s)
@@ -430,6 +458,7 @@ def rock_article(e):
     if ph:
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
+    elif e['kind'] == 'r': fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
     rlead = e['lead']
     if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)
     dm = cc.get('description')

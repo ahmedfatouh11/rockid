@@ -3,10 +3,12 @@ import json, sys, os
 from PIL import Image
 pack = sys.argv[1]; man = json.load(open(pack + '/manifest.json')); d = json.load(open('app/data.json'))
 lic = json.load(open('photo_licences.json'))
-mid = {m['id'] for m in d['minerals']} | {m['id'] for m in d.get('tier2',[])}; rid = {r['id'] for r in d['rocks']}
+mid = {m['id'] for m in d['minerals']} | {m['id'] for m in d.get('tier2',[])}; rid = {r['id'] for r in d['rocks']} | {r['id'] for r in d.get('rocks2', [])}
 done, skipped, changed = [], [], []
 for im in man['images']:
-    i = im['id']; k = 'm' if i in mid else 'r' if i in rid else None
+    i = im['id']
+    if im.get('status') == 'pending_replacement' or not os.path.exists((pack + '/images/' + im['file']) if os.path.exists(pack + '/images/' + im['file']) else (pack + '/' + im['file'])): skipped.append(i + ' (no file)'); continue
+    k = 'm' if i in mid else 'r' if i in rid else None
     if not k: skipped.append(i); continue
     cr = [im['author'], im['licence'], im['source_page']]
     (d['credits'] if k == 'm' else d['rcredits'])[i] = cr
