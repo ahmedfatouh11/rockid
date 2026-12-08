@@ -549,3 +549,20 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
 @media (max-width:480px){.item .thumb,.item .thumb.sq{width:72px;height:72px}}
 
 nav.tabs button.avatar svg{width:22px;height:22px}
+
+/* ---- assistant bar: a floating pill above the tab bar. Geometry is identical in both directions;
+   only the chip side and the chevron direction swap. ---- */
+.capsule{position:fixed;inset-inline:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:29;
+  display:flex;align-items:center;gap:12px;width:auto;max-width:none;margin:0;padding:10px 12px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:999px;text-align:start;
+  box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.capsule .chipicon{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;
+  background:var(--accent);color:#fff}
+.capsule .chipicon svg{width:18px;height:18px}
+.capsule .lbl{flex:1 1 auto;min-width:0;text-align:start;font-weight:700;font-size:14px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capsule .chev{flex:none;display:grid;place-items:center;color:var(--muted)}
+[dir="rtl"] .capsule .chev svg{transform:scaleX(-1)}
+.shell{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+/* a card fills its column in both directions: auto inline margins must not shrink it in RTL */
+.howto,.hero,.panel{width:100%}

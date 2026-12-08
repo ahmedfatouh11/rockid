@@ -7,7 +7,7 @@
 <meta name="description" content="RockID — offline rock and mineral identification for Egypt. الصخور والمعادن">
 <title>الصخور والمعادن — RockID</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161b22'/%3E%3Cpath d='M6 24l7-14 5 9 3-4 5 9z' fill='%23c9a227'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v=1b94b2a5">
+<link rel="stylesheet" href="app.css?v=67fb19d3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,10 +19,10 @@
 <script>
 (function(){
   var load = function(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej(new Error(src)); }; document.body.appendChild(s); }); };
-  fetch('data.json?v=1b94b2a5').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
+  fetch('data.json?v=67fb19d3').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
     window.__DATA__ = d;
     var boot = document.getElementById('boot'); if (boot) boot.remove();
-    return load('ui.js?v=1b94b2a5').then(function(){ return load('identify.js?v=1b94b2a5'); }).then(function(){ return load('rock.js?v=1b94b2a5'); }).then(function(){ return load('db.js?v=1b94b2a5'); }).then(function(){ return load('app.js?v=1b94b2a5'); });
+    return load('ui.js?v=67fb19d3').then(function(){ return load('identify.js?v=67fb19d3'); }).then(function(){ return load('rock.js?v=67fb19d3'); }).then(function(){ return load('db.js?v=67fb19d3'); }).then(function(){ return load('app.js?v=67fb19d3'); });
   }).catch(function(e){
     document.body.innerHTML = '<pre style="color:#f66;padding:24px;font:13px/1.5 monospace"></pre>';
     document.body.firstChild.textContent = 'load failed: ' + (e && e.message || e);

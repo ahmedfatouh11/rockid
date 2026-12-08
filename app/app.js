@@ -2008,7 +2008,7 @@ function shell() {
     '<div class="shell"><main id="app"></main></div>' +
     '<button id="totop" onclick="App.top()" aria-label="' + esc(L("لأول الصفحة", "Back to top")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>' +
-    '<button class="capsule" onclick="App.describe()">' + ICO.spark +
+    '<button class="capsule" onclick="App.describe()"><span class="chipicon">' + ICO.spark + '</span>' +
     '<span class="lbl">' + esc(t("capsule_lbl")) + '</span>' +
     '<span class="chev">' + ICO.chev + '</span></button>' + tabbarHTML();
 }
