@@ -12,8 +12,17 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta name="theme-color" content="#0A0A0B">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lithos">
+<meta property="og:title" content="Lithos: Rock Identifier">
+<meta property="og:description" content="Rock and mineral identification from a photo, and an encyclopedia of 157 entries with its sources, all on your device.">
+<meta property="og:image" content="https://ahmedfatouh11.github.io/rockid/enc/hero-amethyst-1600.jpg">
+<meta property="og:url" content="https://ahmedfatouh11.github.io/rockid/">
+<meta name="twitter:card" content="summary_large_image">
 <title>Lithos: Rock Identifier</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161b22'/%3E%3Cpath d='M6 24l7-14 5 9 3-4 5 9z' fill='%23c9a227'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
 <style>
   @font-face{font-family:"Limelight";src:url(fonts/Limelight-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -134,12 +143,12 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   @media (prefers-reduced-motion: reduce){.herotext h1,.herotext .hsub,.herotext .cta,.tiles .tile,.heroimg{animation:none!important;transform:none!important}}
 
   /* hero */
-  .hero{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:0 0 20px 20px;
+  .hero{--hero-band:clamp(92px,17vh,160px);position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:0 0 20px 20px;
     background:
       radial-gradient(120% 70% at 8% 0%,rgba(124,58,237,.30) 0%,rgba(124,58,237,0) 58%),
       radial-gradient(90% 60% at 96% 2%,rgba(56,140,255,.22) 0%,rgba(56,140,255,0) 56%),
       #06060A}
-  .heroimg{order:2;width:100%;height:clamp(92px,17vh,160px);flex:0 0 auto;background-color:#06060A;background-image:var(--hero-photo,none);background-size:cover;background-position:center 34%}
+  .heroimg{order:2;width:100%;height:var(--hero-band);flex:0 0 auto;background-color:#06060A;background-image:var(--hero-photo,none);background-size:cover;background-position:center 34%}
   
   .herograd{display:none;position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,8,.90) 0%,rgba(4,4,8,.72) 32%,rgba(4,4,8,.28) 54%,rgba(4,4,8,0) 70%)}
   .herotext{position:static;order:1;display:flex;flex-direction:column;justify-content:flex-start;padding:14px 20px 18px;text-align:center}
@@ -444,14 +453,14 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     .arrowrow{min-height:clamp(80px,11vh,100px)}
   }
   @media (max-height:700px){
-    .heroimg{height:clamp(70px,12vh,96px)}
+    .hero{--hero-band:clamp(70px,12vh,96px)}
     .arrowrow{min-height:78px}
     .herotext h1{font-size:clamp(17px,4.7vw,22px)!important}
     .foot{font-size:10.5px;padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   }
 </style>
 </head>
-<body data-build="r2-1208g">
+<body data-build="r2-1208h">
 <div class="glow"></div>
 <div class="lp">
   <section class="hero">

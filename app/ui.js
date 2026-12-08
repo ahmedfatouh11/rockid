@@ -2,7 +2,7 @@
 /* UI strings for the web build. Domain values come from the dataset labels. */
 const UI = {
   ar: {
-    app: "الصخور والمعادن", tagline: "تعريف ميداني، يعمل دون اتصال بالكامل",
+    app: "Lithos", tagline: "تعريف ميداني، يعمل دون اتصال بالكامل",
     nav_home: "الرئيسية", nav_identify: "تعريف", nav_library: "المكتبة", nav_rocks: "الصخور", nav_map: "الخريطة", nav_notebook: "الدفتر",
     home_intro: "سجّل الاختبارات التي أجريتها، واطّلع على الاحتمالات. يعمل الموقع دون اتصال: لا شبكة، ولا شيء يخرج من جهازك.",
     home_new: "ابدأ عينة جديدة", home_library: "المكتبة المرجعية", home_rocks: "تصنيف الصخور",
@@ -55,7 +55,7 @@ const UI = {
     unknown: "غير محدد", clear_all: "امسح الكل"
   },
   en: {
-    app: "Rocks & Minerals", tagline: "Field identification, fully offline",
+    app: "Lithos", tagline: "Field identification, fully offline",
     nav_home: "Home", nav_identify: "Identify", nav_library: "Library", nav_rocks: "Rocks", nav_map: "Map", nav_notebook: "Notebook",
     home_intro: "Record the tests you actually did and see the candidates. The site stays offline: no network, and nothing leaves your device.",
     home_new: "Start a new specimen", home_library: "Reference library", home_rocks: "Classify a rock",
