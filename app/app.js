@@ -3109,7 +3109,11 @@ function rockCard() {
   if (R.failed) return '<section class="panel"><p class="small">' + esc(rk("لم يكتمل تحميل نموذج التعرّف. النتيجة أعلاه من مطابقة الصور، وتعمل كما هي.", "The identification model did not load. The result above comes from photo matching and still works.")) + '</p></section>';
   if (R.loading) {
     const pct = Math.round((R.pct || 0) * 100);
-    return '<section class="panel"><h3>' + esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون إنترنت", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
+    // after the bytes are in, the model still has to be prepared on the device: say so instead of sitting at 100%
+    const line = pct >= 100
+      ? esc(rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…"))
+      : esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون إنترنت", "The model downloads once (about 25 MB), then works offline"));
+    return '<section class="panel"><h3>' + line + '</h3>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p></section>';
   }
   if (R.outcome === "answer" && R.pool && R.pool[0]) {
