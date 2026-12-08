@@ -1284,3 +1284,11 @@ nav.tabs button.avatar{color:#A6C4FF}
 nav.tabs button[aria-current="true"]{opacity:1;color:var(--accent2);font-weight:800}
 nav.tabs button[aria-current="true"] svg{filter:drop-shadow(0 0 9px rgba(162,49,253,.9))}
 nav.tabs button svg{width:23px;height:23px}
+
+/* the box is back: a rounded panel whose shape is where the blur sits, with no fill and no border */
+nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;
+  border:0;background:transparent;box-shadow:none;
+  backdrop-filter:blur(34px) saturate(1.4) brightness(.8);
+  -webkit-backdrop-filter:blur(34px) saturate(1.4) brightness(.8);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 10px,#000 28px);
+  mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 10px,#000 28px)}
