@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1215a";
+const BUILD = "r2-1216a";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2496,8 +2496,9 @@ const App = {
     if (el) el.innerHTML = mineralListHTML(mineralFiltered()); else render();
   },
   openMineral(id) {
-    /* the reader lives in the encyclopedia now: one article per mineral */
-    location.href = "../enc/m/" + encodeURIComponent(id) + "/";
+    /* the article opens inside the encyclopedia screen, so the shell, the language and the bar stay */
+    S.mineralId = id; S.route = "enc"; S.menu = false; render(true);
+    scrollToPanel("minpanel");
   },
   top() { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
   openRock(id) {
