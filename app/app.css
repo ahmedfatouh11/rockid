@@ -1454,3 +1454,7 @@ html{scroll-padding-bottom:120px}
 html.kbopen .chatwrap{height:calc(var(--vvh, 100dvh) - 56px)}
 .chatwrap .chatscroll{flex:1 1 auto;min-height:0;overflow-y:auto}
 .chatwrap .composer{margin-top:auto}
+/* the chat screen does not scroll as a page: the column owns the height and the list scrolls inside it */
+body[data-route="chat"]{overflow:hidden}
+body[data-route="chat"] main{padding:0;height:calc(var(--vvh, 100dvh) - 58px);overflow:hidden}
+body[data-route="chat"] .chatwrap{height:100%}
