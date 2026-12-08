@@ -2132,7 +2132,9 @@ function shell() {
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1>' + topNavHTML() + '<span class="spacer"></span>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
-    '<button id="langbtn" class="iconbtn" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '"><span style="font-weight:700;font-size:13px">' + (ar() ? "EN" : "ع") + '</span></button>' +
+    '<button id="langbtn" class="iconbtn langpill" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"></circle><path d="M3.6 12h16.8M12 3.4c2.5 2.4 2.5 14.8 0 17.2M12 3.4c-2.5 2.4-2.5 14.8 0 17.2"></path></svg>' +
+      '<span>' + (ar() ? "EN" : "ع") + '</span></button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(t("chat_title")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path><path d="M8.6 12.2h6.8"></path></svg>' +
     '</button>' +
