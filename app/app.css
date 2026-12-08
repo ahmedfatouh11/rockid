@@ -1336,4 +1336,4 @@ body .authcard .authlink{text-align:center;justify-content:center}
 .composer .send{width:40px;height:40px;flex:0 0 auto}
 #askbtn svg{width:26px;height:26px}
 
-.composer .crow textarea{width:100%}
+.composer .crow textarea{width:auto;flex:1 1 0}
