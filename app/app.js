@@ -1853,8 +1853,8 @@ function accountPanel() {
   } else {
     h += '<p class="small">' + esc(L("الحساب يخصّ التصوير والتعريف والدفتر. الموسوعة وصفحات المعادن مفتوحة بلا حساب.",
       "An account is for capture, identification and the notebook. The encyclopedia and the mineral pages stay open without one.")) + '</p>' +
-      '<input id="authEmail" class="search" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(L("البريد الإلكتروني", "Email")) + '" style="margin:8px 0;padding:14px 16px;font-size:15px">' +
-      '<input id="authPass" class="search" type="password" autocomplete="current-password" placeholder="' + esc(L("كلمة المرور", "Password")) + '" style="margin:0 0 10px;padding:14px 16px;font-size:15px">' +
+      '<input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(L("البريد الإلكتروني", "Email")) + '" style="background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--ink);margin:8px 0;padding:14px 16px;font-size:15px;width:100%">' +
+      '<input id="authPass" type="password" autocomplete="current-password" placeholder="' + esc(L("كلمة المرور", "Password")) + '" style="margin:0 0 10px;padding:14px 16px;font-size:15px">' +
       '<div class="row"><button class="btn" onclick="App.authIn()">' + esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
       '<button class="btn ghost" onclick="App.authUp()">' + esc(L("إنشاء حساب", "Create account")) + '</button></div>';
     if (s.notice === "conf_notice") {
@@ -1864,6 +1864,13 @@ function accountPanel() {
     }
   }
   if (s.err) h += '<p class="small" style="color:var(--warn);margin-top:8px">' + esc(authMsg(s.err)) + '</p>';
+  h += '<h3 style="margin-top:16px">' + esc(L("مفتاح Gemini", "Gemini key")) + '</h3>' +
+    '<p class="small">' + esc(L("يُحفظ على هذا الجهاز وحده، ولا يُرسل إلى خوادمنا ولا إلى قاعدة البيانات ولا يُشارك مع أحد. يُستخدم حين تطلب رأيًا ثانيًا من جوجل، ويمكن مسحه في أي وقت.",
+      "Stored on this device alone. It is never sent to our servers or to the database and is never shared. It is used when you ask Google for a second opinion, and you can clear it at any time.")) + '</p>' +
+    '<input id="profKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="AIza..." value="' + esc(S.key) + '" style="background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--ink);margin:8px 0;padding:14px 16px;font-size:15px;width:100%">' +
+    '<div class="row"><button class="btn ghost" onclick="App.saveProfKey()">' + esc(L("حفظ المفتاح", "Save the key")) + '</button>' +
+    (S.key ? '<button class="btn ghost" onclick="App.clearProfKey()">' + esc(L("مسح المفتاح", "Clear the key")) + '</button>' : '') + '</div>' +
+    (S.keySaved ? '<p class="small" style="margin-top:8px">' + esc(L("حُفظ على هذا الجهاز.", "Saved on this device.")) + '</p>' : '');
   if (s.notice === "signed_out") h += '<p class="small" style="margin-top:8px">' + esc(authMsg("signed_out")) + '</p>';
   return h + '</section>';
 }
@@ -2210,6 +2217,8 @@ const App = {
   authIn() { authDo("in"); },
   authResend() { const e = (document.getElementById("authEmail") || {}).value || ""; if (window.RockAuth) RockAuth.resend(e.trim()).then(render); },
   authOut() { if (window.RockAuth) RockAuth.signOut(); },
+  saveProfKey() { const el = document.getElementById("profKey"); S.key = ((el && el.value) || "").trim(); S.keySaved = true; persist(); render(); },
+  clearProfKey() { S.key = ""; S.keySaved = false; persist(); render(); },
   lang(l) { S.lang = l; S.langChosen = true; persist(); render(); },
   setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
   set(attr, v) {
