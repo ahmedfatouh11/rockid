@@ -34,6 +34,7 @@ S.backRoute = "home";
 S.su = { first: "", last: "", email: "" };   // what he typed, kept across a re-render so a field error never blanks the form
 S.suErr = {};                                 // field name -> message key
 S.inEmail = ""; S.inErr = {}; S.rec = "";
+S.profOpen = null;   // the profile shows one open group at a time
 S.chat = { msgs: [], ctx: null, busy: false, err: "" };
 S.shot = null;          // {url, w, h} of the photo being analysed, in memory only
 S.regions = null;       // colour regions of that photo
@@ -1911,58 +1912,67 @@ function viewSignUp() {
     '<button class="btn ghost sm" onclick="App.go(\'signin\')">' + esc(L("سجّل الدخول", "Sign in")) + '</button></p>';
   return h + '</section></div>';
 }
-function accountPanel() {
-  const A = window.RockAuth;
-  if (!A) return "";
+function profRow(r, label, sub, opts) {
+  const o = opts || {};
+  return '<button class="item' + (o.off ? " off" : "") + '" onclick="App.go(\'' + r + '\')"><span style="flex:1"><b>' + esc(label) + '</b>' +
+    (o.tag ? ' <span class="small" style="color:var(--warn);font-weight:400">' + esc(o.tag) + '</span>' : '') +
+    (sub ? '<br><span class="small">' + esc(sub) + '</span>' : '') + '</span><span class="chev">' + ICO.chev + '</span></button>';
+}
+function profGroup(key, title, sub, body) {
+  const on = S.profOpen === key;
+  return '<div class="pgroup">' +
+    '<button class="item" aria-expanded="' + on + '" onclick="App.profToggle(\'' + key + '\')"><span style="flex:1"><b>' + esc(title) + '</b>' +
+    (sub ? '<br><span class="small">' + esc(sub) + '</span>' : '') + '</span>' +
+    '<span class="chev"' + (on ? ' style="transform:rotate(90deg)"' : '') + '>' + ICO.chev + '</span></button>' +
+    (on ? '<div class="pbody">' + body + '</div>' : '') + '</div>';
+}
+function accountBlock() {
+  const A = window.RockAuth; if (!A) return "";
   const s = A.state(), u = s.user;
   const first = (u && u.first) ? u.first : "";
-  let h = '<section class="panel"><h2>' + esc(first ? L("أهلًا، " + first, "Hello, " + first) : L("الحساب", "Account")) + '</h2>';
+  let h = '<section class="panel"><h1>' + esc(first ? L("أهلًا، " + first, "Hello, " + first) : L("ملفي الشخصي", "Profile")) + '</h1>';
   if (u) {
-    h += '<p class="small" style="margin:0 0 4px">' + esc(u.email) + '</p>' +
-      '<p class="small">' + esc(L("عيّناتك ودفترك على هذا الجهاز، وتُزامَن مع هذا الحساب وحده.",
-        "Your samples and notebook stay on this device and sync to this account only.")) + '</p>' +
-      '<button class="btn ghost" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button>';
+    h += '<p class="small" style="margin:0 0 10px">' + esc(u.email) + '</p>' +
+      '<button class="btn ghost sm" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button>';
   } else {
-    h += '<p class="small">' + esc(L("التصوير والتعريف يعملان بلا حساب. الحساب لعيّناتك ودفترك، وللمزامنة حين تصل.",
-      "Capture and identification work without an account. An account is for your samples and notebook, and for sync when it lands.")) + '</p>' +
+    h += '<p class="small">' + esc(L("الحساب هو ما يحمل عيّناتك ودفترك على هذا الجهاز، ويُزامَن معه وحده. التصوير والتعريف يعملان بلا حساب.",
+      "The account is what carries your samples and notebook on this device, and syncs to it alone. Capture and identification work without an account.")) + '</p>' +
       '<div class="row"><button class="btn" onclick="App.go(\'signin\')">' + esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
       '<button class="btn ghost" onclick="App.go(\'signup\')">' + esc(L("إنشاء حساب", "Create an account")) + '</button></div>';
   }
-  if (s.err && S.route !== "signin" && S.route !== "signup") h += '<p class="small" style="color:var(--warn);margin-top:8px">' + esc(authMsg(s.err)) + '</p>';
-  h += '<h3 style="margin-top:16px">' + esc(L("مفتاح Gemini", "Gemini key")) + '</h3>' +
-    '<p class="small">' + esc(L("يُحفظ على هذا الجهاز وحده، ولا يُرسل إلى خوادمنا ولا إلى قاعدة البيانات ولا يُشارك مع أحد. يُستخدم حين تطلب رأيًا ثانيًا من جوجل، ويمكن مسحه في أي وقت.",
-      "Stored on this device alone. It is never sent to our servers or to the database and is never shared. It is used when you ask Google for a second opinion, and you can clear it at any time.")) + '</p>' +
-    '<input id="profKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="AIza..." value="' + esc(S.key) + '" style="background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--ink);margin:8px 0;padding:14px 16px;font-size:15px;width:100%">' +
-    '<div class="row"><button class="btn ghost" onclick="App.saveProfKey()">' + esc(L("حفظ المفتاح", "Save the key")) + '</button>' +
-    (S.key ? '<button class="btn ghost" onclick="App.clearProfKey()">' + esc(L("مسح المفتاح", "Clear the key")) + '</button>' : '') + '</div>' +
-    (S.keySaved ? '<p class="small" style="margin-top:8px">' + esc(L("حُفظ على هذا الجهاز.", "Saved on this device.")) + '</p>' : '');
-  if (s.notice === "signed_out") h += '<p class="small" style="margin-top:8px">' + esc(authMsg("signed_out")) + '</p>';
+  if (S.flash) h += '<p class="small" style="color:var(--bad);margin-top:10px">' + esc(S.flash) + '</p>';
+  if (s.notice === "signed_out") h += '<p class="small" style="margin-top:10px">' + esc(authMsg("signed_out")) + '</p>';
   return h + '</section>';
 }
 
 function viewProfile() {
-  const u = window.RockAuth ? RockAuth.user() : null;
+  const A = window.RockAuth, u = A ? A.user() : null;
   const tag = u ? "" : L("يحتاج حسابًا", "Needs an account");
-  const row = (r, label, sub, needsAcc) => '<button class="item" onclick="App.go(\'' + r + '\')"><span style="flex:1"><b>' + esc(label) + '</b>' +
-    (needsAcc && tag ? ' <span class="small" style="color:var(--warn);font-weight:400">' + esc(tag) + '</span>' : '') +
-    (sub ? '<br><span class="small">' + esc(sub) + '</span>' : '') + '</span><span class="chev">' + ICO.chev + '</span></button>';
-  let h = '<div class="grid">' + accountPanel() + '<section class="panel"><h1>' + esc(L("ملفي الشخصي", "Profile")) + '</h1>' +
-    '<p class="small">' + esc(u ? L("كل ما يخصّك هنا: عيّناتك وإعداداتك. المحتوى العلمي في الموسوعة.",
-      "Everything that belongs to you is here: your samples and settings. Reference content is in the encyclopedia.")
-      : L("التصوير والتعريف والموسوعة تعمل الآن بلا حساب. عيّناتك ودفترك يحتاجان حسابًا.",
-      "Capture, identification and the encyclopedia work right now without an account. Your samples and notebook need one.")) + '</p>' +
-    '<h3>' + esc(t("settings_lang")) + '</h3><div class="row" role="group">' +
+  const key = '<input id="profKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="AIza..." value="' + esc(S.key) + '" style="background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--ink);margin:0 0 8px;padding:12px 14px;font-size:15px;width:100%">' +
+    '<div class="row"><button class="btn ghost sm" onclick="App.saveProfKey()">' + esc(L("حفظ المفتاح", "Save the key")) + '</button>' +
+    (S.key ? '<button class="btn ghost sm" onclick="App.clearProfKey()">' + esc(L("مسح المفتاح", "Clear the key")) + '</button>' : '') + '</div>';
+  const personal = profRow("mylib", L("مكتبتي وعيّناتي", "My library and samples"), "", { off: !u, tag: tag }) +
+    profRow("notebook", t("nav_notebook"), "", { off: !u, tag: tag });
+  const assistant = '<p class="small" style="margin:0 0 10px">' + esc(L("يُحفظ على هذا الجهاز وحده، ولا يُرسل إلى خوادمنا ولا إلى قاعدة البيانات ولا يُشارك مع أحد. يُستخدم حين تطلب رأيًا ثانيًا من جوجل، ويمكن مسحه في أي وقت.",
+      "Stored on this device alone. It is never sent to our servers or to the database and is never shared. It is used when you ask Google for a second opinion, and you can clear it at any time.")) + '</p>' +
+    '<p class="small" style="margin:0 0 10px;color:' + (S.key ? "var(--ok)" : "var(--muted)") + '">' + esc(S.key ? L("المفتاح محفوظ على هذا الجهاز.", "A key is saved on this device.") : L("لا يوجد مفتاح محفوظ، والمساعد متوقف.", "No key saved; the assistant is off.")) + '</p>' + key;
+  const prefs = '<h4 class="psub">' + esc(t("settings_lang")) + '</h4><div class="row" role="group">' +
       '<button class="chip' + (ar() ? " on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">' + esc(t("lang_ar")) + '</button>' +
       '<button class="chip' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button></div>' +
-    '<div class="list" style="margin-top:14px">' +
-    row("mylib", L("مكتبتي وعيّناتي", "My library and samples"), "", true) +
-    row("notebook", t("nav_notebook"), "", true) +
-    row("rocks", L("تصنيف صخرة بالأسئلة", "Classify a rock by questions"), L("أجب بما تعرفه واترك الباقي", "Answer what you know")) +
-    row("regions", t("region_title")) +
-    row("settings", t("nav_settings")) +
-    row("about", t("about_title")) +
-    '</div></section></div>';
-  return h;
+    '<h4 class="psub">' + esc(t("settings_theme")) + '</h4><div class="row" role="group">' +
+      '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
+      '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button></div>' +
+    profRow("settings", t("nav_settings"), L("بقية التفضيلات", "The rest of the preferences"));
+  const about = profRow("about", t("about_title"), L("الإصدار والمصادر", "Version and sources")) +
+    profRow("regions", t("region_title"), "") +
+    profRow("rocks", L("تصنيف صخرة بالأسئلة", "Classify a rock by questions"), L("أجب بما تعرفه واترك الباقي", "Answer what you know"));
+  return '<div class="grid">' + accountBlock() +
+    '<section class="panel">' +
+      profGroup("personal", L("عيناتي ودفترتي", "My samples and notebook"), u ? L("ما يخصّك وحدك", "What belongs to you") : L("يحتاج حسابًا", "Needs an account"), personal) +
+      profGroup("assistant", L("المساعد الذكي", "The assistant"), S.key ? L("مفتاح محفوظ", "Key saved") : L("بلا مفتاح", "No key"), assistant) +
+      profGroup("prefs", L("الإعدادات", "Settings"), L("اللغة والمظهر", "Language and theme"), prefs) +
+      profGroup("about", L("عن البرنامج", "About"), L("الإصدار والمصادر", "Version and sources"), about) +
+    '</section></div>';
 }
 
 function routeView() {
@@ -2326,6 +2336,7 @@ const App = {
     App.go(r);
   },
   refreshAuth() { render(); },
+  profToggle(k) { S.profOpen = (S.profOpen === k ? null : k); render(); },
   authUp() { authDo("up"); },
   authIn() { authDo("in"); },
   authForgot() {
