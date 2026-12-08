@@ -1,6 +1,6 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-2b1c9f30';
+var CACHE = 'rockid-a7c6295e';
 var PRECACHE = [
  "index.html",
  "app.css",
@@ -133,11 +133,15 @@ self.addEventListener('fetch', function(e){
     }).catch(function(){ return caches.match(req).then(function(h){ return h || caches.match('index.html'); }); }));
     return;
   }
+  // stale-while-revalidate: answer from the cache at once and refresh it in the background, so a returning
+  // visitor gets the new file on the load after next even if a version stamp was missed
   e.respondWith(caches.match(req).then(function(hit){
-    if (hit) return hit;
-    return fetch(req).then(function(r){
+    var net = fetch(req).then(function(r){
       if (r && r.ok) { var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); }
       return r;
+    });
+    if (hit) { net.catch(function(){}); return hit; }
+    return net.then(function(r){ return r;
     });
   }));
 });
