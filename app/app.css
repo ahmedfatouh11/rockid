@@ -793,3 +793,7 @@ html[lang="en"] .howto li>span{text-align:start}
 }
 html[lang="en"] body[data-route="capture"] .caps li{direction:ltr}
 .hdmark{width:22px;height:22px;border-radius:6px;flex:none;display:block}
+
+/* a sentence in one script inside a document of the other keeps its own direction, so the
+   full stop stays on its own sentence; furniture direction is unchanged */
+p,.caplead,.leadbox p,.caps li>span,.howto li>span,.small,.chatfoot{unicode-bidi:plaintext}

@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1209f";
+const BUILD = "r2-1209g";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2153,7 +2153,7 @@ function shell() {
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1>' + topNavHTML() + '<span class="spacer"></span>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="langbtn" class="iconbtn langpill" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '">' +
-      '<span>' + (ar() ? "EN" : "ع") + '</span></button>' +
+      '<span ' + (ar() ? 'lang="en"' : 'lang="ar" style="font-family:PlexArabic,Almarai,sans-serif;font-size:15px"') + '>' + (ar() ? "EN" : "\u0639") + '</span></button>' +
     '<button id="accbtn" class="iconbtn accbtn" data-on="' + (window.RockAuth && window.RockAuth.user() ? "1" : "0") + '" onclick="App.go(window.RockAuth && window.RockAuth.user() ? \'profile\' : \'signin\')" aria-label="' + esc(window.RockAuth && window.RockAuth.user() ? L("الحساب", "Account") : L("تسجيل الدخول", "Sign in")) + '">' +
       ICO.user + '</button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(t("chat_title")) + '">' +
