@@ -15,7 +15,7 @@
    ============================================================ */
 :root{
   --bg:#0E0B18; --panel:#1A1430; --panel2:#211938; --line:#6A5E9E; --ink:#F3F1FB; --muted:#ADA7C6;
-  --accent:#7C3AED; --accent2:#B18CFF; --ok:#34C759; --warn:#FF9F0A; --bad:#FF453A; --radius:16px; --r-card:16px; --r-tile:12px; --r-ctl:10px; --r-pill:999px; --pad-card:14px; --pill2:#2C2C2E;
+  --accent:#A231FD; --accent2:#B18CFF; --ok:#34C759; --warn:#FF9F0A; --bad:#FF453A; --radius:16px; --r-card:16px; --r-tile:12px; --r-ctl:10px; --r-pill:999px; --pad-card:14px; --pill2:#2C2C2E;
   --bg88:rgba(10,10,11,.88); --bg82:rgba(10,10,11,.82); --bg90:rgba(10,10,11,.90);
   --cap58:rgba(10,10,11,.58); --ink28:rgba(244,244,245,.28); --ink35:rgba(244,244,245,.35);
   --warn12:rgba(255,159,10,.12);
@@ -23,7 +23,7 @@
 }
 [data-theme="light"]{
   --bg:#FFFFFF; --panel:#FFFFFF; --panel2:#FFFFFF; --line:#8A8A93; --ink:#0F0F12; --muted:#5A5A63;
-  --accent:#7C3AED; --accent2:#6D28D9; --ok:#1D7A34; --warn:#8A4B00; --bad:#B0121F; --pill2:#EFEFF2;
+  --accent:#A231FD; --accent2:#6D28D9; --ok:#1D7A34; --warn:#8A4B00; --bad:#B0121F; --pill2:#EFEFF2;
   --bg88:rgba(255,255,255,.88); --bg82:rgba(255,255,255,.82); --bg90:rgba(255,255,255,.90);
   --cap58:rgba(255,255,255,.75); --ink28:rgba(15,15,18,.55); --ink35:rgba(15,15,18,.62);
   --warn12:rgba(178,80,0,.12);
@@ -978,3 +978,9 @@ html[lang="en"] body[data-route="enc"] #app .item{direction:ltr}
    and the photo credit gets a margin so it does not run to the edge */
 html[lang="en"] body[data-route="enc"] #totop{inset-inline-start:18px;inset-inline-end:auto}
 body[data-route="enc"] .minphoto p.small{padding-inline:2px 10px;margin-inline-end:2px}
+
+/* ---- one accent, and one gradient that marks the single action on a screen ---- */
+body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){
+  background:linear-gradient(90deg,#A231FD,#6B7BFF);color:#fff;border:0}
+[data-theme="light"] body[data-route="home"] .btns .btn:not(.ghost),
+[data-theme="light"] body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){background:linear-gradient(90deg,#A231FD,#6B7BFF);color:#fff}
