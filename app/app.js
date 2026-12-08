@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-feb0143a";
+const BUILD = "b-24d603ea";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1554,18 +1554,51 @@ const TREE_CLASSES = (function () {
   });
 })();
 function viewTree() {
+  /* an accordion, not a jump: a class opens where it stands, a type opens inside its class, and
+     the reader never leaves the branch he came from */
+  if (!S.treeOpen) S.treeOpen = {};
+  if (S.treeType == null) S.treeType = null;
   let h = '<div class="grid">';
   for (const cls of TREE_CLASSES) {
     const list = ROCKS_ALL.filter(r => r.cls === cls);
     if (!list.length) continue;
-    h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) + '</h2>' +
-         '<span class="badge">' + list.length + '</span></div><div class="list">';
-    for (const r of list) {
-      h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
-        '<span style="flex:1"><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span>' +
-        '<span class="chev">' + ICO.chev + '</span></button>';
+    const open = S.treeOpen[cls] === true;
+    const noPhoto = list.filter(r => !RPHOTOS[r.id]).length;
+    h += '<section class="panel"><button class="treehead treebtn" aria-expanded="' + open + '" onclick="App.treeToggle(\'' + cls + '\')">' +
+         '<h2>' + esc(lab("cls", cls)) + '</h2>' +
+         '<span class="badge">' + list.length + '</span>' +
+         '<span class="chev"' + (open ? ' style="transform:rotate(90deg)"' : '') + '>' + ICO.chev + '</span></button>';
+    if (open) {
+      h += '<div class="list">';
+      for (const r of list) {
+        const on = S.treeType === r.id;
+        const photo = !!RPHOTOS[r.id];
+        h += '<button class="item" aria-expanded="' + on + '" onclick="App.treeType(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
+          '<span style="flex:1"><b>' + esc(nm(r)) + '</b><br><span class="small">' +
+          esc(ar() ? r.en : r.ar) +
+          /* a missing photo is stated, so the row reads as a known gap rather than a broken one */
+          (photo ? '' : ' · ' + esc(L("بلا صورة بعد", "no photo yet"))) +
+          (r.ref ? ' · ' + esc(L("مدخل مرجعي", "reference entry")) : '') +
+          '</span></span><span class="chev"' + (on ? ' style="transform:rotate(90deg)"' : '') + '>' + ICO.chev + '</span></button>';
+        if (on) {
+          h += '<div class="pbody">' +
+            (photo ? '<img class="shot" src="' + esc(RPHOTOS[r.id]) + '" alt="">' : '<p class="small">' + esc(L("لا توجد صورة لهذا النوع في المكتبة بعد.", "The library has no photo of this type yet.")) + '</p>') +
+            '<dl class="kv">' +
+            kv(t("rocks_structure"), r.structure === "any" ? t("variable") : lab("structure", r.structure)) +
+            kv(t("rocks_grain"), r.grain === "any" ? t("variable") : lab("grain", r.grain)) +
+            kv(t("rocks_acid"), r.acid === "any" ? t("variable") : lab("acid", r.acid)) +
+            kv(t("rocks_shade"), r.shade === "any" ? t("variable") : lab("shade", r.shade)) +
+            '</dl>' +
+            '<p>' + esc(body(r, "desc") || r.lead || "") + '</p>' +
+            (r.ref ? '<p class="small"><b>' + esc(L("مدخل مرجعي.", "Reference entry.")) + '</b> ' + esc(r.ref) + '</p>' : '') +
+            '<button class="btn ghost sm" onclick="App.openRock(\'' + r.id + '\')">' + esc(L("افتح المدخل الكامل", "Open the full entry")) + '</button>' +
+            '</div>';
+        }
+      }
+      h += '</div>';
     }
-    h += '</div></section>';
+    if (!open && noPhoto) h += '<p class="small">' + esc(L("منها " + noPhoto + " بلا صورة بعد.", noPhoto + " of them have no photo yet.")) + '</p>';
+    h += '</section>';
   }
   return h + '</div>';
 }
@@ -2453,6 +2486,8 @@ const App = {
     c.busy = true; render(); chatScroll();
     chatAskGemini(++S.req);
   },
+  treeToggle(cls) { if (!S.treeOpen) S.treeOpen = {}; S.treeOpen[cls] = !S.treeOpen[cls]; render(); },
+  treeType(id) { S.treeType = (S.treeType === id ? null : id); render(); },
   descText(v) { S.desc.text = v; },
   /* the mic writes into the field itself, so it never floats over the working area */
   descMic() {
