@@ -3037,7 +3037,7 @@ const RKV = {
   black: ["أسود", "Black"], brown: ["بنّي", "Brown"], red: ["أحمر", "Red"], green: ["أخضر", "Green"],
   yellow: ["أصفر", "Yellow"], pink: ["وردي", "Pink"]
 };
-function rk(ar, en) { return ar() ? ar : en; }
+function rk(a, e) { return ar() ? a : e; }
 function rkv(v) { const p = RKV[v] || [v, v]; return rk(p[0], p[1]); }
 function rkQ(prop) {
   const q = window.RockModel && RockModel.questions();
@@ -3132,7 +3132,7 @@ function rockCard() {
       '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></section>';
   }
   if (R.q) {
-    const Q = rkQ(R.q), vals = R.conf ? [R.conf.expected, "__other"] : ((RockModel.questions()[R.q] || {}).vals || ["yes", "no"]);
+    const Q = rkQ(R.q), QS = (window.RockModel && RockModel.questions()) || {}, vals = R.conf ? [R.conf.expected, "__other"] : ((QS[R.q] || {}).vals || ["yes", "no"]);
     let b = '<section class="panel"><h3>' + esc(Q.q) + '</h3>' + (Q.why ? '<p class="small">' + esc(Q.why) + '</p>' : '');
     for (const v of vals) {
       const label = v === "__other" ? rk("لا", "No") : rkv(v);
