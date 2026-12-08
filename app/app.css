@@ -818,3 +818,5 @@ p,.caplead,.leadbox p,.caps li>span,.howto li>span,.small,.chatfoot{unicode-bidi
 }
 body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){color:#fff}
 body[data-route="capture"] .panel.cap h1{font-family:"Montserrat","PlexArabic",system-ui,sans-serif;font-weight:800}
+/* the floating assistant pill never covers content: reserve its height (74 offset + 50 pill + 24 air) */
+body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
