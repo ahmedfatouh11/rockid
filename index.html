@@ -125,12 +125,6 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   html[data-theme="light"] .tile:nth-child(3) .tico svg{stroke:#D8337F}
   .tile .tico svg{width:26px;height:26px;stroke:#A78BFA;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .tile .tnum{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3}
-  @media (max-height:760px){
-    .herotext{padding:10px 20px 14px}
-    .wordmark{font-size:clamp(30px,9vw,42px)!important;margin-bottom:10px!important}
-    .herotext h1{font-size:clamp(18px,5vw,24px)!important}
-    .arrowrow{min-height:clamp(80px,11vh,100px)}
-  }
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .herotext h1,.herotext .hsub,.herotext .cta{animation:rise .26s ease-out both}
   .tiles .tile{animation:rise .28s ease-out both}
@@ -442,6 +436,18 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   [data-theme="light"] .catcard{background:#FFFFFF;border-color:rgba(16,16,20,.10)}
   [data-theme="light"] .burger span{background:#111113}
 
+  @media (max-height:760px){
+    .herotext{padding:10px 20px 14px}
+    .wordmark{font-size:clamp(30px,9vw,42px)!important;margin-bottom:10px!important}
+    .herotext h1{font-size:clamp(18px,5vw,24px)!important}
+    .arrowrow{min-height:clamp(80px,11vh,100px)}
+  }
+  @media (max-height:700px){
+    .heroimg{height:clamp(70px,12vh,96px)}
+    .arrowrow{min-height:78px}
+    .herotext h1{font-size:clamp(17px,4.7vw,22px)!important}
+    .foot{font-size:10.5px;padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  }
 </style>
 </head>
 <body data-build="r2-1208f">
@@ -465,7 +471,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     </div>
     <div class="herotext">
       <div class="wordmark" aria-label="Lithos"><span>Lithos</span></div>
-      <h1 data-ar="حدّد نوع الصخر من صورة واحدة" data-en="Identify a rock from one photo">حدّد نوع الصخر من صورة واحدة</h1>
+      <h1 data-ar="حدّد نوع الصخر من صورة واحدة" data-en="Identify a rock from a photo">حدّد نوع الصخر من صورة واحدة</h1>
       <p data-ar="صوّره في ضوء النهار، والمطابقة تجري على جهازك." data-en="Photograph it in daylight. Matching runs on your device.">صوّر العينة في ضوء النهار، فيقارنها التطبيق بصور المكتبة على جهازك، ويعطيك أقرب الاحتمالات وما يجب اختباره في الحقل.</p>
       <div class="cta"><a href="app/" data-ar="افتح التطبيق" data-en="Open the app">افتح التطبيق</a></div>
       <a class="learnmore" href="#rows"><span data-ar="اعرف أكتر" data-en="Learn more">اعرف أكتر</span>
