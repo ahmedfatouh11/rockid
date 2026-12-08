@@ -379,6 +379,7 @@ def mineral_article(e):
         if cit:
             if eg_removed(cit):
                 for _k in secs: secs[_k] = [(x2, []) for x2 in (drop_s(x, EGP) for x, _c in secs.get(_k, [])) if x2]
+                secs['where'] = [(x, ['handbook:' + e['id']]) for x, _c in secs.get('where', [])]
             else: secs['where'] = [(x, (eg_only(cit) or occ) if EGP.search(x) else occ) for x, _c in secs.get('where', [])]
     for k, a in SECS:
         items = secs.get(k) or []
