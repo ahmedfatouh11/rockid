@@ -53,7 +53,7 @@ html[lang="en"] .top .title{font-size:17px;letter-spacing:-.1px}
 .iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-ctl);padding:6px 10px}
 .shell{display:grid;grid-template-columns:1fr;max-width:1400px;margin:0 auto}
 .side{display:none}
-main{padding:14px 14px 90px;min-width:0}
+main{padding:14px 14px var(--clear,84px);min-width:0}
 .grid{display:grid;gap:14px;grid-template-columns:1fr;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--pad-card)}
 .panel.flat{background:var(--panel2)}
@@ -162,7 +162,7 @@ html[lang="en"] .top .title{font-size:17px;letter-spacing:-.1px}
 .top .langpill svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
 .top .langpill span{font-weight:700;font-size:12.5px;letter-spacing:.3px}
 .top svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-main{padding:6px 16px 200px}
+main{padding:6px 16px var(--clear,84px)}
 .panel{background:var(--panel);border:0;border-radius:var(--r-card)}
 .panel.flat{background:var(--panel2)}
 .item{background:var(--panel2);border:0;border-radius:var(--r-tile);padding:12px}
@@ -199,7 +199,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 
 /* home: centred between the top bar and the capsule, no filler */
 body[data-route="home"] main,body[data-route="capture"] main{display:flex;flex-direction:column;justify-content:center;
-  min-height:calc(var(--vh,1vh) * 100 - 176px);padding-top:0;padding-bottom:0}
+  min-height:0;padding-top:0;padding-bottom:0}
 body[data-route="home"] .hero,body[data-route="capture"] .hero{margin:0 auto;max-width:560px;width:100%}
 
 /* tap-a-name card: transient, no backdrop, never blocks the page */
@@ -246,7 +246,7 @@ body[data-route="describe"] .capsule,body[data-route="describe"] nav.tabs{displa
   body:not([data-route="home"]):not([data-route="capture"]):not([data-route="identify"]) .capsule{display:none}
 }
 /* where the bar does not render, the space that kept it off the last card goes with it */
-body:not([data-route="home"]):not([data-route="capture"]):not([data-route="identify"]) .shell{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+body:not([data-route="home"]):not([data-route="capture"]):not([data-route="identify"]) .shell{padding-bottom:0}
 body[data-route="describe"] main{padding-bottom:40px}
 #backbtn{display:none;margin-inline-end:6px}
 body[data-route="describe"] #backbtn{display:inline-flex}
@@ -293,7 +293,7 @@ p{margin:0 0 12px}
 small,.small{font-size:13px;line-height:1.6}
 .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line);height:58px;min-height:58px;padding:0 16px}
 .top .title{font-size:20px;font-weight:700;letter-spacing:0}
-main{padding:16px 16px 196px}
+main{padding:16px 16px var(--clear,84px)}
 .panel{background:transparent;border:0;border-radius:0;padding:0}
 .panel + .panel{margin-top:24px}
 .panel.flat{background:transparent}
@@ -600,7 +600,7 @@ nav.tabs button.avatar svg{width:22px;height:22px}
 .capsule .lbl{flex:1;min-width:0;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .capsule .chev{flex:none;opacity:.55;transform:scale(.85)}
 [dir="rtl"] .capsule .chev{transform:scale(.85,1) rotate(180deg)}
-.shell{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.shell{padding-bottom:0}
 /* a card fills its column in both directions: auto inline margins must not shrink it in RTL */
 .howto,.hero,.panel{width:100%}
 
@@ -632,3 +632,10 @@ textarea:focus,input:focus,button:focus{outline-color:var(--accent)}
 .chatfoot{font-size:11.5px;line-height:1.35;color:var(--muted);text-align:center;margin:6px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips.ideas{display:grid;gap:8px;margin-top:12px}
 .chips.ideas .chip.idea{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:start;min-height:44px;border-radius:var(--r-tile);padding:10px 14px;font-size:14px}
+
+/* one source of bottom clearance: main owns it, the shell carries none, and the amount is
+   set by what is actually fixed at the bottom of that screen */
+:root{--tabs-h:69px;--capsule-h:68px}
+body[data-route="home"] main,body[data-route="capture"] main,body[data-route="identify"] main{--clear:calc(var(--tabs-h) + var(--capsule-h) + env(safe-area-inset-bottom))}
+body[data-route="chat"] main{--clear:calc(10px + env(safe-area-inset-bottom))}
+body[data-route="describe"] main{--clear:calc(10px + env(safe-area-inset-bottom))}
