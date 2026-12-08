@@ -3586,7 +3586,7 @@ function viewRock() {
 
 /* the server can be ahead of the page a phone already has open: compare the stamp in the
    deployed script with the one this page is running, and offer a reload if they differ */
-let buildChecked = false;
+var buildChecked = false;   /* var, not let: render() runs before this line is reached */
 function checkBuildOnce() {
   if (buildChecked) return;
   buildChecked = true;
