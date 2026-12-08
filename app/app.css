@@ -873,7 +873,8 @@ body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc
 }
 /* coming back to the app inside the same visit: the same beats, no waiting */
 #boot.quick .bword span,#boot.quick .brule,#boot.quick .btag,#boot.quick .bmark{
-  animation-duration:.16s;animation-delay:0s}
+  animation-duration:.12s;animation-delay:0s}
+#boot.quick.out{transition:opacity .18s ease}
 #boot.quick .bword span{background-size:100% 100%,100% 100%}
 #boot.quick .brule{width:132px}
 @media (prefers-reduced-motion: reduce){ .capsule .ledring{animation:none} }
@@ -986,9 +987,159 @@ body[data-route="enc"] .minphoto p.small{padding-inline:2px 10px;margin-inline-e
 
 /* ---- one accent, and one gradient that marks the single action on a screen ---- */
 body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){
-  background:linear-gradient(90deg,#A231FD,#6B7BFF);color:#fff;border:0}
+  background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff;border:0}
 [data-theme="light"] body[data-route="home"] .btns .btn:not(.ghost),
-[data-theme="light"] body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){background:linear-gradient(90deg,#A231FD,#6B7BFF);color:#fff}
+[data-theme="light"] body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff}
+
+/* ---- the opening: the wordmark arrives, colour sweeps it, the rule and tagline settle, the mark
+   grows. Timed to be over well inside a second and a half, because the app is the point. ---- */
+#boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:24px}
+#boot.out{opacity:0;transition:opacity .3s ease;pointer-events:none}
+.bword{display:flex;direction:ltr;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:.01em}
+.bword span{opacity:0;transform:translateY(5px);
+  animation:bin .18s cubic-bezier(.2,.8,.2,1) forwards, bfill .24s ease forwards;
+  background-image:linear-gradient(90deg,#A231FD,#5563EE),linear-gradient(#F3F1FB,#F3F1FB);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:0% 100%,100% 100%;background-repeat:no-repeat,no-repeat}
+.bword span:nth-child(1){animation-delay:.02s,.08s}
+.bword span:nth-child(2){animation-delay:.04s,.10s}
+.bword span:nth-child(3){animation-delay:.06s,.12s}
+.bword span:nth-child(4){animation-delay:.08s,.14s}
+.bword span:nth-child(5){animation-delay:.10s,.16s}
+.bword span:nth-child(6){animation-delay:.12s,.18s}
+@keyframes bin{to{opacity:1;transform:none}}
+@keyframes bfill{to{background-size:100% 100%,100% 100%}}
+.brule{width:0;height:1px;background:rgba(243,241,251,.35);margin:14px 0 12px;
+  animation:brule .18s cubic-bezier(.2,.8,.2,1) .28s forwards}
+@keyframes brule{to{width:132px}}
+.btag{margin:0;font-size:13px;letter-spacing:.2px;color:rgba(243,241,251,.62);opacity:0;transform:translateY(4px);
+  animation:bin .18s cubic-bezier(.2,.8,.2,1) .32s forwards}
+.bmark{margin-top:26px;opacity:0;transform:scale(.6);animation:bmark .2s cubic-bezier(.2,.9,.2,1) .34s forwards}
+.bmark img{width:56px;height:56px;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(162,49,253,.35)}
+@keyframes bmark{to{opacity:1;transform:scale(1)}}
+#boot.slow .bmark::after{content:"";display:block;width:56px;height:2px;margin-top:14px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(162,49,253,.75),transparent);animation:bslow 1.1s linear infinite}
+@keyframes bslow{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+/* coming back to the app inside the same visit: the same beats, no waiting */
+#boot.quick .bword span,#boot.quick .brule,#boot.quick .btag,#boot.quick .bmark{
+  animation-duration:.12s;animation-delay:0s}
+#boot.quick.out{transition:opacity .18s ease}
+#boot.quick .bword span{background-size:100% 100%,100% 100%}
+#boot.quick .brule{width:132px}
+@media (prefers-reduced-motion: reduce){ .capsule .ledring{animation:none} }
+
+/* ---- the wordmark is a link everywhere, and stays furniture-sized ---- */
+.brandlink,.drawerbrand{color:inherit;text-decoration:none;display:inline-block;border-radius:8px}
+.brandlink:focus-visible,.drawerbrand:focus-visible,.wordmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1.title{min-width:0}
+
+/* the composer button records when the field is empty, and says so while it listens */
+.composer .send.rec{background:#E5484D;color:#fff;animation:recpulse 1.4s ease-in-out infinite}
+.composer .send.rec svg.mic{display:block}
+.composer .send.rec svg.arw{display:none}
+@keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 8px rgba(229,72,77,0)}}
+@media (prefers-reduced-motion: reduce){.composer .send.rec{animation:none}}
+
+/* ---- the bottom bar retreats on a downward scroll and returns on an upward one ---- */
+nav.tabs{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.capsule{transition:bottom .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1)}
+body[data-nav="0"] nav.tabs{transform:translateY(calc(100% + 2px))}
+body[data-nav="0"] .capsule{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion: reduce){nav.tabs,.capsule{transition:none}}
+
+/* ---- capture, round four: one centred group per button, one column width, quiet header chat ---- */
+.btn .grp{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%}
+.btn .grp .bi{margin:0}
+@media (max-width:899px){
+  body[data-route="capture"] main{padding-left:16px;padding-right:16px}
+  body[data-route="capture"] .grid,body[data-route="capture"] .panel.cap{width:100%;box-sizing:border-box;margin:0}
+  body[data-route="capture"] .panel.cap .btns{max-width:none;width:100%;margin:0}
+  body[data-route="capture"] .panel.cap .btns .btn{width:100%;box-sizing:border-box}
+  body[data-route="capture"] .caps{width:100%;box-sizing:border-box;margin:0}
+  body[data-route="capture"] .panel.cap h1,body[data-route="capture"] .caplead{max-width:100%}
+}
+/* the header chat button is a quiet icon, and only carries the accent on the chat screen */
+.top #askbtn{color:var(--muted);background:transparent;border:1px solid transparent}
+body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22);border-color:var(--acc38)}
+[data-theme="light"] .top #askbtn{color:var(--muted);background:transparent;border-color:transparent}
+[data-theme="light"] body[data-route="chat"] .top #askbtn{color:#6D28D9;background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.30)}
+
+/* ---- home (the screen headed "Photograph a specimen"): one column width, one centred group,
+   centred section label, and no separate band behind the assistant pill ---- */
+@media (max-width:899px){
+  body[data-route="home"] main{padding-top:24px;padding-left:16px;padding-right:16px}
+  body[data-route="home"] .hero,body[data-route="home"] .btns,body[data-route="home"] .howto{width:100%;max-width:none;margin-left:0;margin-right:0;box-sizing:border-box}
+  body[data-route="home"] .btns{display:grid;gap:12px}
+  body[data-route="home"] .btns .btn{width:100%;box-sizing:border-box;display:flex;align-items:center;
+    justify-content:center;gap:10px;text-align:center}
+  body[data-route="home"] .btns .btn .grp{justify-content:center}
+  body[data-route="home"] .howto{text-align:start}
+  body[data-route="home"] .howto h2{text-align:center}
+  body[data-route="home"] .howto ol{margin:0;padding:0}
+  body[data-route="home"] .capsule,body[data-route="capture"] .capsule{background:transparent}
+}
+
+/* ---- capture uses the same components as home, which is the version he approved ---- */
+@media (max-width:899px){
+  body[data-route="capture"] .panel.cap h1{font-family:"Limelight","ElMessiri",serif;font-size:24px;font-weight:400;
+    line-height:1.25;letter-spacing:-.2px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
+    text-align:center}
+  body[data-route="capture"] .caps{padding:16px;text-align:start}
+  body[data-route="capture"] .caps h2{font-family:"AlegreyaSC","ElMessiri",sans-serif;font-size:12px;
+    letter-spacing:.48px;font-weight:600;color:var(--muted);margin:0 0 12px;text-align:center}
+  body[data-route="capture"] .caps ol{gap:8px}
+  body[data-route="capture"] .caps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;
+    line-height:1.5;text-align:start;justify-items:normal}
+  body[data-route="capture"] .caps li::before{flex:0 0 auto;width:22px;height:22px;margin:0;font-size:11px;
+    border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);font-weight:600}
+}
+
+/* ---- drawer: one edge for the group labels and the items, and the current row is text, not a pill ---- */
+.drawerpanel .dgroup{text-align:end;margin:14px 0 4px;color:var(--muted)}
+.drawerpanel .draweritem{text-align:end}
+.drawerpanel .draweritem.on{background:transparent;color:var(--accent2);font-weight:600}
+/* the assistant pill belongs on the encyclopedia screen too, now that it is inside the app */
+body[data-route="enc"] .capsule{display:flex}
+
+/* drawer: one left edge for the group labels and the items, in both languages */
+.drawerpanel .dgroup,.drawerpanel .draweritem{text-align:left}
+
+/* ---- nothing hides under the bottom bar or the assistant pill: every screen reserves their height ---- */
+@media (max-width:899px){
+  main{padding-bottom:calc(var(--tabs-h) + 28px + env(safe-area-inset-bottom))}
+  body[data-route="home"] main,body[data-route="capture"] main,body[data-route="identify"] main,
+  body[data-route="enc"] main{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+  /* English text in the search field reads left to right and truncates at its end */
+  html[lang="en"] #rockid-lib-q{direction:ltr;text-align:left}
+}
+
+/* ---- the encyclopedia follows the app language: English reads from the left, Arabic from the right,
+   and headings, definition labels and prose all take the same edge ---- */
+html[lang="en"] body[data-route="enc"] #app{text-align:left}
+html[lang="en"] body[data-route="enc"] #app .kv dt,
+html[lang="en"] body[data-route="enc"] #app .kv dd,
+html[lang="en"] body[data-route="enc"] #app h1,
+html[lang="en"] body[data-route="enc"] #app h2,
+html[lang="en"] body[data-route="enc"] #app h3,
+html[lang="en"] body[data-route="enc"] #app p,
+html[lang="en"] body[data-route="enc"] #app li{text-align:left}
+html[dir="rtl"][lang="ar"] body[data-route="enc"] #app{text-align:right}
+
+/* English encyclopedia: the label column and the row thumbnail move to the leading left edge too */
+html[lang="en"] body[data-route="enc"] #app .kv{direction:ltr}
+html[lang="en"] body[data-route="enc"] #app .item{direction:ltr}
+
+/* English encyclopedia: the back-to-top button moves to the side away from the label column,
+   and the photo credit gets a margin so it does not run to the edge */
+html[lang="en"] body[data-route="enc"] #totop{inset-inline-start:18px;inset-inline-end:auto}
+body[data-route="enc"] .minphoto p.small{padding-inline:2px 10px;margin-inline-end:2px}
+
+/* ---- one accent, and one gradient that marks the single action on a screen ---- */
+body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){
+  background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff;border:0}
+[data-theme="light"] body[data-route="home"] .btns .btn:not(.ghost),
+[data-theme="light"] body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff}
 
 /* ---- the opening: the wordmark types on, colour fills it, the rule and tagline settle, the mark grows ---- */
 #boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
@@ -997,7 +1148,7 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 .bword{display:flex;direction:ltr;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:.01em}
 .bword span{opacity:0;transform:translateY(6px);
   animation:bin .42s cubic-bezier(.2,.8,.2,1) forwards, bfill .55s ease forwards;
-  background-image:linear-gradient(90deg,#A231FD,#6B7BFF),linear-gradient(#F3F1FB,#F3F1FB);
+  background-image:linear-gradient(90deg,#A231FD,#5563EE),linear-gradient(#F3F1FB,#F3F1FB);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   background-size:0% 100%,100% 100%;background-repeat:no-repeat,no-repeat}
 .bword span:nth-child(1){animation-delay:.04s,.30s}

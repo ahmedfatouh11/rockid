@@ -2997,8 +2997,10 @@ restore();
    finish on screen and it can fade itself out instead of being wiped with the old body */
 const __bootEl = document.getElementById("boot");
 document.body.innerHTML = shell();
-if (__bootEl) { document.body.appendChild(__bootEl); if (window.bootDone) window.bootDone(); }
+if (__bootEl) document.body.appendChild(__bootEl);
 render();
+/* the first screen is painted: the opening has done its job and gets out of the way */
+if (window.bootDone) window.bootDone();
 
 /* the device database is an improvement, not a gate: it starts after the first paint, shows a small
    progress line while it fills, and until it is ready every search is answered from memory */
