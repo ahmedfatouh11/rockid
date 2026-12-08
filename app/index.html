@@ -22,7 +22,7 @@
   fetch('data.json?v=7f6520df').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
     window.__DATA__ = d;
     var boot = document.getElementById('boot'); if (boot) boot.remove();
-    return load('ui.js?v=7f6520df').then(function(){ return load('app.js?v=7f6520df'); });
+    return load('ui.js?v=7f6520df').then(function(){ return load('identify.js?v=7f6520df'); }).then(function(){ return load('rock.js?v=7f6520df'); }).then(function(){ return load('app.js?v=7f6520df'); });
   }).catch(function(e){
     document.body.innerHTML = '<pre style="color:#f66;padding:24px;font:13px/1.5 monospace"></pre>';
     document.body.firstChild.textContent = 'load failed: ' + (e && e.message || e);

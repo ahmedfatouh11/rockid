@@ -1749,6 +1749,7 @@ function viewResult() {
   h += (S.key ? '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' : "") + (ranked ? '</div></details>' : '</section>');
   }
   if (S.modelRank && S.modelRank.length) h += modelCard();
+  if (S.rock) h += rockCard();
   if (S.match && (S.answer || S.error)) h += matchCard();
   if (S.match && S.shot && S.route === "result") h += saveCard();
   h += '</div>';
@@ -2285,6 +2286,7 @@ function setPhoto(url) {
     if (tok !== S.req) return;
     const f = featFromImg(img);
     S.match = { f: f, rocks: rankPhoto(f, "r", 3), minerals: rankPhoto(f, "m", 3) };
+    startRock(tok, img, sm.w, sm.h);
     S.busy = !!S.key;
     render();
     if (S.key) askGemini(tok);
@@ -3016,3 +3018,122 @@ Object.assign(App, {
     render(true);
   }
 });
+
+
+/* ---------- the frozen identifier ----------
+   The DINOv2 ranking proposes; the field-test questions settle it. Everything runs in this tab.
+   If the model does not load, or throws at any point, this section stays silent and the page keeps the
+   matcher above: the identification never depends on the model arriving. */
+const RKV = {
+  yes: ["نعم", "Yes"], no: ["لا", "No"], weak: ["فوران ضعيف", "Fizzes weakly"],
+  heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"],
+  scratches_glass: ["يخدش الزجاج", "Scratches glass"], nail_scratches: ["المسمار يخدشه", "A nail scratches it"],
+  banded: ["مخطّط أو مطبّق", "Banded or layered"], massive: ["كتلي", "Massive"],
+  visible: ["الحبيبات ظاهرة", "Grains visible"], too_fine: ["الحبيبات أدقّ من أن تُرى", "Grains too fine to see"],
+  dark: ["بلورات داكنة", "Dark crystals"], light_crystals: ["بلورات فاتحة", "Light crystals"],
+  mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"],
+  greasy: ["دهني أو صابوني", "Greasy or soapy"], gritty: ["خشن حبيبي", "Gritty"], dry: ["جاف", "Dry"],
+  colourless: ["بلا لون", "Colourless"], white: ["أبيض", "White"], grey: ["رمادي", "Grey"],
+  black: ["أسود", "Black"], brown: ["بنّي", "Brown"], red: ["أحمر", "Red"], green: ["أخضر", "Green"],
+  yellow: ["أصفر", "Yellow"], pink: ["وردي", "Pink"]
+};
+function rk(ar, en) { return ar() ? ar : en; }
+function rkv(v) { const p = RKV[v] || [v, v]; return rk(p[0], p[1]); }
+function rkQ(prop) {
+  const q = window.RockModel && RockModel.questions();
+  const o = q && q[prop];
+  if (!o) return { q: prop, why: "" };
+  return { q: ar() ? (o.ar || o.en) : (o.en || o.ar), why: ar() ? (o.why_ar || o.why || "") : (o.why || "") };
+}
+function rkName(t) { return window.RockModel ? RockModel.nameOf(t, ar() ? "ar" : "en") : t; }
+
+function startRock(tok, img, w, h) {
+  if (!window.RockModel || !window.RockIDIdentify) return;
+  S.rock = { loading: true, pct: 0, failed: false, pool: null, asked: [], q: null, conf: null, outcome: null, top3: null };
+  RockModel.load(function (p) { if (tok === S.req && S.rock) { S.rock.pct = p; render(); } })
+    .then(function (ok) {
+      if (tok !== S.req || !S.rock) return;
+      if (!ok) { S.rock.loading = false; S.rock.failed = true; render(); return; }
+      return RockModel.identify(img, w, h).then(function (r) {
+        if (tok !== S.req || !S.rock) return;
+        S.rock.loading = false;
+        S.rock.top3 = r.top3.map(function (c) { return c.type; });
+        const pool = r.candidates.filter(function (c) { const p = RockModel.props()[c.type]; return p && p.kind === "rock"; }).slice(0, 6);
+        S.rock.pool = pool;
+        rockStep();
+        render();
+      });
+    })
+    .catch(function () { if (tok === S.req && S.rock) { S.rock.loading = false; S.rock.failed = true; render(); } });
+}
+
+/* one step of the loop: ask the question that best splits what is left, or settle */
+function rockStep() {
+  const R = S.rock; if (!R || !R.pool) return;
+  if (R.pool.length === 1) {
+    const cf = RockModel.confirm(R.pool[0].type, R.asked);
+    if (cf) { R.conf = cf; R.q = cf.prop; }
+    else { R.q = null; R.outcome = "answer"; }
+    return;
+  }
+  if (R.pool.length === 0) { R.q = null; R.outcome = "decline"; return; }
+  const prop = R.asked.length < 6 ? RockModel.next(R.pool, R.asked) : null;
+  if (!prop) { R.q = null; R.outcome = "decline"; return; }
+  R.q = prop;
+}
+
+function rockAnswer(prop, val) {
+  const R = S.rock; if (!R || R.q !== prop) return;
+  if (R.conf && R.conf.prop === prop) {
+    R.outcome = (val === R.conf.expected) ? "answer" : "decline";
+    R.q = null; R.conf = null; render(); return;
+  }
+  R.asked.push(prop);
+  const kept = RockModel.apply(R.pool, prop, val);
+  R.pool = kept || [];
+  rockStep();
+  render();
+}
+function rockSkip() {
+  const R = S.rock; if (!R) return;
+  if (R.conf && R.conf.prop === R.q) { R.conf = null; R.outcome = "answer"; R.q = null; render(); return; }
+  R.asked.push(R.q);
+  R.q = null; R.outcome = R.pool && R.pool.length > 1 ? "decline" : (R.pool && R.pool.length === 1 ? "answer" : "decline");
+  render();
+}
+Object.assign(App, { rockAnswer: rockAnswer, rockSkip: rockSkip });
+
+function rockCard() {
+  const R = S.rock;
+  if (R.failed) return '<section class="panel"><p class="small">' + esc(rk("لم يكتمل تحميل نموذج التعرّف. النتيجة أعلاه من مطابقة الصور، وتعمل كما هي.", "The identification model did not load. The result above comes from photo matching and still works.")) + '</p></section>';
+  if (R.loading) {
+    const pct = Math.round((R.pct || 0) * 100);
+    return '<section class="panel"><h3>' + esc(rk("يُنزّل نموذج التعرّف مرة واحدة، ثم يعمل دون إنترنت", "The model downloads once, then works offline")) + '</h3>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p></section>';
+  }
+  if (R.outcome === "answer" && R.pool && R.pool[0]) {
+    const t0 = R.pool[0].type;
+    return '<section class="panel"><h3>' + esc(rk("النتيجة", "Result")) + '</h3>' +
+      '<p class="big">' + esc(rkName(t0)) + '</p>' +
+      '<p class="small">' + esc(rk("رشّحتها الصورة، وأكّدتها إجاباتك عن الأسئلة.", "The photo proposed it, your answers confirmed it.")) + '</p>' +
+      '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></section>';
+  }
+  if (R.outcome === "decline") {
+    const cands = (R.pool && R.pool.length ? R.pool : (R.top3 || []).map(function (t) { return { type: t }; })).slice(0, 3);
+    return '<section class="panel"><h3>' + esc(rk("لم تحسمه الصورة ولا الأسئلة", "The photo and the questions did not settle it")) + '</h3>' +
+      '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة، ولم تكفِ إجاباتك للفصل بينها. هذه أقرب الاحتمالات، وصورة أوضح في ضوء النهار قد تحسمها.", "The photo narrowed it to a few types and your answers could not separate them. These are the closest candidates; a clearer photo in daylight may settle it.")) + '</p>' +
+      '<p>' + esc(rk("أقرب الاحتمالات", "Closest candidates")) + ': ' + cands.map(function (c) { return esc(rkName(c.type)); }).join(" · ") + '</p>' +
+      '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></section>';
+  }
+  if (R.q) {
+    const Q = rkQ(R.q), vals = R.conf ? [R.conf.expected, "__other"] : ((RockModel.questions()[R.q] || {}).vals || ["yes", "no"]);
+    let b = '<section class="panel"><h3>' + esc(Q.q) + '</h3>' + (Q.why ? '<p class="small">' + esc(Q.why) + '</p>' : '');
+    for (const v of vals) {
+      const label = v === "__other" ? rk("لا", "No") : rkv(v);
+      b += '<button class="btn" onclick="App.rockAnswer(\'' + R.q + '\',\'' + v + '\')">' + esc(label) + '</button>';
+    }
+    b += '<button class="btn ghost" onclick="App.rockSkip()">' + esc(rk("لا أعرف", "I don't know")) + '</button></section>';
+    return b;
+  }
+  return "";
+}

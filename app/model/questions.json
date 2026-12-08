@@ -6,7 +6,9 @@
    "yes",
    "no",
    "weak"
-  ]
+  ],
+  "why_ar": "ضع قطرة خل على سطح الحجر: إن ظهرت فقاعات صغيرة ففيه كربونات.",
+  "why_en": "Put a drop of vinegar on the stone: small bubbles mean carbonate."
  },
  "magnet": {
   "en": "Does a magnet stick to it?",
@@ -14,7 +16,9 @@
   "vals": [
    "yes",
    "no"
-  ]
+  ],
+  "why_ar": "قرّب مغناطيساً صغيراً من الحجر وارفع يدك.",
+  "why_en": "Hold a small magnet to the stone and lift it away."
  },
  "heft": {
   "en": "Is it noticeably heavy for its size?",
@@ -23,7 +27,9 @@
    "heavy",
    "normal",
    "light"
-  ]
+  ],
+  "why_ar": "قارنه بحجر آخر في يدك من الحجم نفسه.",
+  "why_en": "Compare it in your hand with another stone of the same size."
  },
  "hardness2": {
   "en": "Does it scratch glass, or does a nail scratch it?",
@@ -31,7 +37,9 @@
   "vals": [
    "scratches_glass",
    "nail_scratches"
-  ]
+  ],
+  "why_ar": "جرّب خدش قطعة زجاج بحده، ثم جرّب مسماراً على سطحه.",
+  "why_en": "Try scratching a piece of glass with its edge, then try a nail on its surface."
  },
  "banding": {
   "en": "Is it banded or layered, or massive?",
@@ -39,7 +47,9 @@
   "vals": [
    "banded",
    "massive"
-  ]
+  ],
+  "why_ar": "انظر إلى جانبه: هل ترى خطوطاً متوازية أم كتلة واحدة؟",
+  "why_en": "Look at its side: parallel lines, or one solid mass?"
  },
  "streak": {
   "en": "What colour is the powder on unglazed tile?",
@@ -50,7 +60,9 @@
    "grey",
    "black",
    "brown"
-  ]
+  ],
+  "why_ar": "احكّ الحجر على ظهر بلاطة خزفية بيضاء وانظر لون الأثر.",
+  "why_en": "Rub the stone on the back of a white tile and look at the colour of the mark."
  },
  "crystal": {
   "en": "Are the visible crystals dark or light?",
@@ -60,7 +72,9 @@
    "light",
    "mixed",
    "none"
-  ]
+  ],
+  "why_ar": "انظر إلى اللمعان: بلورات بيضاء أو وردية، أم سوداء أو خضراء داكنة؟",
+  "why_en": "Look at the shine: white or pink crystals, or black or dark green ones?"
  },
  "feel": {
   "en": "Does it feel greasy or soapy, or dry and gritty?",
@@ -69,7 +83,9 @@
    "greasy",
    "gritty",
    "dry"
-  ]
+  ],
+  "why_ar": "امسح بإصبعك على السطح.",
+  "why_en": "Run your finger across the surface."
  },
  "grainvis": {
   "en": "Can you see the grains, or are they too fine to see?",
@@ -77,6 +93,8 @@
   "vals": [
    "visible",
    "too_fine"
-  ]
+  ],
+  "why_ar": "قرّب الحجر من عينك في ضوء جيد.",
+  "why_en": "Hold the stone close to your eye in good light."
  }
 }

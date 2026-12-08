@@ -110,8 +110,8 @@
     names: function () { return S.names; },
     nameOf: function (t, lang) { var n = S.names && (S.names[t] || S.names[('rock:' + t)]); return n ? (n[lang] || n.ar || n.en || t) : t; },
     next: function (cands, asked) { return I.nextQuestion(cands, S.props, asked); },
-    apply: function (cands, prop, answer) { return I.applyAnswer(cands, prop, S.props, answer); },
-    confirm: function (survivor, asked) { return I.confirmQuestion(survivor, S.props, asked); },
+    apply: function (cands, prop, answer) { return I.applyAnswer(cands, S.props, prop, answer); },
+    confirm: function (survivor, asked) { return I.confirmQuestion(survivor, S.props, asked, S.types); },
     ready: function () { return !!S.session; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
