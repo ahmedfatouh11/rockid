@@ -31,7 +31,7 @@ const UI = {
     photo_credit: "الصورة: {a} — {l}", photo_page: "صفحة الصورة", no_photo: "لا توجد صورة مرخّصة — رسم تقريبي للون فقط",
     no_photo_note: "لا توجد صورة حقيقية مرخّصة لهذا المعدن، لذلك نعرض رسمًا تقريبيًا بدلًا من صورة قد تكون خاطئة.",
     rocks_title: "تصنيف الصخور", rocks_intro: "أجب عمّا تعرفه، واترك الباقي فارغًا.",
-    rocks_classify: "صنّف", rocks_reset: "إعادة الضبط", rocks_where: "في مصر", spec_title: "عيّناتك", long_made: "مم يتكوّن", long_hand: "كيف يبدو في اليد", long_tell: "كيف تميّزه", long_where: "أين يوجد", long_use: "فيمَ يُستعمل", long_appnote: "ملاحظة عن التطبيق", rocks_keyminerals: "المعادن الأساسية",
+    rocks_classify: "صنّف", rocks_reset: "إعادة الضبط", rocks_where: "في مصر", spec_title: "عيّناتك", long_made: "مم يتكوّن", long_hand: "كيف يبدو في اليد", long_tell: "كيف تميّزه", long_where: "أين يوجد", long_use: "فيمَ يُستعمل", long_appnote: "ملاحظة عن التطبيق", long_src: "المصادر", rocks_keyminerals: "المعادن الأساسية",
     rocks_structure: "البنية", rocks_grain: "حجم الحبيبات", rocks_acid: "تفاعل الحمض", rocks_shade: "اللون العام",
     rocks_criteria: "معايير التصنيف", rocks_result: "النتيجة", rocks_openlib: "افتح صفحة الصخر",
     rocks_none: "لا توجد إجابات بعد.", rocks_notsure: "الفرق غير واضح. أضف إجابة أو اقرأ معايير التصنيف.",
