@@ -14,7 +14,7 @@
    The implementation of this rule is the last block in this file.
    ============================================================ */
 :root{
-  --bg:#0A0A0B; --panel:#141416; --panel2:#1C1C1F; --line:#26262A; --ink:#F4F4F5; --muted:#8E8E93;
+  --bg:#0E0B18; --panel:#1A1430; --panel2:#211938; --line:#6A5E9E; --ink:#F3F1FB; --muted:#ADA7C6;
   --accent:#7C3AED; --accent2:#B18CFF; --ok:#34C759; --warn:#FF9F0A; --bad:#FF453A; --radius:16px; --r-card:16px; --r-tile:12px; --r-ctl:10px; --r-pill:999px; --pad-card:14px; --pill2:#2C2C2E;
   --bg88:rgba(10,10,11,.88); --bg82:rgba(10,10,11,.82); --bg90:rgba(10,10,11,.90);
   --cap58:rgba(10,10,11,.58); --ink28:rgba(244,244,245,.28); --ink35:rgba(244,244,245,.35);
@@ -204,7 +204,7 @@ body[data-route="home"] .hero,body[data-route="capture"] .hero{margin:0 auto;max
 
 /* tap-a-name card: transient, no backdrop, never blocks the page */
 .nmtap{cursor:pointer;border-bottom:1px dotted var(--ink35)}
-#nmcard{position:fixed;z-index:60;width:168px;inset-inline:0;margin-inline:auto;background:#141416;border:1px solid #3A2A5C;border-radius:var(--r-card);
+#nmcard{position:fixed;z-index:60;width:168px;inset-inline:0;margin-inline:auto;background:var(--panel);border:1px solid #3A2A5C;border-radius:var(--r-card);
   overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.6);pointer-events:none;opacity:0;
   transform:translateY(6px) scale(.98);transition:opacity .18s ease,transform .18s ease}
 #nmcard.on{opacity:1;transform:none}
