@@ -3,7 +3,7 @@
 const UI = {
   ar: {
     app: "Lithos", tagline: "تعريف ميداني، يعمل دون اتصال بالكامل",
-    nav_home: "الرئيسية", nav_identify: "تعريف", nav_library: "المكتبة", nav_rocks: "الصخور", nav_map: "الخريطة", nav_notebook: "الدفتر",
+    nav_home: "الرئيسية", nav_identify: "تعريف", nav_library: "المكتبة", nav_rocks: "الصخور", nav_map: "الخريطة", nav_tree: "شجرة الصخور", nav_notebook: "الدفتر",
     home_intro: "سجّل الاختبارات التي أجريتها، واطّلع على الاحتمالات. يعمل التطبيق دون اتصال: لا شبكة، ولا شيء يخرج من جهازك.",
     home_new: "ابدأ عينة جديدة", home_library: "المكتبة المرجعية", home_rocks: "تصنيف الصخور",
     home_map: "الخريطة الجيولوجية", home_kit: "حقيبة الحقل", home_guided: "المسار الموجّه", home_notebook: "دفتر العينات",
@@ -56,7 +56,7 @@ const UI = {
   },
   en: {
     app: "Lithos", tagline: "Field identification, fully offline",
-    nav_home: "Home", nav_identify: "Identify", nav_library: "Library", nav_rocks: "Rocks", nav_map: "Map", nav_notebook: "Notebook",
+    nav_home: "Home", nav_identify: "Identify", nav_library: "Library", nav_rocks: "Rocks", nav_map: "Map", nav_tree: "Rock tree", nav_notebook: "Notebook",
     home_intro: "Record the tests you actually did and see the candidates. The site stays offline: no network, and nothing leaves your device.",
     home_new: "Start a new specimen", home_library: "Reference library", home_rocks: "Classify a rock",
     home_map: "Geological map", home_kit: "Field kit", home_guided: "Guided walkthrough", home_notebook: "Sample notebook",
