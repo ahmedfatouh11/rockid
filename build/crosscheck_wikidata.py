@@ -26,7 +26,7 @@ for m in d['minerals']:
         hv = [float(x) for x in w['h']]
         if min(hv) > m['hMax'] + 0.51 or max(hv) < m['hMin'] - 0.51: msg.append('hardness lib %s-%s wd %s' % (m['hMin'], m['hMax'], w['h']))
     if w.get('den'):
-        dv = [float(x) for x in w['den']]
+        dv = [float(x) / 1000 if float(x) > 100 else float(x) for x in w['den']]
         if min(dv) > m['sgMax'] + 0.31 or max(dv) < m['sgMin'] - 0.31: msg.append('SG lib %s-%s wd %s' % (m['sgMin'], m['sgMax'], w['den']))
     if msg: print(m['id'], o['qid'], '; '.join(msg))
 print('checked', len(out), 'with QID', sum(1 for o in out.values() if o['qid']))
