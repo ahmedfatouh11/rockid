@@ -140,7 +140,7 @@ h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
 details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;color:var(--acc)}details.chk li{margin:6px 0}
 @media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
 '''
-THEME = '<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>'
+THEME = '<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>'
 
 import hashlib
 DVER = hashlib.sha256(open('app/data.json','rb').read()).hexdigest()[:8]

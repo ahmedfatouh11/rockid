@@ -761,7 +761,7 @@ TMPL = """<!doctype html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
-var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");
+var t=(r.theme==="light"||r.theme==="dark")?r.theme:"dark";
 document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -825,7 +825,7 @@ ENC_TMPL = """<!doctype html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
-var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");
+var t=(r.theme==="light"||r.theme==="dark")?r.theme:"dark";
 document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -977,7 +977,7 @@ GUIDE_TMPL = """<!doctype html>
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
-var t=(r.theme==="light"||r.theme==="dark")?r.theme:((window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");
+var t=(r.theme==="light"||r.theme==="dark")?r.theme:"dark";
 document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
