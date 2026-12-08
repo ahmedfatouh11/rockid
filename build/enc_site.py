@@ -140,7 +140,10 @@ import hashlib
 DVER = hashlib.sha256(open('app/data.json','rb').read()).hexdigest()[:8]
 def acc(k, a, inner):
     return '<details class="acc" id="s-%s" open><summary><span>%s</span><i class="chev" aria-hidden="true"></i></summary><div class="accb">%s</div></details>' % (k, a, inner)
-ACC_CSS = """.acc{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+ACC_CSS = """sup.rf{font-size:12px;margin-inline-start:3px;line-height:0}sup.rf a{color:var(--acc);text-decoration:none;padding:2px 3px;border-radius:6px}sup.rf.part a{border-bottom:1px dashed var(--acc)}
+.srcs li{margin:10px 0;line-height:1.8}.srcs .rk{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-end:6px;color:var(--muted)}.srcs .bt{font-size:12px;color:var(--muted)}
+.pop{position:fixed;inset-inline:12px;bottom:12px;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.8;max-height:50vh;overflow:auto}.pop a{word-break:break-all}.pop .x{float:inline-end;background:none;border:0;color:var(--muted);font-size:18px}
+.acc{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;font-size:21px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .acc>summary::-webkit-details-marker{display:none}
 .acc>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
@@ -156,10 +159,11 @@ var st=null;try{st=sessionStorage.getItem(key)}catch(e){}
 var t=fromHash()||(st&&document.getElementById(st));ds.forEach(function(x){x.open=false});if(t&&t.classList.contains("acc")){t.open=true;if(fromHash())setTimeout(function(){t.scrollIntoView()},0)}
 ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open){ds.forEach(function(x){if(x!==d)x.open=false});try{sessionStorage.setItem(key,d.id)}catch(e){}}else{try{if(sessionStorage.getItem(key)===d.id)sessionStorage.removeItem(key)}catch(e){}}})});
 addEventListener("hashchange",function(){var d=fromHash();if(d){openOnly(d);d.scrollIntoView()}})})();</script>"""
+CITE_JS = """<script>(function(){var pop=null;function close(){if(pop){pop.remove();pop=null}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("sup.rf a[href^='#s']");if(!a){if(pop&&!e.target.closest(".pop"))close();return}var li=document.getElementById(a.getAttribute("href").slice(1));if(!li)return;e.preventDefault();close();pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.innerHTML='<button class="x" aria-label="إغلاق">✕</button>'+li.innerHTML;document.body.appendChild(pop);pop.querySelector(".x").onclick=close});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script>"""
 SW_JS = '<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register(SWPATH,{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>'
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
-    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + '</style>' + extra_head + '</head><body><div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
+    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + '</style>' + extra_head + '</head><body><div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
 def bar(depth, crumbs):
     f = '../' * depth
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
@@ -219,16 +223,57 @@ def door():
 # ---------------------------------------------------------------- articles
 SECS = [('made', 'مم يتكوّن'), ('hand', 'كيف يبدو في اليد'), ('tell', 'كيف تميّزه'), ('where', 'أين يوجد'), ('use', 'فيمَ يُستعمل')]
 class Refs:
-    def __init__(s): s.items = []; s.ix = {}
-    def add(s, key, text, url=None):
-        if key not in s.ix: s.items.append((key, text, url)); s.ix[key] = len(s.items)
+    def __init__(s): s.items = []; s.ix = {}; s.raw = set()
+    def add(s, key, text, url=None, raw=False):
+        if key not in s.ix:
+            s.items.append((key, text, url)); s.ix[key] = len(s.items)
+            if raw: s.raw.add(key)
         return s.ix[key]
-    def mark(s, keys, ne=False):
+    def mark(s, keys, ne=False, part=False):
         if not keys: return ''
         a = ''.join('<a href="#s%d">[%s]</a>' % (s.ix[k], an(s.ix[k])) for k in keys if k in s.ix)
-        return '<sup class="rf">%s%s</sup>' % (a, '<a class="ne" href="#chk" title="اختلفت المصادر">≠</a>' if ne else '')
+        if not a: return ''
+        return '<sup class="rf%s">%s%s</sup>' % (' part' if part else '', a, '<a class="ne" href="#chk" title="اختلفت المصادر">≠</a>' if ne else '')
     def html(s):
-        return '<ol class="srcs">%s</ol>' % ''.join('<li id="s%d">%s</li>' % (i + 1, ('<a href="%s" rel="noopener">%s</a>' % (E(u), E(t)) if u else E(t))) for i, (k, t, u) in enumerate(s.items))
+        out = ''
+        for i, (k, t, u) in enumerate(s.items):
+            body = t if k in s.raw else E(t)
+            out += '<li id="s%d">%s</li>' % (i + 1, ('<a href="%s" rel="noopener">%s</a>' % (E(u), body) if u else body))
+        return '<ol class="srcs">%s</ol>' % out
+CIT = {}
+if os.path.exists('build/citations.json'): CIT = json.load(open('build/citations.json'))['entries']
+def _ltr(t): return '<bdi dir="ltr" class="lat">%s</bdi>' % E(t)
+def cit_ref_html(c):
+    b = c.get('support_basis') or ''
+    tag = ' <span class="bt">(راجعنا الملخص)</span>' if b == 'abstract' else ' <span class="bt">(راجعنا العنوان فقط)</span>' if b == 'title' else ' <span class="bt">(النص الكامل للمدخل)</span>' if c['type'] == 'handbook' else ''
+    if c['type'] == 'handbook':
+        return '<span class="rk">كتيّب مرجعي</span> ' + _ltr('%s. %s. %s.' % (c['authors'], c['title'], c.get('publisher') or '')) + tag
+    au = c.get('authors') or ''
+    au = au if au.count(';') < 3 else au.split(';')[0] + ' et al.'
+    pub = c.get('journal') or c.get('publisher') or ''
+    vol = (' ' + c['volume'] if c.get('volume') else '') + ('(' + c['issue'] + ')' if c.get('issue') else '') + (', ' + c['pages'] if c.get('pages') else '')
+    kind = {'article': 'مقالة محكَّمة', 'review': 'مقالة مراجعة', 'report': 'تقرير', 'book': 'كتاب', 'book-chapter': 'فصل في كتاب', 'conference-paper': 'ورقة مؤتمر'}.get(c['type'], 'مرجع')
+    if 'usgs' in (pub + (c.get('url') or '')).lower() or 'geological survey' in (pub + au).lower(): kind = 'منشور المسح الجيولوجي الأمريكي (USGS)'
+    doi = (' DOI: ' + c['doi']) if c.get('doi') else ''
+    return '<span class="rk">%s</span> ' % kind + _ltr('%s (%s). %s. %s%s.%s' % (au, c.get('year') or 'n.d.', c['title'], pub, vol, doi)) + tag
+def cit_refs(cit):
+    R = Refs()
+    for c in cit['sources']: R.add(c['key'], cit_ref_html(c), c.get('url'), raw=True)
+    cc = {}
+    for c in cit['claims']:
+        cc.setdefault(c['claim'].split(' ')[0].split(':')[0], c)
+    return R, cc
+def fmt_num(v): return an(v.replace('-', ' إلى ').replace('–', ' إلى '))
+EGP = re.compile('مصر|سيناء|الصحراء الشرقية|الصحراء الغربية|أسوان|هضاب|مصري')
+def sents(t): return [x for x in re.split(r'(?<=[.؟!])\s+', t.strip()) if x.strip()]
+def drop_s(t, pat): return ' '.join(x for x in sents(t or '') if not pat.search(x))
+def eg_removed(cit): return any(c['status'] == 'removed' for c in cit['claims'])
+def eg_keys(cit):
+    ks = []
+    for c in cit['claims']:
+        if (c['claim'].startswith('occurrence') or c['claim'].startswith('Egypt-specific')) and c['status'] in ('supported', 'partially supported'):
+            ks += [k for k in c['by'] if k not in ks]
+    return ks
 XC = {}
 if os.path.exists('/tmp/xcheck.json'): XC = json.load(open('/tmp/xcheck.json'))
 LIBDIS = {'kaolinite': ['الصلابة'], 'apatite': ['الصلابة']}
@@ -261,10 +306,25 @@ def mineral_article(e):
             else:
                 row_refs['الصلابة (موس)'] = ['w']; ne_rows.add('الصلابة (موس)')
                 chk.append('الصلابة في ويكيداتا تخالف ما في المكتبة لهذا المعدن. تحقق المكتبة المتقاطع سجّل هذا الخلاف ولم يُحسم بمرجع ثالث، فالقيمة المعروضة هي قيمة المكتبة.')
+    cit = CIT.get(e['id']) if not t2 else None
+    cc = {}; lead_mark = ''; occ = []; lim = False; cutwords = []
+    if cit:
+        R, cc = cit_refs(cit); occ = eg_keys(cit)
+        lim = cc.get('mineral') is not None and cc['mineral']['status'] == 'unsupported'
+    PFX = {'الصلابة (موس)': 'hardness', 'الوزن النوعي': 'specific', 'المخدش': 'streak', 'اللمعان': 'lustre', 'الانفصال': 'cleavage', 'النظام البلوري': 'crystal', 'الصيغة': 'formula'}
+    KWC = {'hardness': 'الصلابة', 'specific': 'الوزن النوعي', 'streak': 'المخدش', 'cleavage': 'الانفصال'}
     dl = ''
     for k, v in e['props']:
         if not v: continue
         l = k in RN
+        if cit:
+            px = PFX.get(k); c = cc.get(px) if px else None
+            if lim and px in ('hardness', 'specific', 'streak', 'lustre', 'cleavage'): cutwords.append(KWC.get(px)); continue
+            if px and c and c['status'] in ('unsupported', 'removed'): cutwords.append(KWC.get(px)); continue
+            if px and c and c.get('narrowed_to'): v = fmt_num(c['narrowed_to']); cutwords.append(KWC.get(px))
+            mk = R.mark(c['by'], part=(c['status'] == 'partially supported')) if (px and c) else ''
+            dl += '<div class="pr"><dt>%s</dt><dd%s>%s%s</dd></div>' % (E(k), ' class="l"' if l else '', E(v), mk)
+            continue
         dl += '<div class="pr"><dt>%s</dt><dd%s>%s%s</dd></div>' % (E(k), ' class="l"' if l else '', E(v), R.mark(row_refs.get(k), k in ne_rows))
     # header
     alias = '<div class="alias">اسم بديل: %s</div>' % E(e['alias']) if e.get('alias') else ''
@@ -277,10 +337,23 @@ def mineral_article(e):
         capt = ''
         if cr: capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '')
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
-    lead = e['lead']
+    lead = e['lead']; tests = e.get('tests')
+    if cit:
+        if eg_removed(cit): lead = drop_s(lead, EGP)
+        if lim:
+            lead = 'الليمونيت خليط من أكاسيد الحديد المائية، وليس نوعًا معدنيًّا واحدًا: يغلب عليه الجيوثيت مع الكاولينيت والكوارتز وقليل من الليبيدوكروسيت.'
+            cc_ = cc.get('composition') or cc.get('occurrence')
+        dm = cc.get('description')
+        lead_mark = R.mark((dm or {}).get('by') or (list(R.ix)[:1] if lim else []), part=bool(dm and dm['status'] == 'partially supported'))
+        cw = [w for w in cutwords if w]
+        if tests:
+            tests = ' '.join(x for x in sents(tests) if not any(w in x for w in cw))
     if t2: lead = 'مقال قصير. فيه اسم المعدن وصيغته ونظامه البلوري وخصائصه المقيسة مع مصدر كل منها، وفقرة موجزة. الأقسام التي لم يُعثر لها على مصدر لم تُكتب بعد.'
-    body = h + fig + ('<p class="lead">%s</p>' % E(lead) if lead else '')
-    if e.get('tests'): body += '<div class="box"><b>للتأكد بسرعة:</b> %s</div>' % E(e['tests'])
+    if cit and occ and not eg_removed(cit) and lead:
+        lead_html = ' '.join(E(x) + (R.mark(occ) if EGP.search(x) else '') for x in sents(lead)) + lead_mark
+    else: lead_html = E(lead) + lead_mark if lead else ''
+    body = h + fig + ('<p class="lead">%s</p>' % lead_html if lead else '')
+    if tests: body += '<div class="box"><b>للتأكد بسرعة:</b> %s</div>' % E(tests)
     if t2 and t2.get('caution'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(an(t2['caution']))
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
     # five sections
@@ -297,6 +370,9 @@ def mineral_article(e):
     else:
         lg = L.get(e['id'], {})
         for k, _ in SECS: secs[k] = [(x, []) for x in lg.get(k, [])]
+        if cit:
+            if eg_removed(cit): secs['where'] = [(x2, []) for x2 in (drop_s(x, EGP) for x, _c in secs.get('where', [])) if x2]
+            else: secs['where'] = [(x, occ) for x, _c in secs.get('where', [])]
     for k, a in SECS:
         items = secs.get(k) or []
         if items: inner = '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(an(x) if t2 else x), R.mark([c for c in cs if c in R.ix])) for x, cs in items)
@@ -307,6 +383,7 @@ def mineral_article(e):
     # sources
     srcn = ''
     if t2: srcn = '<p class="sm mut">العلامات [١] وما بعدها تشير إلى مصدر كل خاصية وكل فقرة. العلامة ≠ تعني أن مصدرين اختلفا واعتمدنا أحدهما، والتفصيل في «مراجعة المصادر».</p>'
+    elif cit: srcn = '<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني أن المصدر يدعم المعلومة جزئيًّا. حيث لا علامة فلا مصدر مسجَّل للمعلومة. قيم الصلابة والوزن النوعي مأخوذة من مدخل Handbook of Mineralogy حيث وُجد.</p>'
     else: srcn = '<p class="sm mut">العلامات [١] تشير إلى مصدر الخاصية المعلَّمة وحدها. الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
     sh = R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>'
     chkh = ('<details class="chk" id="chk"><summary>مراجعة المصادر لهذا المعدن</summary><ul>%s</ul></details>' % ''.join('<li>%s</li>' % E(an(c)) for c in chk)) if chk else ''
@@ -327,6 +404,8 @@ def rock_article(e):
         m = re.match(r'Wikidata (Q\d+)', s)
         if m: R.add('w', 'ويكيداتا ' + m.group(1), 'https://www.wikidata.org/wiki/' + m.group(1))
         else: R.add(s, s, None)
+    cit = CIT.get(e['id']); cc = {}
+    if cit: R, cc = cit_refs(cit)
     c = lab('cls', r['cls']); st = lab('structure', r['structure']); gr = lab('grain', r['grain']) if r['grain'] != 'any' else {'ar': 'متغيرة'}
     RSTR = {}
     km = [MBY[k] for k in r['keyMinerals'] if k in MBY]
@@ -334,17 +413,23 @@ def rock_article(e):
     ACID = {'none': 'لا تفاعل', 'weak': 'فوران ضعيف', 'strong': 'فوران قوي'}; SHADE = {'light': 'فاتح', 'dark': 'غامق', 'any': 'متغير'}
     for k, v in [('الصنف', {'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول'}.get(r['cls'], r['cls'])), ('النسيج', st['ar']), ('الحبيبات', gr['ar']), ('اللون العام', SHADE.get(r['shade'])), ('التفاعل مع الحمض', ACID.get(r['acid']))]:
         if not v: continue
-        dl += '<div class="pr"><dt>%s</dt><dd>%s</dd></div>' % (E(k), E(v))
-    if km: dl += '<div class="pr"><dt>المعادن الأساسية</dt><dd>%s</dd></div>' % '، '.join('<a href="../../m/%s/">%s</a>' % (m['id'], E(m['ar'])) for m in km)
+        cl = cc.get('class') if k in ('الصنف', 'النسيج', 'الحبيبات', 'اللون العام') else None
+        dl += '<div class="pr"><dt>%s</dt><dd>%s%s</dd></div>' % (E(k), E(v), R.mark(cl['by'], part=cl['status'] == 'partially supported') if cl else '')
+    kc = cc.get('key')
+    if km: dl += '<div class="pr"><dt>المعادن الأساسية</dt><dd>%s%s</dd></div>' % ('، '.join('<a href="../../m/%s/">%s</a>' % (m['id'], E(m['ar'])) for m in km), R.mark(kc['by'], part=kc['status'] == 'partially supported') if kc else '')
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span></div>' % (E(e['ar']), E(e['en']))
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
-    body = h + fig + ('<p class="lead">%s</p>' % E(e['lead']) if e['lead'] else '')
+    rlead = e['lead']
+    if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)
+    dm = cc.get('description')
+    body = h + fig + ('<p class="lead">%s%s</p>' % (E(rlead), R.mark(dm['by'], part=dm['status'] == 'partially supported') if dm else '') if rlead else '')
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
     for k, a in SECS:
         items = lg.get(k) or ([e['where']] if k == 'where' and not lg.get('where') and e['where'] else [])
+        if cit and eg_removed(cit) and k == 'where': items = [x2 for x2 in (drop_s(x, EGP) for x in items) if x2]
         inner = '<div class="txt">%s</div>' % ''.join('<p>%s</p>' % E(x) for x in items) if items else '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
         body += acc(k, a, inner)
         if k == 'tell' and lg.get('alabaster'):
@@ -355,7 +440,7 @@ def rock_article(e):
         for z in sp:
             body += '<h3>%s</h3>' % E(z['ar']) + ''.join('<img loading="lazy" decoding="async" src="../../../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in d['sphotos'].get(z['id'], []) if not (u.split('/')[-1] == 's_%s.jpg' % e['id'] and e['id'] not in d['rphotos'])) + '<p>%s</p>' % E(z['thisAr'])
         body += '</section>'
-    srcn = '<p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
+    srcn = '<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني دعمًا جزئيًّا. فقرات الأقسام الخمسة لم تُنسب فقرةً فقرة بعد.</p>' if cit else '<p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
     body += '<section class="sec"><h2>المصادر</h2>%s%s</section>' % (srcn, R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>')
     if lg.get('appnote'): body += '<p class="sm mut"><b>ملاحظة عن التطبيق:</b> %s</p>' % E(lg['appnote'])
     rel = [('../../m/%s/' % m['id'], m['ar']) for m in km] + [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:4]
