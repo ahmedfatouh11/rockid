@@ -1350,3 +1350,11 @@ body .authcard .authlink{text-align:center;justify-content:center}
 
 .composer .send[data-empty="1"]{width:34px;height:34px}
 .composer .send[data-empty="1"] svg{width:17px;height:17px}
+
+/* one row, one surface: the control is parked on the left in both languages, the field takes the rest */
+.composer .crow{direction:ltr;display:flex;align-items:center;gap:8px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:24px;padding:4px 12px 4px 4px;flex-wrap:nowrap}
+.composer .crow #rockid-chat-in{flex:1 1 auto;width:auto;min-width:0;min-height:26px;max-height:96px;
+  background:transparent;border:0;outline:0;box-shadow:none;padding:4px 0;color:var(--ink);resize:none}
+.composer .crow .send,.composer .crow .send[data-empty="1"]{order:-1;flex:0 0 34px;width:34px;height:34px;margin:0}
+.composer .crow .send svg,.composer .crow .send[data-empty="1"] svg{width:17px;height:17px}
