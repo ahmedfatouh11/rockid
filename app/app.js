@@ -3143,3 +3143,25 @@ function rockCard() {
   }
   return "";
 }
+
+/* ---------- render stub ----------
+   ?stub=question|answer|decline|outside paints the identification screens with a fixed state so they can be
+   captured without running the model. It is only reachable from the query string, never from the normal flow,
+   and it never touches a real photo or a real answer. */
+(function () {
+  const m = /[?&]stub=(question|answer|decline|outside)\b/.exec(location.search);
+  if (!m) return;
+  const S5 = {
+    question: { top3: ["gabbro", "dolerite", "norite"], pool: [{ type: "gabbro", score: 3.1 }, { type: "dolerite", score: 2.4 }], asked: [], q: "fizz", conf: null, outcome: null },
+    answer: { top3: ["gabbro", "dolerite", "norite"], pool: [{ type: "gabbro", score: 3.1 }], asked: ["fizz", "magnet", "grainvis"], q: null, conf: null, outcome: "answer" },
+    decline: { top3: ["gneiss", "schist", "phyllite"], pool: [{ type: "gneiss", score: 2.9 }, { type: "schist", score: 2.8 }, { type: "phyllite", score: 2.6 }], asked: ["banding", "grainvis"], q: null, conf: null, outcome: "decline", outside: false },
+    outside: { top3: ["granite", "pegmatite", "syenite"], pool: [], asked: ["banding", "grainvis", "fizz"], q: null, conf: null, outcome: "decline", outside: true }
+  };
+  function boot() { setTimeout(function () {
+    const st = S5[m[1]], p = (PHOTOS || [])[0];
+    S.photo = p; S.shot = { url: p, w: 0, h: 0 }; S.match = null; S.answer = null; S.busy = false; S.stage = 3;
+    S.rock = Object.assign({ loading: false, pct: 1, failed: false }, st);
+    S.route = "result"; render();
+  }, 1200); }
+  if (document.readyState === "complete") boot(); else window.addEventListener("load", boot);
+})();
