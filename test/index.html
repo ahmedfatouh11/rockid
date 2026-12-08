@@ -24,6 +24,7 @@ async function main(){
   const bb=new Float32Array(await (await fetch('../app/model/head_b.f32')).arrayBuffer());
   const head={W:wb,b:bb,types:headJson.types,dim:headJson.dim};
   const PROPS=await (await fetch('../app/model/props.json')).json();
+  const FEATMEAN=new Float32Array(await (await fetch('../app/model/feat_mean.f32')).arrayBuffer());
   let h1=0,h3=0,fam1=0,fam2=0;
   for(const f of FILES){
     const t=performance.now();
@@ -41,7 +42,7 @@ async function main(){
       const v=out[sess.outputNames[0]].data;
       const dim=v.length/257;
       const cls=Array.prototype.slice.call(v,0,dim);
-      logs.push(Array.from(RockIDIdentify.logits(RockIDIdentify.l2norm(cls),head)));
+      logs.push(Array.from(RockIDIdentify.logits(RockIDIdentify.centre(cls,FEATMEAN),head)));
     }
     const best=RockIDIdentify.rankPerType(logs);
     const idxAll=Array.from(best.keys()).sort((a,b)=>best[b]-best[a]);

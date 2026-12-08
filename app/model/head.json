@@ -46,5 +46,5 @@
   "wolframite"
  ],
  "dim": 384,
- "layout": "W row-major dim x classes float32, b classes float32"
+ "layout": "W row-major dim x classes float32, b classes float32, feat_mean.f32 = 384 float32 to subtract from every embedding before the head"
 }

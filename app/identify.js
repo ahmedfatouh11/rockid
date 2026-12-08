@@ -61,6 +61,12 @@
     return out;
   }
 
+  function centre(v, mean) {
+    var o = new Float32Array(v.length);
+    for (var i = 0; i < v.length; i++) o[i] = v[i] - mean[i];
+    return l2norm(o);
+  }
+
   function l2norm(v) {
     var s = 0; for (var i = 0; i < v.length; i++) s += v[i] * v[i];
     s = Math.sqrt(s) || 1; var o = new Float32Array(v.length);
@@ -137,7 +143,7 @@
   }
 
   var API = {
-    cropPlan: cropPlan, preprocess: preprocess, prepCanvas: prepCanvas, l2norm: l2norm, logits: logits,
+    cropPlan: cropPlan, preprocess: preprocess, prepCanvas: prepCanvas, l2norm: l2norm, logits: logits, centre: centre,
     rankPerType: rankPerType, nextQuestion: nextQuestion, applyAnswer: applyAnswer,
     familyOf: familyOf, familyScores: familyScores, FAMILY_AR: FAMILY_AR
   };
