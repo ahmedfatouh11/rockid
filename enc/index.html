@@ -332,6 +332,12 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   [data-theme="light"] .drow,[data-theme="light"] .dgrp>summary{color:#111113}
   [data-theme="light"] .sheet{background:#FFFFFF;color:#111113}
   [data-theme="light"] .sheet p,[data-theme="light"] .sheet ul{color:#3A3A42}
+  [data-theme="light"] .drawer,[data-theme="light"] .dhead{background:#FFFFFF}
+  [data-theme="light"] .drawer{box-shadow:-12px 0 40px rgba(16,16,20,.18)}
+  [data-theme="light"] .x{color:#111113}
+  [data-theme="light"] .drow:hover,[data-theme="light"] .dgrp>summary:hover{background:rgba(124,58,237,.10)}
+  [data-theme="light"] .dgrid a:hover{color:#111113}
+  [data-theme="light"] .dgrp{border-top-color:rgba(16,16,20,.08)}
   [data-theme="light"] .dgrid a{color:#3A3A42}
   [data-theme="light"] .dgrid a:hover{background:#EFEFF3}
   [data-theme="light"] .scrim{background:rgba(16,16,20,.32)}
@@ -407,8 +413,8 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
   <section class="enc first">
     <h1 data-ar="موسوعة الصخور والمعادن" data-en="Rocks and minerals">موسوعة الصخور والمعادن</h1>
-    <p class="lead" data-ar="٧٨ نوعاً، لكل نوع صورته ووصفه وخصائصه وكيف تعرفه في اليد. اقرأ قبل أن تصوّر، ثم افتح التطبيق ليقارن صورتك بالمكتبة على جهازك."
-       data-en="78 types, each with its photograph, description, properties and how to recognise it in the hand. Read before you photograph, then open the app to compare your photo with the library on your device.">٧٨ نوعاً، لكل نوع صورته ووصفه وخصائصه وكيف تعرفه في اليد.</p>
+    <p class="lead" data-ar="٨٠ نوعاً، لكل نوع وصفه وخصائصه وكيف تعرفه في اليد. اقرأ قبل أن تصوّر، ثم افتح التطبيق ليقارن صورتك بالمكتبة على جهازك."
+       data-en="80 types, each with its description, properties and how to recognise it in the hand. Read before you photograph, then open the app to compare your photo with the library on your device.">٧٨ نوعاً، لكل نوع صورته ووصفه وخصائصه وكيف تعرفه في اليد.</p>
     <div class="toc">
       <a href="#minerals"><b data-ar="المعادن" data-en="Minerals">المعادن</b><span data-ar="٥٢ نوعاً" data-en="52 types">٥٢ نوعاً</span></a>
       <a href="#rocks"><b data-ar="الصخور" data-en="Rocks">الصخور</b><span data-ar="٢٨ نوعاً" data-en="28 types">٢٨ نوعاً</span></a>
@@ -516,5 +522,11 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   for (var j = 0; j < links.length; j++) links[j].addEventListener("click", function(){ closeDrawer(); });
 })();
 </script>
-</body>
+<script>(function(){function go(){var h=location.hash.slice(1);if(!h)return null;return document.getElementById(h)}
+function snap(){var e=go();if(e)e.scrollIntoView()}
+var t0=Date.now();function bind(){document.querySelectorAll("img").forEach(function(i){if(!i.complete)i.addEventListener("load",function(){if(Date.now()-t0<4000&&!window.__moved)snap()})})}
+window.addEventListener("hashchange",function(){t0=Date.now();window.__moved=false;bind();setTimeout(snap,60);setTimeout(snap,500)});
+["wheel","touchmove","keydown"].forEach(function(n){window.addEventListener(n,function(){window.__moved=true},{passive:true})});
+document.querySelectorAll("#drawer a[href^='#']").forEach(function(a){a.addEventListener("click",function(){window.__moved=false;t0=Date.now();bind();setTimeout(snap,300);setTimeout(snap,900);setTimeout(snap,1800)})});
+bind()})()</script></body>
 </html>

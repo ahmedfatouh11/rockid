@@ -88,6 +88,9 @@ def fix_drawer(t, prefix):
     i = t.index('<aside id="drawer"'); j = t.index('</aside>', i); a = t[i:j]
     k = a.index('<details class="dgrp">'); return t[:i] + a[:k] + drawer_groups(prefix) + '</div>' + t[j:]
 s = fix_drawer(s, '')
+_n = ar(len(d['minerals']) + len(d['rocks'])) if False else _ar(len(d['minerals']) + len(d['rocks']))
+s = re.sub(r'(<p class="lead" data-ar=")[٠-٩]+ نوعاً، لكل نوع صورته ووصفه', lambda x: x.group(1) + _n + ' نوعاً، لكل نوع وصفه', s, count=1)
+s = re.sub(r'(data-en=")\d+ types, each with its photograph, description', lambda x: x.group(1) + str(len(d['minerals']) + len(d['rocks'])) + ' types, each with its description', s, count=1)
 nm_, nr_ = len(d['minerals']), len(d['rocks'])
 ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 def counts(t):
