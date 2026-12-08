@@ -247,7 +247,7 @@ def mineral_article(e):
     # header
     alias = '<div class="alias">اسم بديل: %s</div>' % E(e['alias']) if e.get('alias') else ''
     badges = ''
-    if e.get('mineraloid'): badges += '<span class="badge">شبه معدن (mineraloid)</span>'
+    if e.get('mineraloid'): badges += '<span class="badge">شبه معدن (<bdi dir="ltr" class="lat">mineraloid</bdi>)</span>'
     if t2 and t2['short']: badges += '<span class="badge">مقال قصير</span>'
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><span class="fm lat">%s</span>%s<div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), E(e['formula']), alias, badges)
     ph = photo_of(e); cr = credit_of(e); fig = ''
