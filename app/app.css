@@ -706,3 +706,29 @@ body[data-route="home"] .howto,body[data-route="capture"] .howto{margin-top:16px
 html[lang="en"] p,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,
 html[lang="en"] li,html[lang="en"] .small,html[lang="en"] .lbl,
 html[lang="en"] .authsub,html[lang="en"] label{text-align:left}
+
+/* ---- capture screen: one alignment, one inset, one 8pt scale, and the actions at the
+   bottom where a thumb reaches, with the assistant bar as the deliberate action bar ---- */
+body[data-route="home"] main,body[data-route="capture"] main{padding:24px 16px var(--clear,84px)}
+body[data-route="home"] .hero,body[data-route="capture"] .hero{display:flex;flex-direction:column;flex:1;min-height:0;margin:0;max-width:none;width:100%;gap:0;text-align:start}
+body[data-route="home"] .hero h1,body[data-route="capture"] .hero h1{font-size:24px;line-height:1.25;margin:0 0 10px;text-align:start}
+body[data-route="home"] .leadbox,body[data-route="capture"] .leadbox{margin:0 0 20px;padding:14px 16px;text-align:start}
+body[data-route="home"] .leadbox p,body[data-route="capture"] .leadbox p{text-align:start}
+body[data-route="home"] .howto,body[data-route="capture"] .howto{margin:0 0 12px;padding:16px;border-radius:var(--r-card)}
+body[data-route="home"] .howto h2,body[data-route="capture"] .howto h2{margin:0 0 12px;text-align:start}
+body[data-route="home"] .howto ol,body[data-route="capture"] .howto ol{gap:8px}
+body[data-route="home"] .hero .btns,body[data-route="capture"] .hero .btns,
+body[data-route="home"] .btns,body[data-route="capture"] .btns{margin-top:auto;padding-top:28px;gap:12px;display:grid}
+body[data-route="home"] .btns .btn,body[data-route="capture"] .btns .btn{
+  height:48px;min-height:48px;border-radius:var(--r-ctl);justify-content:flex-start;padding:0 16px;font-size:16px;text-align:start}
+/* the assistant bar: solid, edged with the accent-to-blue line, and obviously pressable */
+.capsule{height:56px;border-radius:var(--r-card);padding:0 14px;gap:12px;
+  border:1px solid transparent;
+  background:linear-gradient(var(--panel2),var(--panel2)) padding-box,
+             linear-gradient(90deg,#7C3AED,#3B82F6) border-box;
+  box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.capsule .chipicon{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#FFFFFF;display:grid;place-items:center}
+.capsule .chipicon svg{width:17px;height:17px}
+.capsule .lbl{font-weight:600;font-size:15px;text-align:start;color:var(--ink)}
+.capsule .chev{color:var(--muted);opacity:.9}
+[data-theme="light"] .capsule{background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(90deg,#7C3AED,#3B82F6) border-box;box-shadow:0 10px 24px rgba(15,15,18,.10)}
