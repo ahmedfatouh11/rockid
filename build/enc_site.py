@@ -425,6 +425,7 @@ def rock2_article(e):
     body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(['p']))
     if r.get('nameTag'): body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(r['nameTag'])
     if r.get('note'): body += '<div class="box"><b>ملاحظة.</b> %s</div>' % E(r['note'])
+    if r.get('check'): body += '<div class="box"><b>عن المصدر.</b> %s</div>' % E(r['check'])
     dl = '<div class="pr"><dt>الصنف</dt><dd>%s%s</dd></div>' % (E({'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول'}[r['cls']]), R.mark(['w']))
     dl += '<div class="pr"><dt>معرّف ويكيداتا</dt><dd class="l">%s</dd></div>' % E(r['qid'])
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl

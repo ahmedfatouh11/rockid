@@ -31,6 +31,11 @@ A('oolitic_limestone', 'حجر جيري أوليتي', 'Oolitic limestone', 'ر�
 A('mylonite', 'ميلونيت', 'Mylonite', 'متحولة', 'Q904607', 'Mylonite', '', 'الميلونيت صخر متحول دقيق الحبيبات متراص ينتج عن إعادة التبلور الديناميكي للمعادن المكوّنة، مما يقلّل حجم الحبيبات. قد يكون للميلونيت تراكيب معدنية كثيرة مختلفة، فالتصنيف مبني على المظهر النسيجي.')
 A('greenschist', 'جرينشيست', 'Greenschist', 'متحولة', 'Q917402', 'Greenschist', 'الاسم العربي نقل حرفي، لأن ويكيبيديا العربية لا تحمل مقالًا مقابلًا.', 'الجرينشيست (الشيست الأخضر) صخور متحولة تكوّنت تحت أدنى درجات الحرارة والضغط التي ينتجها عادةً التحول الإقليمي، أي نحو ٣٠٠–٤٥٠ °م و٢–١٠ كيلوبار. تحتوي عادةً على وفرة من المعادن الخضراء كالكلوريت والسربنتين والإبيدوت، ومعادن صفائحية كالمسكوفيت.')
 A('soapstone', 'حجر أملس', 'Soapstone', 'متحولة', 'Q707896', 'Soapstone', '', 'الحجر الأملس (soapstone) شيست تلكي (talc-schist)، وهو نوع من الصخور المتحولة، يتألف في معظمه من معدن التلك الغني بالمغنيسيوم. ينتج عن التحول الديناميكي الحراري والتحول الاستبدالي (metasomatism) في مناطق الاندساس.')
-d = json.load(open('app/data.json')); d['rocks2'] = R
+d = json.load(open('app/data.json'))
+old = {r['id']: r for r in d.get('rocks2', [])}
+for r in R:  # keep what later scripts added (sections, English original, source notes)
+    for k in ('secs', 'leadEn', 'check'):
+        if k in old.get(r['id'], {}): r[k] = old[r['id']][k]
+d['rocks2'] = R
 json.dump(d, open('app/data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('rocks2', len(R))
