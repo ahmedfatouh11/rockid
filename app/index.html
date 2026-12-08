@@ -49,7 +49,7 @@
     var b = document.createElement('button');
     b.textContent = ar ? 'تحديث' : 'Update';
     b.style.cssText = 'border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;' +
-      'background:linear-gradient(135deg,#8B3DFF,#E8388F);color:#fff;cursor:pointer';
+      'background:#7C3AED;color:#fff;cursor:pointer';
     b.onclick = function(){ try { worker.postMessage('skip'); } catch (e) { location.reload(); } };
     bar.appendChild(t); bar.appendChild(b);
     document.body.appendChild(bar);
@@ -59,7 +59,11 @@
   });
   try {
     navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
-      if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+      /* a new build that is already waiting takes over on its own: a normal reload is enough,
+         nobody should have to know to clear a cache */
+      if (reg.waiting && navigator.serviceWorker.controller) { try { reg.waiting.postMessage('skip'); } catch (e) { location.reload(); } }
+      try { reg.update(); } catch (e) { }
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) { try { reg.update(); } catch (e) { } } });
       reg.addEventListener('updatefound', function(){
         var w = reg.installing;
         if (!w) return;
