@@ -690,3 +690,12 @@ body[data-route="signin"] #askbtn,body[data-route="signup"] #askbtn,
 body[data-route="signin"] #askdesk,body[data-route="signup"] #askdesk,
 body[data-route="signin"] #accbtn,body[data-route="signup"] #accbtn,
 body[data-route="signin"] .capsule,body[data-route="signup"] .capsule{display:none}
+
+/* capture: intro and tips above, the two actions where a thumb reaches, no hole under them */
+body[data-route="home"] main,body[data-route="capture"] main{display:flex;flex-direction:column}
+body[data-route="home"] .hero,body[data-route="capture"] .hero{flex:1;display:flex;flex-direction:column;min-height:0}
+body[data-route="home"] .hero .btns,body[data-route="capture"] .hero .btns{margin-top:auto;padding-top:16px}
+body[data-route="home"] .howto,body[data-route="capture"] .howto{margin-top:16px}
+.howto ol{padding-inline-start:0;margin:0}
+.howto ol li{display:flex;gap:10px}
+.howto ol li>i{flex:0 0 auto;min-width:20px;text-align:center;font-style:normal;font-weight:700;color:var(--muted);font-size:12.5px;line-height:1.9}
