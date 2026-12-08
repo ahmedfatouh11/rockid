@@ -699,3 +699,10 @@ body[data-route="home"] .howto,body[data-route="capture"] .howto{margin-top:16px
 .howto ol{padding-inline-start:0;margin:0}
 .howto ol li{display:flex;gap:10px}
 .howto ol li>i{flex:0 0 auto;min-width:20px;text-align:center;font-style:normal;font-weight:700;color:var(--muted);font-size:12.5px;line-height:1.9}
+
+/* the shell stays right-to-left in both languages: navigation, icon sides, markers and the
+   order of everything hold still, and only the words change. English copy aligns to its own
+   reading edge inside the same container. */
+html[lang="en"] p,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,
+html[lang="en"] li,html[lang="en"] .small,html[lang="en"] .lbl,
+html[lang="en"] .authsub,html[lang="en"] label{text-align:left}

@@ -2222,7 +2222,7 @@ function render(top) {
   document.documentElement.lang = S.lang;
   document.documentElement.setAttribute("data-build", BUILD);
   checkBuildOnce();
-  document.documentElement.dir = ar() ? "rtl" : "ltr";
+  document.documentElement.dir = "rtl";   /* the structure never mirrors: only the words change */
   document.documentElement.setAttribute("data-theme", curTheme());
   document.getElementById("app").innerHTML = view();
   document.body.dataset.route = S.route;
