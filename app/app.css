@@ -532,3 +532,7 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
   @keyframes vtOut{to{opacity:0}}
   @keyframes vtIn{from{opacity:0}}
 }
+
+/* the encyclopedia annotates glossary terms with <abbr>, which browsers underline by default.
+   Inside the identify screens that underline reads as a broken word, so it is turned off there only. */
+[data-route="rock"] abbr, [data-route="rock"] abbr[title] { text-decoration: none; border-bottom: 0; }
