@@ -1435,5 +1435,12 @@
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
   "changes": "resized to 900px long side"
+ },
+ "hero_landing": {
+  "file": "enc/hero-wulfenite-1600.webp",
+  "source": "Wikimedia Commons: File:Wulfenite,_descloizite,_dolomite.jpg",
+  "author": "Gery PARENT",
+  "licence": "Public domain",
+  "note": "Landing hero. Public domain, no attribution required; kept here so the question never comes up again."
  }
 }

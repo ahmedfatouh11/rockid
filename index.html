@@ -117,9 +117,9 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
   /* hero */
   .hero{position:relative;height:min(84vh,560px);overflow:hidden;border-radius:0 0 26px 26px}
-  .heroimg{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 24s ease-out both;will-change:transform}
-  @media (min-width:1000px){.heroimg{background-image:url(enc/hero-1400.jpg)}}
-  .herograd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,0) 0%,rgba(10,10,11,0) 46%,rgba(10,10,11,.72) 76%,var(--bg) 100%)}
+  .heroimg{position:absolute;inset:0;background-size:cover;background-position:center 62%;background-image:url(enc/hero-wulfenite-1600.jpg);background-image:image-set(url(enc/hero-wulfenite-1600.webp) type("image/webp"),url(enc/hero-wulfenite-1600.jpg) type("image/jpeg"))}
+  
+  .herograd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,24,0) 0%,rgba(14,11,24,0) 52%,rgba(14,11,24,.55) 74%,rgba(14,11,24,.92) 92%,var(--bg) 100%)}
   .herotext{position:absolute;inset-inline:0;bottom:0;padding:0 20px 24px;text-align:center}
   .herotext h1{font-size:clamp(27px,7.6vw,38px);line-height:1.18;margin:0 0 12px;font-weight:800;text-shadow:0 2px 22px rgba(0,0,0,.55)}
   .herotext p{margin:0 auto 20px;max-width:36ch;color:#DADAE0;font-size:15px;line-height:1.65}
