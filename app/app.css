@@ -230,6 +230,7 @@ body[data-route="describe"] .capsule,body[data-route="describe"] nav.tabs{displa
 body[data-route="describe"] main{padding-bottom:40px}
 #backbtn{display:none;margin-inline-end:6px}
 body[data-route="describe"] #backbtn{display:inline-flex}
+body[data-route="signin"] #backbtn,body[data-route="signup"] #backbtn{display:inline-flex}
 #backbtn svg{transform:rotate(180deg)}
 [dir="ltr"] #backbtn svg{transform:none}
 textarea.bigfield{width:100%;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:16px;

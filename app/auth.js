@@ -18,10 +18,12 @@
   }
 
   function adopt(j) {
+    var m = (j.user && j.user.user_metadata) || {};
     var s = {
       access: j.access_token, refresh: j.refresh_token,
       at: Date.now() + ((j.expires_in || 3600) - 60) * 1000,
-      id: (j.user && j.user.id) || "", email: (j.user && j.user.email) || ""
+      id: (j.user && j.user.id) || "", email: (j.user && j.user.email) || "",
+      first: m.first_name || "", last: m.last_name || ""
     };
     st.user = s; write(s); return s;
   }
@@ -62,9 +64,11 @@
       return call("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh })
         .then(function (r) { if (r.ok) { adopt(r.j); if (window.App && App.refreshAuth) App.refreshAuth(); return st.user; } st.user = null; write(null); return null; });
     },
-    signUp: function (email, password) {
+    signUp: function (email, password, first, last) {
       st.busy = true; st.err = ""; st.notice = "";
-      return call("/auth/v1/signup", { email: email, password: password }).then(function (r) {
+      // the names ride in the auth user's own metadata: no profiles table, no second migration
+      var body = { email: email, password: password, data: { first_name: first || "", last_name: last || "" } };
+      return call("/auth/v1/signup", body).then(function (r) {
         st.busy = false;
         if (r.ok && r.j.access_token) { adopt(r.j); st.notice = "signed_in"; }
         else if (r.ok) { st.notice = "conf_notice"; st.err = ""; }
@@ -86,6 +90,14 @@
       return call("/auth/v1/resend", { type: "signup", email: email }).then(function (r) {
         if (r.ok) { st.notice = "resent"; countdown(60); }
         else { st.err = message(r); countdown(60); }
+        return st;
+      }).catch(function () { st.err = "offline"; return st; });
+    },
+    recover: function (email) {
+      // the built-in mailer sends only a couple of messages an hour, so the screen tells him it may be slow
+      st.err = ""; st.notice = "";
+      return call("/auth/v1/recover", { email: email }).then(function (r) {
+        if (r.ok) st.notice = "rec_sent"; else st.err = message(r);
         return st;
       }).catch(function () { st.err = "offline"; return st; });
     },
