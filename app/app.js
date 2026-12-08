@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-2b9f57ce";
+const BUILD = "b-7dc39e0d";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1867,14 +1867,21 @@ function authMsg(k) {
     resent: ["أُرسلت رسالة تأكيد جديدة.", "A new confirmation email was sent."],
     bad_login: ["البريد أو كلمة المرور غير صحيحة.", "Wrong email or password."],
     exists: ["هذا البريد مسجّل بالفعل.", "That email is already registered."],
-    weak: ["كلمة المرور قصيرة. استخدم ستة أحرف على الأقل.", "That password is too short. Use at least six characters."],
+    weak: ["كلمة المرور مرفوضة. المطلوب ستة أحرف على الأقل، فيها حرف كبير وحرف صغير ورقم.",
+      "That password was rejected. It needs at least six characters, including an upper-case letter, a lower-case letter and a digit."],
     bad_email: ["هذا البريد غير مقبول.", "That email address is not accepted."],
     signup_off: ["التسجيل مغلق حاليًا.", "Sign-ups are closed right now."],
     offline: ["لا اتصال بالشبكة.", "No network connection."],
     f_first: ["اكتب الاسم الأول.", "Enter your first name."],
     f_last: ["اكتب الاسم الأخير.", "Enter your last name."],
     f_email: ["اكتب بريدًا إلكترونيًا صحيحًا.", "Enter a valid email address."],
-    f_pass: ["كلمة المرور ستة أحرف على الأقل.", "Use at least six characters for the password."],
+    f_pass: ["كلمة المرور: ستة أحرف على الأقل، فيها حرف كبير وحرف صغير ورقم.",
+      "Password: at least six characters, including an upper-case letter, a lower-case letter and a digit."],
+    f_p_len: ["كلمة المرور: ستة أحرف على الأقل، فيها حرف كبير وحرف صغير ورقم.",
+      "Password: at least six characters, including an upper-case letter, a lower-case letter and a digit."],
+    f_p_low: ["أضف حرفًا لاتينيًا صغيرًا إلى كلمة المرور.", "Add a lower-case letter to the password."],
+    f_p_up: ["أضف حرفًا لاتينيًا كبيرًا إلى كلمة المرور.", "Add an upper-case letter to the password."],
+    f_p_num: ["أضف رقمًا إلى كلمة المرور.", "Add a digit to the password."],
     f_match: ["كلمتا المرور غير متطابقتين.", "The two passwords do not match."],
     f_inemail: ["اكتب بريدك الإلكتروني.", "Enter your email address."],
     f_inpass: ["اكتب كلمة المرور.", "Enter your password."],
@@ -2283,7 +2290,13 @@ function authDo(which) {
     if (!first) e.first = "f_first";
     if (!last) e.last = "f_last";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = "f_email";
-    if (p1.length < 6) e.pass = "f_pass";
+    /* the server wants six characters or more with a lower-case letter, an upper-case letter and a
+       digit. Length alone was the client's rule, which is why a six-letter password passed here and
+       came back rejected from the server. Each condition is named on its own. */
+    if (p1.length < 6) e.pass = "f_p_len";
+    else if (!/[a-z]/.test(p1)) e.pass = "f_p_low";
+    else if (!/[A-Z]/.test(p1)) e.pass = "f_p_up";
+    else if (!/[0-9]/.test(p1)) e.pass = "f_p_num";
     if (p1 !== p2) e.pass2 = "f_match";
     S.suErr = e;
     if (Object.keys(e).length) { render(); return; }   // nothing leaves the device until every field passes
