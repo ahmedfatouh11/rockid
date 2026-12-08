@@ -35,9 +35,9 @@ def mineral_lib(m):
     return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m['formula'], group=m['group'], qid=m.get('qid'), tier2=False, alias=None,
         props=[('الصنف', m['group']), ('الصيغة', m['formula']), ('النظام البلوري', m.get('system')), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])),
                ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])), ('اللون', m['coloursAr']), ('المخدش', '، '.join(x['ar'] for x in st)), ('اللمعان', '، '.join(x['ar'] for x in lu)),
-               ('الانفصال', m.get('cleavageAr')), ('الكسر', fr[0] if fr else None), ('الهيئة', m['habitAr']), ('معرّف ويكيداتا', m.get('qid'))],
+               ('الانفصال', m.get('cleavageAr')), ('الكسر', fr[0] if fr else None), ('الهيئة', m['habitAr'])],
         lead=m.get('descAr'), tests=m.get('testsAr'), related=m.get('assoc', []))
-RN = {'الصيغة', 'معرّف ويكيداتا'}
+RN = {'الصيغة'}
 def mineral_t2(m):
     return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m['formula'], group=m['group'], qid=m['qid'], tier2=True, alias=m.get('alias'), mineraloid=m.get('kind') == 'mineraloid',
         props=[('الصنف', m['group']), ('الصيغة', m['formula']), ('النظام البلوري', m['system']), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])), ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])),
@@ -307,7 +307,7 @@ def mineral_article(e):
         wd = [s for s in lg.get('src', []) if s.startswith('Wikidata')]
         for s in lg.get('src', []):
             m = re.match(r'Wikidata (Q\d+)', s)
-            if m: R.add('w', 'ويكيداتا %s (الصيغة والنظام البلوري، وتحقق متقاطع من الصلابة والوزن النوعي)' % m.group(1), 'https://www.wikidata.org/wiki/' + m.group(1))
+            if m: R.add('w', 'ويكيداتا (الصيغة والنظام البلوري، وتحقق متقاطع من الصلابة والوزن النوعي)', 'https://www.wikidata.org/wiki/' + m.group(1))
             else: R.add(s, s, None)
         if 'w' in R.ix:
             for k in ('الصيغة', 'النظام البلوري', 'معرّف ويكيداتا'): row_refs[k] = ['w']
@@ -413,7 +413,7 @@ def mineral_article(e):
     return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../minerals/', 'المعادن'), (None, e['ar'])]) + body, 3)
 def rock2_article(e):
     r = e['r2']; R = Refs()
-    R.add('w', 'ويكيداتا %s (التصنيف والاسم العربي)' % r['qid'], 'https://www.wikidata.org/wiki/' + r['qid'])
+    R.add('w', 'ويكيداتا (التصنيف والاسم العربي)', 'https://www.wikidata.org/wiki/' + r['qid'])
     R.add('p', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية، مترجمة إلى العربية' % r['en'], r['wp'])
     badges = '<span class="badge">مقال قصير</span>'
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), badges)
@@ -427,7 +427,6 @@ def rock2_article(e):
     if r.get('note'): body += '<div class="box"><b>ملاحظة.</b> %s</div>' % E(r['note'])
     if r.get('check'): body += '<div class="box"><b>عن المصدر.</b> %s</div>' % E(r['check'])
     dl = '<div class="pr"><dt>الصنف</dt><dd>%s%s</dd></div>' % (E({'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول'}[r['cls']]), R.mark(['w']))
-    dl += '<div class="pr"><dt>معرّف ويكيداتا</dt><dd class="l">%s</dd></div>' % E(r['qid'])
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
     sc = r.get('secs') or {}
     for k, a in SECS:
@@ -443,7 +442,7 @@ def rock_article(e):
     r = e['raw']; R = Refs(); lg = L.get(e['id'], {})
     for s in lg.get('src', []):
         m = re.match(r'Wikidata (Q\d+)', s)
-        if m: R.add('w', 'ويكيداتا ' + m.group(1), 'https://www.wikidata.org/wiki/' + m.group(1))
+        if m: R.add('w', 'ويكيداتا', 'https://www.wikidata.org/wiki/' + m.group(1))
         else: R.add(s, s, None)
     cit = CIT.get(e['id']); cc = {}
     if cit: R, cc = cit_refs(cit)
@@ -488,24 +487,37 @@ def rock_article(e):
     rel = [('../../m/%s/' % m['id'], m['ar']) for m in km] + [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:4]
     body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="%s">%s</a>' % (h_, E(t)) for h_, t in rel[:8])
     return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../rocks/', 'الصخور'), (None, e['ar'])]) + body, 3)
-STAT = {'approved mineral and/or valid name (A)': 'معتمد', 'grandfathered mineral (G)': 'موروث من قبل الجمعية', 'redefined mineral (Rd)': 'أُعيد تعريفه', 'renamed mineral (Rn)': 'غُيّر اسمه', 'questionable (Q)': 'مشكوك فيه', 'discredited mineral (D)': 'ملغى', 'published without approval (N)': 'نُشر دون اعتماد', 'hypothetical mineral (H)': 'افتراضي', 'unnamed - invalid': 'بلا اسم، غير صالح'}
-SPJS = '''<script>(function(){%NZ% var LIB=%LIB%,STAT=%STAT%;
+STAT = {'approved mineral and/or valid name (A)': 'اسم معتمد', 'grandfathered mineral (G)': 'اسم قديم معتمد', 'redefined mineral (Rd)': 'اسم أُعيد تعريفه', 'renamed mineral (Rn)': 'اسم تغيّر', 'questionable (Q)': 'مشكوك فيه', 'discredited mineral (D)': 'غير معتمد', 'published without approval (N)': 'نُشر دون اعتماد', 'hypothetical mineral (H)': 'افتراضي', 'unnamed - invalid': 'بلا اسم، غير صالح'}
+STATD = {'A': ['اسم معتمد', 'اسم معتمدته الجمعية الدولية للمعادن (IMA)، ويُستعمل كما هو.'],
+ 'G': ['اسم قديم معتمد', 'اسم سبق قواعد التسمية الحالية، وتُبقيه الجمعية كما هو دون تغيير.'],
+ 'Rd': ['اسم أُعيد تعريفه', 'أُعيد تعريف المعدن، فأصبح الاسم يشير إلى تعريف جديد.'],
+ 'Rn': ['اسم تغيّر', 'استُبدل الاسم القديم باسم جديد معتمد.'],
+ 'Q': ['مشكوك فيه', 'صحة المعدن أو تعريفه موضع شك، ولم يُحسم.'],
+ 'D': ['غير معتمد', 'لم تعد الجمعية الدولية للمعادن تعترف به نوعًا صالحًا.'],
+ 'N': ['نُشر دون اعتماد', 'نُشر الاسم في المطبوعات قبل أن تعتمده الجمعية.'],
+ 'H': ['افتراضي', 'وجوده مفترض بحسب التركيب، ولم يُعثر عليه في الطبيعة.'],
+ 'unnamed - invalid': ['بلا اسم، غير صالح', 'لا يحمل اسمًا معتمدًا، ولا يُعدّ نوعًا صالحًا.']}
+SPJS = '''<script>(function(){%NZ% var LIB=%LIB%,STAT=%STAT%,STATD=%STATD%;
 var items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function AD(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
 function stat(x){return x.ima[0]||""}
+function code(x){var m=/\(([A-Za-z]+)\)$/.exec(stat(x));return m?m[1]:stat(x)}
 function valid(x){return /\((A|G|Rd|Rn)\)$/.test(stat(x))}
 function rank(x){return LIB[x.q]?0:(valid(x)?1:2)}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[3]?'<img src="../../app/'+L[3]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
 var meta=esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")),sl=STAT[stat(x)]||"";
-var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+' · '+x.q+'</span></span>'+(sl?'<span class="badge" style="flex:none">'+sl+'</span>':"");
+var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+'</span></span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
 h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
 list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=AD(view.length)+" من "+AD(items.length)+" نوعًا"}
-function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):stat(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0||(LIB[x.q]&&nz(LIB[x.q][1]).indexOf(nz(s))>=0))});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
-fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: ويكيداتا (CC0). الاسم المعروض لاتيني، والرمز في آخر كل سطر هو معرّف ويكيداتا للتحقق.";
-var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=s;o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
+function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0||(LIB[x.q]&&nz(LIB[x.q][1]).indexOf(nz(s))>=0))});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: ويكيداتا (CC0). الاسم المعروض لاتيني، والصيغة والنظام البلوري منها، وحالة الاسم من تسمية الجمعية الدولية للمعادن (IMA).";
+var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=code(x);o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
+function statInfo(c){var d=STATD[c]||[STAT[c]||c,""];var b=document.getElementById("statbox");
+b.innerHTML='<div class="txt"><b>'+esc(d[0])+'</b><p>'+esc(d[1])+'</p></div><button type="button" class="chip" onclick="document.getElementById(&#39;statbox&#39;).hidden=true">إغلاق</button>';b.hidden=false}
+list.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("button[data-st]"):null;if(t){e.preventDefault();statInfo(t.getAttribute("data-st"))}});
 q.addEventListener("input",filter);st.addEventListener("change",filter);more.addEventListener("click",function(){draw(false)});})();</script>'''
 def species():
     lib = {m['qid']: [m['id'], m['ar'], 0, d['thumbs'].get(m['id'], '')] for m in MINS if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
@@ -513,9 +525,10 @@ def species():
     body = bar(2, [('../', 'الموسوعة'), ('../minerals/', 'المعادن'), (None, 'فهرس الأنواع')])
     body += '<div class="hero"><h1>فهرس الأنواع المعدنية</h1><p>%s نوعًا: أسماء وصيغ ونظام بلوري وحالة الاعتماد، وليست مقالات. المعادن التي لها مقال في الموسوعة تظهر أولًا وتفتح مقالها.</p></div>' % an(n)
     body += '<div class="note"> الأسماء العربية لا تُعرض إلا لمعادن الموسوعة، فلا نعرض اسمًا عربيًّا ما لم يتفق عليه مصدر ثانٍ.</div>'
-    body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off"><select id="st" class="search" style="padding:12px 16px"><option value="valid">الأنواع القائمة (معتمدة أو موروثة أو معاد تعريفها أو مغيّرة الاسم)</option><option value="">كل الحالات، وتشمل الملغاة والمشكوك فيها</option></select>'
-    body += '<p class="sm mut" id="cnt"></p><div class="grp" id="list" style="padding:6px 14px"></div><button id="more" hidden class="search" style="text-align:center;cursor:pointer">عرض المزيد</button><p class="sm mut" id="src"></p>'
-    js = SPJS.replace('%NZ%', norm_js()).replace('%LIB%', json.dumps(lib, ensure_ascii=False, separators=(',', ':'))).replace('%STAT%', json.dumps(STAT, ensure_ascii=False, separators=(',', ':')))
+    body += '<p class="sm mut">الحالة بجانب كل اسم هي حالة الاسم نفسه في تسمية الجمعية الدولية للمعادن (IMA)، لا جهة تملك المعدن: اسم معتمد، أو قديم معتمد، أو أُعيد تعريفه، أو تغيّر، أو غير معتمد. اضغط الحالة ليُشرح معناها.</p>'
+    body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off"><select id="st" class="search" style="padding:12px 16px"><option value="valid">الأنواع القائمة فقط</option><option value="">كل الحالات</option></select>'
+    body += '<div id="statbox" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card2);box-shadow:0 12px 30px rgba(0,0,0,.45)"><div class="txt" style="flex:1"><b></b><p class="sm mut" style="margin:4px 0 0"></p></div></div><p class="sm mut" id="cnt"></p><div class="grp" id="list" style="padding:6px 14px"></div><button id="more" hidden class="search" style="text-align:center;cursor:pointer">عرض المزيد</button><p class="sm mut" id="src"></p>'
+    js = SPJS.replace('%NZ%', norm_js()).replace('%LIB%', json.dumps(lib, ensure_ascii=False, separators=(',', ':'))).replace('%STAT%', json.dumps(STAT, ensure_ascii=False, separators=(',', ':'))).replace('%STATD%', json.dumps(STATD, ensure_ascii=False, separators=(',', ':')))
     return page('فهرس الأنواع المعدنية — الموسوعة', body, 2, script=js)
 def write(p, t):
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(t)
