@@ -797,3 +797,22 @@ html[lang="en"] body[data-route="capture"] .caps li{direction:ltr}
 /* a sentence in one script inside a document of the other keeps its own direction, so the
    full stop stays on its own sentence; furniture direction is unchanged */
 p,.caplead,.leadbox p,.caps li>span,.howto li>span,.small,.chatfoot{unicode-bidi:plaintext}
+
+/* capture, round three */
+.hdmark{width:30px;height:30px;border-radius:8px}
+@media (max-width:899px){
+  body[data-route="capture"] main{padding-top:40px}
+  body[data-route="capture"] .panel.cap h1{background:linear-gradient(90deg,#8B5CF6,#3B82F6);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  body[data-route="capture"] .panel.cap .btns{max-width:none}
+  body[data-route="capture"] .panel.cap .btns .btn{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+  body[data-route="capture"] .caps{text-align:center}
+  body[data-route="capture"] .caps h2{text-align:center}
+  body[data-route="capture"] .caps li{text-align:center;justify-items:center;grid-template-columns:1fr;gap:6px}
+  body[data-route="capture"] .caps li::before{margin:0 auto}
+  .capsule{inset-inline:44px;height:50px;border-radius:999px;border:1.5px solid transparent;
+    background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,#8B5CF6,#3B82F6) border-box;
+    box-shadow:0 20px 40px rgba(0,0,0,.6),0 6px 14px rgba(124,58,237,.35)}
+  [data-theme="light"] .capsule{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#8B5CF6,#3B82F6) border-box;
+    box-shadow:0 18px 36px rgba(16,16,20,.2),0 6px 14px rgba(124,58,237,.25)}
+}
