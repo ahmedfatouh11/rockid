@@ -525,13 +525,13 @@ nav.tabs button:active,.topnav button:active,.iconbtn:active,#askdesk:active,#to
 @font-face{font-family:"Almarai";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Almarai";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
 body{font-family:"Montserrat","PlexArabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-h1{font-family:"Limelight","ElMessiri",serif;font-weight:400;letter-spacing:0}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.02em}
 h2,h3{font-family:"ElMessiri","Montserrat",sans-serif}
 .badge,.howto h2,.libhead h2{font-family:"AlegreyaSC","ElMessiri",sans-serif;letter-spacing:.04em}
 .kv dd,.item .small,.drank .dtx b{font-family:inherit}
 
 /* ===== capture screen: one line of title, two equal buttons, one box of words ===== */
-.top .title{font-family:"Limelight","ElMessiri",serif;font-weight:400;letter-spacing:.1px}
+.top .title{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.035em}
 body[data-route="home"] .hero,body[data-route="capture"] .hero{text-align:center}
 body[data-route="home"] .hero h1,body[data-route="capture"] .hero h1{
   white-space:nowrap;text-align:center;font-size:clamp(15px,4.9vw,23px);line-height:1.2;letter-spacing:-.2px;
@@ -932,7 +932,7 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
 
 /* ---- capture uses the same components as home, which is the version he approved ---- */
 @media (max-width:899px){
-  body[data-route="capture"] .panel.cap h1{font-family:"Limelight","ElMessiri",serif;font-size:24px;font-weight:400;
+  body[data-route="capture"] .panel.cap h1{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:400;
     line-height:1.25;letter-spacing:-.2px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
     text-align:center}
   body[data-route="capture"] .caps{padding:16px;text-align:start}
@@ -996,7 +996,7 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 #boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:24px}
 #boot.out{opacity:0;transition:opacity .2s ease;pointer-events:none}
-.bword{display:flex;direction:ltr;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:.01em}
+.bword{display:flex;direction:ltr;font-family:"Fraunces",Georgia,serif;font-size:44px;line-height:1;letter-spacing:.01em}
 .bword span{opacity:0;transform:translateY(5px);
   animation:bin .26s cubic-bezier(.2,.8,.2,1) forwards, bfill .30s ease forwards;
   background-image:linear-gradient(90deg,#A231FD,#5563EE),linear-gradient(#F3F1FB,#F3F1FB);
@@ -1082,7 +1082,7 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
 
 /* ---- capture uses the same components as home, which is the version he approved ---- */
 @media (max-width:899px){
-  body[data-route="capture"] .panel.cap h1{font-family:"Limelight","ElMessiri",serif;font-size:24px;font-weight:400;
+  body[data-route="capture"] .panel.cap h1{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:400;
     line-height:1.25;letter-spacing:-.2px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
     text-align:center}
   body[data-route="capture"] .caps{padding:16px;text-align:start}
@@ -1145,7 +1145,7 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 #boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:24px}
 #boot.out{opacity:0;transition:opacity .4s ease;pointer-events:none}
-.bword{display:flex;direction:ltr;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:.01em}
+.bword{display:flex;direction:ltr;font-family:"Fraunces",Georgia,serif;font-size:44px;line-height:1;letter-spacing:.01em}
 .bword span{opacity:0;transform:translateY(6px);
   animation:bin .42s cubic-bezier(.2,.8,.2,1) forwards, bfill .55s ease forwards;
   background-image:linear-gradient(90deg,#A231FD,#5563EE),linear-gradient(#F3F1FB,#F3F1FB);
