@@ -512,7 +512,7 @@ def species():
     n = len(json.load(open('app/mineral_index.json'))['items'])
     body = bar(2, [('../', 'الموسوعة'), ('../minerals/', 'المعادن'), (None, 'فهرس الأنواع')])
     body += '<div class="hero"><h1>فهرس الأنواع المعدنية</h1><p>%s نوعًا: أسماء وصيغ ونظام بلوري وحالة الاعتماد، وليست مقالات. المعادن التي لها مقال في الموسوعة تظهر أولًا وتفتح مقالها.</p></div>' % an(n)
-    body += '<div class="note">يحتاج هذا الفهرس إلى اتصال بالشبكة ولا يعمل دونه. الأسماء العربية لا تُعرض إلا لمعادن الموسوعة، فلا نعرض اسمًا عربيًّا ما لم يتفق عليه مصدر ثانٍ.</div>'
+    body += '<div class="note"> الأسماء العربية لا تُعرض إلا لمعادن الموسوعة، فلا نعرض اسمًا عربيًّا ما لم يتفق عليه مصدر ثانٍ.</div>'
     body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off"><select id="st" class="search" style="padding:12px 16px"><option value="valid">الأنواع القائمة (معتمدة أو موروثة أو معاد تعريفها أو مغيّرة الاسم)</option><option value="">كل الحالات، وتشمل الملغاة والمشكوك فيها</option></select>'
     body += '<p class="sm mut" id="cnt"></p><div class="grp" id="list" style="padding:6px 14px"></div><button id="more" hidden class="search" style="text-align:center;cursor:pointer">عرض المزيد</button><p class="sm mut" id="src"></p>'
     js = SPJS.replace('%NZ%', norm_js()).replace('%LIB%', json.dumps(lib, ensure_ascii=False, separators=(',', ':'))).replace('%STAT%', json.dumps(STAT, ensure_ascii=False, separators=(',', ':')))

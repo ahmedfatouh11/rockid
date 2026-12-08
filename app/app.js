@@ -60,9 +60,11 @@ function curTheme() { return S.theme === "light" || S.theme === "dark" ? S.theme
 function persist() {
   try {
     localStorage.setItem(LS, JSON.stringify({ lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
+    if (window.RockDB) RockDB.syncState({ specimens: S.specimens, kit: S.kit });
   } catch (e) { /* private mode: keep working, just do not persist */ }
 }
 function restore() {
+  if (window.RockDB) RockDB.init({ base: "" });
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     const d = detectLang();
