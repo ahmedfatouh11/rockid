@@ -576,6 +576,12 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
 
 nav.tabs button.avatar svg{width:22px;height:22px}
 
+/* the account control in the header: a circle, so it is never mistaken for the square chat
+   control beside it, and it carries a small dot when someone is signed in */
+#accbtn{width:34px;height:34px;padding:0;display:inline-grid;place-items:center;border-radius:999px;position:relative}
+#accbtn svg{width:19px;height:19px}
+#accbtn[data-on="1"]::after{content:"";position:absolute;inset-inline-end:4px;top:4px;width:7px;height:7px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+
 /* ---- assistant bar: a floating pill above the tab bar. Geometry is identical in both directions;
    only the chip side and the chevron direction swap. ---- */
 .capsule{position:fixed;inset-inline:20px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:29;

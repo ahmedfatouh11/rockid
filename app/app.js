@@ -1935,10 +1935,8 @@ function accountBlock() {
     h += '<p class="small" style="margin:0 0 10px">' + esc(u.email) + '</p>' +
       '<button class="btn ghost sm" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button>';
   } else {
-    h += '<p class="small">' + esc(L("الحساب هو ما يحمل عيّناتك ودفترك على هذا الجهاز، ويُزامَن معه وحده. التصوير والتعريف يعملان بلا حساب.",
-      "The account is what carries your samples and notebook on this device, and syncs to it alone. Capture and identification work without an account.")) + '</p>' +
-      '<div class="row"><button class="btn" onclick="App.go(\'signin\')">' + esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
-      '<button class="btn ghost" onclick="App.go(\'signup\')">' + esc(L("إنشاء حساب", "Create an account")) + '</button></div>';
+    h += '<p class="small" style="margin:0">' + esc(L("عيناتك ودفترك يحتاجان حسابًا. للتسجيل، اضغط أيقونة الحساب في الأعلى.",
+      "Your samples and notebook need an account. To sign in, use the account icon at the top.")) + '</p>';
   }
   if (S.flash) h += '<p class="small" style="color:var(--bad);margin-top:10px">' + esc(S.flash) + '</p>';
   if (s.notice === "signed_out") h += '<p class="small" style="margin-top:10px">' + esc(authMsg("signed_out")) + '</p>';
@@ -2135,6 +2133,8 @@ function shell() {
     '<button id="langbtn" class="iconbtn langpill" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"></circle><path d="M3.6 12h16.8M12 3.4c2.5 2.4 2.5 14.8 0 17.2M12 3.4c-2.5 2.4-2.5 14.8 0 17.2"></path></svg>' +
       '<span>' + (ar() ? "EN" : "ع") + '</span></button>' +
+    '<button id="accbtn" class="iconbtn accbtn" data-on="' + (window.RockAuth && window.RockAuth.user() ? "1" : "0") + '" onclick="App.go(window.RockAuth && window.RockAuth.user() ? \'profile\' : \'signin\')" aria-label="' + esc(window.RockAuth && window.RockAuth.user() ? L("الحساب", "Account") : L("تسجيل الدخول", "Sign in")) + '">' +
+      ICO.user + '</button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(t("chat_title")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path><path d="M8.6 12.2h6.8"></path></svg>' +
     '</button>' +
@@ -2154,8 +2154,7 @@ function menuHTML() {
   h += '<div class="drawerhead"><b>' + esc(t("app")) + '</b><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(t("home_capture")) + '</button>';
   const GROUPS = [
-    [L("عيّناتي", "My samples"), [["mylib", L("مكتبتي وعيناتي", "My library and samples")]]],
-    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["notebook", "nav_notebook"]]],
+    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"]]],
     [L("إعدادات", "Settings"), [["regions", "region_title"], ["settings", "nav_settings"], ["about", "about_title"]]]
   ];
   for (const g of GROUPS) {
@@ -2170,6 +2169,8 @@ const TAB_LABELS = { capture: ["تصوير", "Capture"], enc: ["الموسوعة
 function syncChrome() {
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
+  const acc = document.getElementById("accbtn");
+  if (acc) acc.setAttribute("data-on", (window.RockAuth && window.RockAuth.user()) ? "1" : "0");
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
     const l = TAB_LABELS[b.dataset.route];
     if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
