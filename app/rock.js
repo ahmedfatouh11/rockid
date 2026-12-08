@@ -35,6 +35,9 @@
     });
   }
 
+  // the display names are tiny and are needed even when the model never loads, so they come first
+  fetch(DIR + 'names.json').then(function (r) { return r.json(); }).then(function (j) { S.names = j; }).catch(function () {});
+
   function loadScript(src) {
     return new Promise(function (res, rej) {
       var s = document.createElement('script'); s.src = src;
