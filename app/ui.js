@@ -174,7 +174,7 @@ Object.assign(UI.en, {
 /* ---- photo-first flow ---- */
 Object.assign(UI.ar, {
   menu: "القائمة", menu_note: "كل شيء آخر هنا. الشاشة الأولى للصورة فقط.",
-  nav_settings: "الإعدادات",
+  nav_profile: "ملفي", nav_settings: "الإعدادات",
   home_hero_lead: "صوّر الصخرة في ضوء النهار، وسنخبرك بأقرب احتمال وما يجب التأكد منه في الحقل.",
   home_hero_note: "تُقاس الصورة وتُقارن بصور المكتبة على جهازك فقط. وإذا أضفت مفتاح Gemini في الإعدادات، تُرسل الصورة إلى جوجل أيضًا بمفتاحك. النتيجة تقدير من صورة، وليست تحليلًا مخبريًا.",
   no_key_line: "لا يوجد مفتاح Gemini محفوظ، لذلك لا يمكن السؤال عن الصورة. أكمل بالاختبارات، فهي التي تحدد بدقة.",
@@ -220,7 +220,7 @@ Object.assign(UI.ar, {
 });
 Object.assign(UI.en, {
   menu: "Menu", menu_note: "Everything else lives here. The first screen is just the photo.",
-  nav_settings: "Settings",
+  nav_profile: "Profile", nav_settings: "Settings",
   home_hero_lead: "Photograph the rock in daylight and we will tell you the closest call and what to check in the field.",
   home_hero_note: "The photo is measured and compared with the library photos on your device only. If you add a Gemini key in Settings, it is also sent to Google with your own key. The answer is an estimate from a photo, not a lab result.",
   no_key_line: "No Gemini key is saved, so the photo cannot be sent. Carry on with the tests, which are what actually decide it.",

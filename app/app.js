@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1208h";
+const BUILD = "r2-1209a";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1343,15 +1343,16 @@ function viewHome() {
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</div>';
   h += '</div>';
+  h += '<div class="btns">';
+  h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
+  h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
+  h += '</div>';
+  h += '</div>';
   h += '<section class="howto"><h2>' + esc(t("how_title")) + '</h2><ol>' +
     '<li><i>1</i><span><b>' + esc(t("how_1b")) + '</b> ' + esc(t("how_1")) + '</span></li>' +
     '<li><i>2</i><span><b>' + esc(t("how_2b")) + '</b> ' + esc(t("how_2")) + '</span></li>' +
     '<li><i>3</i><span><b>' + esc(t("how_3b")) + '</b> ' + esc(t("how_3")) + '</span></li>' +
     '</ol></section>';
-  h += '<div class="btns">';
-  h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
-  h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
-  h += '</div>';
   return h;
 }
 
@@ -2174,7 +2175,8 @@ function menuHTML() {
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(t("home_capture")) + '</button>';
   const GROUPS = [
     [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"]]],
-    [L("إعدادات", "Settings"), [["regions", "region_title"], ["settings", "nav_settings"], ["about", "about_title"]]]
+    [L("إعدادات", "Settings"), [["regions", "region_title"], ["settings", "nav_settings"], ["about", "about_title"]]],
+    [L("حسابي", "My account"), [["profile", "nav_profile"]]]
   ];
   for (const g of GROUPS) {
     h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';
@@ -2879,13 +2881,16 @@ function mineralOptions(sel) {
 
 function viewCapture() {
   const steps = ["capture_g1", "capture_g2", "capture_g3", "capture_g4"];
-  let h = '<div class="grid"><section class="panel"><h1>' + esc(t("capture_title")) + '</h1>' +
-    '<p>' + esc(t("capture_lead")) + '</p><ol class="small">';
-  for (const s of steps) h += '<li>' + esc(t(s)) + '</li>';
-  h += '</ol><div class="row" style="margin-top:12px">' +
-    '<label class="btn"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>' +
-    '<label class="btn ghost"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)">' + esc(t("capture_gal")) + '</label>' +
+  let h = '<div class="grid"><section class="panel cap">';
+  h += '<h1>' + esc(t("capture_title")) + '</h1>';
+  h += '<p class="caplead">' + esc(t("capture_lead")) + '</p>';
+  h += '<div class="btns">' +
+    '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>' +
+    '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>' +
     '</div>';
+  h += '<div class="caps"><h2>' + esc(t("how_title")) + '</h2><ol>';
+  for (const s of steps) h += '<li><span>' + esc(t(s)) + '</span></li>';
+  h += '</ol></div>';
   if (S.shot) h += '<button class="btn ghost sm" onclick="App.go(\'regions\')">' + esc(t("capture_last")) + '</button>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</section></div>';
@@ -3597,9 +3602,10 @@ function checkBuildOnce() {
     const bar = document.createElement("button");
     bar.id = "newbuild";
     bar.textContent = L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
-    bar.setAttribute("style", "position:fixed;z-index:80;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:12px 16px;border:0;border-radius:12px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.35)");
+    bar.setAttribute("style", "display:block;width:100%;margin:0;padding:11px 14px;border:0;border-radius:12px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.28)");
     bar.onclick = function () { location.reload(); };
-    document.body.appendChild(bar);
+    var host = document.querySelector("main") || document.body;
+    host.insertBefore(bar, host.firstChild);
   }).catch(function () { });
 }
 document.addEventListener("visibilitychange", function () { if (!document.hidden) checkBuildOnce(); });

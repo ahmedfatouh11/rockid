@@ -737,3 +737,58 @@ body[data-route="home"] .btns .btn,body[data-route="capture"] .btns .btn{
 body[data-route="home"] main,body[data-route="capture"] main{min-height:calc(100dvh - 58px)}
 body[data-route="home"] .hero,body[data-route="capture"] .hero{flex:0 0 auto}
 body[data-route="home"] .btns,body[data-route="capture"] .btns{margin-top:auto;margin-bottom:20px}
+
+/* ---- capture, 392: heading and description centred and plain, the two buttons matched and
+   centred, the instructions under them, one gap above and below every block ---- */
+@media (max-width:899px){
+  body[data-route="home"] main,body[data-route="capture"] main{
+    display:flex;flex-direction:column;gap:18px;
+    padding:12px 16px calc(96px + env(safe-area-inset-bottom));min-height:0}
+  body[data-route="home"] .hero,body[data-route="capture"] .hero{
+    margin:0;padding:0;border:0;background:none;display:flex;flex-direction:column;gap:18px;
+    text-align:center;align-items:stretch;width:100%}
+  body[data-route="home"] .hero h1,body[data-route="capture"] .hero h1{text-align:center;margin:0}
+  body[data-route="home"] .leadbox,body[data-route="capture"] .leadbox{
+    border:0;background:none;padding:0;margin:0;text-align:center}
+  body[data-route="home"] .leadbox p,body[data-route="capture"] .leadbox p{
+    text-align:center;font-size:15px;line-height:1.6;max-width:34ch;margin:0 auto}
+  body[data-route="home"] .btns,body[data-route="capture"] .btns{
+    display:grid;gap:12px;width:100%;max-width:340px;margin:0 auto;padding:0}
+  body[data-route="home"] .btns .btn,body[data-route="capture"] .btns .btn{
+    width:100%;min-height:58px;font-size:17px;border-radius:14px;margin:0}
+  body[data-route="home"] .howto,body[data-route="capture"] .howto{margin:0;text-align:start}
+}
+/* the numbers sit on the leading edge of the language, not on the furniture side */
+html[lang="en"] .howto li{direction:ltr}
+html[lang="en"] .howto li>span{text-align:start}
+/* the assistant reads as a raised bar over the page, not a row inside it */
+.capsule{box-shadow:0 16px 36px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.07) inset;
+  border-color:rgba(124,58,237,.32)}
+[data-theme="light"] .capsule{background:#fff;box-shadow:0 14px 30px rgba(16,16,20,.16);border-color:rgba(124,58,237,.22)}
+
+/* ---- capture at 392: heading, description, two matched buttons, instructions under them,
+   one gap above and below every block ---- */
+@media (max-width:899px){
+  body[data-route="capture"] main{display:flex;flex-direction:column;gap:18px;justify-content:center;
+    padding:12px 16px calc(96px + env(safe-area-inset-bottom));min-height:0}
+  body[data-route="capture"] .grid{display:block;margin:0;width:100%}
+  body[data-route="capture"] .panel.cap{border:0;background:none;padding:0;margin:0;width:100%;
+    display:flex;flex-direction:column;gap:18px;text-align:center;align-items:stretch}
+  body[data-route="capture"] .panel.cap h1{text-align:center;margin:0;font-size:26px;line-height:1.25}
+  body[data-route="capture"] .caplead{text-align:center;margin:0 auto;max-width:34ch;font-size:15px;
+    line-height:1.6;color:var(--muted)}
+  body[data-route="capture"] .panel.cap .btns{display:grid;gap:12px;max-width:340px;margin:0 auto;width:100%}
+  body[data-route="capture"] .panel.cap .btns .btn{width:100%;min-height:58px;font-size:17px;
+    border-radius:14px;margin:0;justify-content:center}
+  body[data-route="capture"] .caps{text-align:start;border:1px solid var(--line);border-radius:16px;
+    background:var(--panel);padding:14px 16px}
+  body[data-route="capture"] .caps h2{font-size:12px;letter-spacing:.3px;color:var(--muted);
+    font-weight:600;margin:0 0 10px}
+  body[data-route="capture"] .caps ol{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:s}
+  body[data-route="capture"] .caps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;
+    gap:10px;align-items:start;font-size:13.5px;line-height:1.55;color:var(--muted);text-align:start}
+  body[data-route="capture"] .caps li::before{content:counter(s);font-size:11px;width:22px;height:22px;
+    border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;
+    color:var(--ink);font-weight:600}
+}
+html[lang="en"] body[data-route="capture"] .caps li{direction:ltr}
