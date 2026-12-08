@@ -2569,7 +2569,7 @@ function viewCapture() {
   h += '</ol><div class="row" style="margin-top:12px">' +
     '<label class="btn"><input type="file" accept="image/*" capture="environment" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>' +
     '<label class="btn ghost"><input type="file" accept="image/*" hidden onchange="App.loadPhoto(this)">' + esc(t("capture_gal")) + '</label>' +
-    '</div><p class="small">' + esc(t("capture_note")) + '</p>';
+    '</div>';
   if (S.shot) h += '<button class="btn ghost sm" onclick="App.go(\'regions\')">' + esc(t("capture_last")) + '</button>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</section></div>';
