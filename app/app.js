@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-78d0d6ba";
+const BUILD = "b-feb0143a";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1543,7 +1543,16 @@ function rockThumbHTML(id) {
 
 
 /* ---------- tree: the rock families, grouped by class ---------- */
-const TREE_CLASSES = ["نارية", "رسوبية", "متحولة"];
+/* every class in the data, not a fixed three: a volcanic rock was in the data and in no node */
+const TREE_CLASSES = (function () {
+  const pref = ["نارية", "رسوبية", "متحولة"];
+  const seen = [];
+  for (const r of ROCKS_ALL) if (r.cls && seen.indexOf(r.cls) < 0) seen.push(r.cls);
+  return seen.sort(function (a, b) {
+    const ia = pref.indexOf(a), ib = pref.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+})();
 function viewTree() {
   let h = '<div class="grid">';
   for (const cls of TREE_CLASSES) {
@@ -2035,7 +2044,9 @@ function routeView() {
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
     case "chat": return viewChat();
-    case "library": case "tree": setTimeout(function () { location.replace("../enc/"); }, 0); return "";
+    /* only library hands off to the static site. Tree used to be swept along with it, which made
+       the in-app tree unreachable: the router matched this case before the tree case below. */
+    case "library": setTimeout(function () { location.replace("../enc/"); }, 0); return "";
     case "enc": return viewLibrary();
     case "more": setTimeout(function () { if (!S.menu) { S.menu = true; render(); } }, 0); return viewHome();
     case "rocks": return viewRocks();
