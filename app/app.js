@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-587f6655";
+const BUILD = "b-8ffcd12e";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1551,22 +1551,34 @@ function rockThumbHTML(id) {
 /* ---------- tree: the rock families, grouped by class ---------- */
 const TREE_CLASSES = Array.from(new Set(ROCKS_ALL.map(r => r.cls).filter(Boolean)));
 function viewTree() {
+  const order = Object.keys(LAB.structure || {});
+  const rows = list => {
+    let s = '<div class="list">';
+    for (const r of list) {
+      s += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
+        '<span style="flex:1"><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') +
+        '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) +
+        (RPHOTOS[r.id] ? '' : ' · ' + esc(L("بلا صورة بعد", "no photo yet"))) +
+        '</span></span>' +
+        '<span class="chev">' + ICO.chev + '</span></button>';
+    }
+    return s + '</div>';
+  };
   let h = '<div class="grid">';
   for (const cls of TREE_CLASSES) {
     const list = ROCKS_ALL.filter(r => r.cls === cls);
     if (!list.length) continue;
     h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) +
-      '</h2><span class="badge">' + list.length + '</span></div><div class="list">';
-    for (const r of list) {
-      h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
-        '<span style="flex:1"><b>' + esc(nm(r)) +
-        (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') +
-        '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) +
-        /* a missing photo is stated, so the row reads as a known gap rather than a broken one */
-        (RPHOTOS[r.id] ? '' : ' · ' + esc(L("بلا صورة بعد", "no photo yet"))) +
-        '</span></span><span class="chev">' + ICO.chev + '</span></button>';
+      '</h2><span class="badge">' + list.length + '</span></div>';
+    for (const k of order) {
+      const sub = list.filter(r => r.structure === k);
+      if (!sub.length) continue;
+      h += '<h3>' + esc(lab("structure", k)) + ' <span class="badge">' + sub.length + '</span></h3>' + rows(sub);
     }
-    h += '</div></section>';
+    const rest = list.filter(r => !r.structure);
+    if (rest.length) h += '<h3>' + esc(L("بلا بنية مسجّلة", "no recorded structure")) +
+      ' <span class="badge">' + rest.length + '</span></h3>' + rows(rest);
+    h += '</section>';
   }
   return h + '</div>';
 }

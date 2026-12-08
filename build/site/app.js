@@ -87,7 +87,7 @@ const ar = () => S.lang === "ar";
 function nm(o) { return o ? (ar() ? o.ar : o.en) : ""; }
 function body(o, field) { return o ? (ar() ? o[field + "Ar"] : o[field + "En"]) || "" : ""; }
 /* values that exist in the data but are not something he can pick: shown, never offered as a choice */
-const EXTRA = { fracture: {
+const EXTRA = { cls: { بركانية: { ar: "بركانية", en: "Volcanic" } }, fracture: {
   elastic: { ar: "مرن (الرقائق بتنثني وترجع)", en: "elastic (flakes bend and spring back)" },
   flaky: { ar: "رقائقي", en: "flaky" },
   micaceous: { ar: "رقائقي (زي الميكا)", en: "micaceous" } } };
@@ -1472,20 +1472,36 @@ function rockThumbHTML(id) {
 
 
 /* ---------- tree: the rock families, grouped by class ---------- */
-const TREE_CLASSES = ["نارية", "رسوبية", "متحولة"];
+const TREE_CLASSES = Array.from(new Set(ROCKS_ALL.map(r => r.cls).filter(Boolean)));
 function viewTree() {
-  let h = '<div class="grid">';
-  for (const cls of TREE_CLASSES) {
-    const list = ROCKS.filter(r => r.cls === cls);
-    if (!list.length) continue;
-    h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) + '</h2>' +
-         '<span class="badge">' + list.length + '</span></div><div class="list">';
+  const order = Object.keys(LAB.structure || {});
+  const rows = list => {
+    let s = '<div class="list">';
     for (const r of list) {
-      h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
-        '<span style="flex:1"><b>' + esc(nm(r)) + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span>' +
+      s += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
+        '<span style="flex:1"><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') +
+        '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) +
+        (RPHOTOS[r.id] ? '' : ' · ' + esc(L("بلا صورة بعد", "no photo yet"))) +
+        '</span></span>' +
         '<span class="chev">' + ICO.chev + '</span></button>';
     }
-    h += '</div></section>';
+    return s + '</div>';
+  };
+  let h = '<div class="grid">';
+  for (const cls of TREE_CLASSES) {
+    const list = ROCKS_ALL.filter(r => r.cls === cls);
+    if (!list.length) continue;
+    h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) +
+      '</h2><span class="badge">' + list.length + '</span></div>';
+    for (const k of order) {
+      const sub = list.filter(r => r.structure === k);
+      if (!sub.length) continue;
+      h += '<h3>' + esc(lab("structure", k)) + ' <span class="badge">' + sub.length + '</span></h3>' + rows(sub);
+    }
+    const rest = list.filter(r => !r.structure);
+    if (rest.length) h += '<h3>' + esc(L("بلا بنية مسجّلة", "no recorded structure")) +
+      ' <span class="badge">' + rest.length + '</span></h3>' + rows(rest);
+    h += '</section>';
   }
   return h + '</div>';
 }
