@@ -64,7 +64,6 @@ function persist() {
   } catch (e) { /* private mode: keep working, just do not persist */ }
 }
 function restore() {
-  if (window.RockDB) RockDB.init({ base: "" });
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     const d = detectLang();
@@ -2670,6 +2669,29 @@ function viewRegions() {
 restore();
 document.body.innerHTML = shell();
 render();
+
+/* the device database is an improvement, not a gate: it starts after the first paint, shows a small
+   progress line while it fills, and until it is ready every search is answered from memory */
+function dbProgress(p) {
+  let el = document.getElementById("dbprog");
+  if (!p) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "dbprog";
+    el.setAttribute("role", "status");
+    el.style.cssText = "position:fixed;inset-inline:12px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:30;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:12px;text-align:center";
+    document.body.appendChild(el);
+  }
+  const pct = p.total ? Math.round(100 * p.done / p.total) : 0;
+  el.textContent = ar() ? ("\u062a\u062c\u0647\u064a\u0632 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a\u2026 " + pct + "\u066a") : ("Preparing the database\u2026 " + pct + "%");
+}
+(function startDB() {
+  if (!window.RockDB) return;
+  const go = function () {
+    RockDB.init({ base: "", onProgress: dbProgress }).then(function () { dbProgress(null); }).catch(function () { dbProgress(null); });
+  };
+  if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
+})();
 
 /* Android Chrome's URL bar makes 100vh taller than the screen he can see, so the home block
    measured with 100vh sits low and leaves a dead band under the title. Measure instead. */

@@ -43,12 +43,17 @@
       t.onerror = function () { rej(t.error); };
     });
   }
-  function putAll(db, store, rows) {
+  function yield1() { return new Promise(function (r) { setTimeout(r, 0); }); }
+  function putAll(db, store, rows, onChunk) {
     var i = 0, n = 0;
     function step() {
       if (i >= rows.length) return Promise.resolve(n);
-      var part = rows.slice(i, i + 800); i += part.length;
-      return putChunk(db, store, part).then(function (k) { n += k; return step(); });
+      var part = rows.slice(i, i + 1500); i += part.length;
+      return putChunk(db, store, part).then(function (k) {
+        n += k;
+        if (onChunk) { try { onChunk(n, rows.length); } catch (e) {} }
+        return yield1().then(step);      /* hand the main thread back between chunks */
+      });
     }
     return step();
   }
@@ -108,20 +113,31 @@
   }
 
   /* ---------- seed ---------- */
-  function seed(db) {
+  function seed(db, onP) {
+    var T = {}, t = performance.now(), out;
+    function mark(k) { T[k] = Math.round(performance.now() - t); t = performance.now(); }
     return fetchJSON(base + "db_version.json").then(function (v) {
       return getMeta(db, "seed").then(function (cur) {
-        if (cur && cur.v === v.hash) return { skipped: true, version: v };
+        mark("version");
+        if (cur && cur.v === v.hash) return { skipped: true, version: v, phases: T };
         /* the version file can lag the data by one cached load, so the counts must agree too */
         return Promise.all([fetchJSON(base + "data.json"), fetchJSON(base + "mineral_index.json")]).then(function (both) {
+          mark("fetch");
           var sp = speciesRows(both[0], both[1]), ar = articleRows(both[0]);
-          if (cur && cur.v === v.hash && v.species === sp.length && v.articles === ar.length) return { skipped: true, version: v };
+          mark("build");
+          if (cur && cur.v === v.hash && v.species === sp.length && v.articles === ar.length) return { skipped: true, version: v, phases: T };
+          if (onP) { try { onP({ phase: "start", species: sp.length, articles: ar.length }); } catch (e) {} }
           return clear(db, "species").then(function () { return clear(db, "articles"); })
-            .then(function () { return putAll(db, "species", sp); })
-            .then(function () { return putAll(db, "articles", ar); })
-            .then(function () { return putMeta(db, "seed", v.hash); })
+            .then(function () {
+              return putAll(db, "species", sp, function (d, n) { if (onP) { try { onP({ store: "species", done: d, total: n }); } catch (e) {} } });
+            })
+            .then(function () {
+              return putAll(db, "articles", ar, function (d, n) { if (onP) { try { onP({ store: "articles", done: d, total: n }); } catch (e) {} } });
+            })
+            .then(function () { mark("write"); if (onP) onP({phase: "meta1"}); return putMeta(db, "seed", v.hash); })
+            .then(function () { if (onP) onP({phase: "meta2"}); })
             .then(function () { return putMeta(db, "seedcounts", { species: sp.length, articles: ar.length }); })
-            .then(function () { return { seeded: true, species: sp.length, articles: ar.length, version: v }; });
+            .then(function () { return { seeded: true, species: sp.length, articles: ar.length, version: v, phases: T }; });
         });
       });
     });
@@ -176,15 +192,15 @@
       return scan(db, "articles", function (x) { return !ns || x.search.indexOf(ns) >= 0; });
     });
   }
+  function countsOf(db) {                       /* the counts of an open database, without waiting on init */
+    var out = {};
+    return Promise.all(STORES.slice(1).map(function (st) {
+      return tx(db, st, "readonly", function (s) { return s.count(); }).then(function (n) { out[st] = n; });
+    })).then(function () { return out; });
+  }
   function counts() {
     if (!dbp) return Promise.resolve(null);
-    return dbp.then(function (db) {
-      if (!db) return null;
-      var out = {};
-      return Promise.all(STORES.slice(1).map(function (st) {
-        return tx(db, st, "readonly", function (s) { return s.count(); }).then(function (n) { out[st] = n; });
-      })).then(function () { return out; });
-    });
+    return dbp.then(function (db) { return db ? countsOf(db) : null; });
   }
   function syncState(state) {
     if (!dbp) return Promise.resolve(null);
@@ -199,8 +215,10 @@
   function init(opts) {
     opts = opts || {}; base = opts.base || "";
     if (dbp) return dbp;
+    var t0 = performance.now(), onP = opts.onProgress || null;
+    function relay(pr) { info.progress = pr; if (onP) { try { onP(pr); } catch (e) {} } }
     dbp = open().then(function (db) {
-      return seed(db).then(function (s) { return migrate(db).then(function (m) { return counts().then(function (c) { info = { ok: true, seeded: s, migrated: m, counts: c }; return db; }); }); });
+      return seed(db, relay).then(function (s) { if (onP) relay({phase: "migrate"}); return migrate(db).then(function (m) { if (onP) relay({phase: "counts"}); return countsOf(db).then(function (c) { info = { ok: true, seeded: s, migrated: m, counts: c, phases: s.phases, ms: Math.round(performance.now() - t0) }; return db; }); }); });
     }).catch(function (e) {
       info = { ok: false, reason: String((e && e.message) || e) };
       dbp = Promise.resolve(null);
