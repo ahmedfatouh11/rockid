@@ -227,12 +227,13 @@ input[type=password]::placeholder{color:var(--muted)}
 
 /* description box: full-screen compose, then the ranked answer */
 body[data-route="describe"] .capsule,body[data-route="describe"] nav.tabs{display:none}
-/* the assistant bar belongs where it helps: capture, the library, the map, the guides. It does not sit over
-   a screen that is the person's own account, settings or list of rows. */
-body[data-route="profile"] .capsule,body[data-route="signin"] .capsule,body[data-route="signup"] .capsule,
-body[data-route="settings"] .capsule,body[data-route="mylib"] .capsule,body[data-route="notebook"] .capsule{display:none}
-body[data-route="profile"] .shell,body[data-route="signin"] .shell,body[data-route="signup"] .shell,
-body[data-route="settings"] .shell,body[data-route="mylib"] .shell,body[data-route="notebook"] .shell{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+/* the assistant bar belongs to the two screens where the work happens: capture and the field-test questions.
+   Everywhere else the screen is being read or managed, and nothing floats over it. */
+@media (max-width:899px){
+  body:not([data-route="capture"]):not([data-route="identify"]) .capsule{display:none}
+}
+/* where the bar does not render, the space that kept it off the last card goes with it */
+body:not([data-route="capture"]):not([data-route="identify"]) .shell{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 body[data-route="describe"] main{padding-bottom:40px}
 #backbtn{display:none;margin-inline-end:6px}
 body[data-route="describe"] #backbtn{display:inline-flex}
