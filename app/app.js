@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-cb541de8";
+const BUILD = "b-6fd57ded";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2001,7 +2001,6 @@ function viewProfile() {
       '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button></div>' +
     profRow("settings", t("nav_settings"), L("بقية التفضيلات", "The rest of the preferences"));
   const about = profRow("about", t("about_title"), L("الإصدار والمصادر", "Version and sources")) +
-    profRow("regions", t("region_title"), "") +
     profRow("rocks", L("تصنيف صخرة بالأسئلة", "Classify a rock by questions"), L("أجب بما تعرفه واترك الباقي", "Answer what you know"));
   return '<div class="grid">' + accountBlock() +
     '<section class="panel">' +
@@ -2018,7 +2017,8 @@ function routeView() {
     case "rock": return viewRock();
     case "settings": return viewSettings();
     case "capture": return viewCapture();
-    case "regions": return viewRegions();
+    /* Colour regions is an action on a photo, not a destination: with no photo there is no screen */
+    case "regions": if (!S.shot || !S.regions) { S.route = "home"; return viewHome(); } return viewRegions();
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
     case "chat": return viewChat();
@@ -2125,7 +2125,7 @@ document.addEventListener("click", function (ev) {
 /* ---------- shell ---------- */
 const NAV = [["identify", "nav_identify"], ["library", "nav_library"], ["rocks", "nav_rocks"],
   ["map", "nav_map"], ["kit", "home_kit"], ["guided", "home_guided"],
-  ["notebook", "nav_notebook"], ["regions", "region_title"], ["settings", "nav_settings"]];
+  ["notebook", "nav_notebook"], ["settings", "nav_settings"]];
 
 const ICO = {
   user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"></path></svg>',
@@ -2199,7 +2199,7 @@ function menuHTML() {
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(L("الرئيسية", "Home")) + '</button>';
   const GROUPS = [
     [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"]]],
-    [L("إعدادات", "Settings"), [["regions", "region_title"], ["settings", "nav_settings"], ["about", "about_title"]]],
+    [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["about", "about_title"]]],
     [L("حسابي", "My account"), [["profile", "nav_profile"]]]
   ];
   for (const g of GROUPS) {
