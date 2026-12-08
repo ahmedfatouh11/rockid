@@ -1,6 +1,6 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-b695d01401';
+var CACHE = 'rockid-root-23847369ea';
 var PRECACHE = [
  "index.html",
  "enc/index.html",
@@ -58,13 +58,25 @@ var PRECACHE = [
  "enc/m/wolframite/index.html",
  "enc/m/realgar/index.html",
  "enc/m/orpiment/index.html",
+ "enc/m/actinolite/index.html",
  "enc/m/albite/index.html",
  "enc/m/andalusite/index.html",
+ "enc/m/anorthite/index.html",
  "enc/m/aragonite/index.html",
+ "enc/m/bornite/index.html",
+ "enc/m/celestine/index.html",
  "enc/m/chrysoberyl/index.html",
  "enc/m/cinnabar/index.html",
+ "enc/m/cryolite/index.html",
+ "enc/m/cuprite/index.html",
  "enc/m/diamond/index.html",
+ "enc/m/diopside/index.html",
+ "enc/m/kyanite/index.html",
+ "enc/m/marcasite/index.html",
+ "enc/m/montmorillonite/index.html",
  "enc/m/opal/index.html",
+ "enc/m/pyrolusite/index.html",
+ "enc/m/rhodochrosite/index.html",
  "enc/m/rutile/index.html",
  "enc/m/spinel/index.html",
  "enc/m/stibnite/index.html",

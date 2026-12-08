@@ -37,7 +37,7 @@ def mineral_lib(m):
                ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])), ('اللون', m['coloursAr']), ('المخدش', '، '.join(x['ar'] for x in st)), ('اللمعان', '، '.join(x['ar'] for x in lu)),
                ('الانفصال', m.get('cleavageAr')), ('الكسر', fr[0] if fr else None), ('الهيئة', m['habitAr']), ('معرّف ويكيداتا', m.get('qid'))],
         lead=m.get('descAr'), tests=m.get('testsAr'), related=m.get('assoc', []))
-RN = {'formula', 'معرّف ويكيداتا'}
+RN = {'الصيغة', 'معرّف ويكيداتا'}
 def mineral_t2(m):
     return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m['formula'], group=m['group'], qid=m['qid'], tier2=True, alias=m.get('alias'), mineraloid=m.get('kind') == 'mineraloid',
         props=[('الصنف', m['group']), ('الصيغة', m['formula']), ('النظام البلوري', m['system']), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])), ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])),
@@ -347,6 +347,7 @@ def mineral_article(e):
         capt = ''
         if cr: capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '')
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
+    else: fig = '<p class="sm mut">لا توجد صورة لهذا المعدن بعد.</p>'
     lead = e['lead']; tests = e.get('tests')
     if cit:
         if eg_removed(cit): lead = drop_s(lead, EGP)
