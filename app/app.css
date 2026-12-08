@@ -536,3 +536,6 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
 /* the encyclopedia annotates glossary terms with <abbr>, which browsers underline by default.
    Inside the identify screens that underline reads as a broken word, so it is turned off there only. */
 [data-route="rock"] abbr, [data-route="rock"] abbr[title] { text-decoration: none; border-bottom: 0; }
+
+/* the name linkifier draws a dotted border; inside the identify screens it reads as a broken word */
+[data-route="rock"] .nmtap, [data-route="rock"] .nmtap * { border-bottom: 0 !important; text-decoration: none !important; }

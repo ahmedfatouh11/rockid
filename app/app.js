@@ -1321,7 +1321,6 @@ function viewHome() {
   h += '<p>' + esc(t("home_lead_short")) + '</p>';
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
-  h += '<p class="small">' + esc(t("home_note_short")) + '</p>';
   h += '</div>';
   h += '</div>';
   h += '<section class="howto"><h2>' + esc(t("how_title")) + '</h2><ol>' +
@@ -3163,7 +3162,7 @@ function rockCard() {
     const st = S5[m[1]], p = (PHOTOS || [])[0];
     S.photo = p; S.shot = { url: p, w: 0, h: 0 }; S.match = null; S.answer = null; S.busy = false; S.stage = 3;
     S.rock = Object.assign({ loading: false, pct: 1, failed: false }, st);
-    S.route = "result"; render();
+    S.route = "rock"; render();
   }, 1200); }
   if (document.readyState === "complete") boot(); else window.addEventListener("load", boot);
 })();
