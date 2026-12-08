@@ -988,7 +988,7 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 /* ---- the opening: the wordmark types on, colour fills it, the rule and tagline settle, the mark grows ---- */
 #boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:24px}
-#boot.out{opacity:0;transition:opacity .4s ease}
+#boot.out{opacity:0;transition:opacity .4s ease;pointer-events:none}
 .bword{display:flex;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:-.02em}
 .bword span{opacity:0;transform:translateY(6px);color:#F3F1FB;
   animation:bin .42s cubic-bezier(.2,.8,.2,1) forwards, bfill .55s ease forwards;
