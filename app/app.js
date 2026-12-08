@@ -1862,8 +1862,8 @@ function accountPanel() {
         "Your samples and notebook stay on this device and sync to this account only.")) + '</p>' +
       '<button class="btn ghost" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button>';
   } else {
-    h += '<p class="small">' + esc(L("الحساب يخصّ التصوير والتعريف والدفتر. الموسوعة وصفحات المعادن مفتوحة بلا حساب.",
-      "An account is for capture, identification and the notebook. The encyclopedia and the mineral pages stay open without one.")) + '</p>' +
+    h += '<p class="small">' + esc(L("التصوير والتعريف يعملان بلا حساب. الحساب لعيّناتك ودفترك، وللمزامنة حين تصل.",
+      "Capture and identification work without an account. An account is for your samples and notebook, and for sync when it lands.")) + '</p>' +
       '<input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(L("البريد الإلكتروني", "Email")) + '" style="background:var(--card2);border:1px solid var(--line);border-radius:14px;color:var(--ink);margin:8px 0;padding:14px 16px;font-size:15px;width:100%">' +
       '<input id="authPass" type="password" autocomplete="current-password" placeholder="' + esc(L("كلمة المرور", "Password")) + '" style="margin:0 0 10px;padding:14px 16px;font-size:15px">' +
       '<div class="row"><button class="btn" onclick="App.authIn()">' + esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
@@ -2153,7 +2153,14 @@ function authDo(which) {
 }
 
 const App = {
-  go(r) { S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; render(true); },
+  go(r) {
+    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
+      S.route = "profile"; S.menu = false;
+      S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
+      render(true); return;
+    }
+    S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; render(true);
+  },
   back() { const r = S.backRoute || "home"; S.route = r; render(true); },
   describe() { S.backRoute = S.route; S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; S.route = "describe"; render(true); },
   chat(ctx) {
@@ -2220,7 +2227,11 @@ const App = {
   tab(r) {
     if (r === "enc") { location.href = "../enc/"; return; }
     if (r === "more") { S.menu = true; render(); return; }
-    if (r === "capture" && window.RockAuth && !RockAuth.user()) { S.route = "profile"; render(); return; }
+    /* capture and identification are open to everyone; the account gates only personal things */
+    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
+      S.route = "profile"; S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
+      render(true); return;
+    }
     App.go(r);
   },
   refreshAuth() { render(); },
