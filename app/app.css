@@ -1364,3 +1364,16 @@ body .authcard .authlink{text-align:center;justify-content:center}
 .chips.ideas .chip.idea{font-size:12.5px;line-height:1.25;padding:7px 11px;border-radius:12px;min-height:0}
 .chatscroll:has(.chips.ideas){justify-content:flex-start;padding-top:12vh}
 .chatscroll:has(.chips.ideas) .small{margin-bottom:10px}
+
+/* the drawer is a sheet: opaque, its own header, the page dimmed behind it and its nav out of the way */
+.drawer{background:rgba(5,3,12,.86)}
+.drawerpanel{background:#150F28;border-inline-end:1px solid rgba(255,255,255,.07);width:min(304px,84vw);
+  padding:0 12px calc(16px + env(safe-area-inset-bottom));gap:2px}
+[data-theme="light"] .drawerpanel{background:#FBFAFE}
+body[data-menu="1"] nav.tabs,body[data-menu="1"] .capsule{display:none}
+.drawerhead{display:flex;align-items:center;gap:10px;padding:12px 2px 10px;margin-bottom:4px;
+  border-bottom:1px solid rgba(255,255,255,.07)}
+.drawerbrand{display:inline-flex;align-items:center;gap:9px;font-weight:700;text-decoration:none;color:var(--ink)}
+.drawerbrand img{border-radius:8px;display:block}
+.draweritem{min-height:40px;padding:0 10px;border-radius:12px;display:flex;align-items:center}
+.dgroup{font-size:11px;letter-spacing:.08em;margin:12px 2px 4px;color:#B9AFD8}

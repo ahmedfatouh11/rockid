@@ -2177,7 +2177,7 @@ function shell() {
 
 function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
-  h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
+  h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(L("الرئيسية", "Home")) + '</button>';
   const GROUPS = [
     [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"]]],
