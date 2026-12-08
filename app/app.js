@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-857bbdd3";
+const BUILD = "b-9539bd4e";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2164,11 +2164,11 @@ function shell() {
     '<img class="hdmark" src="icon-192.png" alt="" width="30" height="30">' +
     '<h1 class="title"><a id="brand" class="brandlink" href="../index.html">' + esc(screenTitle()) + '</a></h1>' + topNavHTML() + '<span class="spacer"></span>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
-    '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(L("محادثة AI", "AI Chat")) + '">' +
+    '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(L("مساعد AI", "AI assistant")) + '">' +
       '<svg viewBox="0 0 24 24"><defs><linearGradient id="chatgrad" x1="0" y1="0" x2="1" y2="1">' +
         '<stop offset="0" stop-color="#A231FD"></stop><stop offset="1" stop-color="#5563EE"></stop></linearGradient></defs>' +
         '<path class="bub" d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path>' +
-        '</svg><span class="ailbl">' + esc(L("محادثة AI", "AI Chat")) + '</span>' +
+        '</svg><span class="ailbl">' + esc(L("مساعد AI", "AI assistant")) + '</span>' +
     '</button>' +
     '<button id="accbtn" class="iconbtn accbtn" data-on="' + (window.RockAuth && window.RockAuth.user() ? "1" : "0") + '" onclick="App.go(window.RockAuth && window.RockAuth.user() ? \'profile\' : \'signin\')" aria-label="' + esc(window.RockAuth && window.RockAuth.user() ? L("الحساب", "Account") : L("تسجيل الدخول", "Sign in")) + '">' +
       ICO.user + '</button>' +
