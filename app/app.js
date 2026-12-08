@@ -3179,7 +3179,7 @@ function rockFamily(t) {
 }
 function viewRock() {
   const R = S.rock || {};
-  let h = '<div class="grid"><section class="panel">';
+  let h = '<div class="grid"><section class="panel" spellcheck="false" style="padding-bottom:96px">';
   if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="">';
   if (R.failed) {
     h += '<p class="small">' + esc(rk("لم يكتمل تحميل نموذج التعرّف. يمكنك المحاولة مرة أخرى.", "The identification model did not load. You can try again.")) + '</p>';
@@ -3189,18 +3189,20 @@ function viewRock() {
       '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p>';
   } else if (R.outcome === "answer" && R.pool && R.pool[0]) {
     const t0 = R.pool[0].type, fam = rockFamily(t0);
-    h += '<h1 style="margin:14px 0 4px">' + esc(rkName(t0)) + '</h1>';
-    if (fam) h += '<p class="small" style="margin:0 0 6px">' + esc(rk("المجموعة", "Group")) + ': ' + esc(fam) + '</p>';
+    h += '<h1 style="font-size:40px;line-height:1.15;margin:16px 0 2px;font-weight:800">' + esc(rkName(t0)) + '</h1>';
+    if (fam) h += '<p style="margin:0 0 8px;font-size:15px;opacity:.75">' + esc(fam) + '</p>';
     h += '<p class="small">' + esc(rk("رشّحتها الصورة، وأكّدتها إجاباتك عن الأسئلة.", "The photo proposed it, your answers confirmed it.")) + '</p>' +
-      '<div class="row" style="margin-top:14px"><button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
+      '<div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button>' +
+      '<button class="btn ghost" onclick="App.openRock(\'' + t0 + '\')">' + esc(rk("صفحة النوع", "Type page")) + '</button></div>';
   } else if (R.outcome === "decline") {
     const cands = (R.pool && R.pool.length ? R.pool : (R.top3 || []).map(function (t) { return { type: t }; })).slice(0, 3);
     h += '<h3 style="margin:14px 0 6px">' + esc(rk("لم تحسمه الصورة ولا الأسئلة", "The photo and the questions did not settle it")) + '</h3>' +
-      '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة، ولم تكفِ إجاباتك للفصل بينها. ويمكن أن تحسمها صورة أوضح في ضوء النهار.", "The photo narrowed it to a few types and your answers could not separate them. A clearer photo in daylight may settle it.")) + '</p>' +
+      '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة لم تفصل بينها إجاباتك، وقد تحسمها صورة أوضح في ضوء النهار.", "The photo narrowed it to a few types and your answers could not separate them. A clearer photo in daylight may settle it.")) + '</p>' +
       (R.outside ? '<p class="small">' + esc(rk("هذا النوع قد لا يكون ضمن المكتبة.", "This type may not be in the library.")) + '</p>' : "") +
       '<p style="margin:10px 0 2px">' + esc(rk("أقرب الاحتمالات", "Closest candidates")) + '</p>' +
-      '<p>' + cands.map(function (c) { return esc(rkName(c.type)); }).join(" · ") + '</p>' +
-      '<div class="row" style="margin-top:14px"><button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
+      '<p style="font-size:19px;line-height:1.5;margin:4px 0 0">' + cands.map(function (c) { return esc(rkName(c.type)); }).join(" · ") + '</p>' +
+      '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
   } else if (R.q) {
     const Q = rkQ(R.q), QS = (window.RockModel && RockModel.questions()) || {};
     const vals = R.conf ? [R.conf.expected, "__other"] : ((QS[R.q] || {}).vals || ["yes", "no"]);
