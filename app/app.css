@@ -998,24 +998,24 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 #boot.out{opacity:0;transition:opacity .2s ease;pointer-events:none}
 .bword{display:flex;direction:ltr;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:.01em}
 .bword span{opacity:0;transform:translateY(5px);
-  animation:bin .14s cubic-bezier(.2,.8,.2,1) forwards, bfill .16s ease forwards;
+  animation:bin .26s cubic-bezier(.2,.8,.2,1) forwards, bfill .30s ease forwards;
   background-image:linear-gradient(90deg,#A231FD,#5563EE),linear-gradient(#F3F1FB,#F3F1FB);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   background-size:0% 100%,100% 100%;background-repeat:no-repeat,no-repeat}
-.bword span:nth-child(1){animation-delay:.01s,.05s}
-.bword span:nth-child(2){animation-delay:.02s,.06s}
-.bword span:nth-child(3){animation-delay:.03s,.07s}
-.bword span:nth-child(4){animation-delay:.04s,.08s}
-.bword span:nth-child(5){animation-delay:.05s,.09s}
-.bword span:nth-child(6){animation-delay:.06s,.10s}
+.bword span:nth-child(1){animation-delay:.03s,.12s}
+.bword span:nth-child(2){animation-delay:.06s,.15s}
+.bword span:nth-child(3){animation-delay:.09s,.18s}
+.bword span:nth-child(4){animation-delay:.12s,.21s}
+.bword span:nth-child(5){animation-delay:.15s,.24s}
+.bword span:nth-child(6){animation-delay:.18s,.27s}
 @keyframes bin{to{opacity:1;transform:none}}
 @keyframes bfill{to{background-size:100% 100%,100% 100%}}
 .brule{width:0;height:1px;background:rgba(243,241,251,.35);margin:14px 0 12px;
-  animation:brule .12s cubic-bezier(.2,.8,.2,1) .18s forwards}
+  animation:brule .22s cubic-bezier(.2,.8,.2,1) .34s forwards}
 @keyframes brule{to{width:132px}}
 .btag{margin:0;font-size:13px;letter-spacing:.2px;color:rgba(243,241,251,.62);opacity:0;transform:translateY(4px);
-  animation:bin .12s cubic-bezier(.2,.8,.2,1) .20s forwards}
-.bmark{margin-top:26px;opacity:0;transform:scale(.6);animation:bmark .12s cubic-bezier(.2,.9,.2,1) .22s forwards}
+  animation:bin .22s cubic-bezier(.2,.8,.2,1) .38s forwards}
+.bmark{margin-top:26px;opacity:0;transform:scale(.6);animation:bmark .24s cubic-bezier(.2,.9,.2,1) .42s forwards}
 .bmark img{width:56px;height:56px;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(162,49,253,.35)}
 @keyframes bmark{to{opacity:1;transform:scale(1)}}
 #boot.slow .bmark::after{content:"";display:block;width:56px;height:2px;margin-top:14px;border-radius:2px;
