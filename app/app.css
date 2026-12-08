@@ -1312,3 +1312,10 @@ html[lang="en"] .inwrap .eye{inset-inline-end:auto;right:6px}
   #cground > svg > path:nth-of-type(10){animation-duration:50s;animation-delay:-30s}
   #cground > svg > path:nth-of-type(11){animation-duration:47s;animation-delay:-12s}
   @media (prefers-reduced-motion:reduce){#cground > svg,#cground > svg > path{animation:none}}
+
+/* Sign in: one centred block, a coloured wordmark, and typed text in the palette */
+.authcard h1,.authcard .authsub,.authcard .authlink{text-align:center}
+.authcard .authlink{display:flex;justify-content:center;margin-top:14px}
+#brand{color:#CDB2FF}
+#brand:hover{color:#DCC8FF}
+.in,input,textarea{color:#EADFFF}
