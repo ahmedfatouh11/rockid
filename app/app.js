@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-9539bd4e";
+const BUILD = "b-0d42f13a";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -403,10 +403,9 @@ function toCSV(rows) {
 
 /* ---------- small render helpers ---------- */
 function typeTotal() {
-  let m = 0, r = 0;
-  for (const x of MIN) if (PHOTOS[x.id]) m++;
-  for (const x of ROCKS) if (RPHOTOS[x.id]) r++;
-  return { m: m, r: r, f: UNITS.length };
+  /* count the types the library actually holds. Counting only the ones with a photo made the
+     About screen say 29 rock types while the library screen listed 30, from the same data. */
+  return { m: MIN.length, r: ROCKS.length, f: UNITS.length };
 }
 function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
 function thumb(id, cls) {
