@@ -415,9 +415,11 @@ def rock2_article(e):
     r = e['r2']; R = Refs()
     if r.get('qid'): R.add('w', 'ويكيداتا (التصنيف والاسم العربي)', 'https://www.wikidata.org/wiki/' + r['qid'])
     if r.get('wp'): R.add('p', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية، مترجمة إلى العربية' % r['en'], r['wp'])
-    u = r.get('usgs')
+    u = r.get('usgs') if isinstance(r.get('usgs'), dict) else None
     if u: R.add('u', u['label'], u['url'])
-    lead_keys = ['u'] if u else (['p'] if r.get('wp') else [])
+    rrefs = r.get('refs') or {}
+    for key, rv in rrefs.items(): R.add(key, rv[0], rv[1] if len(rv) > 1 else None)
+    lead_keys = (['w1'] if 'w1' in rrefs else []) or (['u'] if u else (['p'] if r.get('wp') else []))
     badges = '<span class="badge">مقال قصير</span>'
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), badges)
     ph = photo_of(e); cr = credit_of(e); fig = ''
@@ -426,15 +428,17 @@ def rock2_article(e):
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     else: fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
     body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(lead_keys))
+    if r.get('caveat'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(r['caveat'])
     if r.get('nameTag'): body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(r['nameTag'])
     if r.get('note'): body += '<div class="box"><b>ملاحظة.</b> %s</div>' % E(r['note'])
     if r.get('check'): body += '<div class="box"><b>عن المصدر.</b> %s</div>' % E(r['check'])
     dl = '<div class="pr"><dt>الصنف</dt><dd>%s%s</dd></div>' % (E({'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول'}[r['cls']]), R.mark(['w']))
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
-    sc = r.get('secs') or {}
+    sc = r.get('secs') or {}; ps = r.get('psrc') or {}
     for k, a in SECS:
         items = sc.get(k) or []
-        if items: body += acc(k, a, '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(x), R.mark(['p'])) for x in items))
+        marks = ps.get(k) or []
+        if items: body += acc(k, a, '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(x), R.mark(marks[i] if i < len(marks) else ['p'])) for i, x in enumerate(items)))
         else: body += acc(k, a, '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>')
     src_line = ('مصدر هذا المقال بيان من هيئة المسح الجيولوجي الأمريكية (USGS)، والعلامة [١] بجانب المعلومة تفتح مرجعه.'
                 if u else 'مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية، ولم تُربط به أوراق محكَّمة بعد. العلامة [١] بجانب المعلومة تفتح مرجعها.')
