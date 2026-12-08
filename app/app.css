@@ -1337,3 +1337,13 @@ body .authcard .authlink{text-align:center;justify-content:center}
 #askbtn svg{width:26px;height:26px}
 
 .composer .crow textarea{width:auto;flex:1 1 0}
+
+/* his call on the composer: the control sits on the left, smaller, and the field is shorter so the keyboard
+   does not push the composer far up the screen */
+.composer .crow{flex-direction:row-reverse;padding:4px 12px 4px 4px;min-height:46px}
+.composer .crow textarea{min-height:26px;max-height:96px;padding:4px 0}
+.composer .send{width:34px;height:34px}
+.composer .send svg{width:17px;height:17px}
+/* the example questions are a hint, not the screen */
+.chips.ideas .chip.idea{font-size:13px;padding:9px 13px;border-radius:14px}
+.chips.ideas{gap:7px}
