@@ -1175,3 +1175,12 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
   .brule{width:132px}
   #boot.out{transition:none}
 }
+
+/* ---- the article's property rows use the whole panel: label against the reading edge, value against the
+   far edge, one baseline per row, and a hairline between them ---- */
+#app .kv{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);column-gap:18px;row-gap:0;
+  width:100%;font-size:14px}
+#app .kv dt{grid-column:1;justify-self:start;text-align:start;color:var(--muted);padding:10px 0;
+  border-top:1px solid rgba(255,255,255,.08)}
+#app .kv dd{grid-column:2;justify-self:end;text-align:end;margin:0;padding:10px 0;
+  border-top:1px solid rgba(255,255,255,.08);overflow-wrap:anywhere}
