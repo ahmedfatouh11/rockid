@@ -2149,7 +2149,7 @@ function shell() {
 
 function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
-  h += '<div class="drawerhead"><b>' + esc(t("app")) + '</b><button class="iconbtn" onclick="App.menu(false)">✕</button></div>';
+  h += '<div class="drawerhead"><b>' + esc(t("app")) + '</b><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(t("home_capture")) + '</button>';
   const GROUPS = [
     [L("عيّناتي", "My samples"), [["mylib", L("مكتبتي وعيناتي", "My library and samples")]]],
@@ -2157,10 +2157,9 @@ function menuHTML() {
     [L("إعدادات", "Settings"), [["regions", "region_title"], ["settings", "nav_settings"], ["about", "about_title"]]]
   ];
   for (const g of GROUPS) {
-    h += '<p class="small" style="padding:10px 6px 2px">' + esc(g[0]) + '</p>';
+    h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';
     for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' + esc(t(n[1])) + '</button>';
   }
-  h += '<p class="small" style="padding:10px 6px">' + esc(t("menu_note")) + '</p>';
   h += '</nav></div>';
   return h;
 }
