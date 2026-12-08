@@ -31,7 +31,12 @@ async function main(){
     const img=new Image(); img.src='img/'+f; await img.decode();
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
     const g=c.getContext('2d'); g.drawImage(img,0,0);
-    const NC=parseInt(new URLSearchParams(location.search).get('crops')||'9',10); const plan=RockIDIdentify.cropPlan(c.width,c.height).slice(0,NC);
+    const QS=new URLSearchParams(location.search); const NC=parseInt(QS.get('crops')||'9',10);
+    const TIGHT=QS.get('tight')==='1';
+    let plan;
+    if(TIGHT){ const f=0.7, cw=Math.round(c.width*f), ch=Math.round(c.height*f);
+      plan=[[Math.round((c.width-cw)/2),Math.round((c.height-ch)/2),cw,ch]]; }
+    else plan=RockIDIdentify.cropPlan(c.width,c.height).slice(0,NC);
     const logs=[];
     for(const [x,y,w,h] of plan){
       const cc=document.createElement('canvas'); cc.width=w; cc.height=h;
