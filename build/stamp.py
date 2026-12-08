@@ -25,6 +25,10 @@ rsw = ROOT / "sw.js"; rt = rsw.read_text()
 rt2 = re.sub(r"var CACHE = 'rockid-root-[0-9a-z-]+';", "var CACHE = 'rockid-root-%s';" % rh.hexdigest()[:8], rt)
 if rt2 != rt: rsw.write_text(rt2)
 
+# the running build id comes from the same hash, so a deploy always changes what the update check sees
+aj = app / "app.js"; at = aj.read_text()
+at2 = re.sub(r'const BUILD = "[^"]*";', 'const BUILD = "b-%s";' % ver, at, count=1)
+if at2 != at: aj.write_text(at2)
 sw = app / "sw.js"; t = sw.read_text()
 t = re.sub(r"var CACHE = 'rockid-[0-9a-f]{8}';", "var CACHE = 'rockid-%s';" % ver, t); sw.write_text(t)
 # the database seed hash: same inputs, so a data change re-seeds the on-device database
