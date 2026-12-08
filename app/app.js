@@ -1823,6 +1823,24 @@ function view() {
   const m = S.menu ? menuHTML() : "";
   return m + routeView();
 }
+function viewProfile() {
+  const row = (r, label, sub) => '<button class="item" onclick="App.go(\'' + r + '\')"><span style="flex:1"><b>' + esc(label) + '</b>' + (sub ? '<br><span class="small">' + esc(sub) + '</span>' : '') + '</span><span class="chev">' + ICO.chev + '</span></button>';
+  let h = '<div class="grid"><section class="panel"><h1>' + esc(L("ملفي الشخصي", "Profile")) + '</h1>' +
+    '<p class="small">' + esc(L("كل ما يخصّك هنا: عيّناتك وإعداداتك. المحتوى العلمي في الموسوعة.", "Everything that belongs to you is here: your samples and settings. Reference content is in the encyclopedia.")) + '</p>' +
+    '<h3>' + esc(t("settings_lang")) + '</h3><div class="row" role="group">' +
+      '<button class="chip' + (ar() ? " on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">' + esc(t("lang_ar")) + '</button>' +
+      '<button class="chip' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button></div>' +
+    '<div class="list" style="margin-top:14px">' +
+    row("mylib", L("مكتبتي وعيّناتي", "My library and samples")) +
+    row("notebook", t("nav_notebook")) +
+    row("rocks", L("تصنيف صخرة بالأسئلة", "Classify a rock by questions"), L("أجب بما تعرفه واترك الباقي", "Answer what you know")) +
+    row("regions", t("region_title")) +
+    row("settings", t("nav_settings")) +
+    row("about", t("about_title")) +
+    '</div></section></div>';
+  return h;
+}
+
 function routeView() {
   switch (S.route) {
     case "result": return viewResult();
@@ -1843,6 +1861,7 @@ function routeView() {
     case "about": return viewAbout();
     case "save": return viewSave();
     case "mylib": return viewMyLib();
+    case "profile": return viewProfile();
     default: return viewHome();
   }
 }
@@ -1934,6 +1953,7 @@ const NAV = [["identify", "nav_identify"], ["library", "nav_library"], ["rocks",
   ["notebook", "nav_notebook"], ["regions", "region_title"], ["settings", "nav_settings"]];
 
 const ICO = {
+  user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"></path></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>',
   spark: '<svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"></path><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>',
   cam: '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"></path><circle cx="12" cy="13.2" r="3.4"></circle></svg>',
@@ -1947,7 +1967,7 @@ const ICO = {
 };
 const TITLES = { result: "result_title", capture: "home_capture", library: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
   mylib: "nav_mylib", guided: "home_guided", kit: "home_kit", map: "nav_map", notebook: "nav_notebook",
-  settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title" };
+  profile: "app", settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title" };
 function screenTitle() {
   // the bar carries the app name; every screen carries its own heading, so nothing is said twice
   return t("app");
@@ -1959,6 +1979,7 @@ function tabbarHTML() {
     h += '<button data-route="' + it[0] + '" aria-current="' + (S.route === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
          ICO[it[1]] + '<span>' + esc(it[2]) + '</span></button>';
   }
+  h += '<button class="avatar" data-route="profile" aria-current="' + (S.route === "profile") + '" aria-label="' + esc(L("ملفي الشخصي", "Profile")) + '" onclick="App.go(\'profile\')">' + ICO.user + '<span>' + esc(L("ملفي", "Profile")) + '</span></button>';
   return h + '</nav>';
 }
 function topNavHTML() {
@@ -1975,6 +1996,7 @@ function shell() {
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1>' + topNavHTML() + '<span class="spacer"></span>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
+    '<button id="langbtn" class="iconbtn" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '"><span style="font-weight:700;font-size:13px">' + (ar() ? "EN" : "ع") + '</span></button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(t("chat_title")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path><path d="M8.6 12.2h6.8"></path></svg>' +
     '</button>' +

@@ -84,7 +84,7 @@ label.f{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}
 .rank:last-child{border-bottom:0}
 .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
 .bar>i{display:block;height:100%;background:var(--accent)}
-nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
   background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav.tabs button{background:transparent;border:0;color:var(--muted);font-size:10px;display:grid;gap:2px;justify-items:center;padding:6px 2px;border-radius:10px}
 nav.tabs button[aria-current="true"]{color:var(--accent2)}
@@ -547,3 +547,5 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
 .item .thumb,.item .thumb.sq{width:76px;height:76px;border-radius:12px}
 .item{padding-block:10px;gap:14px}
 @media (max-width:480px){.item .thumb,.item .thumb.sq{width:72px;height:72px}}
+
+nav.tabs button.avatar svg{width:22px;height:22px}
