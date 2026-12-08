@@ -3710,19 +3710,52 @@ var buildChecked = false;   /* var, not let: render() runs before this line is r
 function checkBuildOnce() {
   if (buildChecked) return;
   buildChecked = true;
-  fetch("app.js", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+  /* the query is unique on purpose: a plain "app.js" is answered from the worker's cache, which
+     can be the very build this page is already running. This asks the network every time. */
+  fetch("app.js?probe=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
     const m = /const BUILD = "([^"]+)"/.exec(t);
-    if (!m || m[1] === BUILD) return;
+    if (!m || m[1] === BUILD) { try { sessionStorage.removeItem("rockid.updTries"); } catch (e) {} return; }
     if (document.getElementById("newbuild")) return;
+    let tries = 0;
+    try { tries = Number(sessionStorage.getItem("rockid.updTries") || 0); } catch (e) {}
     const bar = document.createElement("button");
     bar.id = "newbuild";
-    bar.textContent = L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
+    bar.textContent = tries >= 1
+      ? L("النسخة الجديدة لم تُحمَّل · أغلق التطبيق وافتحه من جديد", "The new version did not load · close the app and open it again")
+      : L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
     bar.setAttribute("style", "position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline:16px;z-index:80;display:block;margin:0;padding:11px 14px;border:0;border-radius:14px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.34)");
-    bar.onclick = function () { location.reload(); };
+    bar.onclick = function () { applyUpdate(bar); };
     document.body.appendChild(bar);
   }).catch(function () { });
 }
-document.addEventListener("visibilitychange", function () { if (!document.hidden) checkBuildOnce(); });
+/* A new build can hide behind three layers: the browser's http cache, the worker's cache, and a
+   worker that is still the old one. Clear all three, then load the document from the network.
+   If it still comes back old, the banner says so instead of pretending the tap worked. */
+function applyUpdate(bar) {
+  try { sessionStorage.setItem("rockid.updTries", String(Number(sessionStorage.getItem("rockid.updTries") || 0) + 1)); } catch (e) {}
+  try { bar.textContent = L("جارٍ التحديث…", "Updating…"); bar.disabled = true; } catch (e) {}
+  const go = function () {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set("u", String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) { location.reload(); }
+  };
+  const work = [];
+  try {
+    if (window.caches && caches.keys) work.push(caches.keys().then(function (ks) {
+      return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+    }));
+  } catch (e) {}
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) work.push(
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister(); }));
+      }));
+  } catch (e) {}
+  Promise.all(work).then(go, go);
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) { buildChecked = false; checkBuildOnce(); } });
 
 /* ---- the bottom bar steps aside while the page is read downward, and returns on the way up.
    It always returns near the top, at the end of the page, and whenever a screen is drawn. ---- */

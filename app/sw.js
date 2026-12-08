@@ -1,6 +1,6 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-1419327f';
+var CACHE = 'rockid-fe43863b';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
@@ -153,7 +153,7 @@ self.addEventListener('fetch', function(e){
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     // the page itself: try the network so a new build is picked up, fall back to the cache offline
-    e.respondWith(fetch(req).then(function(r){
+    e.respondWith(fetch(req, {cache:'no-store'}).then(function(r){
       var copy = r.clone();
       caches.open(CACHE).then(function(c){ c.put(req, copy); });
       return r;
