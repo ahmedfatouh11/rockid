@@ -1824,9 +1824,53 @@ function view() {
   const m = S.menu ? menuHTML() : "";
   return m + routeView();
 }
+/* ---------- accounts ---------- */
+function authMsg(k) {
+  const M = {
+    conf_notice: ["تم إنشاء الحساب. افتح بريدك وأكّد العنوان قبل تسجيل الدخول.", "Account created. Open your email and confirm the address before signing in."],
+    rate_notice: ["انتظر قليلًا قبل طلب رسالة أخرى.", "Please wait before asking for another email."],
+    resent: ["أُرسلت رسالة تأكيد جديدة.", "A new confirmation email was sent."],
+    bad_login: ["البريد أو كلمة المرور غير صحيحة.", "Wrong email or password."],
+    exists: ["هذا البريد مسجّل بالفعل.", "That email is already registered."],
+    weak: ["كلمة المرور قصيرة. استخدم ستة أحرف على الأقل.", "That password is too short. Use at least six characters."],
+    bad_email: ["هذا البريد غير مقبول.", "That email address is not accepted."],
+    signup_off: ["التسجيل مغلق حاليًا.", "Sign-ups are closed right now."],
+    offline: ["لا اتصال بالشبكة.", "No network connection."],
+    signed_out: ["سُجّل الخروج.", "Signed out."]
+  };
+  const e = M[k]; return e ? L(e[0], e[1]) : k;
+}
+function accountPanel() {
+  const A = window.RockAuth;
+  if (!A) return "";
+  const s = A.state(), u = s.user;
+  let h = '<section class="panel"><h2>' + esc(L("الحساب", "Account")) + '</h2>';
+  if (u) {
+    h += '<p class="small" style="margin:0 0 4px">' + esc(u.email) + '</p>' +
+      '<p class="small">' + esc(L("عيّناتك ودفترك على هذا الجهاز، وتُزامَن مع هذا الحساب وحده.",
+        "Your samples and notebook stay on this device and sync to this account only.")) + '</p>' +
+      '<button class="btn ghost" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button>';
+  } else {
+    h += '<p class="small">' + esc(L("الحساب يخصّ التصوير والتعريف والدفتر. الموسوعة وصفحات المعادن مفتوحة بلا حساب.",
+      "An account is for capture, identification and the notebook. The encyclopedia and the mineral pages stay open without one.")) + '</p>' +
+      '<input id="authEmail" class="search" type="email" inputmode="email" autocomplete="email" placeholder="' + esc(L("البريد الإلكتروني", "Email")) + '" style="margin:8px 0;padding:14px 16px;font-size:15px">' +
+      '<input id="authPass" class="search" type="password" autocomplete="current-password" placeholder="' + esc(L("كلمة المرور", "Password")) + '" style="margin:0 0 10px;padding:14px 16px;font-size:15px">' +
+      '<div class="row"><button class="btn" onclick="App.authIn()">' + esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
+      '<button class="btn ghost" onclick="App.authUp()">' + esc(L("إنشاء حساب", "Create account")) + '</button></div>';
+    if (s.notice === "conf_notice") {
+      h += '<p class="small" style="margin-top:10px">' + esc(authMsg("conf_notice")) + '</p>' +
+        '<button class="btn ghost sm" onclick="App.authResend()"' + (s.wait > 0 ? ' disabled' : '') + '>' +
+        esc(s.wait > 0 ? (L("إعادة الإرسال بعد", "Resend in") + " " + s.wait + (ar() ? " ث" : "s")) : L("إعادة إرسال رسالة التأكيد", "Resend the confirmation email")) + '</button>';
+    }
+  }
+  if (s.err) h += '<p class="small" style="color:var(--warn);margin-top:8px">' + esc(authMsg(s.err)) + '</p>';
+  if (s.notice === "signed_out") h += '<p class="small" style="margin-top:8px">' + esc(authMsg("signed_out")) + '</p>';
+  return h + '</section>';
+}
+
 function viewProfile() {
   const row = (r, label, sub) => '<button class="item" onclick="App.go(\'' + r + '\')"><span style="flex:1"><b>' + esc(label) + '</b>' + (sub ? '<br><span class="small">' + esc(sub) + '</span>' : '') + '</span><span class="chev">' + ICO.chev + '</span></button>';
-  let h = '<div class="grid"><section class="panel"><h1>' + esc(L("ملفي الشخصي", "Profile")) + '</h1>' +
+  let h = '<div class="grid">' + accountPanel() + '<section class="panel"><h1>' + esc(L("ملفي الشخصي", "Profile")) + '</h1>' +
     '<p class="small">' + esc(L("كل ما يخصّك هنا: عيّناتك وإعداداتك. المحتوى العلمي في الموسوعة.", "Everything that belongs to you is here: your samples and settings. Reference content is in the encyclopedia.")) + '</p>' +
     '<h3>' + esc(t("settings_lang")) + '</h3><div class="row" role="group">' +
       '<button class="chip' + (ar() ? " on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">' + esc(t("lang_ar")) + '</button>' +
@@ -2082,6 +2126,14 @@ function render(top) {
   lastRoute = S.route;
 }
 
+function authDo(which) {
+  const A = window.RockAuth; if (!A) return;
+  const e = ((document.getElementById("authEmail") || {}).value || "").trim();
+  const p = (document.getElementById("authPass") || {}).value || "";
+  if (!e || !p) { A.state().err = "bad_login"; render(); return; }
+  (which === "up" ? A.signUp(e, p) : A.signIn(e, p)).then(render);
+}
+
 const App = {
   go(r) { S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; render(true); },
   back() { const r = S.backRoute || "home"; S.route = r; render(true); },
@@ -2147,7 +2199,17 @@ const App = {
     render();
   },
 
-  tab(r) { if (r === "enc") { location.href = "../enc/"; return; } if (r === "more") { S.menu = true; render(); return; } App.go(r); },
+  tab(r) {
+    if (r === "enc") { location.href = "../enc/"; return; }
+    if (r === "more") { S.menu = true; render(); return; }
+    if (r === "capture" && window.RockAuth && !RockAuth.user()) { S.route = "profile"; render(); return; }
+    App.go(r);
+  },
+  refreshAuth() { render(); },
+  authUp() { authDo("up"); },
+  authIn() { authDo("in"); },
+  authResend() { const e = (document.getElementById("authEmail") || {}).value || ""; if (window.RockAuth) RockAuth.resend(e.trim()).then(render); },
+  authOut() { if (window.RockAuth) RockAuth.signOut(); },
   lang(l) { S.lang = l; S.langChosen = true; persist(); render(); },
   setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
   set(attr, v) {
