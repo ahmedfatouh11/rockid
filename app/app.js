@@ -2221,6 +2221,7 @@ function render(top) {
   const pos = focusId && act.selectionStart != null ? act.selectionStart : null;
   document.documentElement.lang = S.lang;
   document.documentElement.setAttribute("data-build", BUILD);
+  checkBuildOnce();
   document.documentElement.dir = ar() ? "rtl" : "ltr";
   document.documentElement.setAttribute("data-theme", curTheme());
   document.getElementById("app").innerHTML = view();
@@ -3582,3 +3583,23 @@ function viewRock() {
   h += '</section></div>';
   return h;
 }
+
+/* the server can be ahead of the page a phone already has open: compare the stamp in the
+   deployed script with the one this page is running, and offer a reload if they differ */
+let buildChecked = false;
+function checkBuildOnce() {
+  if (buildChecked) return;
+  buildChecked = true;
+  fetch("app.js", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+    const m = /const BUILD = "([^"]+)"/.exec(t);
+    if (!m || m[1] === BUILD) return;
+    if (document.getElementById("newbuild")) return;
+    const bar = document.createElement("button");
+    bar.id = "newbuild";
+    bar.textContent = L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
+    bar.setAttribute("style", "position:fixed;z-index:80;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:12px 16px;border:0;border-radius:12px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.35)");
+    bar.onclick = function () { location.reload(); };
+    document.body.appendChild(bar);
+  }).catch(function () { });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) checkBuildOnce(); });
