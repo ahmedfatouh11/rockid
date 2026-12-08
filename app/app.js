@@ -59,7 +59,7 @@ function curTheme() { return S.theme === "light" || S.theme === "dark" ? S.theme
 
 function persist() {
   try {
-    localStorage.setItem(LS, JSON.stringify({ lang: S.lang, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
+    localStorage.setItem(LS, JSON.stringify({ lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
   } catch (e) { /* private mode: keep working, just do not persist */ }
 }
 function restore() {
@@ -67,8 +67,9 @@ function restore() {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     const d = detectLang();
     if (d === "ar") S.lang = "ar";
-    else S.lang = r.lang || "ar";
+    else S.lang = (r.langChosen === true && r.lang) ? r.lang : "ar";
     S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
+    S.langChosen = r.langChosen === true;
     if (Array.isArray(r.specimens)) S.specimens = r.specimens;
     if (r.kit && typeof r.kit === "object") S.kit = r.kit;
     if (typeof r.key === "string") S.key = r.key;
@@ -1832,7 +1833,7 @@ function routeView() {
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
     case "chat": return viewChat();
-    case "library": return viewLibrary();
+    case "library": case "tree": setTimeout(function () { location.replace("../enc/"); }, 0); return "";
     case "rocks": return viewRocks();
     case "tree": return viewTree();
     case "map": return viewMap();
@@ -1952,8 +1953,7 @@ function screenTitle() {
   return t("app");
 }
 function tabbarHTML() {
-  const items = [["capture", "cam", L("تصوير", "Capture")], ["tree", "tree", L("التصنيف", "Classification")],
-                 ["library", "grid", L("المكتبة", "Library")], ["more", "more", L("المزيد", "More")]];
+  const items = [["capture", "cam", L("تصوير", "Capture")], ["enc", "grid", L("الموسوعة", "Encyclopedia")], ["more", "more", L("المزيد", "More")]];
   let h = '<nav class="tabs">';
   for (const it of items) {
     h += '<button data-route="' + it[0] + '" aria-current="' + (S.route === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
@@ -1962,8 +1962,7 @@ function tabbarHTML() {
   return h + '</nav>';
 }
 function topNavHTML() {
-  const items = [["capture", L("تصوير", "Capture")], ["tree", L("التصنيف", "Classification")],
-                 ["library", L("المكتبة", "Library")], ["more", L("المزيد", "More")]];
+  const items = [["capture", L("تصوير", "Capture")], ["enc", L("الموسوعة", "Encyclopedia")], ["more", L("المزيد", "More")]];
   let h = '<nav class="topnav">';
   for (const it of items) {
     h += '<button data-route="' + it[0] + '" aria-current="' + (S.route === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
@@ -1995,8 +1994,8 @@ function menuHTML() {
   h += '<div class="drawerhead"><b>' + esc(t("app")) + '</b><button class="iconbtn" onclick="App.menu(false)">✕</button></div>';
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(t("home_capture")) + '</button>';
   const GROUPS = [
-    [L("المكتبة", "Library"), [["mylib", L("مكتبتي وعيناتي", "My library and samples")], ["library", "nav_library"], ["rocks", "nav_rocks"]]],
-    [L("أدوات", "Tools"), [["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["notebook", "nav_notebook"]]],
+    [L("عيّناتي", "My samples"), [["mylib", L("مكتبتي وعيناتي", "My library and samples")]]],
+    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["notebook", "nav_notebook"]]],
     [L("إعدادات", "Settings"), [["regions", "region_title"], ["settings", "nav_settings"], ["about", "about_title"]]]
   ];
   for (const g of GROUPS) {
@@ -2008,8 +2007,7 @@ function menuHTML() {
   return h;
 }
 
-const TAB_LABELS = { capture: ["تصوير", "Capture"], tree: ["التصنيف", "Classification"], rocks: ["تصنيف الصخور", "Rock class"],
-  library: ["المكتبة", "Library"], more: ["المزيد", "More"] };
+const TAB_LABELS = { capture: ["تصوير", "Capture"], enc: ["الموسوعة", "Encyclopedia"], rocks: ["تصنيف الصخور", "Rock class"], more: ["المزيد", "More"] };
 function syncChrome() {
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
@@ -2122,8 +2120,8 @@ const App = {
     render();
   },
 
-  tab(r) { if (r === "more") { S.menu = true; render(); return; } App.go(r); },
-  lang(l) { S.lang = l; persist(); render(); },
+  tab(r) { if (r === "enc") { location.href = "../enc/"; return; } if (r === "more") { S.menu = true; render(); return; } App.go(r); },
+  lang(l) { S.lang = l; S.langChosen = true; persist(); render(); },
   setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
   set(attr, v) {
     const x = S.tests;
