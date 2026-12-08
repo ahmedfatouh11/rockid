@@ -1292,3 +1292,8 @@ nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));bo
   -webkit-backdrop-filter:blur(34px) saturate(1.4) brightness(.8);
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 10px,#000 28px);
   mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 10px,#000 28px)}
+
+/* an affordance inside a field sits on the reading direction's trailing edge: right in English, left in Arabic */
+html[lang="en"] .inwrap .in{padding-inline-end:0;padding-right:64px}
+html[lang="en"] .authcard .inwrap .in{padding-inline-end:0;padding-right:52px}
+html[lang="en"] .inwrap .eye{inset-inline-end:auto;right:6px}
