@@ -518,16 +518,16 @@ nav.tabs button:active,.topnav button:active,.iconbtn:active,#askdesk:active,#to
    Alegreya Sans SC only on short labels. A formula never takes Alegreya.
    ============================================================ */
 @font-face{font-family:"Limelight";src:url(fonts/Limelight-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"AlegreyaSC";src:url(fonts/AlegreyaSansSC-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"AlegreyaSC";src:url(fonts/AlegreyaSansSC-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Almarai";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Almarai";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/AlegreyaSansSC-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/AlegreyaSansSC-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexArabic";src:url(fonts/ElMessiri-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexArabic";src:url(fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"PlexArabic";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexArabic";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
 body{font-family:"Montserrat","PlexArabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 h1{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.02em}
-h2,h3{font-family:"ElMessiri","Montserrat",sans-serif}
-.badge,.howto h2,.libhead h2{font-family:"AlegreyaSC","ElMessiri",sans-serif;letter-spacing:.04em}
+h2,h3{font-family:"Fraunces","PlexArabic",sans-serif}
+.badge,.howto h2,.libhead h2{font-family:"Fraunces","PlexArabic",sans-serif;letter-spacing:.04em}
 .kv dd,.item .small,.drank .dtx b{font-family:inherit}
 
 /* ===== capture screen: one line of title, two equal buttons, one box of words ===== */
@@ -936,7 +936,7 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
     line-height:1.25;letter-spacing:-.2px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
     text-align:center}
   body[data-route="capture"] .caps{padding:16px;text-align:start}
-  body[data-route="capture"] .caps h2{font-family:"AlegreyaSC","ElMessiri",sans-serif;font-size:12px;
+  body[data-route="capture"] .caps h2{font-family:"Fraunces","PlexArabic",sans-serif;font-size:12px;
     letter-spacing:.48px;font-weight:600;color:var(--muted);margin:0 0 12px;text-align:center}
   body[data-route="capture"] .caps ol{gap:8px}
   body[data-route="capture"] .caps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;
@@ -1086,7 +1086,7 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
     line-height:1.25;letter-spacing:-.2px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
     text-align:center}
   body[data-route="capture"] .caps{padding:16px;text-align:start}
-  body[data-route="capture"] .caps h2{font-family:"AlegreyaSC","ElMessiri",sans-serif;font-size:12px;
+  body[data-route="capture"] .caps h2{font-family:"Fraunces","PlexArabic",sans-serif;font-size:12px;
     letter-spacing:.48px;font-weight:600;color:var(--muted);margin:0 0 12px;text-align:center}
   body[data-route="capture"] .caps ol{gap:8px}
   body[data-route="capture"] .caps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;
