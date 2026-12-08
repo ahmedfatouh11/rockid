@@ -268,6 +268,12 @@ EGP = re.compile('مصر|سيناء|الصحراء الشرقية|الصحراء
 def sents(t): return [x for x in re.split(r'(?<=[.؟!])\s+', t.strip()) if x.strip()]
 def drop_s(t, pat): return ' '.join(x for x in sents(t or '') if not pat.search(x))
 def eg_removed(cit): return any(c['status'] == 'removed' for c in cit['claims'])
+def eg_only(cit):
+    ks = []
+    for c in cit['claims']:
+        if c['claim'].startswith('Egypt-specific') and c['status'] in ('supported', 'partially supported'):
+            ks += [k for k in c['by'] if k not in ks]
+    return ks
 def eg_keys(cit):
     ks = []
     for c in cit['claims']:
@@ -350,7 +356,7 @@ def mineral_article(e):
             tests = ' '.join(x for x in sents(tests) if not any(w in x for w in cw))
     if t2: lead = 'مقال قصير. فيه اسم المعدن وصيغته ونظامه البلوري وخصائصه المقيسة مع مصدر كل منها، وفقرة موجزة. الأقسام التي لم يُعثر لها على مصدر لم تُكتب بعد.'
     if cit and occ and not eg_removed(cit) and lead:
-        lead_html = ' '.join(E(x) + (R.mark(occ) if EGP.search(x) else '') for x in sents(lead)) + lead_mark
+        lead_html = ' '.join(E(x) + (R.mark(eg_only(cit) or occ) if EGP.search(x) else '') for x in sents(lead)) + lead_mark
     else: lead_html = E(lead) + lead_mark if lead else ''
     body = h + fig + ('<p class="lead">%s</p>' % lead_html if lead else '')
     if tests: body += '<div class="box"><b>للتأكد بسرعة:</b> %s</div>' % E(tests)
@@ -371,8 +377,9 @@ def mineral_article(e):
         lg = L.get(e['id'], {})
         for k, _ in SECS: secs[k] = [(x, []) for x in lg.get(k, [])]
         if cit:
-            if eg_removed(cit): secs['where'] = [(x2, []) for x2 in (drop_s(x, EGP) for x, _c in secs.get('where', [])) if x2]
-            else: secs['where'] = [(x, occ) for x, _c in secs.get('where', [])]
+            if eg_removed(cit):
+                for _k in secs: secs[_k] = [(x2, []) for x2 in (drop_s(x, EGP) for x, _c in secs.get(_k, [])) if x2]
+            else: secs['where'] = [(x, (eg_only(cit) or occ) if EGP.search(x) else occ) for x, _c in secs.get('where', [])]
     for k, a in SECS:
         items = secs.get(k) or []
         if items: inner = '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(an(x) if t2 else x), R.mark([c for c in cs if c in R.ix])) for x, cs in items)
@@ -429,7 +436,7 @@ def rock_article(e):
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
     for k, a in SECS:
         items = lg.get(k) or ([e['where']] if k == 'where' and not lg.get('where') and e['where'] else [])
-        if cit and eg_removed(cit) and k == 'where': items = [x2 for x2 in (drop_s(x, EGP) for x in items) if x2]
+        if cit and eg_removed(cit): items = [x2 for x2 in (drop_s(x, EGP) for x in items) if x2]
         inner = '<div class="txt">%s</div>' % ''.join('<p>%s</p>' % E(x) for x in items) if items else '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>'
         body += acc(k, a, inner)
         if k == 'tell' and lg.get('alabaster'):
@@ -438,7 +445,7 @@ def rock_article(e):
     if sp:
         body += '<section class="sec spec"><h2>عيّناتك</h2>'
         for z in sp:
-            body += '<h3>%s</h3>' % E(z['ar']) + ''.join('<img loading="lazy" decoding="async" src="../../../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in d['sphotos'].get(z['id'], []) if not (u.split('/')[-1] == 's_%s.jpg' % e['id'] and e['id'] not in d['rphotos'])) + '<p>%s</p>' % E(z['thisAr'])
+            body += '<h3>%s</h3>' % E(z['ar']) + ''.join('<img loading="lazy" decoding="async" src="../../../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in d['sphotos'].get(z['id'], []) if not (u.split('/')[-1] == 's_%s.jpg' % e['id'] and e['id'] not in d['rphotos'])) + '<p>%s</p>' % E(drop_s(z['thisAr'], EGP) if cit and eg_removed(cit) else z['thisAr'])
         body += '</section>'
     srcn = '<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني دعمًا جزئيًّا. فقرات الأقسام الخمسة لم تُنسب فقرةً فقرة بعد.</p>' if cit else '<p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
     body += '<section class="sec"><h2>المصادر</h2>%s%s</section>' % (srcn, R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>')
