@@ -1479,8 +1479,30 @@ function rockThumbHTML(id) {
 
 /* ---------- tree: the rock families, grouped by class ---------- */
 const TREE_CLASSES = Array.from(new Set(ROCKS_ALL.map(r => r.cls).filter(Boolean)));
+if (S.treeView !== "grid") S.treeView = "list";
+S.treeOpen = S.treeOpen || {};      /* class -> open, this session */
+S.treeGroup = S.treeGroup || {};    /* "class|structure" -> open, this session */
+
+/* the structure values this class actually carries, in the vocabulary's own order, then the entries that
+   carry no structure at all: a group with nothing in it is never drawn */
+function treeGroups(list) {
+  const out = [];
+  for (const k of Object.keys(LAB.structure || {})) {
+    const sub = list.filter(r => r.structure === k);
+    if (sub.length) out.push({ key: k, label: lab("structure", k), list: sub });
+  }
+  const rest = list.filter(r => !r.structure);
+  if (rest.length) out.push({ key: "", label: L("بلا بنية مسجّلة", "no recorded structure"), list: rest });
+  return out;
+}
+
 function viewTree() {
-  const order = Object.keys(LAB.structure || {});
+  const grid = S.treeView === "grid";
+  const seg = '<div class="segwrap"><div class="seg" role="group" aria-label="' + esc(L("طريقة العرض", "View")) + '">' +
+    '<button class="segb' + (grid ? "" : " on") + '" aria-pressed="' + (!grid) + '" onclick="App.treeView(\'list\')">' + esc(L("قائمة", "List")) + '</button>' +
+    '<button class="segb' + (grid ? " on" : "") + '" aria-pressed="' + grid + '" onclick="App.treeView(\'grid\')">' + esc(L("شبكة", "Grid")) + '</button>' +
+    '</div></div>';
+
   const rows = list => {
     let s = '<div class="list">';
     for (const r of list) {
@@ -1488,25 +1510,52 @@ function viewTree() {
         '<span style="flex:1"><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') +
         '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) +
         (RPHOTOS[r.id] ? '' : ' · ' + esc(L("بلا صورة بعد", "no photo yet"))) +
-        '</span></span>' +
-        '<span class="chev">' + ICO.chev + '</span></button>';
+        '</span></span><span class="chev">' + ICO.chev + '</span></button>';
     }
     return s + '</div>';
   };
-  let h = '<div class="grid">';
+
+  /* a tile carries its name over the photo: the gradient keeps white text legible on a pale rock as well as
+     a dark one, and the name clips with an ellipsis rather than growing to three lines */
+  const tile = r => '<button class="tcell" onclick="App.openRock(\'' + r.id + '\')" aria-label="' + esc(nm(r)) + '">' +
+    '<span class="tile">' +
+    (RPHOTOS[r.id]
+      ? '<img src="' + esc(THUMBS[r.id] || RPHOTOS[r.id]) + '" alt="" loading="lazy" decoding="async">'
+      : '<span class="tnone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 18.5h15"></path><path d="M8 15.5 12 6l4 9.5"></path></svg></span>') +
+    '<span class="tlabel">' + esc(nm(r)) + '</span></span></button>';
+
+  let h = seg + '<div class="grid">';
   for (const cls of TREE_CLASSES) {
     const list = ROCKS_ALL.filter(r => r.cls === cls);
     if (!list.length) continue;
-    h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) +
-      '</h2><span class="badge">' + list.length + '</span></div>';
-    for (const k of order) {
-      const sub = list.filter(r => r.structure === k);
-      if (!sub.length) continue;
-      h += '<h3>' + esc(lab("structure", k)) + ' <span class="badge">' + sub.length + '</span></h3>' + rows(sub);
+    const groups = treeGroups(list);
+
+    if (grid) {
+      h += '<section class="panel"><div class="treehead"><h2>' + esc(lab("cls", cls)) +
+        '</h2><span class="badge">' + list.length + '</span></div>';
+      for (const g of groups) {
+        h += '<h3 class="tghead">' + esc(g.label) + ' <span class="badge">' + g.list.length + '</span></h3>' +
+          '<div class="treegrid">' + g.list.map(tile).join("") + '</div>';
+      }
+      h += '</section>';
+      continue;
     }
-    const rest = list.filter(r => !r.structure);
-    if (rest.length) h += '<h3>' + esc(L("بلا بنية مسجّلة", "no recorded structure")) +
-      ' <span class="badge">' + rest.length + '</span></h3>' + rows(rest);
+
+    /* list mode is two collapsible levels, everything closed: the counts are what a closed tree reads by */
+    const open = S.treeOpen[cls] === true;
+    h += '<section class="panel"><button class="treehead treebtn' + (open ? ' open' : '') + '" aria-expanded="' + open +
+      '" onclick="App.treeCls(\'' + esc(cls) + '\')"><h2>' + esc(lab("cls", cls)) +
+      '</h2><span class="badge">' + list.length + '</span><span class="chev">' + ICO.chev + '</span></button>';
+    if (open) {
+      for (const g of groups) {
+        const gk = cls + '|' + g.key;
+        const gopen = S.treeGroup[gk] === true;
+        h += '<button class="subhead treebtn' + (gopen ? ' open' : '') + '" aria-expanded="' + gopen +
+          '" onclick="App.treeGrp(\'' + esc(gk) + '\')"><h3>' + esc(g.label) +
+          '</h3><span class="badge">' + g.list.length + '</span><span class="chev">' + ICO.chev + '</span></button>';
+        if (gopen) h += rows(g.list);
+      }
+    }
     h += '</section>';
   }
   return h + '</div>';
@@ -2073,6 +2122,9 @@ const App = {
     c.busy = true; render(); chatScroll();
     chatAskGemini(++S.req);
   },
+  treeView(v) { S.treeView = (v === "grid" ? "grid" : "list"); persist(); render(); },
+  treeCls(cls) { S.treeOpen[cls] = !S.treeOpen[cls]; render(); },
+  treeGrp(k) { S.treeGroup[k] = !S.treeGroup[k]; render(); },
   descText(v) { S.desc.text = v; },
   dchip(label) {
     const el = document.getElementById("rockid-desc");
