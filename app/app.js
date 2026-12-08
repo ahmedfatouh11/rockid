@@ -1278,6 +1278,15 @@ function chatFormat(t) {
   return s.replace(/\n{3,}/g, "\n\n").replace(/\n/g, "<br>");
 }
 
+function chatHM(m) {
+  const d = new Date((m && m.ts) || Date.now());
+  return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+function chatDay(ms) {
+  const d = new Date(ms);
+  return L(d.toLocaleDateString("ar-EG", { day: "numeric", month: "long" }),
+           d.toLocaleDateString("en-GB", { day: "numeric", month: "long" }));
+}
 function viewChat() {
   const c = S.chat;
   let h = '<div class="chatwrap">';
@@ -1292,7 +1301,11 @@ function viewChat() {
     for (const q of CHAT_IDEAS.slice(0, 3)) h += '<button class="chip idea" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
     h += '</div>';
   }
+  let lastDay = null;
   for (const m of c.msgs) {
+    const ms = (m && m.ts) || Date.now();
+    const dk = new Date(ms).toDateString();
+    if (dk !== lastDay) { lastDay = dk; h += '<div class="daydiv">' + esc(chatDay(ms)) + '</div>'; }
     h += '<div class="bub ' + (m.role === "me" ? "me" : "ai") + '">' + chatFormat(m.text);
     if (m.role !== "me") {
       const hits = chatNameHits(m.text);
@@ -1306,7 +1319,7 @@ function viewChat() {
         h += '</div>';
       }
     }
-    h += '</div>';
+    h += '<time>' + chatHM(m) + (m.role === "me" ? ' <span class="ticks">✓✓</span>' : '') + '</time></div>';
   }
   if (c.busy) h += '<div class="bub ai"><span class="small">' + esc(t("chat_thinking")) + '</span></div>';
   if (c.err) h += '<div class="bub ai err">' + esc(c.err) + '</div>';
@@ -1314,7 +1327,8 @@ function viewChat() {
   h += '<div class="composer">' +
     '<textarea id="rockid-chat-in" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
     '<button class="send" data-empty="1" onclick="App.chatSend()" aria-label="' + esc(t("chat_send")) + '">' +
-    '<svg viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>' +
+    '<svg class="arw" viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+    '<svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' +
     '</div>' +
     '<p class="chatfoot">' + esc(L("المحادثة مؤقتة ولا تُحفظ.", "The conversation is temporary and is not saved.")) + '</p></div>';
   return h;
