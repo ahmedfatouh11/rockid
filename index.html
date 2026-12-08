@@ -479,6 +479,23 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     mask-image:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.16) 100%)}
   .facet svg{width:100%;height:100%;display:block}
   .lp{position:relative;z-index:1}
+
+  /* the ground is alive: cells drift on their own clock, the layer underneath drifts slower for depth */
+  @keyframes cgdrift{0%{transform:translate3d(-1.4%,-.9%,0) scale(1.04)}50%{transform:translate3d(1.1%,.7%,0) scale(1.065)}100%{transform:translate3d(-1.4%,-.9%,0) scale(1.04)}}
+  @keyframes cgcell{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(2.6px,-3.4px,0)}100%{transform:translate3d(0,0,0)}}
+  .facet > svg{animation:cgdrift 96s ease-in-out infinite;transform-origin:50% 45%}
+  .facet > svg > path{animation:cgcell 46s ease-in-out infinite}
+  .facet > svg > path:nth-of-type(2){animation-duration:52s;animation-delay:-9s}
+  .facet > svg > path:nth-of-type(3){animation-duration:41s;animation-delay:-21s}
+  .facet > svg > path:nth-of-type(4){animation-duration:57s;animation-delay:-33s}
+  .facet > svg > path:nth-of-type(5){animation-duration:44s;animation-delay:-15s}
+  .facet > svg > path:nth-of-type(6){animation-duration:49s;animation-delay:-27s}
+  .facet > svg > path:nth-of-type(7){animation-duration:39s;animation-delay:-6s}
+  .facet > svg > path:nth-of-type(8){animation-duration:54s;animation-delay:-38s}
+  .facet > svg > path:nth-of-type(9){animation-duration:43s;animation-delay:-18s}
+  .facet > svg > path:nth-of-type(10){animation-duration:50s;animation-delay:-30s}
+  .facet > svg > path:nth-of-type(11){animation-duration:47s;animation-delay:-12s}
+  @media (prefers-reduced-motion:reduce){.facet > svg,.facet > svg > path{animation:none}}
 </style>
 </head>
 <body data-build="r2-1216c">
