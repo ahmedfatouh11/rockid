@@ -428,9 +428,12 @@ def rock2_article(e):
     dl = '<div class="pr"><dt>الصنف</dt><dd>%s%s</dd></div>' % (E({'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول'}[r['cls']]), R.mark(['w']))
     dl += '<div class="pr"><dt>معرّف ويكيداتا</dt><dd class="l">%s</dd></div>' % E(r['qid'])
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
+    sc = r.get('secs') or {}
     for k, a in SECS:
-        body += acc(k, a, '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>')
-    body += '<section class="sec"><h2>المصادر</h2><p class="sm mut">مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية فقط، ولم تُربط به أوراق محكَّمة بعد. العلامة [١] بجانب المعلومة تفتح مرجعها.</p>%s</section>' % R.html()
+        items = sc.get(k) or []
+        if items: body += acc(k, a, '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(x), R.mark(['p'])) for x in items))
+        else: body += acc(k, a, '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>')
+    body += '<section class="sec"><h2>المصادر</h2><p class="sm mut">مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية، ولم تُربط به أوراق محكَّمة بعد. العلامة [١] بجانب المعلومة تفتح مرجعها.</p>%s</section>' % R.html()
     rel = [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:6]
     body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="%s">%s</a>' % (h_, E(t)) for h_, t in rel)
     return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../rocks/', 'الصخور'), (None, e['ar'])]) + body, 3)
