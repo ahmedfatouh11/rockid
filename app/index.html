@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
-<link rel="stylesheet" href="app.css?v=aab6967d">
+<link rel="stylesheet" href="app.css?v=25aef6d8">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,10 +22,10 @@
 <script>
 (function(){
   var load = function(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej(new Error(src)); }; document.body.appendChild(s); }); };
-  fetch('data.json?v=aab6967d').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
+  fetch('data.json?v=25aef6d8').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
     window.__DATA__ = d;
     var boot = document.getElementById('boot'); if (boot) boot.remove();
-    return load('ui.js?v=aab6967d').then(function(){ return load('identify.js?v=aab6967d'); }).then(function(){ return load('rock.js?v=aab6967d'); }).then(function(){ return load('db.js?v=aab6967d').then(function(){ return load('auth.js?v=aab6967d'); }); }).then(function(){ return load('app.js?v=aab6967d'); });
+    return load('ui.js?v=25aef6d8').then(function(){ return load('identify.js?v=25aef6d8'); }).then(function(){ return load('rock.js?v=25aef6d8'); }).then(function(){ return load('db.js?v=25aef6d8').then(function(){ return load('auth.js?v=25aef6d8'); }); }).then(function(){ return load('app.js?v=25aef6d8'); });
   }).catch(function(e){
     document.body.innerHTML = '<pre style="color:#f66;padding:24px;font:13px/1.5 monospace"></pre>';
     document.body.firstChild.textContent = 'load failed: ' + (e && e.message || e);

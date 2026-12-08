@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1210f";
+const BUILD = "r2-1211a";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1325,7 +1325,7 @@ function viewChat() {
   h += '</div>';
   h += '<div class="composer"><div class="crow">' +
     '<textarea id="rockid-chat-in" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
-    '<button class="send" data-empty="1" onclick="App.chatSend()" aria-label="' + esc(t("chat_send")) + '">' +
+    '<button class="send" data-empty="1" aria-pressed="false" onclick="App.chatAct()" aria-label="' + esc(t("chat_send")) + '">' +
     '<svg class="arw" viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
     '<svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' +
     '</div>' +
@@ -2322,6 +2322,64 @@ const App = {
   chatText(v) { const el = document.getElementById("rockid-chat-in"); if (el) el.value = v; },
   chatGrow(el) { el.style.height = "auto"; el.style.height = Math.min(120, el.scrollHeight) + "px"; el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden"; var b = document.querySelector(".composer .send"); if (b) b.setAttribute("data-empty", el.value.trim() ? "0" : "1"); },
   chatClear() { S.chat = { msgs: [], ctx: S.chat.ctx, busy: false, err: "" }; chatSave(); render(); },
+  /* the round button in the composer sends when there is text and dictates when there is not */
+  chatAct() {
+    const el = document.getElementById("rockid-chat-in");
+    if (el && el.value.trim()) return this.chatSend();
+    return this.dictate();
+  },
+  dictate() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.querySelector(".composer .send");
+    const stop = function () {
+      var b = document.querySelector(".composer .send");
+      if (b) { b.classList.remove("rec"); b.setAttribute("aria-pressed", "false"); }
+    };
+    if (this._rec && this._rec._on) { try { this._rec.stop(); } catch (e) {} return; }
+    if (!SR) {
+      S.chat.err = L("الإدخال الصوتي غير متاح في هذا المتصفح. اكتب سؤالك.", "Voice input is not available in this browser. Type your question instead.");
+      render(); chatScroll(); return;
+    }
+    const rec = new SR();
+    rec.lang = ar() ? "ar-EG" : "en-US";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    const el = document.getElementById("rockid-chat-in");
+    const base = el ? el.value : "";
+    rec.onstart = function () {
+      rec._on = true;
+      var b = document.querySelector(".composer .send");
+      if (b) { b.classList.add("rec"); b.setAttribute("aria-pressed", "true"); }
+    };
+    rec.onresult = function (ev) {
+      var t = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+      var box = document.getElementById("rockid-chat-in");
+      if (box) {
+        box.value = (base ? base.replace(/\s+$/, "") + " " : "") + t;
+        App.chatGrow(box);
+      }
+    };
+    rec.onerror = function (ev) {
+      var e = ev && ev.error;
+      if (e === "not-allowed" || e === "service-not-allowed") S.chat.err = L("لم يُسمح باستخدام الميكروفون.", "The microphone permission was refused.");
+      else if (e === "no-speech") S.chat.err = L("لم يُسمع كلام. جرّب مرة أخرى.", "No speech was heard. Try again.");
+      else if (e !== "aborted") S.chat.err = L("تعذّر الإدخال الصوتي.", "Voice input did not work.");
+    };
+    rec.onend = function () {
+      rec._on = false; stop();
+      var box = document.getElementById("rockid-chat-in");
+      if (box) App.chatGrow(box);
+      if (S.chat.err) { render(); chatScroll(); }
+    };
+    this._rec = rec;
+    try { rec.start(); } catch (e) {
+      stop();
+      S.chat.err = L("لم يبدأ الإدخال الصوتي.", "Voice input did not start.");
+      render(); chatScroll();
+    }
+  },
   chatSend() {
     const c = S.chat, el = document.getElementById("rockid-chat-in");
     const text = el ? el.value.trim() : "";

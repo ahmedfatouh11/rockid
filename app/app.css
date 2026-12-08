@@ -877,3 +877,10 @@ body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc
 .brandlink,.drawerbrand{color:inherit;text-decoration:none;display:inline-block;border-radius:8px}
 .brandlink:focus-visible,.drawerbrand:focus-visible,.wordmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 h1.title{min-width:0}
+
+/* the composer button records when the field is empty, and says so while it listens */
+.composer .send.rec{background:#E5484D;color:#fff;animation:recpulse 1.4s ease-in-out infinite}
+.composer .send.rec svg.mic{display:block}
+.composer .send.rec svg.arw{display:none}
+@keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}50%{box-shadow:0 0 0 8px rgba(229,72,77,0)}}
+@media (prefers-reduced-motion: reduce){.composer .send.rec{animation:none}}
