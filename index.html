@@ -38,8 +38,8 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   .lp{position:relative;z-index:1;max-width:600px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;min-height:100dvh}
   .glow{max-width:100vw}
   /* top bar over the hero */
-  .top{position:absolute;top:0;inset-inline:0;z-index:6;display:flex;align-items:center;justify-content:space-between;
-    padding:12px 14px;gap:10px}
+  .top{position:relative;inset-inline:0;z-index:6;display:flex;align-items:center;justify-content:space-between;
+    padding:10px 14px;gap:10px}
   .brand{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:19px;letter-spacing:-.2px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
   .burger{width:46px;height:46px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
     background:rgba(22,22,24,.55);border:1px solid var(--line);border-radius:14px;cursor:pointer;padding:0;
@@ -125,6 +125,12 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   html[data-theme="light"] .tile:nth-child(3) .tico svg{stroke:#D8337F}
   .tile .tico svg{width:26px;height:26px;stroke:#A78BFA;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .tile .tnum{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.3}
+  @media (max-height:760px){
+    .herotext{padding:10px 20px 14px}
+    .wordmark{font-size:clamp(30px,9vw,42px)!important;margin-bottom:10px!important}
+    .herotext h1{font-size:clamp(18px,5vw,24px)!important}
+    .arrowrow{min-height:clamp(80px,11vh,100px)}
+  }
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .herotext h1,.herotext .hsub,.herotext .cta{animation:rise .26s ease-out both}
   .tiles .tile{animation:rise .28s ease-out both}
@@ -133,19 +139,18 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   @media (prefers-reduced-motion: reduce){.herotext h1,.herotext .hsub,.herotext .cta,.tiles .tile,.heroimg{animation:none!important;transform:none!important}}
 
   /* hero */
-  .hero{position:relative;height:min(46vh,380px);overflow:hidden;border-radius:0 0 20px 20px;
+  .hero{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:0 0 20px 20px;
     background:
-      radial-gradient(120% 90% at 12% -10%,rgba(124,58,237,.55) 0%,rgba(124,58,237,0) 62%),
-      radial-gradient(110% 80% at 92% 4%,rgba(56,140,255,.42) 0%,rgba(56,140,255,0) 58%),
-      radial-gradient(90% 70% at 70% 108%,rgba(232,56,143,.28) 0%,rgba(232,56,143,0) 60%),
-      linear-gradient(168deg,#1B1330 0%,#141026 46%,#0F0C1B 100%)}
-  .heroimg{position:absolute;inset:0;background-image:var(--hero-photo,none);background-size:cover;background-position:center 38%}
+      radial-gradient(120% 70% at 8% 0%,rgba(124,58,237,.30) 0%,rgba(124,58,237,0) 58%),
+      radial-gradient(90% 60% at 96% 2%,rgba(56,140,255,.22) 0%,rgba(56,140,255,0) 56%),
+      #06060A}
+  .heroimg{order:2;width:100%;height:clamp(92px,17vh,160px);flex:0 0 auto;background-color:#06060A;background-image:var(--hero-photo,none);background-size:cover;background-position:center top}
   
-  .herograd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,8,.90) 0%,rgba(4,4,8,.72) 32%,rgba(4,4,8,.28) 54%,rgba(4,4,8,0) 70%)}
-  .herotext{position:absolute;inset-inline:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-start;padding:54px 20px 16px;text-align:center}
-  .wordmark{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-1px;line-height:.98;font-size:clamp(40px,12.4vw,58px);margin:0 0 10px;color:#FFFFFF}
-  .herotext h1{font-family:"Montserrat","PlexArabic",system-ui,sans-serif;font-size:clamp(23px,6.6vw,32px);line-height:1.16;margin:0 0 10px;font-weight:800;text-shadow:0 2px 22px rgba(0,0,0,.55)}
-  .herotext p{margin:0 auto 16px;max-width:32ch;color:#EDEDF2;font-size:13.5px;line-height:1.55;text-shadow:0 1px 14px rgba(0,0,0,.85)}
+  .herograd{display:none;position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,4,8,.90) 0%,rgba(4,4,8,.72) 32%,rgba(4,4,8,.28) 54%,rgba(4,4,8,0) 70%)}
+  .herotext{position:static;order:1;display:flex;flex-direction:column;justify-content:flex-start;padding:14px 20px 18px;text-align:center}
+  .wordmark{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-1px;line-height:.98;font-size:clamp(34px,10.4vw,50px);margin:0 0 12px;color:#FFFFFF}
+  .herotext h1{font-family:"Montserrat","PlexArabic",system-ui,sans-serif;font-size:clamp(20px,5.6vw,27px);line-height:1.24;margin:0 0 10px;font-weight:800;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+  .herotext p{margin:0 auto 16px;max-width:32ch;color:#EDEDF2;font-size:clamp(12px,3.3vw,13.5px);line-height:1.5}
   .cta a{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:16px 30px;min-height:52px;
     font-weight:800;font-size:15.5px;text-decoration:none;background:var(--grad);color:#fff;
     box-shadow:0 8px 26px rgba(232,56,143,.28);transition:transform .13s ease-out,filter .13s ease-out}
@@ -213,7 +218,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     .glow{display:none}
     .top{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
       padding:14px 40px;gap:16px;background:linear-gradient(180deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.72) 62%,rgba(8,8,10,0) 100%)}
-    .top .brand{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:19px;letter-spacing:-.2px;text-shadow:none}
+    .top .brand{display:none}
     .toplinks{display:flex;align-items:center;gap:38px;position:absolute;left:50%;transform:translateX(-50%)}
     .toplinks a{position:relative;font-size:15.5px;font-weight:600;color:#B6B6C0;text-decoration:none;padding:8px 0;
       transition:color .12s ease-out}
@@ -234,7 +239,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
       linear-gradient(180deg,rgba(6,10,20,.55) 0%,rgba(6,10,20,.30) 40%,rgba(6,10,20,.55) 78%,var(--bg) 100%)}
     .herotext{top:50%;bottom:auto;transform:translateY(-50%);max-width:1080px;margin:0 auto;padding:0 40px;
       display:grid;justify-items:center;gap:0}
-    .wordmark{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-1px;line-height:.98;font-size:clamp(40px,12.4vw,58px);margin:0 0 10px;color:#FFFFFF}
+    .wordmark{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-1px;line-height:.98;font-size:clamp(34px,10.4vw,50px);margin:0 0 12px;color:#FFFFFF}
   .herotext h1{font-family:"Montserrat","PlexArabic",system-ui,sans-serif;font-weight:800;font-size:clamp(54px,5.1vw,86px);line-height:1.02;
       letter-spacing:-.8px;text-align:center;max-width:17ch;text-shadow:0 4px 44px rgba(0,0,0,.72)}
     .herotext p{font-size:19.5px;line-height:1.62;color:#D2D2DB;max-width:620px;margin:26px auto 0;text-align:center}
@@ -320,7 +325,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   }
 
   /* the way into the encyclopedia: one row, unmistakably a door */
-  .arrowrow{display:flex;align-items:center;gap:14px;margin:18px 16px 0;padding:16px 18px;min-height:120px;
+  .arrowrow{display:flex;align-items:center;gap:14px;margin:18px 16px 0;padding:16px 18px;min-height:clamp(88px,12vh,116px);
     border:1px solid var(--line);border-radius:18px;background:rgba(21,21,23,.92);text-decoration:none;
     color:var(--ink);transition:background .12s ease-out,border-color .12s ease-out,transform .12s ease-out}
   .arrtxt{flex:1;min-width:0;display:grid;gap:3px;text-align:start}
@@ -439,7 +444,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
 </style>
 </head>
-<body data-build="r2-1208e">
+<body data-build="r2-1208f">
 <div class="glow"></div>
 <div class="lp">
   <section class="hero">
