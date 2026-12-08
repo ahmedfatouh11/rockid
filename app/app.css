@@ -871,6 +871,11 @@ body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc
   [data-theme="light"] .capsule{background:none;box-shadow:0 16px 30px rgba(16,16,20,.18)}
   [data-theme="light"] .capsule::before{background:#fff}
 }
+/* coming back to the app inside the same visit: the same beats, no waiting */
+#boot.quick .bword span,#boot.quick .brule,#boot.quick .btag,#boot.quick .bmark{
+  animation-duration:.16s;animation-delay:0s}
+#boot.quick .bword span{background-size:100% 100%,100% 100%}
+#boot.quick .brule{width:132px}
 @media (prefers-reduced-motion: reduce){ .capsule .ledring{animation:none} }
 
 /* ---- the wordmark is a link everywhere, and stays furniture-sized ---- */
@@ -990,10 +995,11 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
   align-items:center;justify-content:center;padding:24px}
 #boot.out{opacity:0;transition:opacity .4s ease;pointer-events:none}
 .bword{display:flex;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:-.02em}
-.bword span{opacity:0;transform:translateY(6px);color:#F3F1FB;
+.bword span{opacity:0;transform:translateY(6px);
   animation:bin .42s cubic-bezier(.2,.8,.2,1) forwards, bfill .55s ease forwards;
-  background:linear-gradient(90deg,#A231FD,#6B7BFF);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;background-size:0% 100%;background-repeat:no-repeat}
+  background-image:linear-gradient(90deg,#A231FD,#6B7BFF),linear-gradient(#F3F1FB,#F3F1FB);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:0% 100%,100% 100%;background-repeat:no-repeat,no-repeat}
 .bword span:nth-child(1){animation-delay:.04s,.30s}
 .bword span:nth-child(2){animation-delay:.10s,.34s}
 .bword span:nth-child(3){animation-delay:.16s,.38s}
@@ -1001,7 +1007,7 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 .bword span:nth-child(5){animation-delay:.28s,.46s}
 .bword span:nth-child(6){animation-delay:.34s,.50s}
 @keyframes bin{to{opacity:1;transform:none}}
-@keyframes bfill{to{background-size:100% 100%}}
+@keyframes bfill{to{background-size:100% 100%,100% 100%}}
 .brule{width:0;height:1px;background:rgba(243,241,251,.35);margin:14px 0 12px;
   animation:brule .5s cubic-bezier(.2,.8,.2,1) .66s forwards}
 @keyframes brule{to{width:132px}}
