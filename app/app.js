@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1209j";
+const BUILD = "r2-1209k";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2205,7 +2205,7 @@ function syncChrome() {
   const dcap = document.querySelector("#askdesk .lbl");
   if (dcap) dcap.textContent = t("capsule_lbl");
   const lb = document.getElementById("langbtn");
-  if (lb) { const sp = lb.querySelector("span"); if (sp) sp.textContent = ar() ? "EN" : "\u0639"; lb.setAttribute("aria-label", L("\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629", "Switch language to Arabic")); }
+  if (lb) { const sp = lb.querySelector("span"); if (sp) sp.textContent = ar() ? "EN" : "AR"; lb.setAttribute("aria-label", L("\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629", "Switch language to Arabic")); }
   const av = document.querySelector("nav.tabs .avatar");
   if (av) { const sp = av.querySelector("span"); if (sp) sp.textContent = L("\u0645\u0644\u0641\u064a", "Profile"); av.setAttribute("aria-label", L("\u0645\u0644\u0641\u064a \u0627\u0644\u0634\u062e\u0635\u064a", "Profile")); }
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
