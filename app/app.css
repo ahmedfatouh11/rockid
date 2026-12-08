@@ -945,3 +945,6 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
 .drawerpanel .draweritem.on{background:transparent;color:var(--accent2);font-weight:600}
 /* the assistant pill belongs on the encyclopedia screen too, now that it is inside the app */
 body[data-route="enc"] .capsule{display:flex}
+
+/* drawer: one left edge for the group labels and the items, in both languages */
+.drawerpanel .dgroup,.drawerpanel .draweritem{text-align:left}
