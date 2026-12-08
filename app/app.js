@@ -2044,6 +2044,10 @@ function syncChrome() {
   if (cap) cap.textContent = t("capsule_lbl");
   const dcap = document.querySelector("#askdesk .lbl");
   if (dcap) dcap.textContent = t("capsule_lbl");
+  const lb = document.getElementById("langbtn");
+  if (lb) { const sp = lb.querySelector("span"); if (sp) sp.textContent = ar() ? "EN" : "\u0639"; lb.setAttribute("aria-label", L("\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629", "Switch language to Arabic")); }
+  const av = document.querySelector("nav.tabs .avatar");
+  if (av) { const sp = av.querySelector("span"); if (sp) sp.textContent = L("\u0645\u0644\u0641\u064a", "Profile"); av.setAttribute("aria-label", L("\u0645\u0644\u0641\u064a \u0627\u0644\u0634\u062e\u0635\u064a", "Profile")); }
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
   if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
