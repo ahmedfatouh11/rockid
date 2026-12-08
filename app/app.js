@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-d9b3116e";
+const BUILD = "b-572e5b57";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -51,10 +51,10 @@ function browserLang() {
   return "other";
 }
 function detectLang() {
-  // Arabic-first for everyone: an Arabic phone stays Arabic whatever was saved before, and the
-  // switch is the only way to English there. A browser that is not Arabic keeps an explicit choice.
-  if (browserLang() === "ar") return "ar";
-  return "other";
+  // Arabic-first for everyone, whatever the phone's own language is: a phone set to English was
+  // handing an Arabic reader an English interface on every screen, and the switch is the only way
+  // to English. A saved explicit choice still wins, in restore().
+  return "ar";
 }
 
 /* the app lives on its dark violet ground. The device's colour scheme does not change that: a phone set
