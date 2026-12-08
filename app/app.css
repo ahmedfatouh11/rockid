@@ -969,3 +969,7 @@ html[lang="en"] body[data-route="enc"] #app h3,
 html[lang="en"] body[data-route="enc"] #app p,
 html[lang="en"] body[data-route="enc"] #app li{text-align:left}
 html[dir="rtl"][lang="ar"] body[data-route="enc"] #app{text-align:right}
+
+/* English encyclopedia: the label column and the row thumbnail move to the leading left edge too */
+html[lang="en"] body[data-route="enc"] #app .kv{direction:ltr}
+html[lang="en"] body[data-route="enc"] #app .item{direction:ltr}
