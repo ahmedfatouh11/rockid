@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="RockID — offline rock and mineral identification for Egypt. الصخور والمعادن">
+<title>الصخور والمعادن — RockID</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161b22'/%3E%3Cpath d='M6 24l7-14 5 9 3-4 5 9z' fill='%23c9a227'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css?v=7f6520df">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<div id="boot" style="min-height:100vh;display:flex;align-items:center;justify-content:center;font:600 15px/1.4 system-ui,sans-serif;color:#8a8f98">الصخور والمعادن</div>
+<script>
+(function(){
+  var load = function(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej(new Error(src)); }; document.body.appendChild(s); }); };
+  fetch('data.json?v=7f6520df').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
+    window.__DATA__ = d;
+    var boot = document.getElementById('boot'); if (boot) boot.remove();
+    return load('ui.js?v=7f6520df').then(function(){ return load('identify.js?v=7f6520df'); }).then(function(){ return load('rock.js?v=7f6520df'); }).then(function(){ return load('app.js?v=7f6520df'); });
+  }).catch(function(e){
+    document.body.innerHTML = '<pre style="color:#f66;padding:24px;font:13px/1.5 monospace"></pre>';
+    document.body.firstChild.textContent = 'load failed: ' + (e && e.message || e);
+  });
+})();
+</script>
+<script>
+/* Installable app: the service worker makes it open with no network and picks up a new build.
+   If any of this is unavailable the app simply behaves as a web page. */
+(function(){
+  if (!('serviceWorker' in navigator)) return;
+  var reloading = false, bar = null;
+  function offer(worker){
+    if (bar) return;
+    var ar = document.documentElement.lang === 'ar';
+    bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;z-index:99;inset-inline:12px;bottom:calc(74px + env(safe-area-inset-bottom));' +
+      'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#1C1C1F;color:#F4F4F5;' +
+      'border:1px solid rgba(255,255,255,.14);font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    var t = document.createElement('span');
+    t.style.flex = '1';
+    t.textContent = ar ? 'نسخة جديدة جاهزة' : 'A new version is ready';
+    var b = document.createElement('button');
+    b.textContent = ar ? 'تحديث' : 'Update';
+    b.style.cssText = 'border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;' +
+      'background:linear-gradient(135deg,#8B3DFF,#E8388F);color:#fff;cursor:pointer';
+    b.onclick = function(){ try { worker.postMessage('skip'); } catch (e) { location.reload(); } };
+    bar.appendChild(t); bar.appendChild(b);
+    document.body.appendChild(bar);
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', function(){
+    if (reloading) return; reloading = true; location.reload();
+  });
+  try {
+    navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
+      if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+      reg.addEventListener('updatefound', function(){
+        var w = reg.installing;
+        if (!w) return;
+        w.addEventListener('statechange', function(){
+          if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w);
+        });
+      });
+    }).catch(function(){ /* no service worker: the app works as a plain page */ });
+  } catch (e) { }
+})();
+</script>
+
+<script>
+/* render harness: drives the real app through the flow and stops at the requested stage */
+(async function(){
+  const qs = new URLSearchParams(location.search);
+  const stage = qs.get('stage') || 'capture';
+  const wait = async (fn, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms||120000)) { try { if (fn()) return true; } catch(e){} await new Promise(r=>setTimeout(r,150)); } return false; };
+  if (stage === 'capture') return;
+  const file = qs.get('photo') === 'granofels' ? '_render/granofels.jpg' : '_render/gabbro.jpg';
+  const truth = qs.get('photo') === 'granofels' ? 'granofels' : 'gabbro';
+  const blob = await (await fetch(file)).blob();
+  const url = await new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result)); f.readAsDataURL(blob); });
+  await wait(() => window.RockModel && window.S && typeof setPhoto === 'function');
+  setPhoto(url);
+  await wait(() => S.rock && (S.rock.q || S.rock.outcome), 180000);
+  if (stage === 'question') return;
+  const props = RockModel.props();
+  for (let i = 0; i < 8; i++) {
+    if (!S.rock || !S.rock.q) break;
+    const prop = S.rock.q;
+    const conf = S.rock.conf && S.rock.conf.prop === prop;
+    const v = conf ? S.rock.conf.expected : ((props[truth] || {})[prop] && props[truth][prop] !== 'any' ? props[truth][prop] : (((RockModel.questions()[prop] || {}).vals || ['yes'])[0]));
+    if (stage === 'answer' || stage === 'decline') { rockAnswer(prop, v); await new Promise(r=>setTimeout(r,120)); }
+    else return;
+  }
+  await wait(() => S.rock && S.rock.outcome, 20000);
+  document.title = 'stage=' + stage + ' outcome=' + (S.rock && S.rock.outcome);
+})();
+</script>
+</body>
+</html>

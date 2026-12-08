@@ -3076,7 +3076,7 @@ function rockStep() {
     else { R.q = null; R.outcome = "answer"; }
     return;
   }
-  if (R.pool.length === 0) { R.q = null; R.outcome = "decline"; return; }
+  if (R.pool.length === 0) { R.q = null; R.outside = true; R.outcome = "decline"; return; }
   const prop = R.asked.length < 6 ? RockModel.next(R.pool, R.asked) : null;
   if (!prop) { R.q = null; R.outcome = "decline"; return; }
   R.q = prop;
@@ -3086,6 +3086,7 @@ function rockAnswer(prop, val) {
   const R = S.rock; if (!R || R.q !== prop) return;
   if (R.conf && R.conf.prop === prop) {
     R.outcome = (val === R.conf.expected) ? "answer" : "decline";
+    R.outside = (R.outcome === "decline");
     R.q = null; R.conf = null; render(); return;
   }
   R.asked.push(prop);
@@ -3108,7 +3109,7 @@ function rockCard() {
   if (R.failed) return '<section class="panel"><p class="small">' + esc(rk("لم يكتمل تحميل نموذج التعرّف. النتيجة أعلاه من مطابقة الصور، وتعمل كما هي.", "The identification model did not load. The result above comes from photo matching and still works.")) + '</p></section>';
   if (R.loading) {
     const pct = Math.round((R.pct || 0) * 100);
-    return '<section class="panel"><h3>' + esc(rk("يُنزّل نموذج التعرّف مرة واحدة، ثم يعمل دون إنترنت", "The model downloads once, then works offline")) + '</h3>' +
+    return '<section class="panel"><h3>' + esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون إنترنت", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p></section>';
   }
   if (R.outcome === "answer" && R.pool && R.pool[0]) {
@@ -3119,9 +3120,10 @@ function rockCard() {
       '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></section>';
   }
   if (R.outcome === "decline") {
+    const outside = R.outside ? '<p class="small">' + esc(rk("هذا النوع قد لا يكون ضمن المكتبة.", "This type may not be in the library.")) + '</p>' : "";
     const cands = (R.pool && R.pool.length ? R.pool : (R.top3 || []).map(function (t) { return { type: t }; })).slice(0, 3);
     return '<section class="panel"><h3>' + esc(rk("لم تحسمه الصورة ولا الأسئلة", "The photo and the questions did not settle it")) + '</h3>' +
-      '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة، ولم تكفِ إجاباتك للفصل بينها. هذه أقرب الاحتمالات، وصورة أوضح في ضوء النهار قد تحسمها.", "The photo narrowed it to a few types and your answers could not separate them. These are the closest candidates; a clearer photo in daylight may settle it.")) + '</p>' +
+      outside + '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة، ولم تكفِ إجاباتك للفصل بينها. هذه أقرب الاحتمالات، وصورة أوضح في ضوء النهار قد تحسمها.", "The photo narrowed it to a few types and your answers could not separate them. These are the closest candidates; a clearer photo in daylight may settle it.")) + '</p>' +
       '<p>' + esc(rk("أقرب الاحتمالات", "Closest candidates")) + ': ' + cands.map(function (c) { return esc(rkName(c.type)); }).join(" · ") + '</p>' +
       '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></section>';
   }
