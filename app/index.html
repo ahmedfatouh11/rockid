@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
-<link rel="stylesheet" href="app.css?v=2f433ea9">
+<link rel="stylesheet" href="app.css?v=8d8ddb79">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,14 +18,32 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
-<div id="boot" style="min-height:100vh;display:flex;align-items:center;justify-content:center;font:600 15px/1.4 system-ui,sans-serif;color:#8a8f98">Lithos</div>
+<div id="boot" aria-hidden="true">
+  <div class="bword"><span>L</span><span>i</span><span>t</span><span>h</span><span>o</span><span>s</span></div>
+  <div class="brule"></div>
+  <p class="btag">تعريف الصخور والمعادن</p>
+  <div class="bmark"><img src="icon-192.png" alt="" width="56" height="56"></div>
+</div>
+<script>
+/* the opening is designed, not a wait: it shows its full sequence, and a fast load waits for it */
+var __bootStart = Date.now();
+function bootDone(){
+  var boot = document.getElementById('boot'); if (!boot) return;
+  var wait = Math.max(0, 1250 - (Date.now() - __bootStart));
+  setTimeout(function(){
+    boot.classList.add('out');
+    setTimeout(function(){ if (boot.parentNode) boot.remove(); }, 420);
+  }, wait);
+}
+setTimeout(function(){ var b = document.getElementById('boot'); if (b) b.classList.add('slow'); }, 2500);
+</script>
 <script>
 (function(){
   var load = function(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ rej(new Error(src)); }; document.body.appendChild(s); }); };
-  fetch('data.json?v=2f433ea9').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
+  fetch('data.json?v=8d8ddb79').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
     window.__DATA__ = d;
-    var boot = document.getElementById('boot'); if (boot) boot.remove();
-    return load('ui.js?v=2f433ea9').then(function(){ return load('identify.js?v=2f433ea9'); }).then(function(){ return load('rock.js?v=2f433ea9'); }).then(function(){ return load('db.js?v=2f433ea9').then(function(){ return load('auth.js?v=2f433ea9'); }); }).then(function(){ return load('app.js?v=2f433ea9'); });
+    bootDone();
+    return load('ui.js?v=8d8ddb79').then(function(){ return load('identify.js?v=8d8ddb79'); }).then(function(){ return load('rock.js?v=8d8ddb79'); }).then(function(){ return load('db.js?v=8d8ddb79').then(function(){ return load('auth.js?v=8d8ddb79'); }); }).then(function(){ return load('app.js?v=8d8ddb79'); });
   }).catch(function(e){
     document.body.innerHTML = '<pre style="color:#f66;padding:24px;font:13px/1.5 monospace"></pre>';
     document.body.firstChild.textContent = 'load failed: ' + (e && e.message || e);
