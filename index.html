@@ -496,6 +496,11 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   .facet > svg > path:nth-of-type(10){animation-duration:50s;animation-delay:-30s}
   .facet > svg > path:nth-of-type(11){animation-duration:47s;animation-delay:-12s}
   @media (prefers-reduced-motion:reduce){.facet > svg,.facet > svg > path{animation:none}}
+
+  /* the primary button is alive: the gradient slides under a still label */
+  @keyframes btnflow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .cta a{background-size:220% 100%;animation:btnflow 16s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.cta a{animation:none}}
 </style>
 </head>
 <body data-build="r2-1216c">
