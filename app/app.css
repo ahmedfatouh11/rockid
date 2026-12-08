@@ -1237,3 +1237,9 @@ body[data-nav="0"] nav.tabs{transform:none}
 /* the floating nav is 71px tall and sits 10px up, so the assistant pill clears it instead of being cut */
 .capsule{bottom:calc(96px + env(safe-area-inset-bottom))}
 body[data-nav="0"] .capsule{bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* the nav floats, so every screen that is not one of the pill screens reserves the nav plus its gap:
+   the last line of a long screen can then always scroll clear of it */
+body:not([data-route="home"]):not([data-route="capture"]):not([data-route="identify"]) .shell,
+body:not([data-route="home"]):not([data-route="capture"]):not([data-route="identify"]) main#app{
+  padding-bottom:calc(104px + env(safe-area-inset-bottom))}
