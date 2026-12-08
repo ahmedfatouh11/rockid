@@ -187,7 +187,7 @@ nav.tabs button[aria-current="true"]{color:var(--accent2)}
 nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .capsule{position:fixed;z-index:29;inset-inline:20px;bottom:calc(74px + env(safe-area-inset-bottom));
   display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:999px;
-  background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  background:var(--panel2);color:var(--ink);border:1px solid var(--line);
   box-shadow:0 10px 30px rgba(0,0,0,.55);font-weight:600;font-size:14px;width:auto;text-align:start}
 .capsule svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .capsule .lbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
