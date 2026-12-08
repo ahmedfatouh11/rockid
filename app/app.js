@@ -3042,7 +3042,7 @@ function rkv(v) { const p = RKV[v] || [v, v]; return rk(p[0], p[1]); }
 function rkQ(prop) {
   const q = window.RockModel && RockModel.questions();
   const o = q && q[prop];
-  if (!o) return { q: prop, why: "" };
+  if (!o || !(o.ar || o.en)) return { q: "", why: "" };   // never show the raw property key
   return { q: ar() ? (o.ar || o.en) : (o.en || o.ar), why: ar() ? (o.why_ar || o.why || "") : (o.why || "") };
 }
 function rkName(t) { return window.RockModel ? RockModel.nameOf(t, ar() ? "ar" : "en") : t; }
@@ -3204,6 +3204,7 @@ function viewRock() {
       '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
   } else if (R.q) {
     const Q = rkQ(R.q), QS = (window.RockModel && RockModel.questions()) || {};
+    if (!Q.q) { R.q = null; R.outcome = "decline"; return viewRock(); }   // no readable question: skip rather than print an id
     const vals = R.conf ? [R.conf.expected, "__other"] : ((QS[R.q] || {}).vals || ["yes", "no"]);
     h += '<h3 style="margin:14px 0 6px">' + esc(Q.q) + '</h3>' + (Q.why ? '<p class="small">' + esc(Q.why) + '</p>' : "");
     for (const v of vals) {

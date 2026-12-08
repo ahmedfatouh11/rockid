@@ -36,6 +36,7 @@
   }
 
   // the display names are tiny and are needed even when the model never loads, so they come first
+  fetch(DIR + 'questions.json').then(function (r) { return r.json(); }).then(function (j) { if (!S.questions) S.questions = j; }).catch(function () {});
   fetch(DIR + 'props.json').then(function (r) { return r.json(); }).then(function (j) { if (!S.props) S.props = j; }).catch(function () {});
   fetch(DIR + 'names.json').then(function (r) { return r.json(); }).then(function (j) { S.names = j; }).catch(function () {});
 
