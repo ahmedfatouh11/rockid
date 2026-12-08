@@ -1465,3 +1465,6 @@ body[data-route="chat"] main{position:fixed;top:58px;left:0;right:0;padding:0;ov
 body[data-route="chat"] .chatwrap{flex:1 1 auto;height:auto;min-height:0;display:flex;flex-direction:column}
 body[data-route="chat"] .chatwrap .chatscroll{flex:1 1 auto;min-height:0;overflow-y:auto}
 body[data-route="chat"] .chatwrap .composer{flex:0 0 auto;margin-top:auto}
+/* the tab bar is hidden on the chat route, so its reserved padding must not survive: without this
+   the column ends 104px short of the bottom and the composer hangs above the home indicator */
+html body[data-route="chat"] main{padding-bottom:0 !important}
