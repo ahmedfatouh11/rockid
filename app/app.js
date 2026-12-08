@@ -1322,7 +1322,7 @@ function viewChat() {
   if (c.err) h += '<div class="bub ai err">' + esc(c.err) + '</div>';
   h += '</div>';
   h += '<div class="composer"><div class="crow">' +
-    '<textarea id="rockid-chat-in" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
+    '<textarea id="rockid-chat-in" dir="auto" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
     '<button class="send" data-empty="1" aria-pressed="false" onclick="App.chatAct()" aria-label="' + esc(t("chat_send")) + '">' +
     '<svg class="arw" viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
     '<svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' +
