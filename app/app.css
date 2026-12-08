@@ -329,7 +329,7 @@ body[data-route="chat"] .capsule,body[data-route="chat"] nav.tabs,body[data-rout
 body[data-route="chat"] main{padding:0}
 .chatscroll{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:10px 0 2px}
 .chatscroll::-webkit-scrollbar{width:0}
-.chatwrap{display:flex;flex-direction:column;height:calc(var(--vh,1vh) * 100 - 58px)}
+.chatwrap{display:flex;flex-direction:column;height:calc(var(--vh,1vh) * 100 - 58px);height:calc(100dvh - 58px)}
 .chatscroll{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px}
 .bub{max-width:78%;text-align:start;padding:11px 14px;border-radius:var(--r-card);font-size:15px;line-height:1.65;white-space:normal;word-break:break-word}
 .bub.me{align-self:flex-end;background:rgba(124,58,237,.18);color:var(--ink);border:1px solid rgba(124,58,237,.38);border-end-end-radius:6px}
@@ -637,7 +637,7 @@ textarea:focus,input:focus,button:focus{outline-color:var(--accent)}
    set by what is actually fixed at the bottom of that screen */
 :root{--tabs-h:69px;--capsule-h:68px}
 body[data-route="home"] main,body[data-route="capture"] main,body[data-route="identify"] main{--clear:calc(var(--tabs-h) + var(--capsule-h) + env(safe-area-inset-bottom))}
-body[data-route="chat"] main{--clear:0px}
+body[data-route="chat"] main{--clear:0px;padding:0}
 body[data-route="describe"] main{--clear:calc(10px + env(safe-area-inset-bottom))}
 
 /* ---- the assistant reads as a chat: WhatsApp's structure in our palette ---- */
