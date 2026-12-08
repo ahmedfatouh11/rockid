@@ -1,0 +1,92 @@
+# -*- coding: utf-8 -*-
+"""Regenerate the library text in /enc/ and the landing counts from app/data.json (run from the repo root:
+python3 build/enc_from_data.py). Idempotent: safe to run again. app/data.json is the single source of truth;
+never edit these generated blocks by hand."""
+import json, re, html, hashlib
+d = json.load(open('app/data.json')); L = d['long']; SPEC = d['specimens']; SP = d['sphotos']; LAB = d['labels']
+E = lambda x: html.escape(x, quote=True)
+s = open('enc/index.html', encoding='utf-8').read()
+SEC = [("made","مم يتكوّن","What it is made of"),("hand","كيف يبدو في اليد","How it looks in the hand"),("tell","كيف تميّزه","How to tell it apart"),("where","أين يوجد","Where it is found"),("use","فيمَ يُستعمل","What it is used for")]
+def longblock(i):
+    lg = L.get(i); out = ''
+    if lg:
+        out += '<div class="long" lang="ar" dir="rtl">'
+        for k, a, e in SEC:
+            if lg.get(k): out += '<h4 data-ar="%s" data-en="%s">%s</h4>' % (E(a), E(e), E(a)) + ''.join('<p>%s</p>' % E(x) for x in lg[k])
+        if lg.get('src'): out += '<p class="src"><b data-ar="المصادر" data-en="Sources">المصادر</b>: %s</p>' % E('؛ '.join(lg['src']))
+        if lg.get('appnote'): out += '<p class="appnote"><b data-ar="ملاحظة عن التطبيق" data-en="A note about the app">ملاحظة عن التطبيق</b>: %s</p>' % E(lg['appnote'])
+        out += '</div>'
+    sp = [z for z in SPEC if z['rock'] == i]
+    if sp:
+        out += '<div class="spec"><h4 data-ar="عيّناتك" data-en="Your specimens">عيّناتك</h4>'
+        for z in sp:
+            out += '<h5><span data-ar="%s" data-en="%s">%s</span></h5>' % (E(z['ar']), E(z['en']), E(z['ar']))
+            out += ''.join('<img loading="lazy" decoding="async" src="../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in SP.get(z['id'], []))
+            out += '<p data-ar="%s" data-en="%s">%s</p>' % (E(z['thisAr']), E(z['thisEn']), E(z['thisAr']))
+        out += '</div>'
+    return out
+def strip_blocks(a): return re.sub(r'<div class="(?:long|spec)"[^>]*>.*?</div>', '', a, flags=re.S)
+def num(x): return str(x).replace('.', '٫').translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+def rng(a, b, ar): return (num(a) if a == b else (num(a) + ' إلى ' + num(b))) if ar else (str(a) if a == b else '%s–%s' % (a, b))
+def lab(kind, k): return LAB.get(kind, {}).get(k, {'ar': k, 'en': k})
+def mineral_article(m):
+    pr = lambda a, ae, v, ve: '<div class="pr"><dt data-ar="%s" data-en="%s">%s</dt><dd data-ar="%s" data-en="%s">%s</dd></div>' % (E(a), E(ae), E(a), E(v), E(ve), E(v))
+    streak = [lab('streak', k) for k in m['streak']]; lus = [lab('lustre', k) for k in m['lustre']]
+    props = (pr('المجموعة','Group',m['group'],m['group']) + pr('الصيغة','Formula',m['formula'],m['formula']) +
+      pr('الصلابة','Hardness',rng(m['hMin'],m['hMax'],True),rng(m['hMin'],m['hMax'],False)) + pr('الوزن النوعي','Specific gravity',rng(m['sgMin'],m['sgMax'],True),rng(m['sgMin'],m['sgMax'],False)) +
+      pr('اللون','Colour',m['coloursAr'],m['coloursEn']) + pr('المخدش','Streak','، '.join(x['ar'] for x in streak),', '.join(x['en'] for x in streak)) +
+      pr('اللمعان','Lustre','، '.join(x['ar'] for x in lus),', '.join(x['en'] for x in lus)) + pr('الهيئة','Habit',m['habitAr'],m['habitEn']))
+    return ('<article class="ent" id="m-%s"><h3 class="nm"><span data-ar="%s" data-en="%s">%s</span><span class="lat" data-ar="%s" data-en="%s">%s</span></h3><dl class="props">%s</dl>'
+      '<p class="body" data-ar="%s" data-en="%s">%s</p><p class="how" data-ar="%s" data-en="%s">%s</p></article>') % (m['id'],E(m['ar']),E(m['en']),E(m['ar']),E(m['en']),E(m['ar']),E(m['en']),props,E(m['descAr']),E(m['descEn']),E(m['descAr']),E(m['testsAr']),E(m['testsEn']),E(m['testsAr']))
+# minerals
+for m in d['minerals']:
+    mm = re.search(r'<article class="ent" id="m-%s">.*?</article>' % m['id'], s, re.S)
+    if not mm:
+        r = re.search(r'<article class="ent" id="m-realgar">.*?</article>', s, re.S)
+        s = s.replace(r.group(0), r.group(0) + mineral_article(m)); mm = re.search(r'<article class="ent" id="m-%s">.*?</article>' % m['id'], s, re.S)
+    a = strip_blocks(mm.group(0))
+    a2 = re.sub(r'(<p class="body" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</p><p class="how" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</p>)',
+      lambda x: x.group(1)+E(m['descAr'])+x.group(2)+E(m['descEn'])+x.group(3)+E(m['descAr'])+x.group(4)+E(m['testsAr'])+x.group(5)+E(m['testsEn'])+x.group(6)+E(m['testsAr'])+x.group(7), a, flags=re.S)
+    for lbl, v, ve in (('اللون', m['coloursAr'], m['coloursEn']), ('الهيئة', m['habitAr'], m['habitEn'])):
+        a2 = re.sub(r'(<dt data-ar="%s" data-en="[^"]*">[^<]*</dt><dd data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</dd>)' % lbl, lambda x: x.group(1)+E(v)+x.group(2)+E(ve)+x.group(3)+E(v)+x.group(4), a2)
+    a2 = a2.replace('</article>', longblock(m['id']) + '</article>')
+    s = s.replace(mm.group(0), a2)
+if 'href="#m-orpiment"' not in s:
+    s = s.replace('<a href="#m-realgar">رهج أحمر</a>', '<a href="#m-realgar">رهج أحمر</a><a href="#m-orpiment">رهج أصفر</a>', 1)
+# rocks
+for r in d['rocks']:
+    mm = re.search(r'<article class="ent" id="r-%s">.*?</article>' % r['id'], s, re.S)
+    if not mm and r['id'] == 'granofels':
+        art = ('<article class="ent" id="r-granofels"><figure class="ph"><img loading="lazy" decoding="async" src="../app/photos/s_granofels.jpg" alt="Granofels" width="800"></figure>'
+         '<h3 class="nm"><span data-ar="جرانوفلس" data-en="Granofels">جرانوفلس</span><span class="lat" data-ar="Granofels" data-en="جرانوفلس">Granofels</span></h3>'
+         '<dl class="props"><div class="pr"><dt data-ar="الصنف" data-en="Class">الصنف</dt><dd data-ar="متحولة" data-en="metamorphic">متحولة</dd></div>'
+         '<div class="pr"><dt data-ar="النسيج" data-en="Structure">النسيج</dt><dd data-ar="كتلة مصمتة" data-en="massive">كتلة مصمتة</dd></div>'
+         '<div class="pr"><dt data-ar="الحبيبات" data-en="Grain">الحبيبات</dt><dd data-ar="متغيرة" data-en="variable">متغيرة</dd></div>'
+         '<div class="pr"><dt data-ar="المعادن الأساسية" data-en="Key minerals">المعادن الأساسية</dt><dd data-ar="كوارتز، بلاجيوكليز" data-en="Quartz, Plagioclase">كوارتز، بلاجيوكليز</dd></div></dl>'
+         '<p class="body" data-ar="" data-en=""></p><p class="where" data-ar="" data-en=""></p></article>')
+        h = re.search(r'<article class="ent" id="r-hornfels">.*?</article>', s, re.S); s = s.replace(h.group(0), h.group(0) + art)
+        mm = re.search(r'<article class="ent" id="r-granofels">.*?</article>', s, re.S)
+    a = strip_blocks(mm.group(0))
+    a2 = re.sub(r'(<p class="body" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</p><p class="where" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</p>)',
+      lambda x: x.group(1)+E(r['descAr'])+x.group(2)+E(r['descEn'])+x.group(3)+E(r['descAr'])+x.group(4)+E(r.get('whereAr',''))+x.group(5)+E(r.get('whereEn',''))+x.group(6)+E(r.get('whereAr',''))+x.group(7), a, flags=re.S)
+    a2 = a2.replace('</article>', longblock(r['id']) + '</article>')
+    s = s.replace(mm.group(0), a2)
+nm_, nr_ = len(d['minerals']), len(d['rocks'])
+ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+def counts(t):
+    t = re.sub(r'data-ar="[٠-٩]+ نوعاً" data-en="\d+ types">[٠-٩]+ نوعاً(</span></a>\s*<a href="#minerals"|)', lambda x: x.group(0), t)
+    return t
+for pg in ('enc/index.html', 'index.html'):
+    t = s if pg == 'enc/index.html' else open(pg, encoding='utf-8').read()
+    t = re.sub(r'(<a href="[^"]*#rocks"><b data-ar="الصخور" data-en="Rocks">الصخور</b><span data-ar=")[٠-٩]+( نوعاً" data-en=")\d+( types">)[٠-٩]+( نوعاً)', lambda x: x.group(1)+ar(nr_)+x.group(2)+str(nr_)+x.group(3)+ar(nr_)+x.group(4), t)
+    t = re.sub(r'(href="[^"]*#rocks"><span data-ar="الصخور" data-en="Rocks">الصخور</span><span class="hint" data-ar=")[٠-٩]+(" data-en=")\d+(">)[٠-٩]+', lambda x: x.group(1)+ar(nr_)+x.group(2)+str(nr_)+x.group(3)+ar(nr_), t)
+    t = re.sub(r'(href="[^"]*#minerals"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar=")[٠-٩]+(" data-en=")\d+(">)[٠-٩]+', lambda x: x.group(1)+ar(nm_)+x.group(2)+str(nm_)+x.group(3)+ar(nm_), t)
+    t = re.sub(r'(<a href="#minerals"><b data-ar="المعادن" data-en="Minerals">المعادن</b><span data-ar=")[٠-٩]+( نوعاً" data-en=")\d+( types">)[٠-٩]+( نوعاً)', lambda x: x.group(1)+ar(nm_)+x.group(2)+str(nm_)+x.group(3)+ar(nm_)+x.group(4), t)
+    if 'r-granofels' not in t.split('<aside id="drawer"')[-1] if pg == 'index.html' else False: pass
+    if pg == 'enc/index.html': s = t
+    else: open(pg, 'w', encoding='utf-8').write(t)
+if '.ent .long' not in s: s = s.replace('</style>', '  .ent .long,.ent .spec{margin-top:14px}\n  .ent .long h4,.ent .spec h4{margin:16px 0 6px;font-size:15px;font-weight:700}\n  .ent .long p,.ent .spec p{margin:0 0 10px;font-size:15px;line-height:1.95}\n  .ent .long .src,.ent .long .appnote{font-size:13px;color:var(--muted)}\n  .ent .spec h5{margin:12px 0 6px;font-size:15px}\n  .ent .spec img{width:100%;max-width:520px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin:0 0 8px}\n</style>', 1)
+open('enc/index.html', 'w', encoding='utf-8').write(s)
+w = open('sw.js').read(); h = hashlib.sha256(open('index.html','rb').read()+open('enc/index.html','rb').read()+open('app/data.json','rb').read()).hexdigest()[:10]
+open('sw.js','w').write(re.sub(r"var CACHE = 'rockid-root-[0-9a-f]+';", "var CACHE = 'rockid-root-%s';" % h, w, 1))
+print('enc regenerated', nm_, nr_)

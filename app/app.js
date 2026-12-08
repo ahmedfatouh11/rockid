@@ -1462,7 +1462,18 @@ function viewLibrary() {
     h += '</div>';
   }
   h += '</div></section>';
+  h += longHTML(m.id);
   return h + '</div>';
+}
+
+function longHTML(id) {
+  const lg = LONG[id];
+  if (!lg || !ar()) return "";
+  const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
+  return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["where", "long_where"], ["use", "long_use"]]
+    .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
+    ((lg.src || []).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.join("؛ ")) + '</p>' : '') +
+    (lg.appnote ? '<p class="small appnote"><b>' + esc(t("long_appnote")) + ":</b> " + esc(lg.appnote) + '</p>' : '') + '</section>';
 }
 
 function rockThumbHTML(id) {
@@ -1530,14 +1541,7 @@ function viewRocks() {
     r.keyMinerals.map(id => { const m = MIN.find(z => z.id === id); return m
       ? '<a class="chip" href="#" onclick="App.openMineral(\'' + id + '\');return false">' + esc(nm(m)) + '</a>' : ''; }).join("") +
     '</div></section>';
-  const lg = LONG[r.id];
-  if (lg && ar()) {
-    const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
-    h += '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["where", "long_where"], ["use", "long_use"]]
-      .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
-      ((lg.src || []).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.join("؛ ")) + '</p>' : '') +
-      (lg.appnote ? '<p class="small appnote"><b>' + esc(t("long_appnote")) + ":</b> " + esc(lg.appnote) + '</p>' : '') + '</section>';
-  }
+  h += longHTML(r.id);
   const sp = SPEC.filter(z => z.rock === r.id);
   if (sp.length) {
     h += '<section class="panel"><h2>' + esc(t("spec_title")) + '</h2>' + sp.map(z =>
