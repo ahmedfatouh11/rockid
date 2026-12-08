@@ -97,5 +97,86 @@
   "height": 2213,
   "used": "specimen photo, cropped square",
   "changes": "cropped and resized to 900px"
+ },
+ "s_gabbro": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_gabbro.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_gneiss_garnet": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_gneiss_garnet.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_gneiss_garnet_2": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_gneiss_garnet_2.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_quartzite": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_quartzite.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_gneiss_hornblende": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_gneiss_hornblende.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_serpentinite": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_serpentinite.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_andesite": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_andesite.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_granofels": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_granofels.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
+ },
+ "s_granodiorite": {
+  "kind": "s",
+  "author": "Ahmed Fatoh",
+  "licence": "the owner's own photograph, published in the library with his permission (2026-12-08)",
+  "source": "owner",
+  "file": "photos/s_granodiorite.jpg",
+  "used": "specimen photo, square crop",
+  "changes": "cropped to square, resized to 800px, metadata stripped"
  }
 }

@@ -1,12 +1,21 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-204c94b3';
+var CACHE = 'rockid-82fc10e0';
 var PRECACHE = [
  "index.html",
  "app.css",
  "ui.js",
  "app.js",
  "data.json",
+ "photos/s_gabbro.jpg",
+ "photos/s_gneiss_garnet.jpg",
+ "photos/s_gneiss_garnet_2.jpg",
+ "photos/s_quartzite.jpg",
+ "photos/s_gneiss_hornblende.jpg",
+ "photos/s_serpentinite.jpg",
+ "photos/s_andesite.jpg",
+ "photos/s_granofels.jpg",
+ "photos/s_granodiorite.jpg",
  "manifest.webmanifest",
  "icon-192.png",
  "icon-512.png",

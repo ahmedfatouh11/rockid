@@ -8,6 +8,7 @@ const okImg = u => typeof u === "string" && (u.indexOf("data:image/") === 0 || /
 const onlyImgs = o => { const r = {}; for (const k in (o || {})) if (okImg(o[k])) r[k] = o[k]; return r; };
 const PHOTOS = onlyImgs(D.photos), CREDITS = D.credits || {}, THUMBS = D.thumbs || {};
 const RPHOTOS = onlyImgs(D.rphotos), RCREDITS = D.rcredits || {}, FEAT = D.feat || {m:{},r:{}};
+const SPEC = D.specimens || [], LONG = D.long || {}, SPHOTOS = (function () { const r = {}; for (const k in (D.sphotos || {})) { const l = [].concat(D.sphotos[k]).filter(okImg); if (l.length) r[k] = l; } return r; })();
 const LS = "rockid.web.v1";
 
 /* ---------- state ---------- */
@@ -1529,6 +1530,20 @@ function viewRocks() {
     r.keyMinerals.map(id => { const m = MIN.find(z => z.id === id); return m
       ? '<a class="chip" href="#" onclick="App.openMineral(\'' + id + '\');return false">' + esc(nm(m)) + '</a>' : ''; }).join("") +
     '</div></section>';
+  const lg = LONG[r.id];
+  if (lg && ar()) {
+    const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
+    h += '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["where", "long_where"], ["use", "long_use"]]
+      .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
+      (lg.appnote ? '<p class="small appnote"><b>' + esc(t("long_appnote")) + ":</b> " + esc(lg.appnote) + '</p>' : '') + '</section>';
+  }
+  const sp = SPEC.filter(z => z.rock === r.id);
+  if (sp.length) {
+    h += '<section class="panel"><h2>' + esc(t("spec_title")) + '</h2>' + sp.map(z =>
+      '<h3>' + esc(nm(z)) + ' <span class="small">' + esc(ar() ? z.en : z.ar) + '</span></h3>' +
+      (SPHOTOS[z.id] || []).map(u => '<img class="shot" style="margin-bottom:8px;aspect-ratio:1/1;object-fit:cover" src="' + u + '" alt="">').join("") +
+      '<p>' + esc(body(z, "this")) + '</p>').join("") + '</section>';
+  }
   return h + '</div>';
 }
 
