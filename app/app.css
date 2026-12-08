@@ -436,8 +436,9 @@ details.tests .testbody ul{margin:10px 0 0;padding-inline-start:18px}
   body[data-route="home"] .howto,body[data-route="capture"] .howto{
     margin:0;max-width:none;width:100%;padding:22px 24px 20px;border-radius:18px}
   body[data-route="home"] .howto h2,body[data-route="capture"] .howto h2{font-size:12px;letter-spacing:.4px}
-  body[data-route="home"] .howto ol,body[data-route="capture"] .howto ol{gap:12px}
-  body[data-route="home"] .howto li,body[data-route="capture"] .howto li{font-size:14px;line-height:1.6}
+  body[data-route="home"] .howto ol,body[data-route="capture"] .howto ol{gap:10px}
+  body[data-route="home"] .howto li,body[data-route="capture"] .howto li{font-size:13.5px;line-height:1.75;align-items:flex-start;padding-inline-start:2px}
+body[data-route="home"] .howto li>i,body[data-route="capture"] .howto li>i{margin-top:1px}
 
   /* rows get a little more air and a rounded hover surface on a desk */
   .item{padding:14px 10px;border-radius:var(--r-tile)}
@@ -534,7 +535,7 @@ body[data-route="home"] .hero,body[data-route="capture"] .hero{text-align:center
 body[data-route="home"] .hero h1,body[data-route="capture"] .hero h1{
   white-space:nowrap;text-align:center;font-size:clamp(15px,4.9vw,23px);line-height:1.2;letter-spacing:-.2px;
   margin:6px 0 0}
-body[data-route="home"] .hero .btns,body[data-route="capture"] .hero .btns{display:grid;gap:8px;margin:14px 0 0}
+body[data-route="home"] .hero .btns,body[data-route="capture"] .hero .btns{display:grid;gap:12px;margin:14px 0 0}
 body[data-route="home"] .hero .btns .btn,body[data-route="capture"] .hero .btns .btn{
   width:100%;min-height:54px;display:inline-flex;align-items:center;justify-content:center;
   font-size:16.5px;font-weight:700;padding:0 18px;margin:0}
