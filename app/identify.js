@@ -40,6 +40,27 @@
     return out;
   }
 
+
+  // browser path: scale with the canvas filter (matches the bicubic used in training), then crop 224
+  function prepCanvas(img, w, h) {
+    var s = 256 / Math.min(w, h);
+    var sw = Math.max(224, Math.round(w * s)), sh = Math.max(224, Math.round(h * s));
+    var c1 = document.createElement('canvas'); c1.width = sw; c1.height = sh;
+    var g1 = c1.getContext('2d'); g1.imageSmoothingEnabled = true; g1.imageSmoothingQuality = 'high';
+    g1.drawImage(img, 0, 0, sw, sh);
+    var ox = (sw - 224) >> 1, oy = (sh - 224) >> 1;
+    var c2 = document.createElement('canvas'); c2.width = 224; c2.height = 224;
+    c2.getContext('2d').drawImage(c1, ox, oy, 224, 224, 0, 0, 224, 224);
+    var d = c2.getContext('2d').getImageData(0, 0, 224, 224).data;
+    var out = new Float32Array(3 * 224 * 224);
+    for (var i = 0, p = 0; i < d.length; i += 4, p++) {
+      out[p] = (d[i] / 255 - MEAN[0]) / STD[0];
+      out[224 * 224 + p] = (d[i + 1] / 255 - MEAN[1]) / STD[1];
+      out[2 * 224 * 224 + p] = (d[i + 2] / 255 - MEAN[2]) / STD[2];
+    }
+    return out;
+  }
+
   function l2norm(v) {
     var s = 0; for (var i = 0; i < v.length; i++) s += v[i] * v[i];
     s = Math.sqrt(s) || 1; var o = new Float32Array(v.length);
@@ -64,8 +85,34 @@
     return best;
   }
 
+
+  // families: a photo can separate coarse from fine and mafic from felsic; it cannot separate
+  // gabbro from diorite, so the candidate stage proposes a family and the questions pick siblings.
+  var FAMILY_AR = {
+    'igneous|coarse': 'نارية خشنة', 'igneous|medium': 'نارية متوسطة', 'igneous|fine': 'نارية ناعمة',
+    'metamorphic|coarse': 'متحولة خشنة', 'metamorphic|medium': 'متحولة متوسطة', 'metamorphic|fine': 'متحولة ناعمة',
+    'sedimentary|coarse': 'رسوبية خشنة', 'sedimentary|medium': 'رسوبية متوسطة', 'sedimentary|fine': 'رسوبية ناعمة',
+    'mineral': 'معادن'
+  };
+  var CLS_EN = { 'نارية': 'igneous', 'متحولة': 'metamorphic', 'رسوبية': 'sedimentary' };
+  function familyOf(props) {
+    if (!props) return null;
+    if (props.kind === 'mineral') return 'mineral';
+    var c = CLS_EN[props['class']] || props['class'];
+    return c + '|' + (props.grain || 'medium');
+  }
+  function familyScores(scores, types, props) {
+    var out = {};
+    for (var i = 0; i < types.length; i++) {
+      var f = familyOf(props[types[i]]);
+      if (!f) continue;
+      if (out[f] === undefined || scores[i] > out[f]) out[f] = scores[i];
+    }
+    return out;
+  }
+
   // narrowing: pick the property that best splits the candidates, drop what the answer rules out
-  var ORDER = ['kind', 'class', 'hardness', 'grain', 'streak', 'magnet', 'acid', 'lustre', 'shade'];
+  var ORDER = ['kind', 'class', 'hardness', 'grain', 'quartz', 'olivine', 'hornblende', 'mica', 'calcite', 'feldspar', 'structure', 'streak', 'magnet', 'acid', 'lustre', 'shade'];
   function nextQuestion(cands, props) {
     var best = null;
     for (var i = 0; i < ORDER.length; i++) {
@@ -90,8 +137,9 @@
   }
 
   var API = {
-    cropPlan: cropPlan, preprocess: preprocess, l2norm: l2norm, logits: logits,
-    rankPerType: rankPerType, nextQuestion: nextQuestion, applyAnswer: applyAnswer
+    cropPlan: cropPlan, preprocess: preprocess, prepCanvas: prepCanvas, l2norm: l2norm, logits: logits,
+    rankPerType: rankPerType, nextQuestion: nextQuestion, applyAnswer: applyAnswer,
+    familyOf: familyOf, familyScores: familyScores, FAMILY_AR: FAMILY_AR
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.RockIDIdentify = API;

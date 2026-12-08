@@ -1,12 +1,13 @@
 <!doctype html><meta charset="utf-8"><title>rockid-test</title>
 <pre id="out">starting</pre>
+<img src="/slow.png" alt="" style="display:none">
 <script src="../app/model/ort.min.js"></script>
 <script src="../app/identify.js"></script>
 <script>
 const OUT=document.getElementById('out');
 const log=(m)=>{OUT.textContent+=String.fromCharCode(10)+m;};
 const ALLFILES=["image-26169c3f.jpg","image-22bc0144.jpg","image-9adbe712.jpg","image-9a2f25ea.jpg","image-535334e0.jpg","image-371873ab.jpg","image-01ffcff9.jpg","image-9b4f1f1a.jpg","image-260a1b2d.jpg"];
-const FILES=ALLFILES.slice(0,1); const TRUTH={"image-26169c3f.jpg":"gabbro","image-22bc0144.jpg":"gneiss","image-9adbe712.jpg":"quartzite","image-9a2f25ea.jpg":"gneiss","image-535334e0.jpg":"serpentinite","image-371873ab.jpg":"gneiss","image-01ffcff9.jpg":"andesite","image-9b4f1f1a.jpg":"(none)","image-260a1b2d.jpg":"granodiorite"};
+const FILES=ALLFILES; const TRUTH={"image-26169c3f.jpg":"gabbro","image-22bc0144.jpg":"gneiss","image-9adbe712.jpg":"quartzite","image-9a2f25ea.jpg":"gneiss","image-535334e0.jpg":"serpentinite","image-371873ab.jpg":"gneiss","image-01ffcff9.jpg":"andesite","image-9b4f1f1a.jpg":"(none)","image-260a1b2d.jpg":"granodiorite"};
 async function main(){
   const T0=Date.now(); const t0=performance.now();
   ort.env.wasm.wasmPaths='/app/model/';
@@ -22,7 +23,8 @@ async function main(){
   const wb=new Float32Array(await (await fetch('../app/model/head_W.f32')).arrayBuffer());
   const bb=new Float32Array(await (await fetch('../app/model/head_b.f32')).arrayBuffer());
   const head={W:wb,b:bb,types:headJson.types,dim:headJson.dim};
-  let h1=0,h3=0;
+  const PROPS=await (await fetch('../app/model/props.json')).json();
+  let h1=0,h3=0,fam1=0,fam2=0;
   for(const f of FILES){
     const t=performance.now();
     const img=new Image(); img.src='img/'+f; await img.decode();
@@ -33,8 +35,7 @@ async function main(){
     for(const [x,y,w,h] of plan){
       const cc=document.createElement('canvas'); cc.width=w; cc.height=h;
       cc.getContext('2d').drawImage(c,x,y,w,h,0,0,w,h);
-      const data=cc.getContext('2d').getImageData(0,0,w,h).data;
-      const tns=RockIDIdentify.preprocess(data,w,h);
+      const tns=RockIDIdentify.prepCanvas(cc,w,h);
       const feed={}; feed[sess.inputNames[0]]=new ort.Tensor('float32',tns,[1,3,224,224]);
       const out=await sess.run(feed);
       const v=out[sess.outputNames[0]].data;
@@ -43,12 +44,40 @@ async function main(){
       logs.push(Array.from(RockIDIdentify.logits(RockIDIdentify.l2norm(cls),head)));
     }
     const best=RockIDIdentify.rankPerType(logs);
-    const order=Array.from(best.keys()).sort((a,b)=>best[b]-best[a]).slice(0,3).map(i=>head.types[i]);
+    const idxAll=Array.from(best.keys()).sort((a,b)=>best[b]-best[a]);
+    const order=idxAll.slice(0,3).map(i=>head.types[i]);
+    const rankTruth=idxAll.map(i=>head.types[i]).indexOf(TRUTH[f])+1;
     const t_=TRUTH[f];
     if(order[0]===t_)h1++; if(order.indexOf(t_)>=0)h3++;
-    log('PHOTO '+f+' truth='+t_+' top3='+order.join(',')+' ms='+Math.round(performance.now()-t));
+    // family stage: best family by max member score, then siblings inside it
+    const fs=RockIDIdentify.familyScores(Array.from(best),head.types,PROPS);
+    const famOrder=Object.keys(fs).sort((a,b)=>fs[b]-fs[a]);
+    const truthFam=RockIDIdentify.familyOf(PROPS[TRUTH[f]]);
+    const famTop=famOrder[0];
+    const famHit=(truthFam===famTop)?1:0;
+    const sibs=head.types.map((t,i)=>({type:t,score:best[i]})).filter(c=>RockIDIdentify.familyOf(PROPS[c.type])===famTop).sort((a,b)=>b.score-a.score);
+    log('FAMILY '+f+' truth='+TRUTH[f]+' fam='+famTop+' truthFam='+truthFam+' hit='+famHit+' sibs='+sibs.slice(0,4).map(c=>c.type).join('/'));
+    if(famHit)fam1++;
+    if(famOrder.slice(0,2).indexOf(truthFam)>=0)fam2++;
+    // narrowing loop over the top ten candidates
+    let cands=sibs.slice(0,10);
+    let pool=cands.slice(), qs=0, ans=null;
+    while(qs<4 && pool.length>1){
+      const prop=RockIDIdentify.nextQuestion(pool,PROPS);
+      if(!prop) break;
+      const truthProps=PROPS[t_];
+      if(!truthProps || truthProps[prop]===undefined) break;
+      const kept=RockIDIdentify.applyAnswer(pool,PROPS,prop,truthProps[prop]);
+      log('   Q '+prop+'='+truthProps[prop]+' pool_before='+pool.map(c=>c.type).join('/')+' after='+(kept?kept.map(c=>c.type).join('/'):'EMPTY'));
+      qs++;
+      if(!kept) { pool=[]; break; }
+      pool=kept;
+    }
+    if(pool.length===1) ans=pool[0].type;
+    else if(pool.length>1){ /* no dominance rule: only answered questions may settle a species */ }
+    log('PHOTO '+f+' truth='+t_+' top1='+order[0]+' rankTruth='+(rankTruth||'none')+' top3='+order.join(',')+' loop='+(ans||'DECLINED')+' q='+qs+' ms='+Math.round(performance.now()-t));
   }
-  log('RESULT first='+h1+'/9 top3='+h3+'/9');
+  log('RESULT first='+h1+'/9 top3='+h3+'/9 familyTop1='+fam1+'/9 familyTop2='+fam2+'/9');
   log('DONE');
   fetch('/report',{method:'POST',body:OUT.textContent});
 }

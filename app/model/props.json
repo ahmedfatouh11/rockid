@@ -5,7 +5,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "dark",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "yes",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "apatite": {
   "kind": "mineral",
@@ -21,7 +27,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "dark",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "no",
+  "olivine": "yes",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "calcite": {
   "kind": "mineral",
@@ -37,7 +49,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "any",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "chromite": {
   "kind": "mineral",
@@ -53,7 +71,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "dark",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "copper": {
   "kind": "mineral",
@@ -69,7 +93,13 @@
   "grain": "medium",
   "acid": "none",
   "shade": "light",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "yes",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "dolostone": {
   "kind": "rock",
@@ -77,7 +107,13 @@
   "grain": "fine",
   "acid": "weak",
   "shade": "light",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "yes",
+  "feldspar": "no"
  },
  "fluorite": {
   "kind": "mineral",
@@ -93,7 +129,13 @@
   "grain": "coarse",
   "acid": "none",
   "shade": "dark",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "no",
+  "olivine": "yes",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "galena": {
   "kind": "mineral",
@@ -109,7 +151,13 @@
   "grain": "coarse",
   "acid": "none",
   "shade": "any",
-  "structure": "banded"
+  "structure": "banded",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "yes",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "gold": {
   "kind": "mineral",
@@ -125,7 +173,13 @@
   "grain": "coarse",
   "acid": "none",
   "shade": "light",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "granodiorite": {
   "kind": "rock",
@@ -133,7 +187,13 @@
   "grain": "medium",
   "acid": "none",
   "shade": "light",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "yes",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "gypsum": {
   "kind": "mineral",
@@ -157,7 +217,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "dark",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "limestone": {
   "kind": "rock",
@@ -165,7 +231,13 @@
   "grain": "fine",
   "acid": "strong",
   "shade": "light",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "yes",
+  "feldspar": "no"
  },
  "magnetite": {
   "kind": "mineral",
@@ -189,7 +261,13 @@
   "grain": "medium",
   "acid": "strong",
   "shade": "light",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "yes",
+  "feldspar": "no"
  },
  "muscovite": {
   "kind": "mineral",
@@ -213,7 +291,13 @@
   "grain": "coarse",
   "acid": "none",
   "shade": "light",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "peridotite": {
   "kind": "rock",
@@ -221,7 +305,13 @@
   "grain": "coarse",
   "acid": "none",
   "shade": "dark",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "no",
+  "olivine": "yes",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "phyllite": {
   "kind": "rock",
@@ -229,7 +319,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "any",
-  "structure": "foliated"
+  "structure": "foliated",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "plagioclase": {
   "kind": "mineral",
@@ -261,7 +357,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "light",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "rhyolite": {
   "kind": "rock",
@@ -269,7 +371,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "light",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "sandstone": {
   "kind": "rock",
@@ -277,7 +385,13 @@
   "grain": "medium",
   "acid": "none",
   "shade": "light",
-  "structure": "clastic"
+  "structure": "clastic",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "schist": {
   "kind": "rock",
@@ -285,7 +399,13 @@
   "grain": "medium",
   "acid": "none",
   "shade": "any",
-  "structure": "foliated"
+  "structure": "foliated",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "serpentinite": {
   "kind": "rock",
@@ -293,7 +413,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "dark",
-  "structure": "massive"
+  "structure": "massive",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "shale": {
   "kind": "rock",
@@ -301,7 +427,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "dark",
-  "structure": "clastic"
+  "structure": "clastic",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "siltstone": {
   "kind": "rock",
@@ -309,7 +441,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "any",
-  "structure": "clastic"
+  "structure": "clastic",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "no",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "slate": {
   "kind": "rock",
@@ -317,7 +455,13 @@
   "grain": "fine",
   "acid": "none",
   "shade": "dark",
-  "structure": "foliated"
+  "structure": "foliated",
+  "quartz": "yes",
+  "olivine": "no",
+  "hornblende": "no",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "no"
  },
  "sphalerite": {
   "kind": "mineral",
@@ -341,7 +485,13 @@
   "grain": "coarse",
   "acid": "none",
   "shade": "light",
-  "structure": "crystalline"
+  "structure": "crystalline",
+  "quartz": "no",
+  "olivine": "no",
+  "hornblende": "yes",
+  "mica": "yes",
+  "calcite": "no",
+  "feldspar": "yes"
  },
  "wolframite": {
   "kind": "mineral",
