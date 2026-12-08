@@ -1264,3 +1264,19 @@ body:not([data-route="home"]):not([data-route="capture"]):not([data-route="ident
 .authcard .authsecondary{margin-top:12px}
 .authcard .authlink{margin:16px 0 0}
 .authcard .linkbtn,.authcard .authsub,.authcard .authlink{unicode-bidi:plaintext}
+
+/* ---- the nav carries no surface at all: the blur is what separates it from the page, a step heavier
+   than anything else, and it darkens what passes under it so the icons stay legible over a photograph ---- */
+nav.tabs{background:transparent;border:0;box-shadow:none;border-radius:0;
+  backdrop-filter:blur(30px) saturate(1.35) brightness(.66);
+  -webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.66)}
+/* the four icons have colour of their own, so the bar reads as something made rather than as a toolbar */
+nav.tabs button{color:#B9A7FF;opacity:.6}
+nav.tabs button[data-route="capture"]{color:#C6A4FF}
+nav.tabs button[data-route="enc"]{color:#93A8FF}
+nav.tabs button[data-route="more"]{color:#B98CFF}
+nav.tabs button.avatar{color:#A6C4FF}
+/* with no panel doing the work, the current destination is full colour, full weight, and lit */
+nav.tabs button[aria-current="true"]{opacity:1;color:var(--accent2);font-weight:800}
+nav.tabs button[aria-current="true"] svg{filter:drop-shadow(0 0 9px rgba(162,49,253,.9))}
+nav.tabs button svg{width:23px;height:23px}
