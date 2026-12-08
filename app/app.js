@@ -1281,7 +1281,6 @@ function chatFormat(t) {
 function viewChat() {
   const c = S.chat;
   let h = '<div class="chatwrap">';
-  h += '<p class="small chatnote">' + esc(t(signedIn() ? "chat_saved_local" : "chat_ephemeral")) + '</p>';
   if (c.ctx) {
     const o = (c.ctx.kind === "r" ? ROCKS : MIN).filter(z => z.id === c.ctx.id)[0];
     if (o) h += '<div class="ctxchip"><span>' + esc(t("chat_ctx", { n: nm(o) })) + '</span>' +
@@ -1289,8 +1288,8 @@ function viewChat() {
   }
   h += '<div class="chatscroll" id="chatscroll">';
   if (!c.msgs.length) {
-    h += '<p class="small">' + esc(t("chat_empty")) + '</p><div class="chips" style="margin-top:12px">';
-    for (const q of CHAT_IDEAS) h += '<button class="chip" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
+    h += '<p class="small">' + esc(t("chat_empty")) + '</p><div class="chips ideas">';
+    for (const q of CHAT_IDEAS.slice(0, 3)) h += '<button class="chip idea" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
     h += '</div>';
   }
   for (const m of c.msgs) {
@@ -1316,7 +1315,8 @@ function viewChat() {
     '<textarea id="rockid-chat-in" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
     '<button class="send" data-empty="1" onclick="App.chatSend()" aria-label="' + esc(t("chat_send")) + '">' +
     '<svg viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>' +
-    '</div></div>';
+    '</div>' +
+    '<p class="chatfoot">' + esc(L("المحادثة مؤقتة ولا تُحفظ.", "The conversation is temporary and is not saved.")) + '</p></div>';
   return h;
 }
 
