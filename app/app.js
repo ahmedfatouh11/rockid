@@ -2993,7 +2993,11 @@ function viewRegions() {
 }
 
 restore();
+/* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can
+   finish on screen and it can fade itself out instead of being wiped with the old body */
+const __bootEl = document.getElementById("boot");
 document.body.innerHTML = shell();
+if (__bootEl) document.body.appendChild(__bootEl);
 render();
 
 /* the device database is an improvement, not a gate: it starts after the first paint, shows a small
