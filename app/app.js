@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1213a";
+const BUILD = "r2-1213b";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2004,7 +2004,7 @@ function routeView() {
     case "describe": return viewDescribe();
     case "chat": return viewChat();
     case "library": case "tree": case "enc": setTimeout(function () { location.replace("../enc/"); }, 0); return "";
-    case "more": S.menu = true; return viewHome();
+    case "more": setTimeout(function () { if (!S.menu) { S.menu = true; render(); } }, 0); return viewHome();
     case "rocks": return viewRocks();
     case "tree": return viewTree();
     case "map": return viewMap();
