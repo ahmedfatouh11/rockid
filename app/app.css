@@ -1489,3 +1489,6 @@ main p.small > .btn.sm{display:inline-flex;align-items:center;vertical-align:mid
 h1,h2,h3,.top .title,.drawerbrand,.authcard h1{
   font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.035em;
   font-variation-settings:"opsz" 96,"wght" 600}
+/* with the keyboard up, the describe field gives its height back so the primary button stays visible */
+html.kbopen body[data-route="describe"] .fieldwrap .bigfield{max-height:20vh}
+html.kbopen body[data-route="describe"] .panel .small{display:none}
