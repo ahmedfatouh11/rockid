@@ -736,4 +736,4 @@ body[data-route="home"] .btns .btn,body[data-route="capture"] .btns .btn{
 /* the two actions sit at the bottom of the content area, above the assistant bar */
 body[data-route="home"] main,body[data-route="capture"] main{min-height:calc(100dvh - 58px)}
 body[data-route="home"] .hero,body[data-route="capture"] .hero{flex:0 0 auto}
-body[data-route="home"] .btns,body[data-route="capture"] .btns{margin-top:auto}
+body[data-route="home"] .btns,body[data-route="capture"] .btns{margin-top:auto;margin-bottom:20px}
