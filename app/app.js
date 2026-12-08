@@ -2133,7 +2133,6 @@ function shell() {
     '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1>' + topNavHTML() + '<span class="spacer"></span>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="langbtn" class="iconbtn langpill" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"></circle><path d="M3.6 12h16.8M12 3.4c2.5 2.4 2.5 14.8 0 17.2M12 3.4c-2.5 2.4-2.5 14.8 0 17.2"></path></svg>' +
       '<span>' + (ar() ? "EN" : "ع") + '</span></button>' +
     '<button id="accbtn" class="iconbtn accbtn" data-on="' + (window.RockAuth && window.RockAuth.user() ? "1" : "0") + '" onclick="App.go(window.RockAuth && window.RockAuth.user() ? \'profile\' : \'signin\')" aria-label="' + esc(window.RockAuth && window.RockAuth.user() ? L("الحساب", "Account") : L("تسجيل الدخول", "Sign in")) + '">' +
       ICO.user + '</button>' +
