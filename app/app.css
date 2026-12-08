@@ -706,6 +706,7 @@ body[data-route="home"] .howto,body[data-route="capture"] .howto{margin-top:16px
 html[lang="en"] p,html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,
 html[lang="en"] li,html[lang="en"] .small,html[lang="en"] .lbl,
 html[lang="en"] .authsub,html[lang="en"] label{text-align:left}
+html[lang="en"] .in,html[lang="en"] input,html[lang="en"] textarea{text-align:left}
 
 /* ---- capture screen: one alignment, one inset, one 8pt scale, and the actions at the
    bottom where a thumb reaches, with the assistant bar as the deliberate action bar ---- */
