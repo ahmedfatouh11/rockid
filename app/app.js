@@ -1314,8 +1314,8 @@ function viewHome() {
   let h = '<div class="hero">';
   h += '<h1>' + esc(t("home_capture")) + '</h1>';
   h += '<div class="btns">';
-  h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
-  h += '<label class="btn ghost big"><input type="file" accept="image/*" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
+  h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>';
+  h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.gal + '</span>' + esc(t("capture_gal")) + '</label>';
   h += '</div>';
   h += '<div class="leadbox">';
   h += '<p>' + esc(t("home_lead_short")) + '</p>';
@@ -2566,8 +2566,8 @@ function viewCapture() {
     '<p>' + esc(t("capture_lead")) + '</p><ol class="small">';
   for (const s of steps) h += '<li>' + esc(t(s)) + '</li>';
   h += '</ol><div class="row" style="margin-top:12px">' +
-    '<label class="btn"><input type="file" accept="image/*" capture="environment" hidden onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>' +
-    '<label class="btn ghost"><input type="file" accept="image/*" hidden onchange="App.loadPhoto(this)">' + esc(t("capture_gal")) + '</label>' +
+    '<label class="btn"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="bi">' + ICO.cam + '</span>' + esc(t("capture_cam")) + '</label>' +
+    '<label class="btn ghost"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)">' + esc(t("capture_gal")) + '</label>' +
     '</div>';
   if (S.shot) h += '<button class="btn ghost sm" onclick="App.go(\'regions\')">' + esc(t("capture_last")) + '</button>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';

@@ -539,3 +539,6 @@ body[data-route="home"] .hero .btns .btn.ghost{background:var(--pill2);color:var
 
 /* the name linkifier draws a dotted border; inside the identify screens it reads as a broken word */
 [data-route="rock"] .nmtap, [data-route="rock"] .nmtap * { border-bottom: 0 !important; text-decoration: none !important; }
+
+/* visually hidden, not display:none, so the input stays in the DOM and can be given a file */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

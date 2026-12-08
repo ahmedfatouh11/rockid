@@ -7,7 +7,7 @@
 const OUT=document.getElementById('out');
 const log=(m)=>{OUT.textContent+=String.fromCharCode(10)+m;};
 const ALLFILES=["image-26169c3f.jpg","image-22bc0144.jpg","image-9adbe712.jpg","image-9a2f25ea.jpg","image-535334e0.jpg","image-371873ab.jpg","image-01ffcff9.jpg","image-9b4f1f1a.jpg","image-260a1b2d.jpg"];
-const FILES=ALLFILES; const TRUTH={"image-26169c3f.jpg":"gabbro","image-22bc0144.jpg":"gneiss","image-9adbe712.jpg":"quartzite","image-9a2f25ea.jpg":"gneiss","image-535334e0.jpg":"serpentinite","image-371873ab.jpg":"gneiss","image-01ffcff9.jpg":"andesite","image-9b4f1f1a.jpg":"(none)","image-260a1b2d.jpg":"granodiorite"};
+const ONLY=new URLSearchParams(location.search).get("only"); const FILES=ONLY?ALLFILES.filter(f=>f===ONLY):ALLFILES; const TRUTH={"image-26169c3f.jpg":"gabbro","image-22bc0144.jpg":"gneiss","image-9adbe712.jpg":"quartzite","image-9a2f25ea.jpg":"gneiss","image-535334e0.jpg":"serpentinite","image-371873ab.jpg":"gneiss","image-01ffcff9.jpg":"andesite","image-9b4f1f1a.jpg":"(none)","image-260a1b2d.jpg":"granodiorite"};
 async function main(){
   const T0=Date.now(); const t0=performance.now();
   ort.env.wasm.wasmPaths='/app/model/';
