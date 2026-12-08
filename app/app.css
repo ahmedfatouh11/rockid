@@ -865,7 +865,7 @@ body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc
     -webkit-mask-composite:xor;mask-composite:exclude;
     animation:ledspin 6s linear infinite}
   .capsule .chipicon{display:none}
-  .capsule .lbl{position:relative;z-index:3;flex:1;text-align:center}
+  .capsule .lbl,html[lang="en"] .capsule .lbl{position:relative;z-index:3;flex:1;text-align:center}
   .capsule .chev{position:absolute;inset-inline-end:16px;top:50%;margin-top:-9px;z-index:3;opacity:.45;
     transform:scale(.8)}
   [data-theme="light"] .capsule{background:none;box-shadow:0 16px 30px rgba(16,16,20,.18)}
