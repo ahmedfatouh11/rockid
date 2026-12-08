@@ -504,7 +504,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
   /* the photograph is not a picture in a box: it runs to the edges, stands tall, and melts into the dark field
      below so the crystal emerges from it rather than sitting in a frame */
-  .heroimg{width:100%;margin:0 0 6px;border-radius:0;border:0;box-shadow:none;height:178px;
+  .heroimg{width:100%;margin:0 0 6px;border-radius:0;border:0;box-shadow:none;height:clamp(108px,22vh,178px);
     background-position:center 38%;
     -webkit-mask-image:linear-gradient(180deg,#000 0,#000 60%,rgba(0,0,0,.6) 82%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0,#000 60%,rgba(0,0,0,.6) 82%,transparent 100%)}
@@ -684,6 +684,10 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   /* the about copy and the sources live in the menu now */
   .dfoot{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
   .dfoot.meta{margin-top:8px;color:#C9B8F2;font-size:12px;font-weight:600}
+
+  /* narrow and short screens: the photograph gives way so the two cards still end on the first screen */
+  @media (max-width:360px){.arrowrow{padding:16px 18px}.arrowrow b{font-size:15.5px}.arrsub{font-size:11.5px}}
+  @media (max-height:660px){.herotext h1{margin-top:6px}.cta{margin-top:14px}}
 </style>
 </head>
 <body data-build="r2-1216c">
