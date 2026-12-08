@@ -1314,8 +1314,8 @@ function viewChat() {
   h += '</div>';
   h += '<div class="composer">' +
     '<textarea id="rockid-chat-in" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
-    '<button class="send" onclick="App.chatSend()" aria-label="' + esc(t("chat_send")) + '">' +
-    '<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 8 6 8z"></path></svg></button>' +
+    '<button class="send" data-empty="1" onclick="App.chatSend()" aria-label="' + esc(t("chat_send")) + '">' +
+    '<svg viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>' +
     '</div></div>';
   return h;
 }
@@ -2297,7 +2297,7 @@ const App = {
   chatCtx(v) { S.chat.ctx = v; chatSave(); render(); },
   chatChip(q) { this.chatText(q); this.chatSend(); },
   chatText(v) { const el = document.getElementById("rockid-chat-in"); if (el) el.value = v; },
-  chatGrow(el) { el.style.height = "auto"; el.style.height = Math.min(120, el.scrollHeight) + "px"; },
+  chatGrow(el) { el.style.height = "auto"; el.style.height = Math.min(120, el.scrollHeight) + "px"; el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden"; var b = document.querySelector(".composer .send"); if (b) b.setAttribute("data-empty", el.value.trim() ? "0" : "1"); },
   chatClear() { S.chat = { msgs: [], ctx: S.chat.ctx, busy: false, err: "" }; chatSave(); render(); },
   chatSend() {
     const c = S.chat, el = document.getElementById("rockid-chat-in");
