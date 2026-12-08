@@ -891,3 +891,20 @@ nav.tabs{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 body[data-nav="0"] nav.tabs{transform:translateY(calc(100% + 2px))}
 body[data-nav="0"] .capsule{bottom:calc(16px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion: reduce){nav.tabs,.capsule{transition:none}}
+
+/* ---- capture, round four: one centred group per button, one column width, quiet header chat ---- */
+.btn .grp{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%}
+.btn .grp .bi{margin:0}
+@media (max-width:899px){
+  body[data-route="capture"] main{padding-left:16px;padding-right:16px}
+  body[data-route="capture"] .grid,body[data-route="capture"] .panel.cap{width:100%;box-sizing:border-box;margin:0}
+  body[data-route="capture"] .panel.cap .btns{max-width:none;width:100%;margin:0}
+  body[data-route="capture"] .panel.cap .btns .btn{width:100%;box-sizing:border-box}
+  body[data-route="capture"] .caps{width:100%;box-sizing:border-box;margin:0}
+  body[data-route="capture"] .panel.cap h1,body[data-route="capture"] .caplead{max-width:100%}
+}
+/* the header chat button is a quiet icon, and only carries the accent on the chat screen */
+.top #askbtn{color:var(--muted);background:transparent;border:1px solid transparent}
+body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22);border-color:var(--acc38)}
+[data-theme="light"] .top #askbtn{color:var(--muted);background:transparent;border-color:transparent}
+[data-theme="light"] body[data-route="chat"] .top #askbtn{color:#6D28D9;background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.30)}
