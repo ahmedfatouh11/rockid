@@ -3060,7 +3060,7 @@ function startRock(tok, img, w, h) {
         S.rock.loading = false;
         S.rock.top3 = r.top3.map(function (c) { return c.type; });
         const pool = r.candidates.filter(function (c) { const p = RockModel.props()[c.type]; return p && p.kind === "rock"; }).slice(0, 6);
-        S.rock.pool = pool;
+        S.rock.pool = pool; S.rock.startPool = pool.length;
         rockStep();
         render();
       });
@@ -3192,7 +3192,13 @@ function viewRock() {
     const t0 = R.pool[0].type, fam = rockFamily(t0);
     h += '<h1 style="font-size:40px;line-height:1.15;margin:16px 0 2px;font-weight:800">' + esc(rkName(t0)) + '</h1>';
     if (fam) h += '<p style="margin:0 0 8px;font-size:15px;opacity:.75">' + esc(fam) + '</p>';
-    h += '<p class="small">' + esc(rk("رشّحتها الصورة، وأكّدتها إجاباتك عن الأسئلة.", "The photo proposed it, your answers confirmed it.")) + '</p>' +
+    const nq = (R.asked || []).length, start = R.startPool || nq + 1;
+    const how = nq >= 3
+      ? rk("ضيّقت الصورة الاحتمال إلى " + start + " أنواع، وحسمتها إجاباتك عن " + nq + " أسئلة.",
+           "The photo narrowed it to " + start + " types, and your answers to " + nq + " questions settled it.")
+      : rk("رشّحتها الصورة، وأكّدها " + (nq === 1 ? "سؤال واحد" : nq + " سؤالين") + ".",
+           "The photo proposed it, and " + (nq === 1 ? "one question" : nq + " questions") + " confirmed it.");
+    h += '<p class="small">' + esc(how) + '</p>' +
       '<div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
       '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button>' +
       '<button class="btn ghost" onclick="App.openRock(\'' + t0 + '\')">' + esc(rk("صفحة النوع", "Type page")) + '</button></div>';

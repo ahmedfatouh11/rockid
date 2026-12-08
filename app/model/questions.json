@@ -51,19 +51,6 @@
   "why_ar": "انظر إلى جانبه: هل ترى خطوطاً متوازية أم كتلة واحدة؟",
   "why_en": "Look at its side: parallel lines, or one solid mass?"
  },
- "streak": {
-  "en": "What colour is the powder on unglazed tile?",
-  "ar": "ما لون المسحوق على بلاطة خزفية؟",
-  "vals": [
-   "colourless",
-   "white",
-   "grey",
-   "black",
-   "brown"
-  ],
-  "why_ar": "احكّ الحجر على ظهر بلاطة خزفية بيضاء وانظر لون الأثر.",
-  "why_en": "Rub the stone on the back of a white tile and look at the colour of the mark."
- },
  "crystal": {
   "en": "Are the visible crystals dark or light?",
   "ar": "هل البلورات الظاهرة داكنة أم فاتحة؟",
