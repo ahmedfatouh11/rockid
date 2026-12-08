@@ -34,7 +34,7 @@ S.backRoute = "home";
 S.su = { first: "", last: "", email: "" };   // what he typed, kept across a re-render so a field error never blanks the form
 S.suErr = {};                                 // field name -> message key
 S.inEmail = ""; S.inErr = {}; S.rec = "";
-S.profOpen = null;   // the profile shows one open group at a time
+S.profOpen = null; S.emailFull = false;   // the profile shows one open group at a time
 S.chat = { msgs: [], ctx: null, busy: false, err: "" };
 S.shot = null;          // {url, w, h} of the photo being analysed, in memory only
 S.regions = null;       // colour regions of that photo
@@ -1932,7 +1932,9 @@ function accountBlock() {
   const first = (u && u.first) ? u.first : "";
   let h = '<section class="panel"><h1>' + esc(first ? L("أهلًا، " + first, "Hello, " + first) : L("ملفي الشخصي", "Profile")) + '</h1>';
   if (u) {
-    h += '<p class="small" style="margin:0 0 10px">' + esc(u.email) + '</p>' +
+    const local = String(u.email || "").split("@")[0];
+    h += '<button class="small emailbtn" onclick="App.toggleEmail()" aria-expanded="' + (S.emailFull === true) + '" title="' + esc(u.email) + '">' +
+      esc(S.emailFull === true ? u.email : local) + '</button>' +
       '<button class="btn ghost sm" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button>';
   } else {
     h += '<p class="small" style="margin:0">' + esc(L("عيناتك ودفترك يحتاجان حسابًا. للتسجيل، اضغط أيقونة الحساب في الأعلى.",
@@ -2379,6 +2381,7 @@ const App = {
   saveProfKey() { const el = document.getElementById("profKey"); S.key = ((el && el.value) || "").trim(); S.keySaved = true; persist(); render(); },
   clearProfKey() { S.key = ""; S.keySaved = false; persist(); render(); },
   lang(l) { S.lang = l; S.langChosen = true; persist(); render(); },
+  toggleEmail() { S.emailFull = S.emailFull !== true; render(); },
   setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
   set(attr, v) {
     const x = S.tests;

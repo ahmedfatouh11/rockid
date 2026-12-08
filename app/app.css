@@ -22,10 +22,10 @@
   --acc22:rgba(124,58,237,.22); --acc38:rgba(124,58,237,.38); --acc55:rgba(124,58,237,.55);
 }
 [data-theme="light"]{
-  --bg:#F7F7F8; --panel:#FFFFFF; --panel2:#F0F0F2; --line:#E3E3E6; --ink:#101012; --muted:#6B6B70;
-  --accent:#7C3AED; --accent2:#6D28D9; --ok:#248A3D; --warn:#B25000; --bad:#C1121F; --pill2:#E8E8EA;
-  --bg88:rgba(247,247,248,.88); --bg82:rgba(247,247,248,.82); --bg90:rgba(247,247,248,.90);
-  --cap58:rgba(247,247,248,.72); --ink28:rgba(16,16,18,.28); --ink35:rgba(16,16,18,.35);
+  --bg:#FFFFFF; --panel:#FFFFFF; --panel2:#FFFFFF; --line:#8A8A93; --ink:#0F0F12; --muted:#5A5A63;
+  --accent:#7C3AED; --accent2:#6D28D9; --ok:#1D7A34; --warn:#8A4B00; --bad:#B0121F; --pill2:#EFEFF2;
+  --bg88:rgba(255,255,255,.88); --bg82:rgba(255,255,255,.82); --bg90:rgba(255,255,255,.90);
+  --cap58:rgba(255,255,255,.75); --ink28:rgba(15,15,18,.55); --ink35:rgba(15,15,18,.62);
   --warn12:rgba(178,80,0,.12);
 }
 *{box-sizing:border-box}
@@ -582,6 +582,7 @@ nav.tabs button.avatar svg{width:22px;height:22px}
 #accbtn svg{width:19px;height:19px}
 #accbtn[data-on="1"]::after{content:"";position:absolute;inset-inline-end:4px;top:4px;width:7px;height:7px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
 
+.emailbtn{display:block;background:transparent;border:0;padding:0;margin:0 0 10px;color:var(--muted);font:inherit;font-size:13px;text-align:start;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 /* ---- assistant bar: a floating pill above the tab bar. Geometry is identical in both directions;
    only the chip side and the chevron direction swap. ---- */
 .capsule{position:fixed;inset-inline:20px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:29;
@@ -596,3 +597,24 @@ nav.tabs button.avatar svg{width:22px;height:22px}
 .shell{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 /* a card fills its column in both directions: auto inline margins must not shrink it in RTL */
 .howto,.hero,.panel{width:100%}
+
+/* ---- light: a pure white page. Separation comes from the line and the ink, not from a
+   grey fill, and colour stays where it was: the accent, the badges, the tints. ---- */
+[data-theme="light"] body{background:#FFFFFF}
+[data-theme="light"] .top{background:#FFFFFF;border-bottom:1px solid var(--line)}
+[data-theme="light"] nav.tabs{background:#FFFFFF;border-top:1px solid var(--line)}
+[data-theme="light"] .item{border-bottom:1px solid var(--line);border-radius:0}
+[data-theme="light"] .pbody .item:last-child{border-bottom:0}
+[data-theme="light"] .pgroup{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;padding-inline:12px;margin:0 0 10px}
+[data-theme="light"] .pgroup>.item{border-bottom:0}
+[data-theme="light"] .pbody{padding:2px 0 8px}
+[data-theme="light"] .chip{background:#FFFFFF;border:1px solid var(--line)}
+[data-theme="light"] .chip[aria-pressed="true"],[data-theme="light"] .chip.on{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+[data-theme="light"] .thumb{border:1px solid var(--line)}
+[data-theme="light"] .btn.ghost{background:#FFFFFF;border:1px solid var(--line);color:var(--ink)}
+[data-theme="light"] .panel{border:1px solid var(--line)}
+[data-theme="light"] .howto,[data-theme="light"] .leadbox{background:#FFFFFF;border:1px solid var(--line)}
+/* the one tinted surface in the light theme: the assistant bar, the only thing that floats above the page */
+[data-theme="light"] .capsule{background:#F4EFFF;border:1px solid #B79BFF;box-shadow:0 10px 24px rgba(15,15,18,.12)}
+[data-theme="light"] .drawerpanel{background:#FFFFFF;border-inline-start:1px solid var(--line)}
+[data-theme="light"] .draweritem{border-bottom:1px solid var(--line);border-radius:0}
