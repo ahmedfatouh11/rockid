@@ -2147,8 +2147,8 @@ const App = {
     if (el) el.innerHTML = mineralListHTML(mineralFiltered()); else render();
   },
   openMineral(id) {
-    S.mineralId = id; S.route = "library"; S.menu = false; render(true);
-    scrollToPanel("minpanel");
+    /* the reader lives in the encyclopedia now: one article per mineral */
+    location.href = "../enc/m/" + encodeURIComponent(id) + "/";
   },
   top() { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
   openRock(id) {
