@@ -1233,3 +1233,7 @@ nav.tabs{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));borde
   background:rgba(22,16,38,.62);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
   border:1px solid rgba(255,255,255,.10);box-shadow:0 14px 34px rgba(0,0,0,.42);border-top:1px solid rgba(255,255,255,.10)}
 body[data-nav="0"] nav.tabs{transform:none}
+
+/* the floating nav is 71px tall and sits 10px up, so the assistant pill clears it instead of being cut */
+.capsule{bottom:calc(96px + env(safe-area-inset-bottom))}
+body[data-nav="0"] .capsule{bottom:calc(96px + env(safe-area-inset-bottom))}
