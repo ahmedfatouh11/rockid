@@ -28,7 +28,7 @@ async function main(){
   let h1=0,h3=0,fam1=0,fam2=0;
   for(const f of FILES){
     const t=performance.now();
-    const img=new Image(); img.src='img/'+f; await img.decode();
+    const img=new Image(); img.src='local-img/'+f; await img.decode();
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight;
     const g=c.getContext('2d'); g.drawImage(img,0,0);
     const QS=new URLSearchParams(location.search); const NC=parseInt(QS.get('crops')||'9',10);
