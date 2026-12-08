@@ -21,6 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
+const BUILD = "r1-0c7e5d9";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1937,8 +1938,7 @@ function accountBlock() {
       esc(S.emailFull === true ? u.email : local) + '</button>' +
       '<button class="btn ghost sm" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button>';
   } else {
-    h += '<p class="small" style="margin:0">' + esc(L("عيناتك ودفترك يحتاجان حسابًا. للتسجيل، اضغط أيقونة الحساب في الأعلى.",
-      "Your samples and notebook need an account. To sign in, use the account icon at the top.")) + '</p>';
+    h += '<p class="small" style="margin:0">' + esc(L("هذا الجزء يحتاج حسابًا.", "This part needs an account.")) + '</p>';
   }
   if (S.flash) h += '<p class="small" style="color:var(--bad);margin-top:10px">' + esc(S.flash) + '</p>';
   if (s.notice === "signed_out") h += '<p class="small" style="margin-top:10px">' + esc(authMsg("signed_out")) + '</p>';
@@ -1971,7 +1971,7 @@ function viewProfile() {
       profGroup("personal", L("عيناتي ودفترتي", "My samples and notebook"), u ? L("ما يخصّك وحدك", "What belongs to you") : L("يحتاج حسابًا", "Needs an account"), personal) +
       profGroup("assistant", L("المساعد الذكي", "The assistant"), S.key ? L("مفتاح محفوظ", "Key saved") : L("بلا مفتاح", "No key"), assistant) +
       profGroup("prefs", L("الإعدادات", "Settings"), L("اللغة والمظهر", "Language and theme"), prefs) +
-      profGroup("about", L("عن البرنامج", "About"), L("الإصدار والمصادر", "Version and sources"), about) +
+      profGroup("about", L("عن البرنامج", "About"), L("الإصدار والمصادر", "Version and sources") + " · " + BUILD, about) +
     '</section></div>';
 }
 
@@ -2200,6 +2200,7 @@ function render(top) {
   const focusId = act && act.id ? act.id : null;
   const pos = focusId && act.selectionStart != null ? act.selectionStart : null;
   document.documentElement.lang = S.lang;
+  document.documentElement.setAttribute("data-build", BUILD);
   document.documentElement.dir = ar() ? "rtl" : "ltr";
   document.documentElement.setAttribute("data-theme", curTheme());
   document.getElementById("app").innerHTML = view();
