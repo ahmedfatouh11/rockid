@@ -67,19 +67,29 @@ async function main(){
     if(famOrder.slice(0,2).indexOf(truthFam)>=0)fam2++;
     // narrowing loop over the top ten candidates
     let pool=head.types.map((t,i)=>({type:t,score:best[i]})).filter(c=>PROPS[c.type]&&PROPS[c.type].kind==='rock').sort((a,b)=>b.score-a.score).slice(0,6);
-    let qs=0, ans=null;
+    let qs=0, ans=null; const askedProps=[];
     while(qs<6 && pool.length>1){
       const prop=RockIDIdentify.nextQuestion(pool,PROPS);
       if(!prop) break;
       const truthProps=PROPS[t_];
       if(!truthProps || truthProps[prop]===undefined || truthProps[prop]==='any') break;
+      askedProps.push(prop);
       const kept=RockIDIdentify.applyAnswer(pool,PROPS,prop,truthProps[prop]);
       log('   Q '+prop+'='+truthProps[prop]+' pool_before='+pool.map(c=>c.type).join('/')+' after='+(kept?kept.map(c=>c.type).join('/'):'EMPTY'));
       qs++;
       if(!kept) { pool=[]; break; }
       pool=kept;
     }
-    if(pool.length===1) ans=pool[0].type;
+    if(pool.length===1){
+      const surv=pool[0].type;
+      const cf=RockIDIdentify.confirmQuestion(surv,PROPS,Array.from(askedProps),head.types);
+      if(cf){
+        const truthV=(PROPS[t_]||{})[cf.prop];
+        log('   CONFIRM '+cf.prop+' expected='+cf.expected+' answer='+truthV);
+        if(truthV!==undefined && truthV!=='any' && truthV!==cf.expected){ ans=null; }
+        else ans=surv;
+      } else ans=surv;
+    }
     else if(pool.length>1){ /* no dominance rule: only answered questions may settle a species */ }
     log('PHOTO '+f+' truth='+t_+' top1='+order[0]+' rankTruth='+(rankTruth||'none')+' top3='+order.join(',')+' loop='+(ans||'DECLINED')+' q='+qs+' ms='+Math.round(performance.now()-t));
   }

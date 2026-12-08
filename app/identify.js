@@ -137,6 +137,24 @@
     return best ? best.prop : null;
   }
 
+  // one confirmation question: a property the survivor predicts that has not been asked.
+  // a contradiction means the answers are not self-consistent, so we decline rather than name.
+  function confirmQuestion(survivor, props, asked, types) {
+    for (var i = 0; i < ORDER.length; i++) {
+      var p = ORDER[i];
+      if (asked.indexOf(p) >= 0) continue;
+      var v = props[survivor] && props[survivor][p];
+      if (v === undefined || v === null || v === 'any') continue;
+      var discriminates = false;
+      for (var k = 0; k < types.length; k++) {
+        var o = props[types[k]] && props[types[k]][p];
+        if (o !== undefined && o !== null && o !== 'any' && o !== v) { discriminates = true; break; }
+      }
+      if (discriminates) return { prop: p, expected: v };
+    }
+    return null;
+  }
+
   function applyAnswer(cands, props, prop, answer) {
     // 'any' means the question does not discriminate for that type, so it stays whatever the answer
     var kept = cands.filter(function (c) {
@@ -148,7 +166,7 @@
 
   var API = {
     cropPlan: cropPlan, preprocess: preprocess, prepCanvas: prepCanvas, l2norm: l2norm, logits: logits, centre: centre,
-    rankPerType: rankPerType, nextQuestion: nextQuestion, applyAnswer: applyAnswer,
+    rankPerType: rankPerType, nextQuestion: nextQuestion, applyAnswer: applyAnswer, confirmQuestion: confirmQuestion,
     familyOf: familyOf, familyScores: familyScores, FAMILY_AR: FAMILY_AR
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
