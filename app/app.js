@@ -3006,6 +3006,15 @@ function viewRegions() {
 }
 
 restore();
+/* a deep link opens the screen it names instead of falling back to the default route */
+(function () {
+  try {
+    const h = String(location.hash || "").replace(/^#/, "");
+    const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
+      "regions","settings","about","profile","signin","signup","describe","chat","result"];
+    if (h && ok.indexOf(h) >= 0) S.route = h;
+  } catch (e) { /* no hash: the default route stands */ }
+})();
 /* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can
    finish on screen and it can fade itself out instead of being wiped with the old body */
 const __bootEl = document.getElementById("boot");
