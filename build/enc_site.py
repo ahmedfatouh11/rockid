@@ -413,8 +413,11 @@ def mineral_article(e):
     return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../minerals/', 'المعادن'), (None, e['ar'])]) + body, 3)
 def rock2_article(e):
     r = e['r2']; R = Refs()
-    R.add('w', 'ويكيداتا (التصنيف والاسم العربي)', 'https://www.wikidata.org/wiki/' + r['qid'])
-    R.add('p', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية، مترجمة إلى العربية' % r['en'], r['wp'])
+    if r.get('qid'): R.add('w', 'ويكيداتا (التصنيف والاسم العربي)', 'https://www.wikidata.org/wiki/' + r['qid'])
+    if r.get('wp'): R.add('p', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية، مترجمة إلى العربية' % r['en'], r['wp'])
+    u = r.get('usgs')
+    if u: R.add('u', u['label'], u['url'])
+    lead_keys = ['u'] if u else (['p'] if r.get('wp') else [])
     badges = '<span class="badge">مقال قصير</span>'
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), badges)
     ph = photo_of(e); cr = credit_of(e); fig = ''
@@ -422,7 +425,7 @@ def rock2_article(e):
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     else: fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
-    body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(['p']))
+    body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(lead_keys))
     if r.get('nameTag'): body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(r['nameTag'])
     if r.get('note'): body += '<div class="box"><b>ملاحظة.</b> %s</div>' % E(r['note'])
     if r.get('check'): body += '<div class="box"><b>عن المصدر.</b> %s</div>' % E(r['check'])
@@ -433,7 +436,9 @@ def rock2_article(e):
         items = sc.get(k) or []
         if items: body += acc(k, a, '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(x), R.mark(['p'])) for x in items))
         else: body += acc(k, a, '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>')
-    body += '<section class="sec"><h2>المصادر</h2><p class="sm mut">مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية، ولم تُربط به أوراق محكَّمة بعد. العلامة [١] بجانب المعلومة تفتح مرجعها.</p>%s</section>' % R.html()
+    src_line = ('مصدر هذا المقال بيان من هيئة المسح الجيولوجي الأمريكية (USGS)، والعلامة [١] بجانب المعلومة تفتح مرجعه.'
+                if u else 'مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية، ولم تُربط به أوراق محكَّمة بعد. العلامة [١] بجانب المعلومة تفتح مرجعها.')
+    body += '<section class="sec"><h2>المصادر</h2><p class="sm mut">%s</p>%s</section>' % (E(src_line), R.html())
     rel = [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:6]
     body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="%s">%s</a>' % (h_, E(t)) for h_, t in rel)
     return page('%s (%s) — الموسوعة' % (e['ar'], e['en']), bar(3, [('../../', 'الموسوعة'), ('../../rocks/', 'الصخور'), (None, e['ar'])]) + body, 3)
