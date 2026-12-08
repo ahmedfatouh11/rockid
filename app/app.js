@@ -57,12 +57,10 @@ function detectLang() {
   return "other";
 }
 
-// dark and light are both real themes; until he picks one in Settings the device decides
-function deviceTheme() {
-  try { return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
-  catch (e) { return "dark"; }
-}
-function curTheme() { return S.theme === "light" || S.theme === "dark" ? S.theme : deviceTheme(); }
+/* the app lives on its dark violet ground. The device's colour scheme does not change that: a phone set
+   to light must not hand him a white app he has never seen, so only an explicit choice in Settings is
+   allowed to switch it, and there is no default path to light. */
+function curTheme() { return S.theme === "light" ? "light" : "dark"; }
 
 function persist() {
   try {
