@@ -1437,10 +1437,16 @@
   "changes": "resized to 900px long side"
  },
  "hero_landing": {
-  "file": "enc/hero-wulfenite-1600.webp",
-  "source": "Wikimedia Commons: File:Wulfenite,_descloizite,_dolomite.jpg",
-  "author": "Gery PARENT",
-  "licence": "Public domain",
-  "note": "Landing hero. Public domain, no attribution required; kept here so the question never comes up again."
+  "kind": "hero",
+  "author": "Géry Parent",
+  "licence": "public domain",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Quartz_19.jpg",
+  "file": "File:Quartz 19.jpg",
+  "width": 4288,
+  "height": 2848,
+  "status": "landing hero",
+  "licence_checked": "Commons file page, supplied by the images agent 2026-12-08",
+  "changes": "resized to 1600 and 900 wide, re-encoded to webp (jpg fallback)"
  }
 }
