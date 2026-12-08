@@ -4,7 +4,7 @@
  "description": "موسوعة وتطبيق للتعرف على الصخور والمعادن من صورة، يعمل على الجهاز.",
  "lang": "ar",
  "dir": "rtl",
- "start_url": "app/",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
