@@ -1319,3 +1319,6 @@ html[lang="en"] .inwrap .eye{inset-inline-end:auto;right:6px}
 #brand{color:#CDB2FF}
 #brand:hover{color:#DCC8FF}
 .in,input,textarea{color:#EADFFF}
+body .authcard h1,body .authcard .authsub{text-align:center}
+body .authcard .authlink{text-align:center;justify-content:center}
+.in,input[type=password],input[type=email],input[type=text],textarea{color:#EADFFF}
