@@ -1541,3 +1541,9 @@ body[data-route="tree"] main{--clear:calc(var(--tabs-h,69px) + 22px + env(safe-a
 .subhead.treebtn h3{margin:0;flex:1 1 auto;font-size:13px;font-weight:600;color:var(--muted)}
 .subhead.treebtn .chev,.treehead.treebtn .chev{flex:0 0 auto;color:var(--muted);transition:transform .16s ease}
 .treebtn.open .chev{transform:rotate(90deg)}
+/* the chevron is the affordance that says a row opens: size it, and turn it the way the line reads */
+.treehead.treebtn .chev,.subhead.treebtn .chev{display:inline-flex;width:18px;height:18px;opacity:.6}
+.treehead.treebtn .chev svg,.subhead.treebtn .chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+[dir="rtl"] .treebtn .chev{transform:scaleX(-1)}
+.treebtn.open .chev{transform:rotate(90deg)}
+[dir="rtl"] .treebtn.open .chev{transform:scaleX(-1) rotate(90deg)}
