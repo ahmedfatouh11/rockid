@@ -1221,9 +1221,9 @@ body[data-route="capture"] .panel.cap .btns .btn{
   transform:translateY(-1px)}
 body[data-route="home"] .panel.cap .btns .btn.ghost,
 body[data-route="capture"] .panel.cap .btns .btn.ghost{
-  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 10px 22px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.10) inset}
+  background:linear-gradient(180deg,rgba(86,64,140,.55),rgba(52,38,92,.55));
+  border:1px solid rgba(178,150,255,.34);
+  box-shadow:0 12px 26px rgba(0,0,0,.46),0 1px 0 rgba(255,255,255,.16) inset}
 body[data-route="home"] .panel.cap .howto,
 body[data-route="capture"] .panel.cap .howto{
   background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);box-shadow:none}
