@@ -2233,7 +2233,9 @@ function render(top) {
   document.documentElement.lang = S.lang;
   document.documentElement.setAttribute("data-build", BUILD);
   checkBuildOnce();
-  document.documentElement.dir = "rtl";   /* the structure never mirrors: only the words change */
+  /* the page reads in the language being shown: English starts on the left, Arabic on the right, and
+     the chevrons and drawers follow the same edge as the words */
+  document.documentElement.dir = ar() ? "rtl" : "ltr";
   document.documentElement.setAttribute("data-theme", curTheme());
   document.getElementById("app").innerHTML = view();
   document.body.dataset.route = S.route;
