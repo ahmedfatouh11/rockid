@@ -994,7 +994,7 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 #boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:24px}
 #boot.out{opacity:0;transition:opacity .4s ease;pointer-events:none}
-.bword{display:flex;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:-.02em}
+.bword{display:flex;direction:ltr;font-family:"Limelight","ElMessiri",serif;font-size:44px;line-height:1;letter-spacing:.01em}
 .bword span{opacity:0;transform:translateY(6px);
   animation:bin .42s cubic-bezier(.2,.8,.2,1) forwards, bfill .55s ease forwards;
   background-image:linear-gradient(90deg,#A231FD,#6B7BFF),linear-gradient(#F3F1FB,#F3F1FB);
