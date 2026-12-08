@@ -92,7 +92,7 @@
           ? (o.desc ? { made: [o.desc[0]], hand: o.desc.slice(1) } : longSections(data, o.id))
           : longSections(data, o.id),
         where: o.where || "", sources: o.src || ((data.long || {})[o.id] || {}).src || [],
-        search: norm([o.ar, o.en, o.formula || "", (o.alias || ""), ((data.labels || {}).alias || "")].join(" "))
+        search: norm([o.ar, o.en, o.formula || "", (o.alias || ""), ((data.labels || {}).alias || ""), o.id].join(" "))
       });
     }
     var m = (data.minerals || []).concat(data.tier2 || []);

@@ -22,7 +22,7 @@ t = re.sub(r"var CACHE = 'rockid-[0-9a-f]{8}';", "var CACHE = 'rockid-%s';" % ve
 # the database seed hash: same inputs, so a data change re-seeds the on-device database
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 dh = hashlib.sha256()
-for f in (ROOT / "app/data.json", ROOT / "app/mineral_index.json"): dh.update(f.read_bytes())
+for f in (ROOT / "app/data.json", ROOT / "app/mineral_index.json", ROOT / "app/db.js"): dh.update(f.read_bytes())
 d = json.loads((ROOT / "app/data.json").read_text()); mi = json.loads((ROOT / "app/mineral_index.json").read_text())
 arts = len(d["minerals"]) + len(d.get("tier2", [])) + len(d["rocks"]) + len(d.get("rocks2", []))
 (ROOT / "app/db_version.json").write_text(json.dumps({"hash": dh.hexdigest()[:16], "species": len(mi["items"]), "articles": arts, "built": ver}, ensure_ascii=False))
