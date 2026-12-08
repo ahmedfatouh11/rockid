@@ -14,7 +14,7 @@ cp out/base.apk out/pkg.apk
 zip -q -r out/pkg.apk assets
 (cd out/dex && zip -q -j ../pkg.apk classes.dex)
 zipalign -f 4 out/pkg.apk out/app-aligned.apk
-apksigner sign --ks /downloads/rockid-release-c387c349.jks --ks-pass pass:RockId2026Key \
+apksigner sign --ks /downloads/rockid-release-c387c349.jks --ks-pass env:ROCKID_KS_PASS \
   --ks-key-alias rockid --out out/RockID-web.apk out/app-aligned.apk
 apksigner verify --print-certs out/RockID-web.apk | head -4
 ls -lh out/RockID-web.apk
