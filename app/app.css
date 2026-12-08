@@ -139,6 +139,7 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 .hero details{margin-top:10px;text-align:start}
 .hero details ol{margin:8px 0 0;padding-inline-start:18px;color:var(--muted)}
 .drawer{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:90;display:flex}
+body[data-menu="1"] .top,body[data-menu="1"] nav.tabs{visibility:hidden}
 .drawerpanel{background:var(--panel);width:min(320px,86vw);height:100%;padding:0 14px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 0 40px rgba(0,0,0,.4);border-inline-end:1px solid var(--line)}
 [dir="rtl"] .drawerpanel{margin-inline-start:0;margin-inline-end:auto}
 .drawerhead{position:sticky;top:0;z-index:1;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 4px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}

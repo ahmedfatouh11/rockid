@@ -2200,6 +2200,7 @@ function render(top) {
   document.documentElement.setAttribute("data-theme", curTheme());
   document.getElementById("app").innerHTML = view();
   document.body.dataset.route = S.route;
+  document.body.dataset.menu = S.menu ? "1" : "0";
   markNames();
   syncChrome();
   if (focusId) {
