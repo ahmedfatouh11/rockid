@@ -1207,3 +1207,9 @@ body[data-route="capture"] #cground,body[data-route="home"] #cground{display:blo
   background:radial-gradient(120% 80% at 50% 0%,rgba(14,11,24,.26),rgba(14,11,24,.40) 60%,rgba(14,11,24,.54) 100%)}
 @media (prefers-reduced-motion:no-preference){#cground svg{animation:cgIn .5s ease-out both}}
 @keyframes cgIn{from{opacity:0}to{opacity:1}}
+
+/* the chat bubble is the themed one next to the profile: the accent fills the bubble itself and its own
+   outline follows the same shape, so it does not read as a twin of the plain profile icon */
+.top #askbtn svg .bub{fill:url(#chatgrad);stroke:rgba(214,196,255,.92);stroke-width:1.1}
+.top #askbtn svg .dot{fill:none;stroke:#fff;stroke-width:1.7}
+.top #askbtn{color:#fff;background:var(--acc22);border-color:rgba(162,49,253,.45)}
