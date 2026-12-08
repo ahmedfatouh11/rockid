@@ -99,6 +99,21 @@ s = re.sub(r'(<p class="lead" data-ar=")[٠-٩]+ نوعاً، لكل نوع صو
 s = re.sub(r'(data-en=")\d+ types, each with its photograph, description', lambda x: x.group(1) + str(len(d['minerals']) + len(d['rocks'])) + ' types, each with its description', s, count=1)
 if 'href="species/"' not in s:
     s = re.sub(r'(<p class="lead"[^>]*>[^<]*</p>)', lambda x: x.group(1) + '<p class="lead"><a href="species/">فهرس الأنواع المعدنية: ' + _ar(len(json.load(open('app/mineral_index.json'))['items'])) + ' نوعًا (فهرس وليس مقالات)</a></p>', s, count=1)
+
+# index entry points and the library overlap map for the species index page
+_nidx = len(json.load(open('app/mineral_index.json'))['items'])
+def _drow(href):
+    return '<a class="drow big" href="%s"><span data-ar="فهرس الأنواع المعدنية" data-en="Mineral species index">فهرس الأنواع المعدنية</span><span class="hint" data-ar="%s" data-en="%d">%s</span></a>' % (href, _ar(_nidx), _nidx, _ar(_nidx))
+def _put_drow(t, rocks_href, href):
+    t = re.sub(r'<a class="drow big" href="[^"]*species/"[^>]*>.*?</a>', '', t, flags=re.S)
+    m = re.search(r'<a class="drow big" href="%s">.*?</a>' % re.escape(rocks_href), t, re.S)
+    return t.replace(m.group(0), m.group(0) + _drow(href), 1) if m else t
+s = s.replace('href="../#minerals"', 'href="#minerals"').replace('href="../#rocks"', 'href="#rocks"')
+s = _put_drow(s, '#rocks', 'species/')
+_lib = {m['qid']: [m['id'], m['ar']] for m in d['minerals'] if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
+_sp = open('enc/species/index.html', encoding='utf-8').read()
+_sp = re.sub(r'var LIB=.*?;/\*LIB\*/', lambda x: 'var LIB=' + json.dumps(_lib, ensure_ascii=False, separators=(',', ':')) + ';/*LIB*/', _sp, count=1, flags=re.S)
+open('enc/species/index.html', 'w', encoding='utf-8').write(_sp)
 nm_, nr_ = len(d['minerals']), len(d['rocks'])
 ar = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 def counts(t):
@@ -113,6 +128,9 @@ for pg in ('enc/index.html', 'index.html'):
     if 'r-granofels' not in t.split('<aside id="drawer"')[-1] if pg == 'index.html' else False: pass
     if pg == 'index.html':
         t = fix_drawer(t, 'enc/')
+        t = _put_drow(t, 'enc/#rocks', 'enc/species/')
+        t = re.sub(r'<a class="arrowrow" href="enc/species/">.*?</a>\s*', '', t, flags=re.S)
+        t = t.replace('  <div class="rows" id="rows">', '  <a class="arrowrow" href="enc/species/">\n    <span class="arrtxt">\n      <b data-ar="فهرس الأنواع المعدنية" data-en="Mineral species index">فهرس الأنواع المعدنية</b>\n      <span class="arrsub" data-ar="%s نوعاً: أسماء وصيغ فقط، وليست مقالات" data-en="%d species: names and formulas only, not articles">%s نوعاً: أسماء وصيغ فقط، وليست مقالات</span>\n    </span>\n    <span class="arrchev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></span>\n  </a>\n\n  <div class="rows" id="rows">' % (_ar(_nidx), _nidx, _ar(_nidx)), 1)
         t = re.sub(r'<span class="arrsub" data-ar="[^"]*" data-en="[^"]*">[^<]*</span>', '<span class="arrsub" data-ar="%s نوعاً، لكل نوع وصفه وخصائصه" data-en="%d types, each described and listed">%s نوعاً، لكل نوع وصفه وخصائصه</span>' % (ar(nm_+nr_), nm_+nr_, ar(nm_+nr_)), t, count=1)
     if pg == 'enc/index.html': s = t
     else: open(pg, 'w', encoding='utf-8').write(t)

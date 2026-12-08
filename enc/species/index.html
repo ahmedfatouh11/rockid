@@ -23,24 +23,29 @@ button{padding:12px 16px;border-radius:12px;border:1px solid var(--line);backgro
 <div class="note"><b>هذا فهرس وليس مقالات.</b> كل سطر اسم نوع معدني وصيغته ونظامه البلوري وحالته عند الجمعية المعدنية الدولية، كما تسجلها بيانات ويكيداتا (ترخيص CC0). لا وصف هنا ولا صور. المقالات المكتوبة هي في الموسوعة: ٥٢ معدنًا و٣٠ صخرًا.</div>
 <div class="note">الأسماء العربية غير معروضة في الفهرس: لا نعرض اسمًا عربيًّا إلا إذا اتفق عليه مصدر ثانٍ، ولا نخترع ترجمة لاسم معدن. الأسماء لاتينية كما هي في المصدر.</div>
 <input id="q" type="search" placeholder="ابحث بالاسم اللاتيني أو الصيغة" autocomplete="off">
-<select id="st"><option value="">كل الحالات</option></select>
+<select id="st"><option value="valid">الأنواع القائمة: معتمدة أو موروثة أو معاد تعريفها أو مغيّرة الاسم (الافتراضي)</option><option value="">كل الحالات، وتشمل الملغاة والمشكوك فيها</option></select>
+<p class="m" style="direction:rtl;margin:0">يُعرض افتراضيًّا ما هو قائم عند الجمعية المعدنية الدولية (ويشمل المعادن المعروفة منذ القدم المسجّلة كموروثة). للبحث عن اسم قديم أو ملغى اختر «كل الحالات»، أو اكتب الاسم فيتسع البحث تلقائيًّا إذا لم يوجد في القائم.</p>
 <p class="m" id="cnt" style="direction:rtl"></p>
 <div id="list"></div>
 <button id="more" hidden>عرض المزيد</button>
+<p class="note">هذا الفهرس يحتاج اتصالًا بالشبكة ولا يعمل دون اتصال.</p>
 <p class="note" id="src"></p>
 </div>
 <script>
 (function(){
+var LIB={"Q898406":["gold","ذهب"],"Q583353":["copper","نحاس"],"Q1157552":["sulfur","كبريت"],"Q5309":["graphite","جرافيت"],"Q50769":["pyrite","بيريت"],"Q111044":["chalcopyrite","كالكوبيريت"],"Q191939":["arsenopyrite","أرسينوبيريت"],"Q37559":["galena","جالينا"],"Q105006":["sphalerite","سفاليريت"],"Q103223":["hematite","هيماتيت"],"Q181395":["magnetite","ماجنتيت"],"Q189703":["goethite","جويثيت"],"Q193565":["limonite","ليمونيت"],"Q190729":["ilmenite","إلمنيت"],"Q107172":["chromite","كروميت"],"Q191222":["cassiterite","كاسيتريت"],"Q131777":["corundum","كوراندوم"],"Q171917":["calcite","كالسيت"],"Q167741":["dolomite","دولوميت"],"Q164411":["malachite","مالاكيت"],"Q108212":["azurite","أزوريت"],"Q409122":["cerussite","سيروسيت"],"Q425450":["magnesite","ماغنيسيت"],"Q192669":["siderite","سيدريت"],"Q82658":["gypsum","جبس"],"Q105439":["anhydrite","أنهيدريت"],"Q184196":["barite","باريت"],"Q5314":["halite","هاليت"],"Q102151":["fluorite","فلوريت"],"Q43010":["quartz","كوارتز"],"Q21813710":["orthoclase","أورثوكلاز"],"Q714830":["plagioclase","بلاجيوكليز"],"Q106532":["muscovite","مسكوفيت"],"Q105794":["biotite","بيوتيت"],"Q1057300":["hornblende","هورنبلند"],"Q192141":["augite","أوجيت"],"Q22693":["olivine","أوليفين"],"Q134583":["talc","تلك"],"Q223197":["kaolinite","كاولينيت"],"Q335249":["serpentine","سربنتين"],"Q427254":["chlorite","كلوريت"],"Q272844":["epidote","إيبيدوت"],"Q103480":["beryl","بيريل"],"Q134985":["topaz","توباز"],"Q407485":["chrysocolla","كريسوكولا"],"Q165254":["turquoise","فيروز"],"Q178397":["apatite","أباتيت"],"Q541128":["wolframite","ولفراميت"],"Q109746":["realgar","رهج أحمر"],"Q419183":["orpiment","رهج أصفر"]};/*LIB*/
 var items=[],view=[],shown=0,STEP=150,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function stat(x){return x.ima[0]||""}
+function valid(x){return /\((A|G|Rd|Rn)\)$/.test(stat(x))}
+function rank(x){return valid(x)?0:1}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
-for(var i=shown;i<end;i++){var x=view[i];h+='<div class="r"><b>'+esc(x.en)+'</b>'+(stat(x)?'<span class="st">'+esc(stat(x).replace(/ \(.*\)$/,""))+'</span>':"")+'<div class="m">'+esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")+" · "+x.q)+'</div></div>'}
+for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q];h+='<div class="r">'+(L?'<a href="../#m-'+L[0]+'" style="direction:rtl;display:block;font-weight:700">'+esc(L[1])+' (مقال في الموسوعة)</a>':"")+'<b>'+esc(x.en)+'</b>'+(stat(x)?'<span class="st">'+esc(stat(x).replace(/ \(.*\)$/,""))+'</span>':"")+'<div class="m">'+esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")+" · "+x.q)+'</div></div>'}
 list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=view.length+" من "+items.length+" نوعًا"}
-function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||stat(x)===t)&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0)});draw(true)}
+function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):stat(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0)});if(!view.length&&t&&s){st.value="";return filter()}if(!t){view.sort(function(a,b){return rank(a)-rank(b)})}draw(true)}
 fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: "+j.source+". الترخيص: "+j.licence+". الاسم المعروض لاتيني، والرمز في آخر كل سطر هو معرّف ويكيداتا للتحقق.";
-var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=s;o.textContent=s;st.appendChild(o)}});filter()});
+var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=s;o.textContent=s;st.appendChild(o)}});st.value="valid";filter()});
 q.addEventListener("input",filter);st.addEventListener("change",filter);more.addEventListener("click",function(){draw(false)});
 })();
 </script></body></html>
