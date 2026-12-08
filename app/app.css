@@ -948,3 +948,12 @@ body[data-route="enc"] .capsule{display:flex}
 
 /* drawer: one left edge for the group labels and the items, in both languages */
 .drawerpanel .dgroup,.drawerpanel .draweritem{text-align:left}
+
+/* ---- nothing hides under the bottom bar or the assistant pill: every screen reserves their height ---- */
+@media (max-width:899px){
+  main{padding-bottom:calc(var(--tabs-h) + 28px + env(safe-area-inset-bottom))}
+  body[data-route="home"] main,body[data-route="capture"] main,body[data-route="identify"] main,
+  body[data-route="enc"] main{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+  /* English text in the search field reads left to right and truncates at its end */
+  html[lang="en"] #rockid-lib-q{direction:ltr;text-align:right}
+}

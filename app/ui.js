@@ -76,7 +76,7 @@ const UI = {
     confident: "Closest: {n}", notsure: "Not sure", clear: "Clear difference from the next ({n})",
     two: "Two closest: {a} and {b}. The question below separates them.", needmore: "I need at least two tests before I can judge.",
     conflict: "A strong test contradicts the closest candidate, so I will not give one name.",
-    library_title: "Reference library", library_search: "Search by mineral or rock name…",
+    library_title: "Reference library", library_search: "Search minerals and rocks",
     library_props: "Properties", library_desc: "Description", library_tests: "How to confirm", library_assoc: "Associated minerals",
     library_hardness: "Hardness", library_streak: "Streak", library_lustre: "Lustre", library_cleavage: "Cleavage",
     library_fracture: "Fracture", library_habit: "Crystal habit", library_colours: "Colours", library_sg: "Specific gravity",
