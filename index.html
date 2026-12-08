@@ -102,7 +102,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   .hero{position:relative;height:min(84vh,560px);overflow:hidden;border-radius:0 0 26px 26px}
   .heroimg{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 24s ease-out both;will-change:transform}
   @media (min-width:1000px){.heroimg{background-image:url(enc/hero-1400.jpg)}}
-  .herograd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.28) 0%,rgba(10,10,11,.52) 42%,rgba(10,10,11,.93) 78%,var(--bg) 100%)}
+  .herograd{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,0) 0%,rgba(10,10,11,0) 46%,rgba(10,10,11,.72) 76%,var(--bg) 100%)}
   .herotext{position:absolute;inset-inline:0;bottom:0;padding:0 20px 24px;text-align:center}
   .herotext h1{font-size:clamp(27px,7.6vw,38px);line-height:1.18;margin:0 0 12px;font-weight:800;text-shadow:0 2px 22px rgba(0,0,0,.55)}
   .herotext p{margin:0 auto 20px;max-width:36ch;color:#DADAE0;font-size:15px;line-height:1.65}
@@ -454,7 +454,10 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
 <script>
 (function(){
-  var ar = (navigator.language || "ar").slice(0,2) !== "en";
+  /* the landing follows the same stored setting the app uses; nothing is decided from the
+     browser language once the person has chosen one in the app */
+  var st = {}; try { st = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}"); } catch (e) {}
+  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.language || "ar").slice(0,2) !== "en");
   document.documentElement.lang = ar ? "ar" : "en";
   document.documentElement.dir = ar ? "rtl" : "ltr";
   document.title = ar ? "الصخور والمعادن" : "Rocks & Minerals";
