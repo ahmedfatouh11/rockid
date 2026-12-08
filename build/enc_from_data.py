@@ -116,9 +116,11 @@ def _put_drow(t, rocks_href, href):
     return t.replace(m.group(0), m.group(0) + _drow(href), 1) if m else t
 s = s.replace('href="../#minerals"', 'href="#minerals"').replace('href="../#rocks"', 'href="#rocks"')
 s = _put_drow(s, '#rocks', 'species/')
-_lib = {m['qid']: [m['id'], m['ar']] for m in d['minerals'] if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
-for _m in d.get('tier2', []): _lib[_m['qid']] = [_m['id'], _m['ar'], 'more']
+_lib = {m['qid']: [m['id'], m['ar'], 0, d['thumbs'].get(m['id'], '')] for m in d['minerals'] if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
+for _m in d.get('tier2', []): _lib[_m['qid']] = [_m['id'], _m['ar'], 'more', d['thumbs'].get(_m['id'], '')]
 _sp = open('enc/species/index.html', encoding='utf-8').read()
+_note = 'لا وصف هنا. تظهر صورة مصغّرة لكل نوع له صورة في المكتبة، وتبقى الأسطر الأخرى نصًّا فقط. المقالات المكتوبة في الموسوعة: %s معدنًا و%s صخرًا، ومعها %s مقالًا قصيرًا للمعادن الموسّعة.' % (_ar(len(d['minerals'])), _ar(len(d['rocks'])), _ar(len(d.get('tier2', []))))
+_sp = re.sub(r'لا وصف هنا[^<]*?(?:صخرًا|صخراً)[^<]*?</div>', lambda x: _note + '</div>', _sp, count=1)
 _sp = re.sub(r'var LIB=.*?;/\*LIB\*/', lambda x: 'var LIB=' + json.dumps(_lib, ensure_ascii=False, separators=(',', ':')) + ';/*LIB*/', _sp, count=1, flags=re.S)
 open('enc/species/index.html', 'w', encoding='utf-8').write(_sp)
 nm_, nr_ = len(d['minerals']), len(d['rocks'])
