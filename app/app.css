@@ -1505,3 +1505,6 @@ html.kbopen body[data-route="describe"] .panel .small{display:none}
   padding:0;color:inherit;text-align:start;cursor:pointer}
 .treehead.treebtn h2{margin:0;flex:1 1 auto}
 .treehead.treebtn .chev{flex:0 0 auto;transition:transform .16s ease}
+
+/* light theme too: the drawer stays a solid surface in both themes */
+[data-theme="light"] .drawerpanel{background:#FBFAFE;backdrop-filter:none;-webkit-backdrop-filter:none}
