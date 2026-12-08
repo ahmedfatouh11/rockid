@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1211c";
+const BUILD = "r2-1211d";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -3684,6 +3684,7 @@ document.addEventListener("visibilitychange", function () { if (!document.hidden
     set(false);
   }
   window.__navReset = reset;
+  reset();
   window.addEventListener("scroll", function () {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     var dy = y - last;
