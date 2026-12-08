@@ -1213,3 +1213,23 @@ body[data-route="capture"] #cground,body[data-route="home"] #cground{display:blo
 .top #askbtn svg .bub{fill:url(#chatgrad);stroke:rgba(214,196,255,.92);stroke-width:1.1}
 .top #askbtn svg .dot{fill:none;stroke:#fff;stroke-width:1.7}
 .top #askbtn{color:#fff;background:var(--acc22);border-color:rgba(162,49,253,.45)}
+
+/* ---- the two actions on the Capture screen are raised controls; everything below them is information ---- */
+body[data-route="home"] .panel.cap .btns .btn,
+body[data-route="capture"] .panel.cap .btns .btn{
+  box-shadow:0 12px 26px rgba(0,0,0,.46),0 1px 0 rgba(255,255,255,.10) inset;
+  transform:translateY(-1px)}
+body[data-route="home"] .panel.cap .btns .btn.ghost,
+body[data-route="capture"] .panel.cap .btns .btn.ghost{
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.045));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 10px 22px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.10) inset}
+body[data-route="home"] .panel.cap .howto,
+body[data-route="capture"] .panel.cap .howto{
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);box-shadow:none}
+
+/* ---- the nav floats over the page instead of docking to the bottom, and it is on every screen ---- */
+nav.tabs{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;
+  background:rgba(22,16,38,.62);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+  border:1px solid rgba(255,255,255,.10);box-shadow:0 14px 34px rgba(0,0,0,.42);border-top:1px solid rgba(255,255,255,.10)}
+body[data-nav="0"] nav.tabs{transform:none}
