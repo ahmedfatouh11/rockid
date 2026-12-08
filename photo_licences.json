@@ -1027,5 +1027,29 @@
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
   "changes": "unchanged image, credit from the manifest"
+ },
+ "gypsum_rock": {
+  "kind": "r",
+  "author": "Darla Sondrol",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gypsum_(alabaster)_(GeoDIL_number_-_500).jpg",
+  "file": "File:Gypsum (alabaster) (GeoDIL number - 500).jpg",
+  "width": 1920,
+  "height": 1336,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
+  "changes": "resized to 900px long side"
+ },
+ "rock_salt": {
+  "kind": "r",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Halite_(Salina_Group,_Silurian;_Detroit,_Michigan,_USA)_1.jpg",
+  "file": "File:Halite (Salina Group, Silurian; Detroit, Michigan, USA) 1.jpg",
+  "width": 1920,
+  "height": 1669,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
+  "changes": "resized to 900px long side"
  }
 }

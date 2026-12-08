@@ -13,7 +13,7 @@ def longblock(i):
         out += '<div class="long" lang="ar" dir="rtl">'
         for k, a, e in SEC:
             if lg.get(k): out += '<h4>%s</h4>' % E(a) + ''.join('<p>%s</p>' % E(x) for x in lg[k])
-        if lg.get('src'): out += '<p class="src"><b>المصادر</b>: %s</p>' % E('؛ '.join(lg['src']))
+        if lg.get('src'): out += '<p class="src"><b>المصادر</b>: %s</p>' % re.sub(r'Wikidata (Q\d+)', lambda x: '<a href="https://www.wikidata.org/wiki/%s">Wikidata %s</a>' % (x.group(1), x.group(1)), E('؛ '.join(lg['src'])))
         if lg.get('appnote'): out += '<p class="appnote"><b>ملاحظة عن التطبيق</b>: %s</p>' % E(lg['appnote'])
         out += '</div>'
     sp = [z for z in SPEC if z['rock'] == i]
@@ -56,16 +56,22 @@ if 'href="#m-orpiment"' not in s:
 # rocks
 for r in d['rocks']:
     mm = re.search(r'<article class="ent" id="r-%s">.*?</article>' % r['id'], s, re.S)
-    if not mm and r['id'] == 'granofels':
-        art = ('<article class="ent" id="r-granofels"><figure class="ph"><img loading="lazy" decoding="async" src="../app/photos/s_granofels.jpg" alt="Granofels" width="800"></figure>'
-         '<h3 class="nm"><span data-ar="جرانوفلس" data-en="Granofels">جرانوفلس</span><span class="lat" data-ar="Granofels" data-en="جرانوفلس">Granofels</span></h3>'
-         '<dl class="props"><div class="pr"><dt data-ar="الصنف" data-en="Class">الصنف</dt><dd data-ar="متحولة" data-en="metamorphic">متحولة</dd></div>'
-         '<div class="pr"><dt data-ar="النسيج" data-en="Structure">النسيج</dt><dd data-ar="كتلة مصمتة" data-en="massive">كتلة مصمتة</dd></div>'
-         '<div class="pr"><dt data-ar="الحبيبات" data-en="Grain">الحبيبات</dt><dd data-ar="متغيرة" data-en="variable">متغيرة</dd></div>'
-         '<div class="pr"><dt data-ar="المعادن الأساسية" data-en="Key minerals">المعادن الأساسية</dt><dd data-ar="كوارتز، بلاجيوكليز" data-en="Quartz, Plagioclase">كوارتز، بلاجيوكليز</dd></div></dl>'
-         '<p class="body" data-ar="" data-en=""></p><p class="where" data-ar="" data-en=""></p></article>')
-        h = re.search(r'<article class="ent" id="r-hornfels">.*?</article>', s, re.S); s = s.replace(h.group(0), h.group(0) + art)
-        mm = re.search(r'<article class="ent" id="r-granofels">.*?</article>', s, re.S)
+    if not mm:
+        _lab = lambda kind, k: LAB.get(kind, {}).get(k, {'ar': k, 'en': k})
+        _mn = {m['id']: m for m in d['minerals']}
+        _pr = lambda a_, ae, v, ve: '<div class="pr"><dt data-ar="%s" data-en="%s">%s</dt><dd data-ar="%s" data-en="%s">%s</dd></div>' % (E(a_), E(ae), E(a_), E(v), E(ve), E(v))
+        _fig = ('../enc/r_%s.jpg' % r['id']) if r['id'] in d['rphotos'] else ('../app/photos/s_%s.jpg' % r['id'])
+        _cls = _lab('cls', r['cls']); _st = _lab('structure', r['structure']); _gr = _lab('grain', r['grain']) if r['grain'] != 'any' else {'ar': 'متغيرة', 'en': 'variable'}
+        _km = [_mn[k] for k in r['keyMinerals'] if k in _mn]
+        art = ('<article class="ent" id="r-%s"><figure class="ph"><img loading="lazy" decoding="async" src="%s" alt="%s" width="900"></figure>' % (r['id'], E(_fig), E(r['en'])) +
+          '<h3 class="nm"><span data-ar="%s" data-en="%s">%s</span><span class="lat" data-ar="%s" data-en="%s">%s</span></h3>' % (E(r['ar']), E(r['en']), E(r['ar']), E(r['en']), E(r['ar']), E(r['en'])) +
+          '<dl class="props">' + _pr('الصنف', 'Class', _cls['ar'], _cls['en']) + _pr('النسيج', 'Structure', _st['ar'], _st['en']) + _pr('الحبيبات', 'Grain', _gr['ar'], _gr['en']) +
+          _pr('المعادن الأساسية', 'Key minerals', '، '.join(m['ar'] for m in _km), ', '.join(m['en'] for m in _km)) + '</dl>' +
+          '<p class="body" data-ar="" data-en=""></p><p class="where" data-ar="" data-en=""></p></article>')
+        _i = d['rocks'].index(r); _prev = d['rocks'][_i - 1]['id'] if _i else None
+        h = re.search(r'<article class="ent" id="r-%s">.*?</article>' % _prev, s, re.S)
+        s = s.replace(h.group(0), h.group(0) + art)
+        mm = re.search(r'<article class="ent" id="r-%s">.*?</article>' % r['id'], s, re.S)
     a = strip_blocks(mm.group(0))
     a2 = re.sub(r'(<p class="body" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</p><p class="where" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</p>)',
       lambda x: x.group(1)+E(r['descAr'])+x.group(2)+E(r['descEn'])+x.group(3)+E(r['descAr'])+x.group(4)+E(r.get('whereAr',''))+x.group(5)+E(r.get('whereEn',''))+x.group(6)+E(r.get('whereAr',''))+x.group(7), a, flags=re.S)

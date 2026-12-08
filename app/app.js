@@ -1452,7 +1452,7 @@ function viewLibrary() {
             '<p class="small">' + esc(t("photo_full_note")) + '</p>'
           : '<p class="small">' + esc(t("no_photo")) + '</p><p class="small">' + esc(t("no_photo_note")) + '</p>';
   h += '</div><div class="minfacts">';
-  h += '<dl class="kv">' + kv(t("library_formula"), m.formula) + kv(t("library_group"), m.group) +
+  h += '<dl class="kv">' + kv(t("library_formula"), m.formula) + kv(t("library_group"), m.group) + (m.system ? kv(t("library_system"), ar() ? m.system : m.systemEn) : "") +
        kvr(t("library_hardness"), m.hMin + (m.hMax !== m.hMin ? " - " + m.hMax : "")) +
        kvr(t("library_sg"), m.sgMin + (m.sgMax !== m.sgMin ? " - " + m.sgMax : "")) +
        kv(t("library_streak"), m.streak.map(k => lab("streak", k)).join(" / ")) +
@@ -1483,7 +1483,8 @@ function longHTML(id) {
   const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
   return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["where", "long_where"], ["use", "long_use"]]
     .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
-    ((lg.src || []).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.join("؛ ")) + '</p>' : '') +
+    ((lg.src || []).filter(x => !/^Wikidata /.test(x)).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.filter(x => !/^Wikidata /.test(x)).join("؛ ")) + '</p>' : '') +
+    (((MIN.find(z => z.id === id) || {}).qid) ? '<p class="small">' + esc(t("long_wd")) + ': <a href="https://www.wikidata.org/wiki/' + MIN.find(z => z.id === id).qid + '" target="_blank" rel="noopener">Wikidata ' + MIN.find(z => z.id === id).qid + '</a></p>' : '') +
     (lg.appnote ? '<p class="small appnote"><b>' + esc(t("long_appnote")) + ":</b> " + esc(lg.appnote) + '</p>' : '') + '</section>';
 }
 
