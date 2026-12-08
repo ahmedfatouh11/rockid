@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "r2-1210b";
+const BUILD = "r2-1210c";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2149,7 +2149,7 @@ function shell() {
   return '<header class="top">' +
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<img class="hdmark" src="icon-192.png" alt="" width="30" height="30">' +
-    '<h1 class="title" id="brand">' + esc(screenTitle()) + '</h1>' + topNavHTML() + '<span class="spacer"></span>' +
+    '<h1 class="title"><a id="brand" class="brandlink" href="../index.html">' + esc(screenTitle()) + '</a></h1>' + topNavHTML() + '<span class="spacer"></span>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="langbtn" class="iconbtn langpill" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '">' +
       '<span lang="en">' + (ar() ? "EN" : "AR") + '</span></button>' +
@@ -2171,7 +2171,7 @@ function shell() {
 
 function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
-  h += '<div class="drawerhead"><b>' + esc(t("app")) + '</b><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
+  h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(t("home_capture")) + '</button>';
   const GROUPS = [
     [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"]]],
