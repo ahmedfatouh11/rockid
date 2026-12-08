@@ -1,0 +1,45 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Almarai;src:url('../app/fonts/Almarai-400-arabic.woff2') format('woff2');font-weight:400}
+@font-face{font-family:Almarai;src:url('../app/fonts/Almarai-700-arabic.woff2') format('woff2');font-weight:700}
+body{margin:0;background:#0A0A0B;color:#F4F4F5;font-family:Almarai,system-ui,sans-serif;padding:28px 30px 34px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:#9AA0A8;font-size:15px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{background:#141416;border:1px solid #242428;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tile img{width:100%;height:210px;object-fit:cover;background:#fff}
+.body{padding:12px 14px 14px}
+.his{color:#9AA0A8;font-size:14px;margin:0 0 6px}
+.ans{font-size:20px;font-weight:700;margin:0}
+.grp{color:#9AA0A8;font-size:14px;margin:2px 0 0}
+.mark{font-size:15px;font-weight:700;margin:8px 0 0}
+.ok{color:#4ADE80}.bad{color:#F87171}.dec{color:#FBBF24}
+.sum{margin-top:22px;font-size:19px;font-weight:700}
+.note{margin-top:6px;color:#9AA0A8;font-size:14px}
+</style></head><body>
+<h1>تعرّف الصور التسع على النموذج النهائي</h1>
+<p class="sub">صور أحمد التسع، كل صورة في التطبيق عبر المسار الحقيقي: ترشيح بالصورة ثم أسئلة الاختبار الميداني، ثم سؤال تأكيد.</p>
+<div class="grid" id="g"></div>
+<div class="sum">سبعة صحيحة، وواحدة خاطئة، وواحدة لم تُحسم.</div>
+<div class="note">الخطأ مُبقى ظاهرًا ومعلَّمًا: أنديزيت خرج هورنفلس. والصورة التي ليست من المكتبة (جرانوفلس) لم يُخمَّن لها نوع.</div>
+<script>
+const rows=[
+ ["p1.jpg","جابرو","جابرو","نارية خشنة","ok","صحيح"],
+ ["p2.jpg","نايس غارنتي","نايس","متحولة خشنة","ok","صحيح"],
+ ["p3.jpg","كوارتزايت","كوارتزايت","متحولة ناعمة","ok","صحيح"],
+ ["p4.jpg","نايس هورنبلندي","نايس","متحولة خشنة","ok","صحيح"],
+ ["p5.jpg","سربنتينيت","سربنتينيت","متحولة ناعمة","ok","صحيح"],
+ ["p6.jpg","نايس غارنتي","نايس","متحولة خشنة","ok","صحيح"],
+ ["p7.jpg","أنديزيت","هورنفلس","متحولة ناعمة","bad","خاطئ"],
+ ["p8.jpg","جرانوفلس (خارج المكتبة)","لم تُحسم","أقرب الاحتمالات: جرانيت · بيجماتيت · سيانيت","dec","لم تُحسم"],
+ ["p9.jpg","جرانوديوريت","جرانوديوريت","نارية متوسطة","ok","صحيح"]
+];
+document.getElementById('g').innerHTML = rows.map(r=>`
+ <div class="tile"><img src="../app/_render/nine/${r[0]}" alt="">
+  <div class="body">
+   <p class="his">تصنيفه: ${r[1]}</p>
+   <p class="ans">${r[2]}</p>
+   <p class="grp">${r[3]}</p>
+   <p class="mark ${r[4]}">${r[5]}</p>
+  </div></div>`).join('');
+</script></body></html>
