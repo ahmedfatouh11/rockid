@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-cfbead3e";
+const BUILD = "b-284d4bc8";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -411,7 +411,7 @@ function toCSV(rows) {
 function typeTotal() {
   /* count the types the library actually holds. Counting only the ones with a photo made the
      About screen say 29 rock types while the library screen listed 30, from the same data. */
-  return { m: MIN.length, r: ROCKS.length, f: UNITS.length };
+  return { m: MIN.length, r: ROCKS_ALL.length, f: UNITS.length };
 }
 function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
 function thumb(id, cls) {
@@ -1552,7 +1552,8 @@ function longHTML(id) {
 
 function rockThumbHTML(id) {
   const p = RPHOTOS[id];
-  return p ? '<img class="thumb sq" src="' + (THUMBS[id] || p) + '" alt="" loading="lazy" decoding="async">' : '<span class="thumb sq ph"></span>';
+  return p ? '<img class="thumb sq" src="' + (THUMBS[id] || p) + '" alt="" loading="lazy" decoding="async">'
+    : '<span class="thumb sq ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 18.5h15"></path><path d="M8 15.5 12 6l4 9.5"></path></svg></span>';
 }
 
 
@@ -2259,7 +2260,15 @@ function menuHTML() {
    tab is ever marked for a page the user is not on */
 function activeTab() { return (S.route === "signin" || S.route === "signup") ? "profile" : S.route; }
 const TAB_LABELS = { capture: ["تصوير", "Capture"], enc: ["الموسوعة", "Encyclopedia"], rocks: ["تصنيف الصخور", "Rock class"], more: ["المزيد", "More"] };
+/* the bar's real height, measured: a list's last row must clear it on every device, not only the one it was
+   tuned on, and a phone with a tall gesture area makes the guess wrong */
+function measureChrome() {
+  const tb = document.querySelector("nav.tabs");
+  if (tb) document.documentElement.style.setProperty("--tabs-h", Math.round(tb.getBoundingClientRect().height) + "px");
+}
+addEventListener("resize", measureChrome);
 function syncChrome() {
+  measureChrome();
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
   const cs = document.getElementById("chatscroll");

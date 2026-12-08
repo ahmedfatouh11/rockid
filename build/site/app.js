@@ -396,10 +396,8 @@ function toCSV(rows) {
 
 /* ---------- small render helpers ---------- */
 function typeTotal() {
-  let m = 0, r = 0;
-  for (const x of MIN) if (PHOTOS[x.id]) m++;
-  for (const x of ROCKS) if (RPHOTOS[x.id]) r++;
-  return { m: m, r: r, f: UNITS.length };
+  /* the library's own count: every type it lists and searches, not only the photographed ones */
+  return { m: MIN.length, r: ROCKS_ALL.length, f: UNITS.length };
 }
 function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
 function thumb(id, cls) {

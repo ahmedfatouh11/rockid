@@ -1511,3 +1511,10 @@ html.kbopen body[data-route="describe"] .panel .small{display:none}
 
 /* drawer group labels and rows both start at the reading edge, in either direction */
 .drawerpanel .dgroup,.drawerpanel .draweritem{text-align:start}
+
+/* the tree's last row clears the tab bar: the bar's height is measured at runtime into --tabs-h */
+body[data-route="tree"] main{--clear:calc(var(--tabs-h,69px) + 22px + env(safe-area-inset-bottom))}
+/* a rock with no photo shows a neutral glyph in the same slot, so the rows stay aligned */
+.thumb.ph{display:inline-flex;align-items:center;justify-content:center;background:transparent;
+  border:1px solid var(--line);color:var(--muted)}
+.thumb.ph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
