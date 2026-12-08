@@ -1458,3 +1458,10 @@ html.kbopen .chatwrap{height:calc(var(--vvh, 100dvh) - 56px)}
 body[data-route="chat"]{overflow:hidden}
 body[data-route="chat"] main{padding:0;height:calc(var(--vvh, 100dvh) - 58px);overflow:hidden}
 body[data-route="chat"] .chatwrap{height:100%}
+/* the chat column is pinned between the top bar and the bottom of the visible area, so the
+   composer sits on the home indicator and, with the keyboard open, on the keyboard */
+body[data-route="chat"] main{position:fixed;top:58px;left:0;right:0;padding:0;overflow:hidden;
+  height:calc(var(--vvh, 100dvh) - 58px);display:flex;flex-direction:column}
+body[data-route="chat"] .chatwrap{flex:1 1 auto;height:auto;min-height:0;display:flex;flex-direction:column}
+body[data-route="chat"] .chatwrap .chatscroll{flex:1 1 auto;min-height:0;overflow-y:auto}
+body[data-route="chat"] .chatwrap .composer{flex:0 0 auto;margin-top:auto}
