@@ -1322,3 +1322,7 @@ html[lang="en"] .inwrap .eye{inset-inline-end:auto;right:6px}
 body .authcard h1,body .authcard .authsub{text-align:center}
 body .authcard .authlink{text-align:center;justify-content:center}
 .in,input[type=password],input[type=email],input[type=text],textarea{color:#EADFFF}
+
+/* bidi, as a rule rather than a patch: every content container takes its paragraph direction from its own
+   first strong character, so English strings keep their punctuation on the right inside the RTL structure */
+:where(p,h1,h2,h3,h4,h5,h6,li,dt,dd,summary,label,figcaption,blockquote,.small,.lbl,.chip,.bub,.btn,.item,.note,.kv dd,.kv dt,button,textarea,input,option,td,th,time){unicode-bidi:plaintext}
