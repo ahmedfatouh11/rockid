@@ -1155,5 +1155,40 @@
    "Nepheline syenite is produced and used as a flux in glass and pottery.",
    "Syenite was used as a building stone in ancient Egypt."
   ]
+ },
+ "sandstone": {
+  "made": [
+   "Sandstone is a clastic sedimentary rock, arising when sand grains carried by water or wind accumulate, are buried and are cemented by a binding material, which is silica, calcite, iron oxides or clay. Its grains are mostly quartz, and it may contain feldspar, mica or rock fragments."
+  ],
+  "hand": [
+   "Its grains are of sand size, from a fifth of a millimetre to two millimetres, visible by eye or with a lens, and its surface is rough like sandpaper, and some grains fall from it when you rub it. Its colour is white, yellow, brown or red, following the colour of the cement, so iron oxides give it red and yellow. Beds or sand ripples often show in it. It reacts with acid only if the cement is calcite."
+  ],
+  "tell": [
+   "Quartzite resembles it in its grains but is far harder and breaks across the grains and not around them, and no grains fall from it. Siltstone is finer, so its grains are not easily seen, and conglomerate holds larger pebbles. Sandy limestone reacts strongly with acid."
+  ],
+  "where": [
+   "Sandstones accumulate on stable continental shelves and in cratonic settings."
+  ],
+  "use": [
+   "Sandstone is sold as a building and cladding stone, and it accounts for about 17% by weight of the dimension stone in the United States.",
+   "Sandstone and quartzite together supply about 3% of the crushed stone produced in the United States."
+  ]
+ },
+ "shale": {
+  "made": [
+   "Shale is a very fine-grained clastic sedimentary rock, arising from the accumulation of clay and silt in quiet environments such as lake and sea floors and swamps, and then being compacted. It consists of clay minerals (such as kaolinite) and fine grains of quartz and mica, and it often contains organic matter that gives it its dark colour."
+  ],
+  "hand": [
+   "It is very fine, its grains cannot be seen, and it parts easily into thin papery layers, which is called fissility. Its colour is grey, black, brown, green or red. It is softer than most rocks, it crumbles under a fingernail on the weathered surface, and it gives off a clayey smell when wetted. It usually does not react with acid."
+  ],
+  "tell": [
+   "Slate is harder and shinier and splits into flat plates rather than papery layers, and phyllite has a silky sheen. Siltstone is a little coarser and less fissile. Loose clay is shaped by water, while shale is a coherent rock. Between it and mudstone the difference is fissility itself: shale splits into sheets and mudstone is blocky; and between it and siltstone the difference is grain size under a lens."
+  ],
+  "where": [
+   "Black shale forms under anoxic conditions, and it carries free carbon, ferrous iron and sulphur."
+  ],
+  "use": [
+   "Shale is mined along with clay, and most of it goes to brick, lightweight aggregate and drainage pipes."
+  ]
  }
 }
