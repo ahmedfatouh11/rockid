@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-bddc7f58";
+const BUILD = "b-1722a46d";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1727,8 +1727,11 @@ function viewRocks() {
     h += '<h3>' + esc(t("notsure")) + '</h3>';
   }
   if (res.any) {
-    const max = Math.max(1, Math.abs(res.ranked[0].score));
-    res.ranked.slice(0, 5).forEach((c, i) => {
+    /* the list under the headline is the same set the headline names, so the panel cannot say two things */
+    const inSet = {}; fits.forEach(r => { inSet[r.id] = 1; });
+    const shown = (fits.length ? res.ranked.filter(c => inSet[c.r.id]) : res.ranked).slice(0, 5);
+    const max = Math.max(1, Math.abs(shown.length ? shown[0].score : 1));
+    shown.forEach((c, i) => {
       h += '<div class="rank"><div style="flex:1"><div>' + (i + 1) + '. <a href="#" onclick="App.openRock(\'' + c.r.id + '\');return false">' + esc(nm(c.r)) + '</a> <span class="small">' + esc(lab("cls", c.r.cls)) + '</span></div><div class="bar"><i style="width:' + Math.max(0, Math.min(100, (c.score / max) * 100)) + '%"></i></div></div></div>';
     });
   }
