@@ -1291,5 +1291,38 @@
   "use": [
    "Coal is burned as a fossil fuel, most of it for electricity and heating."
   ]
+ },
+ "marble": {
+  "made": [
+   "Marble is a metamorphic rock that arises from limestone or dolostone when it is subjected to heat and pressure, so the calcite or dolomite recrystallises and the crystals grow interlocking. Impurities give it its colours: graphite, mica or oxides."
+  ],
+  "hand": [
+   "Its crystals are interlocking and fine to coarse in size, and in pure white marble it looks like shining sugar. In the coloured kinds veins and waviness appear. It is softer than quartz, a knife scratches it, and it reacts with acid with clear fizzing. Its polished surface is very shiny and almost translucent at the edge."
+  ],
+  "tell": [
+   "Limestone is fine and its grains cannot be seen, and it may contain fossils, while marble's crystals are shiny and interlocking. The two grade into each other, so the eye finds it hard to settle which is which. Quartzite is far harder and does not fizz. Crystalline dolomite fizzes slowly."
+  ],
+  "use": [
+   "Marble is sold as a building and cladding stone within the group that makes up the last 19% of all dimension stone in the United States in the 2026 summary.",
+   "Marble is used in sculpture and in building."
+  ]
+ },
+ "schist": {
+  "made": [
+   "Schist is a metamorphic rock of medium grade, arising from shale or other rocks when the clay is altered under heat and pressure greater than slate and phyllite receive, so the mica crystals grow until they are visible and become parallel. Its name follows the prominent mineral: mica schist, chlorite schist, garnet schist."
+  ],
+  "hand": [
+   "A clear foliation shows in it: parallel shiny mica sheets that part easily, and a surface that shines like silk or silver. Its grains are medium, and garnet or other crystals larger than the groundmass may be scattered through it. It breaks into irregular sharp-edged sheets, and it does not react with acid."
+  ],
+  "tell": [
+   "Gneiss is coarser and has pale and dark bands of feldspar and mica, and it does not split into sheets. Phyllite is finer and its sheen is less silky. Slate is finer and gives flat plates. These rocks grade into one another, so the boundary is usually approximate."
+  ],
+  "where": [
+   "Schist forms during regional metamorphism in mountain belts, at medium grades of metamorphism.",
+   "It arises from different parent rocks, among them mudstone and volcanic ash."
+  ],
+  "use": [
+   "It is used for ornament and paving when it is hard, and it indicates a medium-grade metamorphic environment. Some of its kinds host gemstones such as garnet."
+  ]
  }
 }
