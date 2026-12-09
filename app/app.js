@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-38ea7b4c";
+const BUILD = "b-e04c47b4";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -422,7 +422,8 @@ function thumb(id, cls) {
   return '<div class="' + cls + '" style="background:linear-gradient(135deg,hsl(' + h + ',28%,42%),hsl(' + ((h + 40) % 360) + ',22%,26%))"></div>';
 }
 function chip(label, on, action) {
-  return '<button class="chip" aria-pressed="' + (on ? "true" : "false") + '" onclick="' + action + '">' + esc(label) + '</button>';
+  return '<button class="chip" aria-pressed="' + (on ? "true" : "false") + '" onclick="' + action + '">' +
+    (on ? '<span class="dot" aria-hidden="true"></span>' : '') + esc(label) + '</button>';
 }
 function kv(k, v) { return v ? '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>' : ""; }
 function kvr(k, v) { return v ? '<dt>' + esc(k) + '</dt><dd><span dir="ltr" style="unicode-bidi:isolate">' + esc(v) + '</span></dd>' : ""; }
@@ -1720,50 +1721,37 @@ function viewRocks() {
   }
   h += '</div><div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="App.resetTraits()">' + esc(t("rocks_reset")) + '</button></div></section>';
 
-  h += '<section class="panel"><h2>' + esc(t("rocks_result")) + '</h2>';
-  h += '<p class="small">' + esc(L(fits.length + " من " + ROCKS_ALL.length + " نوعًا تنطبق على ما اخترته",
-    fits.length + " of " + ROCKS_ALL.length + " types fit what you picked")) + '</p>';
-  /* a tie is the honest answer when several types match everything he recorded: saying "not sure" hid the
-     fact that the library holds several equally good fits, so the headline names how many there are */
+  /* the answer is pinned above the tab bar, the way the redrawn screen has it: the key below can be as long
+     as it needs, and the verdict stays in view while he answers */
   const pos = res.ranked.filter(c => c.score > 0);
   const lead = pos[0] || null;
-  const near = lead ? pos.filter(c => (lead.score - c.score) < 2) : [];
-  /* the headline is the narrowing set, not the score ranking: the number in the count line and the number in
-     the headline have to be the same number, or the screen contradicts itself */
   const fitPhrase = n => n === 2 ? L("نوعان ينطبقان بالتساوي", "2 types fit equally")
     : (n >= 3 && n <= 10) ? L(n + " أنواع تنطبق بالتساوي", n + " types fit equally")
     : L(n + " نوعًا ينطبق بالتساوي", n + " types fit equally");
-  if (fits.length === 1 && S.traits.structure) {
-    h += '<h3>' + esc(nm(fits[0])) + '</h3><p class="small">' +
-      esc(L("هذا النوع الوحيد الذي ينطبق على كل ما اخترته.", "This is the only type that fits everything you picked.")) + '</p>';
-  } else if (!res.any) {
-    h += '<p class="small">' + esc(t("rocks_none")) + '</p>';
-  } else if (fits.length > 1) {
-    h += '<h3>' + esc(fitPhrase(fits.length)) + '</h3>';
-    h += '<p class="small">' + esc(fits.slice(0, 8).map(nm).join(" · ")) +
-      (fits.length > 8 ? esc(L(" وغيرها", " and more")) : "") + '</p>';
-    h += '<p class="small">' + esc(L("لا يمكن الفصل أكثر: هذه الأنواع متطابقة في الحقول المسجّلة حتى الآن.",
-      "Cannot split further: these types match on the fields recorded so far.")) + '</p>';
-  } else if (lead) {
-    h += '<h3>' + esc(nm(lead.r)) + '</h3>';
-  } else {
-    h += '<h3>' + esc(t("notsure")) + '</h3>';
-  }
-  /* a record that is consistent with every answer but simply was never filled in is named here, in its own
-     sentence, so the count above stays the exact set and the app never sounds surer than its data */
+  const single = fits.length === 1 && S.traits.structure;
   const extra = (S.traits.structure && exact.length) ? loose.filter(r => !exact.some(f => f.id === r.id)) : [];
-  if (extra.length) h += '<p class="small">' + esc(L("وأنواع أخرى تحتملها لكن بياناتها ناقصة: ",
-    "Other types that could fit but have incomplete data: ")) + esc(extra.slice(0, 6).map(nm).join(" · ")) + '</p>';
-  if (res.any) {
-    /* the list under the headline is the same set the headline names, so the panel cannot say two things */
-    const inSet = {}; fits.forEach(r => { inSet[r.id] = 1; });
-    const shown = (fits.length ? res.ranked.filter(c => inSet[c.r.id]) : res.ranked).slice(0, 5);
-    const max = Math.max(1, Math.abs(shown.length ? shown[0].score : 1));
-    shown.forEach((c, i) => {
-      h += '<div class="rank"><div style="flex:1"><div>' + (i + 1) + '. <a href="#" onclick="App.openRock(\'' + c.r.id + '\');return false">' + esc(nm(c.r)) + '</a> <span class="small">' + esc(lab("cls", c.r.cls)) + '</span></div><div class="bar"><i style="width:' + Math.max(0, Math.min(100, (c.score / max) * 100)) + '%"></i></div></div></div>';
-    });
+  let verdict, badge;
+  if (single) { badge = t("confident", { n: nm(fits[0]) }); verdict = nm(fits[0]); }
+  else if (!res.any) { badge = t("notsure"); verdict = t("rocks_none"); }
+  else if (fits.length > 1) { badge = t("notsure"); verdict = fitPhrase(fits.length); }
+  else { badge = t("notsure"); verdict = lead ? nm(lead.r) : t("notsure"); }
+  let sub = "";
+  if (single) sub = L("هذا النوع الوحيد الذي ينطبق على كل ما اخترته.", "This is the only type that fits everything you picked.");
+  else if (fits.length > 1) sub = t("rocks_notsure");
+  if (!single && fits.length > 1) {
+    const two = fits.slice(0, 2).map(nm);
+    sub += " " + L("أقرب احتمالين: " + two.join(" و ") + ".", "Nearest two: " + two.join(" and ") + ".");
   }
-  h += '</section>';
+  if (extra.length) sub += " " + L("وأنواع أخرى تحتملها لكن بياناتها ناقصة: " + extra.slice(0, 4).map(nm).join(" · ") + ".",
+    "Other types that could fit but have incomplete data: " + extra.slice(0, 4).map(nm).join(" · ") + ".");
+  h += '<section class="rescard' + (single ? ' ok' : '') + '" id="rescard">' +
+    '<div class="res-head"><span class="t-row">' + esc(t("rocks_result")) + '</span>' +
+    '<span class="res-badge">' + esc(badge) + '</span></div>' +
+    '<p class="res-body">' + esc(verdict) + '</p>' +
+    (sub ? '<p class="res-sub">' + esc(sub.trim()) + '</p>' : '') +
+    '<p class="res-sub">' + esc(L(fits.length + " من " + ROCKS_ALL.length + " نوعًا تنطبق على ما اخترته",
+      fits.length + " of " + ROCKS_ALL.length + " types fit what you picked")) + '</p>' +
+    '</section>';
 
   const r = ROCKS_ALL.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
   const rp = RPHOTOS[r.id], rc = RCREDITS[r.id];
