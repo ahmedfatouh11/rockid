@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-2072ae7a";
+const BUILD = "b-1674bb28";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1577,6 +1577,15 @@ function treeGroups(list) {
   return out;
 }
 
+const CLS_EN = { "بركانية": "Volcanic" }, CLS_COL = { "نارية": "#C77BA0", "رسوبية": "#C9A227", "متحولة": "#6E7C86", "بركانية": "#55606E" };
+function clsName(c) { const l = LABELS_CLS(c); return l; }
+function LABELS_CLS(c) { const x = (D.labels && D.labels.cls || {})[c]; if (x) return ar() ? x.ar : x.en.charAt(0).toUpperCase() + x.en.slice(1); return ar() ? c : (CLS_EN[c] || c); }
+function treeCube(c) {
+  const f = CLS_COL[c] || "#6E7C86";
+  return '<svg width="20" height="20" viewBox="0 0 48 48" fill="none"><path d="M24 4 L41 14 L41 34 L24 44 L7 34 L7 14 Z" fill="' + f + '" opacity="0.9"/>' +
+    '<path d="M24 4 L41 14 L24 24 L7 14 Z" fill="#fff" opacity="0.22"/><path d="M24 24 L41 14 L41 34 L24 44 Z" fill="#000" opacity="0.18"/></svg>';
+}
+
 function viewTree() {
   const grid = S.treeView === "grid";
   const seg = '<div class="segwrap"><div class="seg" role="group" aria-label="' + esc(L("طريقة العرض", "View")) + '">' +
@@ -1606,6 +1615,7 @@ function viewTree() {
     '<span class="tlabel">' + esc(nm(r)) + '</span></span></button>';
 
   let h = seg + '<div class="grid">';
+  if (!grid) h += '<section class="panel treecard">';
   for (const cls of TREE_CLASSES) {
     const list = ROCKS_ALL.filter(r => r.cls === cls);
     if (!list.length) continue;
@@ -1622,11 +1632,17 @@ function viewTree() {
       continue;
     }
 
-    /* list mode is two collapsible levels, everything closed: the counts are what a closed tree reads by */
+    /* list mode is two collapsible levels, everything closed: each class is one tall row with its share of the
+       library, so the counts and the bar read the tree before anything is opened */
     const open = S.treeOpen[cls] === true;
-    h += '<section class="panel"><button class="treehead treebtn' + (open ? ' open' : '') + '" aria-expanded="' + open +
-      '" onclick="App.treeCls(\'' + esc(cls) + '\')"><h2>' + esc(lab("cls", cls)) +
-      '</h2><span class="badge">' + list.length + '</span><span class="chev">' + ICO.chev + '</span></button>';
+    const share = Math.max(0, Math.min(100, list.length / ROCKS_ALL.length * 100));
+    const sample = list.filter(r => ROCKS.indexOf(r) >= 0).concat(list.filter(r => ROCKS.indexOf(r) < 0)).slice(0, 3)
+      .map(r => nm(r)).join(ar() ? "، " : ", ");
+    h += '<div class="trow' + (open ? ' open' : '') + '"><button class="treehead treebtn' + (open ? ' open' : '') + '" aria-expanded="' + open +
+      '" onclick="App.treeCls(\'' + esc(cls) + '\')"><span class="tico" aria-hidden="true">' + treeCube(cls) + '</span>' +
+      '<span class="tmain"><h2>' + esc(clsName(cls)) + '</h2><span class="tsub">' + esc(sample) + '</span>' +
+      '<span class="tbar"><i style="width:' + share.toFixed(1) + '%"></i></span></span>' +
+      '<span class="badge">' + list.length + '</span><span class="chev">' + ICO.chev + '</span></button>';
     if (open) {
       for (const g of groups) {
         const gk = cls + '|' + g.key;
@@ -1637,8 +1653,10 @@ function viewTree() {
         if (gopen) h += rows(g.list);
       }
     }
-    h += '</section>';
+    h += '</div>';
   }
+  if (!grid) h += '</section><p class="small treenote">' + esc(L(ROCKS_ALL.length + " نوعًا في المكتبة، موزّعة على " + TREE_CLASSES.length + " أصناف.",
+    ROCKS_ALL.length + " entries in the library, across " + TREE_CLASSES.length + " classes.")) + '</p>';
   return h + '</div>';
 }
 
