@@ -355,5 +355,73 @@
   "use": [
    "A secondary ore of copper, an ornamental stone, and an old blue pigment."
   ]
+ },
+ "cerussite": {
+  "made": [
+   "Cerussite is lead carbonate, PbCO₃. It forms in the oxidised zone of lead deposits when galena reacts with water carrying carbon dioxide."
+  ],
+  "hand": [
+   "Its colour is white, grey or colourless, and its lustre is adamantine to glassy or resinous. Its crystals are mostly tabular or acicular, and they may twin in a star shape. Its hardness is 3 to 3.5 and its specific gravity about 6.5 to 6.6, and its streak is white."
+  ],
+  "tell": [
+   "Its great weight against its pale look is the most important mark separating it from calcite and barite. Calcite is lighter and fizzes strongly, and barite is lighter than cerussite and does not fizz. Cerussite reacts weakly with acid. It contains lead, so the hands are washed after touching it."
+  ],
+  "where": [
+   "It occurs in the oxidised zones of lead deposits, often with galena."
+  ],
+  "use": [
+   "An ore of lead. It was once used as a white pigment, and that stopped because of its toxicity."
+  ]
+ },
+ "magnesite": {
+  "made": [
+   "Magnesite is magnesium carbonate, MgCO₃. It forms when rocks rich in magnesium, such as ultrabasic rocks and serpentinite, react with water carrying carbon dioxide, and it also forms in evaporite deposits."
+  ],
+  "hand": [
+   "White, grey or beige masses, fine grained and looking like unglazed porcelain in some kinds, or coarsely crystalline. Its lustre is glassy or dull. Its hardness is 3.5 to 4.5 and its specific gravity 2.9 to 3.1, and its streak is white. It is slightly heavier than dolomite (3.0 against 2.85), a difference the hand feels when the two are compared."
+  ],
+  "tell": [
+   "The eye finds it hard to separate from dolomite and calcite. Calcite fizzes strongly with cold acid and dolomite fizzes slowly, while magnesite barely reacts except with hot acid or when powdered. It resembles chert and fine limestone, but it is heavier and harder than limestone."
+  ],
+  "where": [
+   "It occurs in metamorphosed ultrabasic rocks and around serpentinite, and with talc."
+  ],
+  "use": [
+   "An ore of magnesium, and it goes into refractory bricks and special cements."
+  ]
+ },
+ "siderite": {
+  "made": [
+   "Siderite is iron(II) carbonate, FeCO₃. It forms in deposits rich in iron, in hydrothermal veins and in low-oxygen settings of deposition, and it turns into goethite and hematite through oxidation."
+  ],
+  "hand": [
+   "Its colour is pale brown to dark brown or yellowish grey, and its lustre is glassy to pearly. Its crystals are rhombohedral with slightly curved faces, and it may be massive and granular. Its hardness is 3.5 to 4.25 and its specific gravity about 3.9 to 4.0, and its streak is white."
+  ],
+  "tell": [
+   "It is heavier than dolomite and calcite and it is brown, and it is often coated with a rusty brown film. Calcite fizzes strongly and siderite weakly. Once its surface has oxidised it resembles goethite and limonite, but the fresh core of the specimen reacts with warm acid and the rest does not."
+  ],
+  "where": [
+   "It occurs in sedimentary iron deposits and in hydrothermal veins."
+  ],
+  "use": [
+   "An ore of iron."
+  ]
+ },
+ "gypsum": {
+  "made": [
+   "Gypsum is hydrous calcium sulfate, CaSO₄·2H₂O. It is deposited when salt water evaporates in lakes, sabkhas and closed marine basins, and it also forms by the hydration of anhydrite."
+  ],
+  "hand": [
+   "It is so soft that a fingernail scratches it: its hardness is 2 and its specific gravity about 2.3. Its colour is white, colourless, grey or pink. It has three common forms: selenite as transparent arrow-shaped crystals or sheets, alabaster as fine white masses, and fibrous gypsum with parallel silky fibres. Its sheets part easily, and they are flexible but do not spring back."
+  ],
+  "tell": [
+   "A fingernail scratches it and does not scratch calcite, and it does not fizz with acid: those are the two easiest tests. Anhydrite is harder (3.5) and heavier. Halite tastes salty. Talc is felt by its soapy touch and does not part into transparent sheets."
+  ],
+  "where": [
+   "It occurs in coastal sabkhas and evaporite basins in the Red Sea region and the desert oases, according to the library's records."
+  ],
+  "use": [
+   "It is used in plaster, building gypsum and gypsum boards, in cement as a setting regulator, in fertilisers, and for medical casts."
+  ]
  }
 }
