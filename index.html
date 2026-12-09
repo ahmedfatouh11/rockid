@@ -692,6 +692,18 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     .arrowrow{padding:14px 16px}.herotext h1{font-size:22px;line-height:1.35}}
 @media (max-width:899px){.lp{row-gap:0}.arrowrow+.arrowrow{margin-top:2px}}
 </style>
+<style>/* desktop landing: the hero text was positioned for a layout that no longer exists, so it sat above the
+   viewport; and the two content cards were hidden, leaving a hero with nothing under it */
+@media (min-width:900px){
+  .hero{height:auto;min-height:0;padding-top:96px}
+  .herotext{position:static;top:auto;bottom:auto;transform:none;margin:0 auto;max-width:900px;padding:0 24px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .herotext h1{font-size:clamp(40px,4.4vw,64px);max-width:20ch}
+  .heroimg{height:clamp(220px,32vw,420px);max-width:1120px;width:calc(100% - 48px);margin:28px auto 0;border-radius:18px}
+  .lp .arrowrow{display:flex!important;max-width:760px;margin:14px auto 0}
+  .lp{padding-bottom:48px}
+}
+</style>
 </head>
 <body data-build="r2-1216c">
 <div class="glow"></div>
