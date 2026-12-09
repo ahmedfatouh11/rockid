@@ -559,5 +559,73 @@
   "use": [
    "It is used in electrical insulation, coatings and paints, and in cosmetics (for the shimmer), and as a filler."
   ]
+ },
+ "biotite": {
+  "made": [
+   "Biotite is an iron magnesium mica, with the approximate formula K(Mg,Fe)₃AlSi₃O₁₀(OH)₂. It crystallises in igneous rocks such as granite and diorite, and it forms by metamorphism in schist and gneiss. Biotite is a name for a series within the mica group and not a single species in the classification of the International Mineralogical Association."
+  ],
+  "hand": [
+   "Flakes that are black, dark brown or dark green, with a lustre from glassy to pearly. A fingernail parts them into flexible sheets that spring back. Its hardness is 2.5 to 3 and its specific gravity 2.9 to 3.2. It is the mica that shines as black specks in granite."
+  ],
+  "tell": [
+   "The difference from muscovite is colour: black or brown against white silver. It differs from hornblende in that it parts into flexible sheets, while hornblende is prismatic and tough. Chlorite is green, softer and less flexible. Graphite is black and smears the fingers."
+  ],
+  "where": [
+   "It occurs in granite, diorite, schist and gneiss."
+  ],
+  "use": [
+   "Its industrial uses are limited, and it is sometimes used as a filler. Its presence in a rock is a sign of its composition and of when it crystallised."
+  ]
+ },
+ "hornblende": {
+  "made": [
+   "Hornblende is a group of amphiboles rich in calcium, magnesium and iron, with the approximate formula Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂. It crystallises from magma of intermediate composition, and it forms by metamorphism in amphibolite and gneiss."
+  ],
+  "hand": [
+   "Long or prismatic crystals that are black or dark green, with a glassy lustre. It has two cleavages at about 56° and 124°, which gives a rhombic cross-section. Its hardness is 5 to 6 and its specific gravity 3.1 to 3.4, and its streak is white grey."
+  ],
+  "tell": [
+   "The difference from augite is the cleavage angle: augite's cleavage meets at about 87° and 93° and its crystals are short and eight-sided, while hornblende's meets at about 56° and 124° and its crystals are longer. Biotite parts into flexible sheets. Tourmaline is harder (7) and its crystals have a triangular cross-section and are striated."
+  ],
+  "where": [
+   "It occurs in andesite, diorite, granodiorite, amphibolite and hornblende gneiss."
+  ],
+  "use": [
+   "It is not mined as an ore, but it is a main component of the rocks used as aggregate and building stone."
+  ]
+ },
+ "augite": {
+  "made": [
+   "Augite is a pyroxene rich in calcium, magnesium, iron and aluminium, with the approximate formula Ca(Mg,Fe,Al)(Si,Al)₂O₆. It crystallises from basic magma, and it is a main component of basalt and gabbro."
+  ],
+  "hand": [
+   "Short prismatic crystals with a nearly eight-sided cross-section, black or dark green, with a glassy lustre. Its cleavage runs in two directions meeting near 87° and 93°. Its hardness is 5.5 to 6 and its specific gravity 3.2 to 3.5."
+  ],
+  "tell": [
+   "Hornblende has longer crystals and a cleavage angle of about 120°. Olivine is olive green with no clear cleavage. Biotite is flaky and flexible. It accompanies plagioclase in gabbro and basalt, and that pairing is a good sign."
+  ],
+  "where": [
+   "It occurs in basalt, gabbro and other basic rocks."
+  ],
+  "use": [
+   "It is not used as an ore in itself, and it helps in understanding when basic rocks crystallised."
+  ]
+ },
+ "olivine": {
+  "made": [
+   "Olivine is a series of magnesium and iron silicates, with Mg₂SiO₄ at its magnesium end. It crystallises from magma rich in magnesium, it is the main component of peridotite, and it is a common component of basalt and gabbro. The formula given is that of forsterite, and the series runs to fayalite (Fe₂SiO₄), which is why the range of specific gravity is wide."
+  ],
+  "hand": [
+   "Grains with a glassy lustre, olive green or yellowish green, looking in the rock like green sugar grains. Its fracture is conchoidal and its cleavage is poor. Its hardness is 6.5 to 7, and its specific gravity varies with the iron content."
+  ],
+  "tell": [
+   "The olive green colour and the form of the grains distinguish it. Epidote is yellowish green but has clear cleavage and occurs in veins, and serpentine is finer and softer with a waxy feel. Augite is dark greenish black. It weathers easily to serpentine and iron oxides."
+  ],
+  "where": [
+   "It occurs in peridotite, basalt and gabbro, and it is among the most abundant minerals of the mantle."
+  ],
+  "use": [
+   "It is sometimes used in refractories and foundry sands, and the clear kinds are polished as gemstones (peridot)."
+  ]
  }
 }
