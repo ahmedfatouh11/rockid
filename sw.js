@@ -213,10 +213,15 @@ self.addEventListener('fetch', function(e){
   if (url.pathname.indexOf('/app/') !== -1) return;   /* the app owns its own cache */
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function(r){
-      var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); return r;
+      /* store under the URL, not the navigation Request: Cache.put refuses a request whose mode
+         is navigate, and the refusal is silent, so the page was never kept for offline */
+      var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req.url, copy); }).catch(function(){}); return r;
     }).catch(function(){
-      return caches.match(req).then(function(h){ return h || caches.match('index.html'); })
-        .then(function(r){ return r || offlinePage(); });
+      /* match by URL, not by the navigation Request: a Request carries a mode and headers the
+         stored copy need not share, and a missed match here is a blank screen offline */
+      return caches.match(req.url).then(function(h){
+        return h || caches.match(req) || caches.match('index.html');
+      }).then(function(r){ return r || offlinePage(); });
     }));
     return;
   }
