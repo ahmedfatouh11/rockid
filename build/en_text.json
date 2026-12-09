@@ -831,5 +831,56 @@
   "use": [
    "The main source of phosphate for fertilisers and the chemical industries."
   ]
+ },
+ "wolframite": {
+  "made": [
+   "Wolframite is iron manganese tungstate, (Fe,Mn)WO₄. It forms in hydrothermal quartz veins associated with granite, often with cassiterite. The name denotes a series between ferberite FeWO₄ and hübnerite MnWO₄, and the formula given is for the series and not for a single species."
+  ],
+  "hand": [
+   "Bladed crystals or masses that are dark brown to black, with a submetallic to resinous lustre. It has a perfect cleavage in one direction. Its hardness is 4 to 4.5 and its specific gravity 7.1 to 7.5, and its streak is reddish brown to black."
+  ],
+  "tell": [
+   "Its great weight separates it from most dark minerals, but not from cassiterite (6.8 to 7.1), which occurs with it, so hardness separates them: cassiterite scratches glass (6 to 7) and wolframite does not (4 to 4.5). It differs from hematite (red streak), magnetite (magnetic) and chromite (dark brown streak). Cassiterite's streak is pale white. Sphalerite is much lighter."
+  ],
+  "where": [
+   "It occurs in quartz veins associated with granite rocks, with cassiterite."
+  ],
+  "use": [
+   "The main ore of tungsten, and it goes into hard steel, lamp filaments and cutting tools."
+  ]
+ },
+ "realgar": {
+  "made": [
+   "Realgar is arsenic sulphide, AsS. It forms in hot springs, around volcanic vents and in low-temperature hydrothermal veins, often with orpiment. Exposed to light it turns into an orange powder (pararealgar)."
+  ],
+  "hand": [
+   "Masses or prismatic crystals that are orange red, with a resinous to greasy lustre. It is very soft, its hardness is 1.5 to 2 and its specific gravity 3.5 to 3.6, and its streak is orange red. It crumbles under light over time."
+  ],
+  "tell": [
+   "The orange red colour together with the softness distinguishes it. Cinnabar (mercury sulphide) is also red but heavier (8) and its streak is red. Hematite has no orange streak. It is usually next to yellow orpiment. It is poisonous, so it is not rubbed or crushed and its dust is not breathed in, and the hands are washed after touching it."
+  ],
+  "where": [
+   "It occurs where arsenides have been deposited from hot water or volcanic gases, and in hydrothermal veins."
+  ],
+  "use": [
+   "An ore of arsenic. It was used as a pigment and as a poison in the past, and that is now abandoned for its toxicity."
+  ]
+ },
+ "orpiment": {
+  "made": [
+   "Orpiment is arsenic sulphide (As₂S₃). It usually forms in hot springs, around volcanic vents and in low-temperature hydrothermal veins, often with realgar, and it also forms by the breakdown of realgar."
+  ],
+  "hand": [
+   "Its colour is lemon yellow to golden yellow, and its lustre is resinous to pearly on cleavage surfaces. It is very soft (its hardness is between 1.5 and 2), and it parts into thin flexible sheets that bend but do not spring back. Its specific gravity is about 3.4 to 3.5, and its streak is pale yellow."
+  ],
+  "tell": [
+   "Sulphur is lighter and more brittle, and it burns with a blue flame easily. Yellow calcite fizzes with acid. Limonite is earthy and has no sheets. Gold is very heavy and malleable. Realgar is orange red and very often accompanies it, so seeing orange red beside yellow makes the case strong. It is poisonous, so it is not rubbed or crushed and its dust is not breathed in, and the hands are washed after touching it."
+  ],
+  "where": [
+   "It occurs where arsenides have been deposited from hot water or volcanic gases, and in hydrothermal veins beside realgar and calcite."
+  ],
+  "use": [
+   "An ore of arsenic, and a material of scientific importance as evidence of the conditions of hydrothermal deposition. Because of its toxicity it is not used as a pigment today."
+  ]
  }
 }
