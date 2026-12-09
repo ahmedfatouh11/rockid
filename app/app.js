@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-e5cb8177";
+const BUILD = "b-b2f8d7f1";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1742,7 +1742,7 @@ function viewRocks() {
   }
   h += '</section>';
 
-  const r = ROCKS.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
+  const r = ROCKS_ALL.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
   const rp = RPHOTOS[r.id], rc = RCREDITS[r.id];
   h += '<section class="panel" id="rockpanel"><h2>' + esc(nm(r)) + ' <span class="small">' + esc(ar() ? r.en : r.ar) + '</span></h2>' +
     (rp ? '<img class="shot" src="' + rp + '" alt="">' +
@@ -2265,7 +2265,7 @@ function markNames() {
   }
 }
 function showNameCard(kind, id, anchor) {
-  const it = kind === "m" ? MIN.find(z => z.id === id) : ROCKS.find(z => z.id === id);
+  const it = kind === "m" ? MIN.find(z => z.id === id) : ROCKS_ALL.find(z => z.id === id);
   if (!it) return;
   let c = document.getElementById("nmcard");
   if (!c) { c = document.createElement("div"); c.id = "nmcard"; document.body.appendChild(c); }
@@ -2957,9 +2957,9 @@ function modelRankFrom(ans) {
   for (const c of list) {
     const want = String((c && c.name) || "").toLowerCase().trim();
     if (!want) continue;
-    const hit = MIN.filter(z => low(z) === want)[0] || ROCKS.filter(z => low(z) === want)[0] ||
+    const hit = MIN.filter(z => low(z) === want)[0] || ROCKS_ALL.filter(z => low(z) === want)[0] ||
                 MIN.filter(z => low(z).indexOf(want) >= 0 || want.indexOf(low(z)) >= 0)[0] ||
-                ROCKS.filter(z => low(z).indexOf(want) >= 0 || want.indexOf(low(z)) >= 0)[0];
+                ROCKS_ALL.filter(z => low(z).indexOf(want) >= 0 || want.indexOf(low(z)) >= 0)[0];
     if (!hit) continue;
     out.push({ id: hit.id, kind: MIN.indexOf(hit) >= 0 ? "m" : "r",
                pct: Math.max(1, Math.min(99, Math.round(Number(c.confidence) || 0))),
