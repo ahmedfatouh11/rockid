@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-affe1089";
+const BUILD = "b-bddc7f58";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1647,10 +1647,15 @@ function viewRocks() {
 
   /* how many types still fit every answer he has given: this is the number that makes the screen read as a
      key rather than a form, and the groups below are ordered by how much they would cut it */
-  const fits = ROCKS_ALL.filter(r => (!S.traits.structure || r.structure === S.traits.structure) &&
+  const loose = ROCKS_ALL.filter(r => (!S.traits.structure || r.structure === S.traits.structure) &&
     (!S.traits.grain || r.grain === "any" || r.grain === S.traits.grain) &&
     (!S.traits.acid || r.acid === "any" || r.acid === S.traits.acid) &&
     (!S.traits.shade || r.shade === "any" || r.shade === S.traits.shade));
+  /* an entry that records nothing for a field is not an equal match for it: the exact set is the answer when
+     it exists, and the wider set is the honest fallback when the data cannot produce one */
+  const exact = loose.filter(r => (!S.traits.grain || r.grain === S.traits.grain) &&
+    (!S.traits.acid || r.acid === S.traits.acid) && (!S.traits.shade || r.shade === S.traits.shade));
+  const fits = exact.length ? exact : loose;
   const spread = key => {
     const seen = {};
     for (const r of fits) { const v = r[key]; if (v && v !== "any") seen[v] = 1; }
@@ -1700,22 +1705,26 @@ function viewRocks() {
   const pos = res.ranked.filter(c => c.score > 0);
   const lead = pos[0] || null;
   const near = lead ? pos.filter(c => (lead.score - c.score) < 2) : [];
+  /* the headline is the narrowing set, not the score ranking: the number in the count line and the number in
+     the headline have to be the same number, or the screen contradicts itself */
+  const fitPhrase = n => n === 2 ? L("نوعان ينطبقان بالتساوي", "2 types fit equally")
+    : (n >= 3 && n <= 10) ? L(n + " أنواع تنطبق بالتساوي", n + " types fit equally")
+    : L(n + " نوعًا ينطبق بالتساوي", n + " types fit equally");
   if (fits.length === 1 && S.traits.structure) {
     h += '<h3>' + esc(nm(fits[0])) + '</h3><p class="small">' +
       esc(L("هذا النوع الوحيد الذي ينطبق على كل ما اخترته.", "This is the only type that fits everything you picked.")) + '</p>';
-  } else if (!res.any) h += '<p class="small">' + esc(t("rocks_none")) + '</p>';
-  else if (res.confident) {
-    h += '<h3>' + esc(nm(res.best.r)) + '</h3>';
-  } else if (near.length > 1) {
-    h += '<h3>' + esc(L(near.length + " أنواع تنطبق بالتساوي", near.length + " types fit equally")) + '</h3>';
-    h += '<p class="small">' + esc(near.slice(0, 6).map(c => nm(c.r)).join(" · ")) +
-      (near.length > 6 ? esc(L(" وغيرها", " and more")) : "") + '</p>';
-    h += '<p class="small">' + esc(t("rocks_notsure")) + '</p>';
+  } else if (!res.any) {
+    h += '<p class="small">' + esc(t("rocks_none")) + '</p>';
+  } else if (fits.length > 1) {
+    h += '<h3>' + esc(fitPhrase(fits.length)) + '</h3>';
+    h += '<p class="small">' + esc(fits.slice(0, 8).map(nm).join(" · ")) +
+      (fits.length > 8 ? esc(L(" وغيرها", " and more")) : "") + '</p>';
+    h += '<p class="small">' + esc(L("لا يمكن الفصل أكثر: هذه الأنواع متطابقة في الحقول المسجّلة حتى الآن.",
+      "Cannot split further: these types match on the fields recorded so far.")) + '</p>';
   } else if (lead) {
     h += '<h3>' + esc(nm(lead.r)) + '</h3>';
-    h += '<p class="small">' + esc(t("rocks_notsure")) + '</p>';
   } else {
-    h += '<h3>' + esc(t("notsure")) + '</h3><p class="small">' + esc(t("rocks_notsure")) + '</p>';
+    h += '<h3>' + esc(t("notsure")) + '</h3>';
   }
   if (res.any) {
     const max = Math.max(1, Math.abs(res.ranked[0].score));
