@@ -491,5 +491,39 @@
   "use": [
    "It is used as a flux in steel and aluminium, hydrofluoric acid and fluorine are extracted from it, and it is made into ornamental stone and special lenses."
   ]
+ },
+ "quartz": {
+  "made": [
+   "Quartz is silicon dioxide, SiO₂. It crystallises from magma in acid igneous rocks, it is deposited from hot solutions in veins, and it remains after the weathering of rocks to make up most of the world's sand."
+  ],
+  "hand": [
+   "Milky white, colourless, grey, brown (smoky quartz), pink, or violet (amethyst). Its crystals are hexagonal prisms with pointed ends, or it is massive in veins. Its lustre is glassy, its fracture is conchoidal and it does not cleave. Its hardness is 7 and its specific gravity about 2.65."
+  ],
+  "tell": [
+   "It scratches glass and a knife does not scratch it, which separates it from calcite and feldspar. Feldspar has cleavage with flat shiny faces and quartz does not. It does not fizz with acid the way calcite does. It resembles beryl and topaz, but topaz is harder (8) and heavier with a perfect basal cleavage, and beryl is slightly harder (7.5 to 8) with heavier crystals."
+  ],
+  "where": [
+   "It occurs in most kinds of rock: granite, gneiss, sand and quartzite, and in veins, and it is the most famous host of the gold veins in the Eastern Desert, according to the library's records."
+  ],
+  "use": [
+   "It is used in glassmaking, in silicon and electronics, in abrasive powders, as a building material, and in jewellery (amethyst, citrine and others)."
+  ]
+ },
+ "orthoclase": {
+  "made": [
+   "Orthoclase is potassium feldspar, KAlSi₃O₈. It crystallises from magma rich in silica and potassium in granite, syenite and rhyolite, and it also occurs in metamorphic rocks and in feldspathic sand."
+  ],
+  "hand": [
+   "Its colour is white, pink, flesh red or grey, and its lustre is glassy to pearly on the cleavage faces. Its crystals are short prisms. It has two perfect cleavages that meet at almost a right angle, so broken faces look flat and shiny. Its hardness is 6 and its specific gravity 2.5 to 2.6."
+  ],
+  "tell": [
+   "It differs from quartz by the flat shiny cleavage, since quartz has a conchoidal fracture, does not cleave, and is harder. It differs from plagioclase in that plagioclase shows fine parallel lines (twinning) on one of its cleavage faces and orthoclase does not. A pink colour points towards potassium feldspar, but it is not conclusive. It does not fizz with acid, which separates it from calcite."
+  ],
+  "where": [
+   "It occurs in acid igneous rocks such as granite and syenite, and in gneiss and feldspathic sands."
+  ],
+  "use": [
+   "It is used in glass, pottery and porcelain, as a filler, and in some fertilisers."
+  ]
  }
 }
