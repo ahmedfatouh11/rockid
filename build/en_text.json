@@ -1084,5 +1084,41 @@
   "use": [
    "Quarried basalt supplies crushed stone at about 6% of the crushed stone produced in the United States."
   ]
+ },
+ "rhyolite": {
+  "made": [
+   "Rhyolite is an acid volcanic igneous rock, the volcanic equivalent of granite: it has the same composition of quartz and feldspar but froze quickly at the surface or near it, so its groundmass became very fine or glassy."
+  ],
+  "hand": [
+   "Its colour is pale: pink, grey, pale yellow or red. The groundmass is smooth and uniform, and glassy quartz or feldspar crystals may be scattered in it. Fine wavy flow bands can often be seen, and it may contain spherulites. It is hard, its fracture is conchoidal to uneven, and it does not react with acid."
+  ],
+  "tell": [
+   "Granite has visible grains; chert is finer and has a more waxy shine; andesite is darker; compact sandstone can resemble it but its grains can be seen under a lens and they come away. The look-alikes here are many, so telling rhyolite from dacite needs chemical analysis."
+  ],
+  "where": [
+   "Rhyolite occurs in lava domes, volcanic plugs, dykes and breccias.",
+   "Many rhyolite eruptions are highly explosive, so it is found most often as fragmental volcanic deposits and not as lava flows."
+  ],
+  "use": [
+   "Rhyolite was quarried on a large scale in eastern Pennsylvania and the Boston hills for prehistoric tools and weapons."
+  ]
+ },
+ "pegmatite": {
+  "made": [
+   "Pegmatite is a very coarse-grained plutonic igneous rock, formed in the last stages of the freezing of magma, when water and rare elements gather in the remaining liquid and the crystals grow to centimetres or metres. Its composition is mostly that of granite: quartz, feldspar and mica, with rare minerals such as tourmaline and beryl."
+  ],
+  "hand": [
+   "It is the coarsest of the plutonic rocks: very large crystals of differing sizes interlocking, with white or pink feldspar, grey quartz and large sheets of mica. Upright black tourmaline and six-sided beryl may appear in it. There is no banding and no direction, and it breaks into blocks with flat shining faces."
+  ],
+  "tell": [
+   "Granite has smaller and more even grains, while pegmatite crystals are larger and more varied. Quartz veins are almost quartz alone, while pegmatite carries feldspar in abundance. It may be confused with coarse gneiss, but it has no banding."
+  ],
+  "where": [
+   "Most of these pegmatites carry the NYF signature and are not associated with a parent granite, but occur in high-grade metamorphic terranes."
+  ],
+  "use": [
+   "Pegmatites are explored and mined as a source of rare element raw materials for clean energy technologies.",
+   "Feldspar, the main mineral in many pegmatites, is produced as a flux for glass and pottery."
+  ]
  }
 }
