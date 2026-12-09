@@ -1393,5 +1393,40 @@
   "use": [
    "Amphibolite is used as a building stone in construction, paving and the cladding of buildings."
   ]
+ },
+ "rock_salt": {
+  "made": [
+   "Rock salt is an evaporite sedimentary rock, consisting mainly of halite (sodium chloride), and it may hold a little gypsum, anhydrite, clay and impurities. It forms when the water of a sea or a salt lake evaporates until it is saturated, so its salts are deposited in beds."
+  ],
+  "hand": [
+   "Its grains are crystalline, medium to coarse, colourless or white, and they may be pink, grey or bluish from impurities. Its lustre is glassy, and its grains break into nearly cubic pieces. It is soft, a fingernail scratches it, it is relatively light, and its taste is salty. It dissolves in water, so its surface corrodes in damp air."
+  ],
+  "tell": [
+   "It is known by its cubic cleavage, its softness (a fingernail scratches it) and its rapid dissolving in water. The salty taste is the last resort, and only on a clean specimen of known origin, because other salts such as sylvite are not safe. Gypsum rock is soft too but does not dissolve easily. Limestone and dolostone are hard and do not dissolve."
+  ],
+  "where": [
+   "Rock salt occurs in sedimentary rocks where it formed by the evaporation of sea water or the water of a salt lake."
+  ],
+  "use": [
+   "About 42% of salt sales go to the chemical industry as a raw material.",
+   "Rock salt is consumed in melting ice on roads in winter."
+  ]
+ },
+ "gypsum_rock": {
+  "made": [
+   "Gypsum rock is an evaporite sedimentary rock, consisting of the mineral gypsum (hydrous calcium sulphate) with a little anhydrite and clay. It is deposited when salt water evaporates in a sabkha or a closed basin."
+  ],
+  "hand": [
+   "White, grey, pink or yellowish, its grains fine to medium, and its appearance may be blocky and sugary or crystalline and shiny. It is very soft, a fingernail scratches it, it is light, and it does not react with acid. Some of it is fibrous with a silky lustre, and some is transparent in large crystals."
+  ],
+  "tell": [
+   "A fingernail scratches it and it does not fizz with acid, while limestone fizzes and a fingernail does not scratch it. Rock salt is soft like it but is salty and dissolves in water. Anhydrite is a little harder and a fingernail does not scratch it. Coarse crystalline gypsum is called selenite or satin spar and is not called alabaster."
+  ],
+  "where": [
+   "Gypsum rock occurs as twinned crystals, and as transparent cleavable masses called selenite."
+  ],
+  "use": [
+   "Gypsum is used in building plaster, gypsum boards and Portland cement."
+  ]
  }
 }
