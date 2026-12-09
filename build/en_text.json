@@ -423,5 +423,73 @@
   "use": [
    "It is used in plaster, building gypsum and gypsum boards, in cement as a setting regulator, in fertilisers, and for medical casts."
   ]
+ },
+ "anhydrite": {
+  "made": [
+   "Anhydrite is calcium sulfate without water, CaSO₄. It is deposited with gypsum and halite in evaporite basins, and it forms at greater depths or at higher temperatures than gypsum."
+  ],
+  "hand": [
+   "Its colour is white, grey or pale bluish, and its lustre is glassy to pearly. It has three cleavages at almost right angles, so it breaks into nearly cubic pieces. Its hardness is 3.5 and its specific gravity about 2.9 to 3.0."
+  ],
+  "tell": [
+   "It is harder than gypsum, so a fingernail does not scratch it, but it does not fizz with acid the way calcite does. It is heavier than gypsum. Barite is much heavier than it. Exposed to damp, its surface turns into a white earthy gypsum."
+  ],
+  "where": [
+   "It occurs with gypsum and halite in evaporite deposits."
+  ],
+  "use": [
+   "It is used in cement, as a material for making sulfuric acid and in fertilisers, and sometimes as an ornamental stone."
+  ]
+ },
+ "barite": {
+  "made": [
+   "Barite is barium sulfate, BaSO₄. It forms in hydrothermal veins, in limestone deposits, and as residual masses after the weathering of rocks."
+  ],
+  "hand": [
+   "Its colour is white, colourless, pale blue or yellow. Its crystals are tabular, or take the form of a desert rose in some settings. Its lustre is glassy to pearly. Its hardness is 3 to 3.5, and its specific gravity 4.4 to 4.5, so it feels heavy in the hand."
+  ],
+  "tell": [
+   "Weight is the first mark: calcite, gypsum and fluorite are lighter than it, and cerussite is heavier. It does not fizz with acid, which separates it from calcite and dolomite, and it is softer than fluorite and does not carry its octahedral cleavage. It accompanies galena and fluorite."
+  ],
+  "where": [
+   "It occurs in hydrothermal veins and with limestone and in deposits."
+  ],
+  "use": [
+   "It is used in drilling mud, as a filler in paints and plastics, and in medical radiography (as pure pharmaceutical barium sulfate)."
+  ]
+ },
+ "halite": {
+  "made": [
+   "Halite is sodium chloride, NaCl. It is deposited when sea water or the water of salt lakes evaporates to saturation, forming thick salt beds."
+  ],
+  "hand": [
+   "Its crystals are cubic, colourless or white, and they may be pink or blue from impurities. Its lustre is glassy. Its hardness is 2 to 2.5 and its specific gravity about 2.1 to 2.2. It has three cleavages at right angles that give cubic pieces, and it dissolves in water."
+  ],
+  "tell": [
+   "The salty taste is the decisive test, though it is only tried once the specimen is known to be harmless. It resembles gypsum and calcite, but those have no taste and do not dissolve easily. Sylvite (potassium chloride) tastes bitter."
+  ],
+  "where": [
+   "It occurs in coastal sabkhas, salt lakes and desert depressions, according to the library's records."
+  ],
+  "use": [
+   "Table salt, a raw material for the chemical industries, melting ice, and preserving food."
+  ]
+ },
+ "fluorite": {
+  "made": [
+   "Fluorite is calcium fluoride, CaF₂. It forms in hydrothermal veins, in cavities in limestone and dolomite, and in late-crystallising granitic rocks."
+  ],
+  "hand": [
+   "Its colours are many: green, violet, blue, yellow and pink, and it may be colourless, and often more than one colour shows in a single crystal. Its crystals are cubic or octahedral and its lustre is glassy. Its hardness is 4 and its specific gravity 3.1 to 3.25. It has four octahedral cleavages that give pieces with triangular faces. Some specimens glow under ultraviolet light."
+  ],
+  "tell": [
+   "Its octahedral cleavage and its colour separate it from quartz, which scratches glass while fluorite does not. It is harder than halite and calcite, and it does not fizz with acid the way calcite does. It resembles amethyst in its violet colour, but amethyst is harder and does not cleave."
+  ],
+  "where": [
+   "It occurs in hydrothermal veins and in limestone, and it often accompanies barite and galena."
+  ],
+  "use": [
+   "It is used as a flux in steel and aluminium, hydrofluoric acid and fluorine are extracted from it, and it is made into ornamental stone and special lenses."
+  ]
  }
 }
