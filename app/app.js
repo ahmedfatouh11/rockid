@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-34967220";
+const BUILD = "b-3c9c8850";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1365,6 +1365,7 @@ function viewHome() {
   h += '<div class="btns">';
   h += '<label class="btn big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>';
   h += '<label class="btn ghost big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>';
+  h += '<button class="btn ghost big" onclick="App.describe()"><span class="grp"><span class="bi">' + ICO.spark + '</span><span class="btxt">' + esc(t("ask_lithos")) + '</span></span></button>';
   h += '</div>';
   h += '</div>';
   const dr = (route, col, title, sub) => '<button class="drow" onclick="App.' + (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' +
