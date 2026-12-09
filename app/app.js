@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-1674bb28";
+const BUILD = "b-6783f8b2";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1353,8 +1353,9 @@ function viewChat() {
   return h;
 }
 
+const HERO_CUBE = '<svg width="96" height="96" viewBox="0 0 48 48" fill="none"><path d="M24 4 L41 14 L41 34 L24 44 L7 34 L7 14 Z" fill="#A98BF2"/><path d="M24 4 L41 14 L24 24 L7 14 Z" fill="#fff" opacity="0.22"/><path d="M24 24 L41 14 L41 34 L24 44 Z" fill="#000" opacity="0.18"/></svg>';
 function viewHome() {
-  let h = '<div class="hero">';
+  let h = '<div class="hero herocard"><span class="herocube" aria-hidden="true">' + HERO_CUBE + '</span>';
   h += '<h1>' + esc(t("home_capture")) + '</h1>';
   h += '<div class="leadbox">';
   h += '<p>' + esc(t("home_lead_short")) + '</p>';
@@ -1367,11 +1368,14 @@ function viewHome() {
   h += '<label class="btn ghost big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>';
   h += '</div>';
   h += '</div>';
-  h += '<section class="howto"><h2>' + esc(t("how_title")) + '</h2><ol>' +
-    '<li><i>1</i><span><b>' + esc(t("how_1b")) + '</b> ' + esc(t("how_1")) + '</span></li>' +
-    '<li><i>2</i><span><b>' + esc(t("how_2b")) + '</b> ' + esc(t("how_2")) + '</span></li>' +
-    '<li><i>3</i><span><b>' + esc(t("how_3b")) + '</b> ' + esc(t("how_3")) + '</span></li>' +
-    '</ol></section>';
+  const dr = (route, col, title, sub) => '<button class="drow" onclick="App.' + (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' +
+    '<span class="tico" aria-hidden="true">' + treeCube(col) + '</span><span class="tmain"><b>' + esc(title) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
+    '<span class="chev">' + ICO.chev + '</span></button>';
+  const tt = typeTotal();
+  h += '<section class="howto dest">' +
+    dr("enc", "x", L("الموسوعة", "Encyclopedia"), L((tt.m + tt.r) + " مدخلًا", (tt.m + tt.r) + " entries")) +
+    dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length })) +
+    dr("map", "m", L("الخريطة الجيولوجية", "Geological map"), L("تكوينات مصر", "Egypt formations")) + '</section>';
   return h;
 }
 
@@ -1577,7 +1581,7 @@ function treeGroups(list) {
   return out;
 }
 
-const CLS_EN = { "بركانية": "Volcanic" }, CLS_COL = { "نارية": "#C77BA0", "رسوبية": "#C9A227", "متحولة": "#6E7C86", "بركانية": "#55606E" };
+const CLS_EN = { "بركانية": "Volcanic" }, CLS_COL = { "x": "#A98BF2", "m": "#5B6CE6", "نارية": "#C77BA0", "رسوبية": "#C9A227", "متحولة": "#6E7C86", "بركانية": "#55606E" };
 function clsName(c) { const l = LABELS_CLS(c); return l; }
 function LABELS_CLS(c) { const x = (D.labels && D.labels.cls || {})[c]; if (x) return ar() ? x.ar : x.en.charAt(0).toUpperCase() + x.en.slice(1); return ar() ? c : (CLS_EN[c] || c); }
 function treeCube(c) {

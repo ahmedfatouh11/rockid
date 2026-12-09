@@ -1572,3 +1572,24 @@ body:not([data-route="chat"]):not([data-route="describe"])::after{content:"";pos
 .tbar i{display:block;height:100%;min-width:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .treenote{margin:10px 2px 0}
 .trow .subhead.treebtn{padding-inline-start:52px}
+
+/* home, phone: the capture card fills the column, the destinations sit in a second card above the tab bar */
+.dest{display:block}
+.drow{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:6px 0;background:transparent;border:0;
+  color:inherit;text-align:start;cursor:pointer;font:inherit}
+.drow + .drow{border-top:1px solid var(--line)}
+.drow .tmain b{font-size:16px}
+.drow .chev{flex:0 0 18px;color:var(--muted);opacity:.6;display:inline-flex}
+.drow .chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+[dir="rtl"] .drow .chev{transform:scaleX(-1)}
+@media (max-width:899px){
+  body[data-route="home"] main{justify-content:flex-start;gap:12px;padding-top:6px;padding-bottom:calc(var(--tabs-h,69px) + 24px)}
+  body[data-route="home"] .herocard{margin:0;max-width:none;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;
+    padding:18px 16px 16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--panel);text-align:start}
+  body[data-route="home"] .herocube{display:flex;justify-content:center;margin:auto 0}
+  body[data-route="home"] .herocard h1{font-size:22px;text-align:start}
+  body[data-route="home"] .herocard .leadbox{border:0;background:transparent;padding:0;margin:0}
+  body[data-route="home"] .herocard .leadbox p{text-align:start;color:var(--muted);font-size:14px}
+  body[data-route="home"] .dest{margin:0;max-width:none;padding:4px 16px}
+}
+@media (min-width:900px){.herocube{display:none}}
