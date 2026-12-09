@@ -2,6 +2,19 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <script>try{var st=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");document.documentElement.lang=(st.langChosen===true&&st.lang==="en")?"en":"ar";}catch(e){}</script>
+<script>/* an installed copy opens on the landing page, not straight into the app: the landing is the front door
+and its "Open the app" link carries ?open=1, which sets the flag for the rest of the session */
+(function(){try{
+  if(!/[?&]open=1/.test(location.search)) return;
+  sessionStorage.setItem("lithos.entered","1");
+}catch(e){}})();
+(function(){try{
+  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  if(!standalone) return;
+  if(sessionStorage.getItem("lithos.entered")==="1") return;
+  if(/[?&]open=1/.test(location.search)) return;
+  location.replace("../?from=app");
+}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="dark light">
