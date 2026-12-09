@@ -1821,7 +1821,8 @@
   "status": "new",
   "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
   "changes": "resized to 900px long side from a 6381x2515 px original",
-  "note": "Yellow ash-fall tuff slab, Green River Formation, labelled by the photographer as \"volcanic tuff (bentonite)\". Cut/sawn edges, not a raw clay lump; ID is the photographer's."
+  "note": "Yellow ash-fall tuff slab, Green River Formation, labelled by the photographer as \"volcanic tuff (bentonite)\". Cut/sawn edges, not a raw clay lump; ID is the photographer's.",
+  "author_note": "author field as the Commons file page states it"
  },
  "caliche": {
   "kind": "r",
@@ -1834,7 +1835,8 @@
   "status": "new",
   "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
   "changes": "resized to 900px long side from a 2816x1872 px original",
-  "note": "Close outcrop face of caliche mound beside a stock tank, central Texas. Outcrop not hand specimen, vegetation at top and bottom edges."
+  "note": "Close outcrop face of caliche mound beside a stock tank, central Texas. Outcrop not hand specimen, vegetation at top and bottom edges.",
+  "author_note": "author field as the Commons file page states it"
  },
  "cataclasite": {
   "kind": "r",
@@ -1877,7 +1879,7 @@
  },
  "ignimbrite": {
   "kind": "r",
-  "author": "Cataclasite",
+  "author": "Cataclasite (Wikimedia Commons user)",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Welded.ignimbrite.JPG",
   "file": "File:File:Welded.ignimbrite.JPG",
@@ -1886,7 +1888,8 @@
   "status": "new",
   "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
   "changes": "resized to 900px long side from a 2592x1944 px original",
-  "note": "Welded ignimbrite, Divisadero Tuff, Mexico, close face with flattened pumice holes. Fingers visible at left edge; outcrop face."
+  "note": "Welded ignimbrite, Divisadero Tuff, Mexico, close face with flattened pumice holes. Fingers visible at left edge; outcrop face.",
+  "author_note": "the file page names the author \"Cataclasite\", which is that contributor's Commons account; shown with the account clarified"
  },
  "laterite": {
   "kind": "r",
@@ -1899,7 +1902,8 @@
   "status": "new",
   "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
   "changes": "resized to 900px long side from a 5472x3648 px original",
-  "note": "Pitted purple-red laterite rock surface, Cola bay, Goa. Top 28% cropped to remove vegetation; still a field boulder, not a hand specimen."
+  "note": "Pitted purple-red laterite rock surface, Cola bay, Goa. Top 28% cropped to remove vegetation; still a field boulder, not a hand specimen.",
+  "author_note": "author field as the Commons file page states it"
  },
  "lignite": {
   "kind": "r",
@@ -1964,6 +1968,18 @@
   "status": "new",
   "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
   "changes": "resized to 900px long side from a 3040x2016 px original",
-  "note": "Bonsall Tonalite (quartz diorite), about 10 cm hand specimen on black. Small blue painted patch with number and a round paper sticker \"24\". Source titles it quartz diorite; tonalite is the closely related name."
+  "note": "The source labels this specimen quartz diorite; the rock is the Bonsall tonalite."
+ },
+ "anhydrite_rock": {
+  "kind": "r",
+  "author": "Didier Descouens",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anhydrite_Arnave.jpg",
+  "file": "File:Anhydrite Arnave.jpg",
+  "width": "",
+  "height": "",
+  "status": "new",
+  "licence_checked": "2026-12-09",
+  "changes": "same licensed photograph as the anhydrite mineral entry, not re-edited"
  }
 }

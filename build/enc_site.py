@@ -75,6 +75,7 @@ PHNOTE = {
 }
 CROPNOTE = 'قُصَّت حافة الصورة لإزالة ملصق أو بطاقة تعريف، ولم يُعدَّل شيء من محتواها.'
 for _i in ('diabase', 'monzonite', 'mudstone', 'phosphorite', 'dacite'): PHNOTE[_i] = CROPNOTE
+PHNOTE.update({k: (v.get('ar') if isinstance(v, dict) else v) for k, v in d.get('photoNotes', {}).items()})
 def note_of(e): return PHNOTE.get(e['id'], '')
 def credit_of(e):
     return (d['credits'] if e['kind'] == 'm' else d['rcredits']).get(e['id'])

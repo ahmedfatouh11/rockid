@@ -9,6 +9,7 @@ const ROCKS_ALL = D.rocks.concat(D.rocks2 || []);
 const okImg = u => typeof u === "string" && (u.indexOf("data:image/") === 0 || /^photos\/[\w.-]+\.jpg$/.test(u));
 const onlyImgs = o => { const r = {}; for (const k in (o || {})) if (okImg(o[k])) r[k] = o[k]; return r; };
 const PHOTOS = onlyImgs(D.photos), CREDITS = D.credits || {}, THUMBS = D.thumbs || {};
+const PHNOTE = D.photoNotes || {};
 const RPHOTOS = onlyImgs(D.rphotos), RCREDITS = D.rcredits || {}, FEAT = D.feat || {m:{},r:{}};
 const SPEC = D.specimens || [], LONG = D.long || {}, SPHOTOS = (function () { const r = {}; for (const k in (D.sphotos || {})) { const l = [].concat(D.sphotos[k]).filter(okImg); if (l.length) r[k] = l; } return r; })();
 const LS = "rockid.web.v1";
@@ -21,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-e6569b74";
+const BUILD = "b-38ea7b4c";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1769,6 +1770,7 @@ function viewRocks() {
   h += '<section class="panel" id="rockpanel"><h2>' + esc(nm(r)) + ' <span class="small">' + esc(ar() ? r.en : r.ar) + '</span></h2>' +
     (rp ? '<img class="shot" src="' + rp + '" alt="">' +
       (rc ? '<p class="small">' + esc(t("photo_credit", { a: rc[0], l: rc[1] })) + '</p>' +
+        (PHNOTE[r.id] ? '<p class="small">' + esc(ar() ? (PHNOTE[r.id].ar || "") : (PHNOTE[r.id].en || "")) + '</p>' : '') +
         '<p><a class="btn ghost sm" href="' + esc(rc[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '') : '') +
     '<p class="small">' + esc(lab("cls", r.cls)) + '</p>' +
     (r.ref ? '<p class="small"><b>' + esc(ar() ? 'مدخل مرجعي.' : 'Reference entry.') + '</b> ' + esc(r.ref) + '</p>' : '') +
