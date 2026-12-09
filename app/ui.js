@@ -270,7 +270,7 @@ Object.assign(UI.en, { photo_full: "The original image page on Wikimedia", photo
 
 
 Object.assign(UI.ar, {
-  desc_title: "صف العينة بكلامك", capsule_lbl: "المساعد الذكي",
+  desc_title: "صف العينة بكلامك", capsule_lbl: "المساعد الذكي", ask_lithos: "اسأل ليثوس",
   desc_lead: "اكتب ما تراه بكلامك: اللون، الوزن، اللمعان، الصلابة، المخدش، المكان. كلما زاد ما تكتبه، زادت دقة النتيجة.",
   desc_ph: "مثال: لون أخضر غامق، لامع، ثقيل في اليد، يخدش الزجاج، المخدش أخضر فاتح، وجدته في الصحراء الشرقية",
   desc_chips: "أو اضغط على ما تعرفه:",
@@ -296,7 +296,7 @@ Object.assign(UI.ar, {
   settings_datause: "الفئة المجانية: قد تستخدم جوجل ما يُرسل لتحسين منتجاتها."
 });
 Object.assign(UI.en, {
-  desc_title: "Describe it in words", capsule_lbl: "Smart assistant",
+  desc_title: "Describe it in words", capsule_lbl: "Smart assistant", ask_lithos: "Ask Lithos",
   desc_lead: "Write what you see in your own words: colour, weight, lustre, hardness, streak, where you found it. The more you give it, the closer the answer.",
   desc_ph: "e.g. dark green, shiny, heavy in the hand, scratches glass, pale green streak, found it in the Eastern Desert",
   desc_chips: "Or tap what you know:",
