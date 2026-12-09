@@ -695,5 +695,73 @@
   "use": [
    "It has no important industrial use, and its presence in a rock is evidence of the grade of metamorphism."
   ]
+ },
+ "epidote": {
+  "made": [
+   "Epidote is a silicate of calcium, aluminium and iron, Ca₂(Al,Fe)₃(SiO₄)₃(OH). It forms by regional and contact metamorphism, and by hydrothermal alteration of minerals such as feldspar and hornblende."
+  ],
+  "hand": [
+   "Its colour is yellow green, olive green shading towards dark green, with a glassy lustre. Its crystals are prismatic and striated lengthwise, or it occurs as grains and masses. Its hardness is 6 to 7 and its specific gravity 3.3 to 3.5, and its streak is grey."
+  ],
+  "tell": [
+   "The oily yellow green colour distinguishes it. Olivine is olive green but occurs in quite different rocks and has no cleavage. Malachite fizzes with acid and its green is bright. Chlorite is soft. Hornblende is dark greenish black and less hard."
+  ],
+  "where": [
+   "It occurs in metamorphic rocks and in veins in altered igneous rocks, and it accompanies quartz."
+  ],
+  "use": [
+   "It is sometimes used as a rare gemstone, and its quality reflects the conditions in which its host rock formed."
+  ]
+ },
+ "garnet": {
+  "made": [
+   "Garnet is a group of silicates with the general formula X₃Y₂(SiO₄)₃. The common iron aluminium species, almandine Fe₃Al₂Si₃O₁₂, is what the library describes. It forms mainly by regional metamorphism of rocks rich in aluminium, and it may occur in some igneous rocks."
+  ],
+  "hand": [
+   "Crystals that are nearly round or twelve-sided (dodecahedral), dark red or reddish brown and sometimes black, with a glassy to resinous lustre. It has no cleavage, and its fracture is conchoidal or uneven. Its hardness is 6.5 to 7.5 and its specific gravity 4.0 to 4.3, and its streak is white. In schist and gneiss it shows as rounded red grains inside the paler rock."
+  ],
+  "tell": [
+   "Its crystal form and high hardness distinguish it, since it scratches glass. Olivine is green. Tourmaline is long, prismatic and striated. Hematite and the iron oxides are softer or have a red streak. Small red garnet pieces may look like ruby (corundum), but ruby is harder (9)."
+  ],
+  "where": [
+   "It occurs in schist, gneiss and some contact metamorphic rocks, and it survives in sand because of its hardness."
+  ],
+  "use": [
+   "It is used in abrasives, in water-jet cutting and in polishing glass, and as a gemstone."
+  ]
+ },
+ "tourmaline": {
+  "made": [
+   "Tourmaline is a group of complex boron silicates with no single formula, since it varies with iron, magnesium, lithium and aluminium. Its best known kind is the black one (schorl). It crystallises in pegmatite and granite, and it forms by metamorphism in schist. The formula given is that of ideal schorl, because tourmaline is a group and has no one formula."
+  ],
+  "hand": [
+   "Long prismatic crystals with a triangular cross-section and convex sides, their faces striated with lengthwise lines. Its colour is black in schorl, or green, pink, blue or several colours in one crystal. Its lustre is glassy and its fracture conchoidal, and it has no clear cleavage. Its hardness is 7 to 7.5 and its specific gravity 3.0 to 3.2."
+  ],
+  "tell": [
+   "The lengthwise lines and the triangular cross-section distinguish it. Black hornblende has a cleavage of 120° and is softer. Beryl is six-sided prismatic with no lines. Quartz is lighter and has no triangular lines. Its hardness means a knife does not scratch it."
+  ],
+  "where": [
+   "It occurs in pegmatite, granite and schist."
+  ],
+  "use": [
+   "It is used as a gemstone, and in some scientific instruments for its electrical properties."
+  ]
+ },
+ "beryl": {
+  "made": [
+   "Beryl is beryllium aluminium silicate, Be₃Al₂Si₆O₁₈. It crystallises mostly in granite pegmatite, and emerald (the green kind coloured by chromium or vanadium) occurs in metamorphic rocks and veins."
+  ],
+  "hand": [
+   "Six-sided prismatic crystals, sometimes very large, pale green or bluish green, pink, yellow or colourless, with a glassy lustre. It has no clear cleavage, and its fracture is conchoidal. Its hardness is 7.5 to 8 and its specific gravity 2.6 to 2.9."
+  ],
+  "tell": [
+   "It is slightly harder than quartz and its crystals are larger and a little heavier. Apatite is softer (5). Tourmaline is striated and triangular in section. Topaz has a perfect basal cleavage and a specific gravity of 3.4 to 3.6. Telling it from quartz needs a careful hardness test."
+  ],
+  "where": [
+   "It occurs in granite pegmatite, and emerald in metamorphic rocks and veins."
+  ],
+  "use": [
+   "An ore of beryllium, and used as a gemstone (emerald and aquamarine)."
+  ]
  }
 }
