@@ -525,5 +525,39 @@
   "use": [
    "It is used in glass, pottery and porcelain, as a filler, and in some fertilisers."
   ]
+ },
+ "plagioclase": {
+  "made": [
+   "Plagioclase is a series of feldspars running between sodium feldspar (albite) and calcium feldspar (anorthite), with the general formula (Na,Ca)Al(Si,Al)Si₂O₈. It crystallises from magma, so the sodium end is common in acid rocks and the calcium end in basic rocks such as basalt and gabbro."
+  ],
+  "hand": [
+   "Its colour is white, grey or bluish, and its lustre is glassy. It has two perfect cleavages that meet at close to a right angle. Its most important mark is fine parallel lines on one of the two cleavage faces, which come from repeated twinning. Its hardness is 6 to 6.5 and its specific gravity 2.6 to 2.8."
+  ],
+  "tell": [
+   "The parallel lines separate it from orthoclase, though they do not always show on small specimens. Colour alone does not settle it, and the intermediate members cannot be separated by eye. Quartz does not cleave and carries no lines, and neither of them fizzes with acid."
+  ],
+  "where": [
+   "It occurs in most igneous rocks, most abundantly in basic and intermediate rocks such as basalt, gabbro, andesite and diorite, and in smaller amounts in granite."
+  ],
+  "use": [
+   "It is used in pottery and glass, and it goes into aggregate and building stone within the rocks that carry it."
+  ]
+ },
+ "muscovite": {
+  "made": [
+   "Muscovite is a potassium mica rich in aluminium, KAl₂(AlSi₃O₁₀)(OH)₂. It crystallises in granite and pegmatite, and it forms by metamorphism in schist and gneiss."
+  ],
+  "hand": [
+   "Flakes that are transparent to translucent, white silver, pale yellow or colourless, with a pearly to silky lustre. A fingernail parts them easily into thin flexible sheets that spring back when bent. Its hardness is 2 to 2.5 and its specific gravity 2.7 to 3.0."
+  ],
+  "tell": [
+   "The flexibility of the flakes and their basal cleavage separate it from talc and gypsum: gypsum sheets are flexible but do not spring back, and talc has a soapy feel. Biotite is a dark black brown mica and muscovite is light. Chlorite is green and its flexibility does not spring back."
+  ],
+  "where": [
+   "It occurs in granite, pegmatite, schist and gneiss."
+  ],
+  "use": [
+   "It is used in electrical insulation, coatings and paints, and in cosmetics (for the shimmer), and as a filler."
+  ]
  }
 }
