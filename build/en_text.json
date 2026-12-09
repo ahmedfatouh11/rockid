@@ -1635,5 +1635,67 @@
    "Welded ignimbrite is quarried in New Zealand and sold as a cladding stone under the name Hinuera stone.",
    "Its bedding allows it to be split into slabs for paving and landscaping."
   ]
+ },
+ "quartz_arenite": {
+  "where": [
+   "Quartz arenite forms on beaches, on the upper shoreface and in wind-blown environments."
+  ]
+ },
+ "blueschist": {
+  "where": [
+   "Blueschist occurs in orogenic belts, on faults where it is in contact with the greenschist or eclogite facies."
+  ]
+ },
+ "cataclasite": {
+  "where": [
+   "Cataclasite is a fault rock that forms by brittle cracking on faults and shear zones."
+  ]
+ },
+ "anhydrite_rock": {
+  "where": [
+   "Anhydrite occurs in evaporite beds with gypsum."
+  ],
+  "use": [
+   "A granular scaly variety of it is cut, called vulpinite, and polished as an ornamental stone."
+  ]
+ },
+ "kimberlite": {
+  "where": [
+   "Kimberlite forms volcanic pipes, dykes and sheets."
+  ],
+  "use": [
+   "Kimberlite pipes are the main source of mined diamond."
+  ]
+ },
+ "caliche": {
+  "where": [
+   "Caliche, and its hardened form (calcrete), forms in dry environments."
+  ],
+  "use": [
+   "Caliche is used in building, and as a road base where it is locally available."
+  ]
+ },
+ "tillite": {
+  "where": [
+   "Tillite is till turned to rock by burial."
+  ]
+ },
+ "aplite": {
+  "where": [
+   "Aplite dykes and sheets occur where granite intrusions occur."
+  ]
+ },
+ "phonolite": {
+  "where": [
+   "Phonolite occurs with alkaline igneous provinces, as at Bellberg and in the Czech Republic."
+  ],
+  "use": [
+   "Phonolite is split into slabs and used as roofing tile instead of slate."
+  ]
+ },
+ "granulite": {
+  "where": [
+   "Granulite is a high-grade metamorphic rock of the continental crust, containing pyroxene and plagioclase and often garnet."
+  ]
  }
 }
