@@ -215,7 +215,7 @@ self.addEventListener('fetch', function(e){
     e.respondWith(fetch(req).then(function(r){
       /* store under the URL, not the navigation Request: Cache.put refuses a request whose mode
          is navigate, and the refusal is silent, so the page was never kept for offline */
-      var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req.url, copy); }).catch(function(){}); return r;
+      var copy = r.clone(); if (r && r.ok) caches.open(CACHE).then(function(c){ c.put(req.url, copy); }).catch(function(){}); return r;
     }).catch(function(){
       /* match by URL, not by the navigation Request: a Request carries a mode and headers the
          stored copy need not share, and a missed match here is a blank screen offline */
