@@ -763,5 +763,73 @@
   "use": [
    "An ore of beryllium, and used as a gemstone (emerald and aquamarine)."
   ]
+ },
+ "topaz": {
+  "made": [
+   "Topaz is aluminium silicate carrying fluorine and hydroxyl, Al₂SiO₄(F,OH)₂. It forms in pegmatite veins and in fluorine-rich granite and rhyolite."
+  ],
+  "hand": [
+   "Prismatic crystals that are colourless, yellow, pale blue or pink, with a glassy lustre. It has a perfect basal cleavage giving a smooth surface. Its hardness is 8 and its specific gravity 3.4 to 3.6."
+  ],
+  "tell": [
+   "It scratches quartz and quartz does not scratch it, and that is the main difference; it also differs in the basal cleavage, which quartz does not have. It is heavier than quartz and beryl. Beryl has no cleavage."
+  ],
+  "where": [
+   "It occurs in pegmatite veins and with quartz and feldspar."
+  ],
+  "use": [
+   "It is used as a gemstone and as a polishing material for its hardness."
+  ]
+ },
+ "chrysocolla": {
+  "made": [
+   "Chrysocolla is a hydrous copper aluminium silicate, with the approximate formula (Cu,Al)₂H₂Si₂O₅(OH)₄·nH₂O. It forms in the oxidised zone of copper deposits, and it accompanies malachite and azurite."
+  ],
+  "hand": [
+   "Masses, crusts or kidney-shaped layers that are blue green or sky blue, with an earthy lustre, or glassy in the harder kinds. It is mostly brittle, its hardness is usually 2.5 to 3.5, and its specific gravity 2.0 to 2.4. It may be mixed with quartz, which makes it harder and less easily scratched."
+  ],
+  "tell": [
+   "It does not fizz with acid and malachite does, which is the quickest test. Turquoise is harder (5 to 6) and waxy. Azurite is darker, bluer and fizzes. It is often found mixed with malachite, so the mixture has to be judged."
+  ],
+  "where": [
+   "It occurs in the oxidised zones of copper deposits, with malachite."
+  ],
+  "use": [
+   "A secondary ore of copper, and an ornamental stone when mixed with silica."
+  ]
+ },
+ "turquoise": {
+  "made": [
+   "Turquoise is hydrous copper aluminium phosphate, CuAl₆(PO₄)₄(OH)₈·4H₂O. It forms in dry regions where meteoric water carrying copper reacts with rocks rich in aluminium and phosphorus."
+  ],
+  "hand": [
+   "Masses, veins or crusts that are sky blue or blue green, with a waxy to dull lustre. It is usually non-crystalline, and its fracture is conchoidal or earthy. Its hardness is 5 to 6 and its specific gravity 2.6 to 2.9. Dark veins of the host rock may show in it."
+  ],
+  "tell": [
+   "Its greater hardness and its lack of fizzing separate it from azurite and malachite. Chrysocolla is softer, lighter and lacks the waxy lustre. Much commercial turquoise is dyed or stabilised, and it cannot be known by eye alone."
+  ],
+  "where": [
+   "It occurs in dry regions within oxidised copper deposits, including Sinai according to the library's records."
+  ],
+  "use": [
+   "An ornamental stone and a jewellery stone since ancient times."
+  ]
+ },
+ "apatite": {
+  "made": [
+   "Apatite is calcium phosphate carrying fluorine, chlorine or hydroxyl, Ca₅(PO₄)₃(F,Cl,OH). It occurs as an accessory mineral in igneous rocks, it is the main component of sedimentary phosphate rock, and it is the material of the bones and teeth of vertebrates."
+  ],
+  "hand": [
+   "Six-sided prismatic crystals, green, blue, brown, purple or colourless, with a glassy to greasy lustre. In sedimentary rocks it shows as fine dark grains. Its hardness is 5 and its specific gravity 3.1 to 3.2."
+  ],
+  "tell": [
+   "It is softer than quartz and beryl, a knife scratches it with difficulty, and it reacts weakly with acid compared with calcite. Fluorite is softer and has an octahedral cleavage. Beryl is much harder. The eye sees no difference between its fluorine and hydroxyl kinds."
+  ],
+  "where": [
+   "It occurs in igneous rocks and with sedimentary phosphate rocks in Egypt according to the library's records."
+  ],
+  "use": [
+   "The main source of phosphate for fertilisers and the chemical industries."
+  ]
  }
 }
