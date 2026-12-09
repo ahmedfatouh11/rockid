@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-1a65c29f";
+const BUILD = "b-33245e4d";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1719,9 +1719,6 @@ function viewRocks() {
     h += '<h3>' + esc(fitPhrase(fits.length)) + '</h3>';
     h += '<p class="small">' + esc(fits.slice(0, 8).map(nm).join(" · ")) +
       (fits.length > 8 ? esc(L(" وغيرها", " and more")) : "") + '</p>';
-    const extra = loose.filter(r => !fits.some(f => f.id === r.id));
-    if (extra.length) h += '<p class="small">' + esc(L("وأنواع أخرى تحتملها لكن بياناتها ناقصة: ",
-      "Other types that could fit but have incomplete data: ")) + esc(extra.slice(0, 6).map(nm).join(" · ")) + '</p>';
     h += '<p class="small">' + esc(L("لا يمكن الفصل أكثر: هذه الأنواع متطابقة في الحقول المسجّلة حتى الآن.",
       "Cannot split further: these types match on the fields recorded so far.")) + '</p>';
   } else if (lead) {
@@ -1729,6 +1726,11 @@ function viewRocks() {
   } else {
     h += '<h3>' + esc(t("notsure")) + '</h3>';
   }
+  /* a record that is consistent with every answer but simply was never filled in is named here, in its own
+     sentence, so the count above stays the exact set and the app never sounds surer than its data */
+  const extra = (S.traits.structure && exact.length) ? loose.filter(r => !exact.some(f => f.id === r.id)) : [];
+  if (extra.length) h += '<p class="small">' + esc(L("وأنواع أخرى تحتملها لكن بياناتها ناقصة: ",
+    "Other types that could fit but have incomplete data: ")) + esc(extra.slice(0, 6).map(nm).join(" · ")) + '</p>';
   if (res.any) {
     /* the list under the headline is the same set the headline names, so the panel cannot say two things */
     const inSet = {}; fits.forEach(r => { inSet[r.id] = 1; });
