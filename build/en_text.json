@@ -1324,5 +1324,40 @@
   "use": [
    "It is used for ornament and paving when it is hard, and it indicates a medium-grade metamorphic environment. Some of its kinds host gemstones such as garnet."
   ]
+ },
+ "slate": {
+  "made": [
+   "Slate is a low-grade metamorphic rock, arising from the alteration of shale or clayey rocks under directed pressure and low heat, so the fine sheets of mica and chlorite become parallel and it gains a flat cleavage. Its main minerals are chlorite, mica and quartz."
+  ],
+  "hand": [
+   "Very fine, its grains cannot be seen, and its colour is grey, black, green or dark red. It splits into flat, thin, tough plates, its surface is dull with little shine, and it rings if struck. It is harder than shale and less papery in its splitting, and it does not react with acid."
+  ],
+  "tell": [
+   "Shale is softer and splits into uneven papery layers. Phyllite has more of a silky sheen. Schist has visible grains. The important distinction is that the cleavage of slate is flat and continuous and perpendicular to the pressure, and not necessarily parallel to the original bedding."
+  ],
+  "where": [
+   "Slate forms under conditions of low heat and pressure, that is in low-grade metamorphism, from shale."
+  ],
+  "use": [
+   "Slate is sold as a building and cladding stone within the group that makes up the last 19% of all dimension stone in the United States in the 2026 summary.",
+   "It is also sold as lightweight aggregate."
+  ]
+ },
+ "phyllite": {
+  "made": [
+   "Phyllite is a metamorphic rock lying between slate and schist. It arises from shale when the metamorphism exceeds that of slate, so the mica and chlorite grow a little without their grains becoming visible as in schist."
+  ],
+  "hand": [
+   "Fine, but it shines with a silky sheen on the cleavage surfaces, and fine crumpling or folds show on it. Its colour is grey, bluish green or silver. It splits into uneven sheets, it is softer than quartz, and it does not react with acid."
+  ],
+  "tell": [
+   "Slate is duller and splits into flat plates. Schist has mica grains that can be seen by eye. These three types are a continuous series in which the grains grow as metamorphism increases, so the boundaries between them are conventional."
+  ],
+  "where": [
+   "Phyllite occurs in sedimentary successions that have undergone regional metamorphism, among them for example the Dalradian group on the island of Arran."
+  ],
+  "use": [
+   "Phyllite is used as decorative aggregate, as a building and cladding stone, and as paving stone."
+  ]
  }
 }
