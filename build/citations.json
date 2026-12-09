@@ -8088,10 +8088,13 @@
      ]
     },
     {
-     "claim": "Egypt locality: Eastern Desert.",
-     "status": "removed",
-     "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": [],
+     "claim": "Egypt locality: Rosetta Stone (British Museum EA24) is granodiorite, confirmed by Middleton & Klemm 2003; block probably from the Ptolemaic quarries south of Aswan.",
+     "status": "partially supported",
+     "source_states": "identification and probable quarry area now cited at paragraph level from the British Museum EA24 record and Middleton & Klemm 2003 (Journal of Egyptian Archaeology 89), both named in the entry's own references",
+     "by": [
+      "p2",
+      "p3"
+     ],
      "action": "remove from the entry"
     }
    ],
@@ -8434,10 +8437,13 @@
      ]
     },
     {
-     "claim": "Egypt locality: Eastern Desert.",
-     "status": "removed",
-     "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": [],
+     "claim": "Egypt locality: imperial porphyry (porfido rosso antico) quarried at Mons Porphyrites, Gebel Dokhan, Eastern Desert; trachyandesitic to dacitic porphyry of the ~600 Ma Dokhan volcanics, purple from fine hematite flakes.",
+     "status": "partially supported",
+     "source_states": "locality, rock name and age now cited at paragraph level from Abu El-Enen et al. 2018 (International Journal of Earth Sciences) and Corsi Collection stone 783, both named in the entry's own references",
+     "by": [
+      "p2",
+      "p3"
+     ],
      "action": "remove from the entry"
     }
    ],
@@ -9880,10 +9886,13 @@
      ]
     },
     {
-     "claim": "Egypt locality: Basement rocks of the Eastern Desert and Sinai.",
-     "status": "removed",
-     "source_states": "no Egyptian locality source found for this rock in the sources checked",
-     "by": [],
+     "claim": "Egypt locality: gneiss quarried at Gebel el-Asr (Chephren's Quarry), Lower Nubia, 65-70 km northwest of Abu Simbel; hornblende-plagioclase gneiss with anorthositic varieties, known in the quarry literature as Chephren's gneiss.",
+     "status": "partially supported",
+     "source_states": "locality, quarry name and rock description now cited at paragraph level from Heldal, Storemyr, Bloxam & Shaw 2016 (Geoscience Canada 43) and the QuarryScapes Gebel el-Asr page, both named in the entry's own references",
+     "by": [
+      "n2",
+      "n3"
+     ],
      "action": "remove from the entry"
     }
    ],
