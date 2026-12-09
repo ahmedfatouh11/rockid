@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-04f932f5";
+const BUILD = "b-62f6b307";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2017,8 +2017,11 @@ function viewResult() {
 }
 
 function viewSettings() {
+  const keyOn = !!String(S.key || "").trim();
   let h = '<div class="grid"><section class="panel"><h1>' + esc(t("nav_settings")) + '</h1>' +
-    '<h3>' + esc(t("settings_lang")) + '</h3>' +
+    '<p class="small">' + esc(L("اللغة والمظهر والمفتاح", "Language, theme, key")) + '</p></section>';
+  /* the two preferences share one card */
+  h += '<section class="panel"><h3>' + esc(t("settings_lang")) + '</h3>' +
     '<div class="row" role="group" aria-label="' + esc(t("settings_lang")) + '">' +
       '<button class="chip' + (ar() ? " on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">' + esc(t("lang_ar")) + '</button>' +
       '<button class="chip' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button>' +
@@ -2026,24 +2029,25 @@ function viewSettings() {
     '<p class="small">' + esc(t("settings_lang_note")) + '</p>' +
     '<h3>' + esc(t("settings_theme")) + '</h3>' +
     '<div class="row" role="group" aria-label="' + esc(t("settings_theme")) + '">' +
-      '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
       '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button>' +
+      '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
     '</div>' +
-    '<p class="small">' + esc(t("settings_theme_note")) + '</p>' +
+    '<p class="small">' + esc(t("settings_theme_note")) + '</p></section>';
+  /* the key card names the model it is for, and Save stays off until a key is typed */
+  h += '<section class="panel"><h3>' + esc(t("settings_model")) + '</h3>' +
+    '<input id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
-    '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%">' +
+    '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=!this.value.trim()">' +
     '<div class="row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">' +
+    '<button class="btn" id="rockid-save"' + (keyOn ? '' : ' disabled') + ' onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     '<a class="btn ghost sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">' + esc(t("settings_key_get")) + '</a>' +
-    '<span class="small">' + esc(t("settings_key_note")) + '</span></div>' +
-    '<h3>' + esc(t("settings_model")) + '</h3>' +
-    '<input id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
-    '<div class="row" style="margin-top:12px"><button class="btn" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     (S.flash ? '<span class="small" style="color:var(--ok)">' + esc(S.flash) + '</span>' : '') + '</div>' +
     '<p class="small">' + esc(t("settings_free")) + '</p>' +
-    '<p class="small">' + esc(t("settings_privacy")) + '</p>' +
     '<p class="small">' + esc(t("settings_datause")) + '</p>' +
-    '<p class="small">' + esc(t("about_limits")) + '</p></section></div>';
+    '<p class="small">' + esc(t("about_limits")) + '</p></section>';
+  /* the privacy line is pinned as a footer above the tab bar */
+  h += '<section class="privcard"><p>' + esc(t("settings_privacy")) + '</p></section></div>';
   return h;
 }
 
