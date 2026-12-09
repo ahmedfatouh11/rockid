@@ -1257,5 +1257,39 @@
    "Dolomite together with limestone is a raw material for making lime.",
    "Dolomite together with limestone supplies about 70% of the crushed stone in the United States."
   ]
+ },
+ "chert": {
+  "made": [
+   "Chert is a siliceous sedimentary rock, consisting of very fine quartz (microscopic crystals) or of amorphous silica. It arises either from the deposition of the remains of siliceous organisms such as radiolaria and sponges, or from the replacement of silica in other rocks such as limestone, so that it gathers as nodules and beds."
+  ],
+  "hand": [
+   "Very hard, it scratches glass and a knife does not scratch it, and it does not react with acid. Its fracture is smooth and conchoidal, its edges are sharp, and its lustre is waxy or dull. Its colour is grey, brown, black, red, green or white. It appears mostly as round nodules or beds inside limestone. It also occurs in separate beds away from limestone, as in bedded chert."
+  ],
+  "tell": [
+   "Quartzite has a sugary texture visible under a lens and does not break as cleanly conchoidally as chert, and limestone is softer and fizzes. Pale rhyolite can resemble it but has crystals in it. Red or brown chert may be called jasper, and the black kind lydite."
+  ],
+  "where": [
+   "Chert arises mostly from biological silica, and it may arise as a chemical deposit or by replacement, as in petrified wood."
+  ],
+  "use": [
+   "It is used as a source of silica, as aggregate and as an abrasive, and it is hard enough for cutting tools."
+  ]
+ },
+ "coal": {
+  "made": [
+   "Coal is an organic sedimentary rock, formed from the remains of plants that accumulated in swamps and were buried away from oxygen, so that heat and pressure over millions of years turned them into a mass rich in carbon. Its rank varies from peat to lignite, bituminous coal and anthracite according to the intensity of the alteration."
+  ],
+  "hand": [
+   "Black or dark brown, light in weight compared with rocks, and soft so that it crumbles, and coal leaves a black mark on the fingers. Its lustre runs from dull to shiny. It breaks into blocks or with a conchoidal fracture. It burns with a flame, and plant remains may show in lignite. Its weight follows its rank: anthracite is shiny and harder."
+  ],
+  "tell": [
+   "Graphite is a mineral with a metallic shine that gives a grey streak, and it does not burn easily. Dark shale rich in carbon is heavier, loses its colour on burning and does not catch fire. Obsidian is a black volcanic glass that is very hard."
+  ],
+  "where": [
+   "Coal beds are concentrated in the Carboniferous and Permian periods, which hold 90% of all coal beds."
+  ],
+  "use": [
+   "Coal is burned as a fossil fuel, most of it for electricity and heating."
+  ]
  }
 }
