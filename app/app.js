@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-34aaf7cf";
+const BUILD = "b-8f1a3385";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2188,7 +2188,7 @@ function viewProfile() {
     '<span class="tmain"><b>' + esc(title) + '</b>' + (sub ? '<span class="tsub">' + esc(sub) + '</span>' : '') + '</span>' +
     '<span class="chev">' + ICO.chev + '</span></button>';
   let h = '<div class="grid">' + accountBlock();
-  h += '<section class="panel"><h1>' + esc(t("nav_profile")) + '</h1><p class="small">' + esc(L("بياناتك على هذا الجهاز", "Your data on this device")) + '</p>' +
+  h += '<section class="panel"><p class="small">' + esc(L("بياناتك على هذا الجهاز", "Your data on this device")) + '</p>' +
     '<div class="stats">' + stat(S.specimens.length, L("عيناتك", "Your specimens")) + stat(tests, L("اختبارات مسجّلة", "Recorded tests")) + '</div>' +
     '<p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p>' +
     (last ? '<p class="small">' + esc(L("آخر حفظ", "Last saved")) + ': <b>' + esc(last.result || t("no_result")) + '</b>' + (day ? ' · ' + esc(day) : '') + '</p>' : '') +
