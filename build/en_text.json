@@ -1428,5 +1428,69 @@
   "use": [
    "Gypsum is used in building plaster, gypsum boards and Portland cement."
   ]
+ },
+ "monzonite": {
+  "where": [
+   "Monzonite occurs in settings of crustal extension, or by partial melting of a lower crust of alkaline basalt composition, and it may form during collision by partial melting of upper mantle altered by fluids released from a subducting oceanic crust slab. One example is the Khankandi pluton in the Alborz mountains in Iran, accompanied by gabbro and granodiorite."
+  ]
+ },
+ "trachyte": {
+  "where": [
+   "Trachyte is the usual silica-rich end of the alkaline magma series, in which alkaline basaltic magma undergoes fractional crystallisation while still underground, so the process removes calcium, magnesium and iron from the magma until its composition approaches alkali feldspar. Trachyte is therefore common wherever alkaline magma has erupted, including the late eruptions of ocean islands, in continental rift valleys and in mantle plumes."
+  ]
+ },
+ "dacite": {
+  "where": [
+   "Dacite is relatively common, and it occurs in several tectonic and magmatic settings: in mid-ocean ridge volcanic chains, of which examples are the Reykjanes Ridge in Iceland and the Juan de Fuca Ridge, and in calc-alkaline and tholeiitic volcanic chains in subduction zones in island arcs and active continental margins."
+  ]
+ },
+ "diabase": {
+  "where": [
+   "Diabase usually occurs in smaller, shallower intrusive bodies, such as dykes and sills. Diabase dykes appear in regions of crustal extension, and they often gather in swarms of hundreds of separate dykes or sills radiating from a single volcanic centre."
+  ],
+  "use": [
+   "Diabase is crushed and used as construction gravel for road and building foundations and for railway ballast, and in dams and earth barriers, and it is cut for use as headstones and monuments."
+  ]
+ },
+ "tuff": {
+  "where": [
+   "Tuffs can be deposited wherever an explosive volcanic eruption occurs, so they are widespread in place and in age. Among the regions where rhyolitic tuffs are common, carrying pumiceous and glassy shards and small scoria with quartz, alkali feldspar and biotite, are Iceland, Lipari, Hungary, the Basin and Range of the south-western United States, and New Zealand."
+  ]
+ },
+ "obsidian": {
+  "where": [
+   "Obsidian occurs near volcanoes in places that have seen rhyolitic eruptions, and it has been recorded in many countries, among them Argentina, Armenia, Azerbaijan, Australia, Canada, Chile, Greece, Guatemala, Hungary, Iceland, Indonesia, Italy, Japan, Kenya, Mexico, New Zealand, Papua New Guinea, Peru, Russia, Scotland, the Canary Islands, Turkey and the United States. Obsidian flows large enough to walk on occur inside the calderas of Newberry volcano (the Big Obsidian Flow, 700 acres) and Medicine Lake volcano in the Cascade Range of western North America."
+  ],
+  "use": [
+   "The oldest known archaeological evidence of its use is from Kariandusi in Kenya and other Acheulean sites (beginning 1.5 million years ago) dated to 700,000 BC, although very little was found there compared with the Neolithic. The making of obsidian blades in Lipari reached a high degree of skill by the late Neolithic, and it was traded to Sicily."
+  ]
+ },
+ "pumice": {
+  "where": [
+   "Pumice occurs all over the world, from continental and submarine volcanic sources, and ocean currents may carry the floating stones. It is produced by explosive volcanic eruptions under particular conditions, so its natural sources are in volcanically active regions."
+  ]
+ },
+ "scoria": {
+  "where": [
+   "When rising magma meets lower pressures, the dissolved gases come out of it and form bubbles, and some are trapped when the magma cools and solidifies. The bubbles are usually small and spherical and do not intersect, but open into one another with the least deformation."
+  ],
+  "use": [
+   "Scoria is put to several uses, and it is often extracted as loose construction gravel in Europe, the south-western United States, Oregon and Japan, and among its main uses are making concrete and cinder block, and paving long-life flexible roads."
+  ]
+ },
+ "komatiite": {
+  "where": [
+   "Komatiite often shows the structure of komatiitic lava, with upper margins of self-brecciation consistent with a subaqueous eruption that formed a solid upper crust for the lava flows. The nearby volcanic facies are thinner, and they are interbedded with sulphide deposits, black shale, chert and tholeiitic basalt."
+  ]
+ },
+ "pyroxenite": {
+  "where": [
+   "Pyroxenite occurs often as dykes or accumulates inside gabbro and peridotite, and examples are in Shetland, Cortland on the Hudson river, North Carolina (Websterite), Baltimore, New Zealand and Saxony. It also occurs in the Bushveld Igneous Complex in South Africa and in the Great Dyke in Zimbabwe. It is often affected by serpentinisation in low-temperature retrograde metamorphism and by weathering."
+  ]
+ },
+ "arkose": {
+  "where": [
+   "Arkose generally forms in a tectonically unstable setting, in the late stage of a mountain-building movement and immediately after it, from the weathering of igneous or metamorphic rocks rich in feldspar, most commonly granite, consisting mainly of quartz and feldspar (whose crumbled sand is called grus). These sediments must be deposited quickly, or in a cold or dry environment, so that the feldspar is not exposed to much chemical weathering."
+  ]
  }
 }
