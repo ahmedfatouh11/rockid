@@ -1600,7 +1600,7 @@ body[data-route="home"] .herocard{text-align:center}
 body[data-route="home"] .herocard h1,body[data-route="home"] .herocard .leadbox p{text-align:center}
 body[data-route="home"] .herocard .btns .btn{justify-content:center}
 /* rocks key: the verdict is pinned above the tab bar, as in the redrawn screen */
-.rescard{position:fixed;z-index:28;inset-inline:16px;bottom:calc(66px + env(safe-area-inset-bottom));padding:12px 14px;
+.rescard{position:fixed;z-index:28;inset-inline:16px;bottom:calc(88px + env(safe-area-inset-bottom));padding:12px 14px;
   border-radius:16px;border:1px solid rgba(255,159,10,.42);
   background:linear-gradient(150deg,rgba(255,159,10,.10),rgba(35,27,58,.97) 58%),var(--panel);
   box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -1612,5 +1612,5 @@ body[data-route="home"] .herocard .btns .btn{justify-content:center}
 .rescard.ok .res-badge{background:var(--acc22);border-color:var(--acc38);color:var(--accent2)}
 .res-body{margin:0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
 .res-sub{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
-body[data-route="rocks"] main{padding-bottom:230px}
+body[data-route="rocks"] main{padding-bottom:250px}
 .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;flex:0 0 auto;order:-1;margin-inline-end:2px}
