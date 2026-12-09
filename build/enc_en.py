@@ -447,7 +447,7 @@ def mineral_article_en(e):
         body += ('<div class="note">Some properties of this mineral are recorded in Arabic only: streak, lustre, '
                  'cleavage, fracture, colour and habit. They are in the <a href="../../../../enc/m/%s/">Arabic article</a>.</div>' % e['id'])
     srcn = ('<p class="sm mut">A bracketed number beside a value opens its source. A dashed underline means the source supports the value only in part.</p>'
-            if cit else '<p class="sm mut">Each source is linked. The five sections are not yet written in English.</p>')
+            if cit else '<p class="sm mut">Each source is linked.' + (' The five sections are not yet written in English.' if missing else '') + '</p>')
     body += '<section class="sec"><h2>Sources</h2>%s%s</section>' % (
         srcn, R.html() if R.items else '<p class="pend">No source recorded for this article yet.</p>')
     rel = [x for x in (m.get('assoc') or []) if x in MBY and x != e['id']][:6]
@@ -573,7 +573,7 @@ def rock_article_en(e):
         body += ('<div class="note">The Arabic article also carries %s, recorded in Arabic only: '
                  '<a href="../../../../enc/r/%s/">%s</a>.</div>' % (', '.join(only_ar), e['id'], E(e['ar'])))
     srcn = ('<p class="sm mut">A bracketed number beside a value opens its source. A dashed underline means the source supports the value only in part.</p>'
-            if cit else '<p class="sm mut">Each source is linked. The five sections are not yet written in English.</p>')
+            if cit else '<p class="sm mut">Each source is linked.' + (' The five sections are not yet written in English.' if missing else '') + '</p>')
     body += '<section class="sec"><h2>Sources</h2>%s%s</section>' % (
         srcn, R.html() if R.items else '<p class="pend">No source recorded for this article yet.</p>')
     rel = [('../../m/%s/' % m['id'], m['en']) for m in km] + \
