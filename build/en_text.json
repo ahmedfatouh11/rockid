@@ -1048,5 +1048,41 @@
    "Granite is sold as a building and cladding stone, and it comes second after limestone in the weight of dimension stone sold or used in the United States.",
    "Granite supplies about 14% of the crushed stone produced in the United States in 2025, as construction aggregate."
   ]
+ },
+ "diorite": {
+  "made": [
+   "Diorite is a plutonic igneous rock of intermediate composition, between gabbro and granite. It consists mainly of pale plagioclase (andesine) and dark hornblende, and it may carry biotite and a little quartz."
+  ],
+  "hand": [
+   "It is frankly black and white, or \"salt and pepper\", with medium to coarse grains of nearly equal size, interlocking. The pale and dark crystals appear in comparable proportions, and not much quartz shows in it. It is heavier than granite and lighter than gabbro, and it does not react with acid."
+  ],
+  "tell": [
+   "Gabbro is darker, its dark mineral is pyroxene and its feldspar is darker and richer in calcium; granodiorite contains visible quartz and is paler; and andesite is its volcanic equivalent, with a fine groundmass. There is a continuous gradation between these types, so the names are conventional boundaries that two geologists may disagree on in one specimen."
+  ],
+  "where": [
+   "Diorite occurs in mountain-building belts at continental margins.",
+   "Diorite forms batholiths among the oldest plutonic units in a Precambrian terrane."
+  ],
+  "use": [
+   "Diorite has been worked as a decorative stone since prehistoric times."
+  ]
+ },
+ "basalt": {
+  "made": [
+   "Basalt is a basic volcanic igneous rock, arising when iron- and magnesium-rich lava low in silica freezes quickly at the surface or near it, so the crystals find no time to grow. It consists of plagioclase and augite (pyroxene) and often olivine and magnetite. It is the fine-grained equivalent of gabbro."
+  ],
+  "hand": [
+   "Its colour is black or dark grey, uniform with no visible grains, and small green olivine crystals may be scattered through it. It is heavy for its size, and its surface is rough when broken. It may contain round or stretched gas bubbles called vesicles, which may be filled with white minerals. It does not react with acid, and it may attract a magnet slightly."
+  ],
+  "tell": [
+   "Andesite is paler and has visible large crystals, hornfels has no vesicles and is usually found at a contact with an igneous intrusion, and gabbro is the same in composition but has visible crystals. A dark volcanic rock needs a microscope or a chemical analysis to distinguish it accurately from dark andesite."
+  ],
+  "where": [
+   "Basalt has erupted in continental flood basalt provinces, and one of the photographed cases is the Deccan Traps in India.",
+   "Basalt is also common around volcanic arcs, especially where the crust is thin."
+  ],
+  "use": [
+   "Quarried basalt supplies crushed stone at about 6% of the crushed stone produced in the United States."
+  ]
  }
 }
