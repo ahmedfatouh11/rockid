@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-e99d6e2e";
+const BUILD = "b-04f932f5";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1920,19 +1920,31 @@ function viewGuided() {
 
 function viewNotebook() {
   let h = '<div class="grid">';
-  h += '<section class="panel" style="grid-column:1/-1"><h2>' + esc(t("nb_title")) + '</h2><p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p>' +
-    '<div class="row"><button class="btn sm" onclick="App.exportCSV()">' + esc(t("nb_export_csv")) + '</button>' +
-    '<button class="btn ghost sm" onclick="App.exportJSON()">' + esc(t("nb_export_json")) + '</button></div></section>';
-  if (!S.specimens.length) h += '<section class="panel"><p class="small">' + esc(t("nb_empty")) + '</p></section>';
-  for (const s of S.specimens) {
-    h += '<section class="panel"><h3>' + esc(s.result || t("no_result")) + ' <span class="badge ' + (s.confident ? "ok" : "warn") + '">' + esc(s.confident ? "✓" : t("notsure")) + '</span></h3>' +
-      '<p class="small"><span dir="ltr" style="unicode-bidi:isolate">' + esc(s.date) + '</span></p>';
-    const lines = [];
-    for (const a of ATTRS) { const v = recorded(s.tests, a); if (v != null) lines.push(desc(a, v)); }
-    if (s.tests.sg != null) lines.push(desc("sg", s.tests.sg));
-    h += '<p class="small">' + esc(lines.length ? lines.join(" · ") : t("no_result")) + '</p>';
-    if (s.unit) h += '<p class="small">' + esc(t("nb_unit")) + ': ' + esc(s.unit) + '</p>';
-    h += '<button class="btn ghost sm" onclick="App.delSpecimen(' + s.id + ')">' + esc(t("nb_delete")) + '</button></section>';
+  h += '<section class="panel" style="grid-column:1/-1"><h2>' + esc(t("nb_title")) + '</h2>' +
+    '<p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p></section>';
+  if (!S.specimens.length) {
+    h += '<section class="panel"><p class="small">' + esc(t("nb_empty")) + '</p></section>';
+  } else {
+    /* one record per saved specimen: the rock, its class and how many tests back it, with the date */
+    h += '<section class="panel" style="grid-column:1/-1">';
+    for (const sp of S.specimens) {
+      const rock = ROCKS_ALL.find(z => z.id === sp.rock) || ROCKS_ALL.find(z => nm(z) === sp.result);
+      const tests = ATTRS.filter(a => recorded(sp.tests, a) != null).length + (sp.tests && sp.tests.sg != null ? 1 : 0);
+      const when = sp.date ? new Date(String(sp.date).replace(" ", "T")) : null;
+      const day = when && !isNaN(when) ? when.toLocaleDateString(ar() ? "ar-EG" : "en-GB", { day: "numeric", month: "short" }) : "";
+      const sub = (rock ? lab("cls", rock.cls) : t("nb_rock")) + " · " +
+        L(tests + " اختبارات مسجّلة", tests + (tests === 1 ? " test recorded" : " tests recorded"));
+      h += '<div class="srow">' +
+        '<button class="srowbtn" onclick="' + (rock ? 'App.openRock(\'' + rock.id + '\')' : 'App.go(\'notebook\')') + '">' +
+        '<span class="srowmain"><b>' + esc(sp.result || t("no_result")) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
+        (day ? '<span class="srowdate">' + esc(day) + '</span>' : '') + '</button>' +
+        '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(' + sp.id + ')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
+        '</div>';
+    }
+    h += '</section>';
+    /* the two exports sit in their own card above the tab bar */
+    h += '<section class="expcard"><button class="btn sm" onclick="App.exportCSV()">' + esc(t("nb_export_csv")) + '</button>' +
+      '<button class="btn ghost sm" onclick="App.exportJSON()">' + esc(t("nb_export_json")) + '</button></section>';
   }
   return h + '</div>';
 }

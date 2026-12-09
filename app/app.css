@@ -1614,3 +1614,17 @@ body[data-route="home"] .herocard .btns .btn{justify-content:center}
 .res-sub{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
 body[data-route="rocks"] main{padding-bottom:250px}
 .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;flex:0 0 auto;order:-1;margin-inline-end:2px}
+/* notebook: one row per saved specimen, the two exports in their own card above the tab bar */
+.srow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srowbtn{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:12px 2px;text-align:start;cursor:pointer;color:var(--ink);font:inherit}
+.srowmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.srowmain b{font-size:15px;font-weight:700}
+.srowmain .tsub{font-size:12.5px;color:var(--muted)}
+.srowdate{font-size:12px;color:var(--muted);white-space:nowrap}
+.srowdel{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+.srowdel svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.srowdel:hover{color:var(--bad);border-color:var(--line)}
+.expcard{position:fixed;z-index:28;inset-inline:16px;bottom:calc(88px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+body[data-route="notebook"] main{padding-bottom:150px}
