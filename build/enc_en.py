@@ -406,6 +406,7 @@ def mineral_article_en(e):
         body += '<div class="box"><b>Quick check:</b> %s</div>' % E(tests)
     body += '<section class="sec"><h2>Properties</h2><dl class="props">%s</dl></section>' % dl
     pend = '<p class="pend">Not written in English yet. The Arabic article carries this section.</p>'
+    noar = '<p class="pend">This section has not been written yet. Nothing goes in it unless we have a source for it.</p>'
     en = EN_TEXT.get(e['id']) or {}
     occ = eg_keys(cit) if cit else []
     t2codes = {}
@@ -417,6 +418,7 @@ def mineral_article_en(e):
     missing = [k for k, _a in SECS if not en.get(k)]
     if missing:
         body += AR_NOTE % ('m', e['id'], E(e['ar']))
+    ar_lg = L.get(e['id']) or {}
     for k, a in SECS:
         tx = en.get(k) or []
         items = []
@@ -435,7 +437,7 @@ def mineral_article_en(e):
             body += A.acc(k, a, '<div class="txt">%s</div>' % ''.join(
                 '<p>%s%s</p>' % (E(x), R.mark([c for c in ks if c in R.ix])) for x, ks in items))
         else:
-            body += A.acc(k, a, pend)
+            body += A.acc(k, a, pend if (ar_lg.get(k) or t2) else noar)
     if t2:
         body += ('<div class="note">Some properties of this mineral are recorded in Arabic only: streak, lustre, '
                  'cleavage, fracture, colour and habit. They are in the <a href="../../../../enc/m/%s/">Arabic article</a>.</div>' % e['id'])
@@ -531,11 +533,13 @@ def rock_article_en(e):
         '<p class="pend">The English description of this rock has not been written yet. The Arabic article carries it.</p>'
     body += '<section class="sec"><h2>Properties</h2><dl class="props">%s</dl></section>' % dl
     pend = '<p class="pend">Not written in English yet. The Arabic article carries this section.</p>'
+    noar = '<p class="pend">This section has not been written yet. Nothing goes in it unless we have a source for it.</p>'
     en = EN_TEXT.get(e['id']) or {}
     psrc = (r2.get('psrc') if r2 else lg.get('psrc')) or {}
     missing = [k for k, _a in SECS if not en.get(k)]
     if missing:
         body += AR_NOTE % ('r', e['id'], E(e['ar']))
+    ar_sec = (lambda kk: ((r2.get('secs') or {}).get(kk)) if r2 else lg.get(kk))
     for k, a in SECS:
         inner = pend
         tx = en.get(k) or []
@@ -546,6 +550,8 @@ def rock_article_en(e):
             if tx:
                 inner = '<div class="txt">%s</div>' % ''.join(
                     '<p>%s%s</p>' % (E(x), R.mark(marks[i] if i < len(marks) else (['p'] if r2 else []))) for i, x in enumerate(tx))
+        if inner == pend and not ar_sec(k):
+            inner = noar
         if inner == pend and k == 'where' and not r2:
             wtx = (r.get('whereEn') or '').strip()
             if wtx:
