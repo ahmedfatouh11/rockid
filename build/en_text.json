@@ -971,5 +971,45 @@
    "What it was mostly used for in ancient Egypt was vessels and small statues, from the Predynastic period to the Old Kingdom and sometimes after it, and then scarabs and funerary statuettes (shabtis) from the New Kingdom to the Roman period. Beads of it are common in the Predynastic and First Dynasty periods more than in others, and amulets of it are known in museum collections from the same period. We say serpentinite because that is the name of the rock, while serpentine is the name of the mineral group, and \"serpentine\" is considered an incorrect name for the rock in the geological literature. It is carved today for the ease of cutting it, and the polished green stone is used for ornament.",
    "Serpentinite was used as a decorative stone, and its most famous variety is verde antico: a breccia of serpentinite fragments, calcium-silicate schist and crystalline marble, bound by a matrix of lemon-green serpentinite and not by a carbonate material. It is a Greek stone from Larissa in Thessaly, and Corsi in the Latin sources calls it Marmor Atracium after the Thessalian city of Atrax."
   ]
+ },
+ "andesite": {
+  "made": [
+   "Andesite is a volcanic rock of intermediate silica, that is between basalt and rhyolite. It cools at the surface or near it, so its minerals crystallise very small, while larger crystals may already have begun to grow at depth before the eruption, which produces a texture with a fine groundmass scattered with large crystals, called porphyritic.",
+   "It consists of plagioclase with hornblende or pyroxene or biotite, and its groundmass is fine-grained or glassy. Its plutonic equivalent is diorite."
+  ],
+  "hand": [
+   "Its colour is grey or greenish grey or purplish brown or nearly black. The groundmass is smooth and uniform and its grains cannot be seen, and larger crystals are scattered through it, such as white rectangular feldspar crystals, which may be very clear, or black hornblende crystals. Its fracture is uneven to conchoidal, and it is harder than a knife.",
+   "It may contain small gas bubbles if it was near the surface."
+  ],
+  "tell": [
+   "It is most often confused with hornfels, since both are dark, smooth and hard. The difference is that andesite has large crystals scattered in it while hornfels is uniform with no large crystals and is usually found near an igneous intrusion. Basalt is darker, heavier and has fewer visible crystals, diorite has all its crystals visible, and rhyolite is paler and pink.",
+   "The boundary between andesite, dacite and basalt is settled by the silica percentage in the laboratory and not by eye, so a field name is approximate."
+  ],
+  "where": [
+   "Andesite is characteristic of convergent plate margins.",
+   "Andesite is abundant in the Andes mountains, and its name is derived from them."
+  ],
+  "use": [
+   "Imperial porphyry was used, the purple porphyritic andesite-dacite known in the sources as porfido rosso antico, in imperial Roman columns and sarcophagi. It was quarried from Mons Porphyrites in Gebel Dokhan (Gebel Abu Dokhan) in the Egyptian Eastern Desert, and it is a trachyandesitic to dacitic porphyritic rock from the Dokhan volcanics about 600 million years old, taking its purple colour from fine hematite flakes. Andesite today is used as aggregate and paving stone."
+  ]
+ },
+ "granodiorite": {
+  "made": [
+   "Granodiorite is a plutonic igneous rock lying between granite and diorite. It consists of quartz and plagioclase, which is the white striated feldspar, with biotite and hornblende and accessory minerals such as magnetite and sphene. What distinguishes it from granite is that its plagioclase exceeds its potassium feldspar, being about two thirds of the feldspar or more."
+  ],
+  "hand": [
+   "Its colour is pale grey to white speckled with black, resembling salt and pepper. Its grains are medium to coarse. The quartz is grey and glassy with no cleavage, the feldspar is white or yellowish, and the hornblende and biotite are black, the biotite flaky and shiny and the hornblende columnar. A faint pink colour may appear but not usually, and there is no banding in it. It scratches glass with difficulty and does not react with acid."
+  ],
+  "tell": [
+   "Here one has to be honest: the difference between granite and granodiorite is not settled by the naked eye in most specimens. The boundary between them is conventional, and it is drawn by the ratio of plagioclase to potassium feldspar. The working rule is that frankly pink stone is usually granite and white or grey stone is closer to granodiorite, but this is not a decisive rule, since there is white granite and granodiorite that tends to pink.",
+   "Certainty comes from staining the potassium feldspar with sodium cobaltinitrite so that it turns yellow, or from the microscope. It is distinguished from diorite by its abundance of quartz and its pale colour, and from tonalite by the presence of a little potassium feldspar."
+  ],
+  "where": [
+   "Granodiorite is emplaced in batholiths of the Andean type at convergent plate margins, as in the Kohistan batholith on the boundary between the Indian and Eurasian plates.",
+   "Granodiorite solidifies in batholiths and small bodies below the surface."
+  ],
+  "use": [
+   "A building, cladding and paving stone, and good aggregate. The Rosetta Stone (British Museum EA24) is a grey and pink granodiorite, and the name here is a rock classification and not a common label: the stone went on being described in the older literature as basalt until Middleton and Klemm examined it in 2003 by petrographic examination and scanning electron microscope analysis, and established that it is not basalt but a granodiorite finer grained than the Aswan \"black granite\", and they concluded that its block was probably taken from the Ptolemaic quarries south of Aswan."
+  ]
  }
 }
