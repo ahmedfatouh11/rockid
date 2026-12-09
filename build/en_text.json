@@ -83,5 +83,73 @@
   "use": [
    "A source of sulfur and sulfuric acid, and it was once used to strike a fire. It may carry a trace of gold. Its weathering produces acid that can pollute water."
   ]
+ },
+ "chalcopyrite": {
+  "made": [
+   "Chalcopyrite is the sulfide of iron and copper (CuFeS₂), and it is the most important ore of copper in the world. It forms in hot veins and in the rocks around intrusions, and pyrite and quartz accompany it."
+  ],
+  "hand": [
+   "Its colour is a deeper brass yellow than pyrite, with a green tinge, and its surface takes on iridescent blue and green colours through oxidation. It most often occurs as masses, rarely as crystals. Its hardness is 3.5 to 4, so a knife scratches it easily; its streak is greenish black, and it is brittle."
+  ],
+  "tell": [
+   "Pyrite is harder and paler, and a knife does not scratch it easily. Gold is malleable and its streak is yellow. If green or blue appears on its surface, that is usually malachite and azurite produced by its oxidation, and it is a useful sign that the mineral is there."
+  ],
+  "where": [
+   "In the field, pyrite, malachite, azurite and quartz accompany it."
+  ],
+  "use": [
+   "The main ore of copper."
+  ]
+ },
+ "arsenopyrite": {
+  "made": [
+   "Arsenopyrite is the sulfide of iron and arsenic (FeAsS), the most important ore of arsenic. It forms in hot veins and in metamorphic rocks, and it often accompanies gold and the ores of tin and tungsten."
+  ],
+  "hand": [
+   "Its colour is silver white to steel grey and its lustre is metallic, and its crystals are striated prisms. Its hardness is between 5.5 and 6, and it is heavy (about 6). Struck or heated it gives off a smell like garlic, and that is its distinguishing mark. It is toxic, so it is not broken, crushed or heated in a closed place, and the hands are washed after touching it."
+  ],
+  "tell": [
+   "Pyrite is yellow. Galena is softer, lead grey, and its cleavage is cubic. Stibnite tends to long blades and is softer. In the field the eye alone finds it hard to be certain, and the garlic smell on striking plus the shape of the crystals are the better guide."
+  ],
+  "where": [
+   "The library records it in association with gold in quartz veins in the Eastern Desert."
+  ],
+  "use": [
+   "A source of arsenic, and a guide in prospecting for gold. Arsenic is toxic, so its use is limited and restricted."
+  ]
+ },
+ "galena": {
+  "made": [
+   "Galena is lead sulfide (PbS), the primary ore of lead. It forms in hot veins and in limestones, and sphalerite, fluorite and barite often accompany it; it may also carry some silver."
+  ],
+  "hand": [
+   "Its colour is shiny lead grey. It is marked by its perfect cubic cleavage: it breaks into small cubes with smooth faces at right angles. It is very heavy (about 7.5) and soft (hardness about 2.5), so a coin scratches it, and its streak is dark grey."
+  ],
+  "tell": [
+   "Its great weight separates it from any other grey mineral. Sphalerite is resinous and brown. Arsenopyrite is lighter and harder and smells of garlic. Graphite writes on paper and its cleavage is flaky. Galena breaks into flat cubes, and that is its clearest mark. Lead is toxic, so wash your hands after touching it."
+  ],
+  "where": [
+   "It occurs with sphalerite in the same veins, according to the library's records."
+  ],
+  "use": [
+   "The main ore of lead: batteries and radiation shielding, and it is a source of silver."
+  ]
+ },
+ "sphalerite": {
+  "made": [
+   "Sphalerite is zinc sulfide (ZnS), the main ore of zinc. It forms in hot veins and in limestones, and it usually accompanies galena in the same vein."
+  ],
+  "hand": [
+   "Its colour is honey brown, yellow, red or black (the iron-rich kind), and its lustre is resinous, tending to adamantine. It has perfect cleavage in six directions, so breaking it shows many shiny faces at many angles. Its hardness is between 3.5 and 4, and its streak is white to pale yellow or brown."
+  ],
+  "tell": [
+   "Galena is metallic grey, heavier, and its streak is grey. Cassiterite is heavier and harder. Garnet is harder (it scratches glass) and has no cleavage. Wolframite is heavier and its crystals are blades. Its pale streak together with its resinous lustre is its best mark."
+  ],
+  "where": [
+   "It accompanies galena in the same vein, according to the library's records."
+  ],
+  "use": [
+   "The main ore of zinc: galvanising and alloys such as brass."
+  ]
  }
 }
