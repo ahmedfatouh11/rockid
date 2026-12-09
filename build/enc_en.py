@@ -17,6 +17,7 @@ import enc_site as A
 d = A.d
 E = A.E
 CIT = A.CIT
+EN_TEXT = json.load(open('build/en_text.json')) if os.path.exists('build/en_text.json') else {}
 L = A.L
 DVER = A.DVER
 BASE = 'https://ahmedfatouh11.github.io/rockid/'
@@ -405,9 +406,36 @@ def mineral_article_en(e):
         body += '<div class="box"><b>Quick check:</b> %s</div>' % E(tests)
     body += '<section class="sec"><h2>Properties</h2><dl class="props">%s</dl></section>' % dl
     pend = '<p class="pend">Not written in English yet. The Arabic article carries this section.</p>'
-    body += AR_NOTE % ('m', e['id'], E(e['ar']))
+    en = EN_TEXT.get(e['id']) or {}
+    occ = eg_keys(cit) if cit else []
+    t2codes = {}
+    if t2:
+        pr = [p.partition('§') for p in t2.get('desc', [])]
+        t2codes['made'] = [list(pr[0][2])] if pr else []
+        t2codes['hand'] = [list(x[2]) for x in pr[1:]]
+        t2codes['where'] = [['h']] if t2.get('where') else []
+    missing = [k for k, _a in SECS if not en.get(k)]
+    if missing:
+        body += AR_NOTE % ('m', e['id'], E(e['ar']))
     for k, a in SECS:
-        body += A.acc(k, a, pend)
+        tx = en.get(k) or []
+        items = []
+        if tx:
+            if cit and eg_removed(cit):
+                tx = [y for y in (drop_s(x, EGP_EN) for x in tx) if y]
+            for i, x in enumerate(tx):
+                if t2:
+                    ks = (t2codes.get(k) or [['w']])[i] if i < len(t2codes.get(k) or []) else ['w']
+                elif k == 'where':
+                    ks = (eg_only(cit) or occ) if EGP_EN.search(x) else occ
+                else:
+                    ks = []
+                items.append((x, ks))
+        if items:
+            body += A.acc(k, a, '<div class="txt">%s</div>' % ''.join(
+                '<p>%s%s</p>' % (E(x), R.mark([c for c in ks if c in R.ix])) for x, ks in items))
+        else:
+            body += A.acc(k, a, pend)
     if t2:
         body += ('<div class="note">Some properties of this mineral are recorded in Arabic only: streak, lustre, '
                  'cleavage, fracture, colour and habit. They are in the <a href="../../../../enc/m/%s/">Arabic article</a>.</div>' % e['id'])
@@ -503,10 +531,22 @@ def rock_article_en(e):
         '<p class="pend">The English description of this rock has not been written yet. The Arabic article carries it.</p>'
     body += '<section class="sec"><h2>Properties</h2><dl class="props">%s</dl></section>' % dl
     pend = '<p class="pend">Not written in English yet. The Arabic article carries this section.</p>'
-    body += AR_NOTE % ('r', e['id'], E(e['ar']))
+    en = EN_TEXT.get(e['id']) or {}
+    psrc = (r2.get('psrc') if r2 else lg.get('psrc')) or {}
+    missing = [k for k, _a in SECS if not en.get(k)]
+    if missing:
+        body += AR_NOTE % ('r', e['id'], E(e['ar']))
     for k, a in SECS:
         inner = pend
-        if k == 'where' and not r2:
+        tx = en.get(k) or []
+        if tx:
+            if cit and eg_removed(cit):
+                tx = [y for y in (drop_s(x, EGP_EN) for x in tx) if y]
+            marks = psrc.get(k) or []
+            if tx:
+                inner = '<div class="txt">%s</div>' % ''.join(
+                    '<p>%s%s</p>' % (E(x), R.mark(marks[i] if i < len(marks) else (['p'] if r2 else []))) for i, x in enumerate(tx))
+        if inner == pend and k == 'where' and not r2:
             wtx = (r.get('whereEn') or '').strip()
             if wtx:
                 if cit and eg_removed(cit):

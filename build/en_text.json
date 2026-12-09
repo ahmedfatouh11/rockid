@@ -1,0 +1,87 @@
+{
+ "gold": {
+  "made": [
+   "Gold is a native element with the formula Au, usually found mixed with a little silver. It crystallises in hot quartz veins and in metamorphic and granitic rocks, and it is released by weathering to gather in river deposits."
+  ],
+  "hand": [
+   "Its colour is a fixed golden yellow that neither fades nor oxidises. It occurs as flakes, grains and irregular pieces. It is very heavy (specific gravity between 15 and 19), so it feels heavier than its size suggests. It is soft and malleable: it stretches and flattens under a hammer or a knife without crumbling, and a needle scratches it. Its streak is golden yellow, and it does not react with acid."
+  ],
+  "tell": [
+   "The mineral it is most often confused with is pyrite, which is brittle and crumbles, has a greenish black streak, and is lighter and harder. Chalcopyrite is brittle too, its streak is greenish black, and it tarnishes in iridescent colours. Weathered mica flakes shine yellow but they are flexible and light: they bend, they lift in a breath, and they do not hammer flat. The decisive test: press the specimen with the tip of a knife or a nail. If it dents and stays shiny without crumbling, it is gold."
+  ],
+  "where": [
+   "The library records it in quartz veins inside metamorphic and granite rocks in the Eastern Desert."
+  ],
+  "use": [
+   "Jewellery, coinage, electronics and financial reserves, because it does not oxidise and it conducts electricity well."
+  ]
+ },
+ "copper": {
+  "made": [
+   "Copper is a native metal with the formula Cu. It forms in the oxidised zones of copper deposits and in cavities in some basaltic lavas, and malachite and azurite often accompany it."
+  ],
+  "hand": [
+   "Its colour is copper red when it is clean, and it darkens to brown with oxidation; it may also carry a green crust of malachite. It occurs as masses, flakes and branching wires. It is heavy (specific gravity about 8.9) and soft and malleable, it has a metallic lustre, its streak is copper red, and it is not pulled to a magnet."
+  ],
+  "tell": [
+   "Pieces of manufactured copper, bronze and brass look like it, but they are made alloys and not minerals. Chalcopyrite is yellow and brittle, and its streak is greenish black. Native copper, by contrast, bends and does not break, and scratching the green crust shows the clean red metal underneath."
+  ],
+  "where": [
+   "The library records it with malachite and azurite in the copper districts of the Eastern Desert and Sinai."
+  ],
+  "use": [
+   "Electrical wire, alloys and pipes; it is one of the earliest metals people used."
+  ]
+ },
+ "sulfur": {
+  "made": [
+   "Sulfur is a native element with the formula S. It is deposited around volcanic vents and sulfur springs, and in some evaporite deposits through the work of bacteria that reduce sulfates."
+  ],
+  "hand": [
+   "Its colour is pale yellow to lemon yellow. It is light (specific gravity about 2.07), and it is brittle and soft, scratched by a fingernail. Its crystals are orthorhombic, and it occurs as masses and crusts. Rubbed or heated it gives off a sulfurous smell, and it burns with a blue flame. It does not react with acid and a magnet does not attract it."
+  ],
+  "tell": [
+   "Orpiment is lemon yellow too, but it is flaky and yellower still, and it is toxic. Yellow calcite fizzes with acid and does not burn. Limonite is earthy and does not burn. Burn a small splinter with care to be sure: sulfur alone burns with a blue flame, but the sulfur dioxide it gives off is an irritant and the test is not done in a closed place."
+  ],
+  "where": [
+   "The library records it in evaporite districts and at sulfur springs."
+  ],
+  "use": [
+   "Making sulfuric acid, fertilisers, gunpowder and fungicides, and in vulcanising rubber."
+  ]
+ },
+ "graphite": {
+  "made": [
+   "Graphite is one form of pure carbon (C), its atoms arranged in sheets that hold to one another weakly. It forms by the metamorphism of organic and carbonaceous material in metamorphic rocks, and by crystallising from hot fluids."
+  ],
+  "hand": [
+   "Its colour is black to steel grey and its lustre is metallic, and it occurs as scales and flakes or as masses. It is among the softest minerals (hardness between 1 and 2), so a fingernail scratches it and it leaves a grey mark on paper and on the fingers. It is light (2.1 to 2.3) and it conducts electricity."
+  ],
+  "tell": [
+   "Molybdenite looks like it, but it is heavier and leaves a greenish mark on porcelain. Coal is black, does not shine with a metallic lustre, and burns. Shiny hematite has a red streak. Talc is white or pale green. Test it by writing on paper: graphite writes."
+  ],
+  "where": [
+   "It is found in metamorphic rocks such as schist, gneiss and marble, and in veins in some igneous rocks."
+  ],
+  "use": [
+   "Pencils (which are graphite with clay), lubricants, battery electrodes and furnace linings, because it withstands heat."
+  ]
+ },
+ "pyrite": {
+  "made": [
+   "Pyrite is iron sulfide (FeS₂), one of the most widespread sulfides. It forms in hot veins, in sedimentary rocks rich in organic matter such as coal and shale, and in metamorphic and igneous rocks."
+  ],
+  "hand": [
+   "Its colour is pale brass yellow and its lustre is metallic. Its crystals most often show as cubes carrying fine lines at right angles to their faces, and it may be massive or granular. It is hard (6 to 6.5): it scratches glass and a knife scratches it with difficulty. It is heavy (about 5), brittle rather than malleable, and its streak is greenish black. Struck with steel it throws sparks, and from that it takes its name, which comes from fire."
+  ],
+  "tell": [
+   "It is called fool's gold because it looks like gold. Gold is softer and much heavier, it is malleable, and its streak is yellow. Chalcopyrite is softer (a knife scratches it), its colour is deeper with a green tinge, and it takes on iridescent colours. Marcasite is close to it in composition, and only the crystal form or an analysis tells them apart. Weathered, it leaves brown rusty stains of iron oxides."
+  ],
+  "where": [
+   "It is common in quartz veins and in coal and shale, according to the library's records."
+  ],
+  "use": [
+   "A source of sulfur and sulfuric acid, and it was once used to strike a fire. It may carry a trace of gold. Its weathering produces acid that can pollute water."
+  ]
+ }
+}
