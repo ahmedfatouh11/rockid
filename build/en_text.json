@@ -151,5 +151,73 @@
   "use": [
    "The main ore of zinc: galvanising and alloys such as brass."
   ]
+ },
+ "hematite": {
+  "made": [
+   "Hematite is the ferric oxide (Fe₂O₃), the most important and the most widespread of the iron ores. It forms in sedimentary, metamorphic and volcanic rocks and by the weathering of iron minerals, and it gives rocks and soil their red colour."
+  ],
+  "hand": [
+   "It appears in two forms: steel grey and shiny in crystals (specular hematite), and earthy red brown in masses and in soil. Its decisive mark is that its streak is red to reddish brown whatever the colour of the specimen. Its hardness is between 5 and 6.5 and it is heavy (about 5.2), and it is drawn to a magnet only very weakly."
+  ],
+  "tell": [
+   "Magnetite is black, it is pulled strongly by a magnet, and its streak is black. Goethite and limonite have a yellow brown streak. Ilmenite is black and its streak is darker. Graphite is softer and writes on paper."
+  ],
+  "where": [
+   "The library records it in association with the iron ores at Aswan and the Bahariya Oases."
+  ],
+  "use": [
+   "The main ore of iron and steel, and a red pigment (red ochre)."
+  ]
+ },
+ "magnetite": {
+  "made": [
+   "Magnetite is magnetic iron oxide (Fe₃O₄), one of the richest iron ores. It occurs as an accessory mineral in many igneous and metamorphic rocks, as large masses in iron deposits, and as black grains in beach sand."
+  ],
+  "hand": [
+   "It is black with a metallic to dull lustre, and its crystals are most often octahedral. It is the most strongly magnetic of the common minerals, and that is a decisive test; its streak is black. Its hardness is between 5.5 and 6.5 and its specific gravity about 5.2."
+  ],
+  "tell": [
+   "Black hematite has a red streak and is not strongly magnetic. Ilmenite and chromite are only weakly magnetic, and the eye does not separate them from it, so rely on the magnet and on the streak. Black tourmaline has lengthwise lines and is not magnetic."
+  ],
+  "where": [
+   "It occurs as grains in basic igneous rocks such as much of the gabbro and basalt."
+  ],
+  "use": [
+   "An ore of iron, and it is used in magnetic separation and in making some pigments."
+  ]
+ },
+ "goethite": {
+  "made": [
+   "Goethite is hydrous iron oxide (FeO(OH)). It forms by the weathering of iron minerals, so it is one of the components of yellow, brown and red soils and of rusty iron ores, and it is deposited from swamp water."
+  ],
+  "hand": [
+   "Its colour is yellowish brown to dark brown. It occurs as earthy masses or as crusts with a kidney-shaped surface or fine fibres with a silky lustre. Its hardness is 5 to 5.5 and it is relatively heavy (3.8 to 4.3). Its streak is yellowish brown, and it is not drawn to a magnet."
+  ],
+  "tell": [
+   "In practice the eye cannot separate it from limonite, since limonite is a field name for a mixture in which goethite dominates. Hematite has a red streak. Magnetite is black and magnetic. Yellow ochre is earthy and softer. Most likely any yellow brown rust is from this family and cannot be named precisely without an analysis."
+  ],
+  "where": [
+   "It forms in the weathering zone above iron ores and sulfides."
+  ],
+  "use": [
+   "An ore of iron, and a yellow and brown pigment (ochre)."
+  ]
+ },
+ "limonite": {
+  "made": [
+   "Limonite is not a single mineral in the strict sense, but a field name for a mixture of non-crystalline hydrous iron oxides in which goethite dominates. It forms by the weathering of rocks rich in iron, so it is the natural rust that stains rocks."
+  ],
+  "hand": [
+   "Its colour is yellow brown to rusty brown. It is earthy and relatively soft, light compared with hematite, its streak is yellow brown, and it is not drawn to a magnet. It occurs as earthy masses and as layers that coat rocks and fill their cracks."
+  ],
+  "tell": [
+   "It is as close to goethite as anything, and the eye cannot tell the two apart. Hematite has a red streak. It cannot be counted a mineral that can be identified by sight alone, which is why its name serves a look and not a mineral."
+  ],
+  "where": [
+   "It appears wherever iron-rich rocks or minerals have been weathered, as rusty stains on rock surfaces."
+  ],
+  "use": [
+   "A pigment (yellow ochre), and a secondary iron ore."
+  ]
  }
 }
