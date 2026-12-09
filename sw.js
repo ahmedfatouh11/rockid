@@ -1,6 +1,6 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-018500f8';
+var CACHE = 'rockid-root-995af156';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
