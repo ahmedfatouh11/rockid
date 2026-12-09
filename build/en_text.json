@@ -627,5 +627,73 @@
   "use": [
    "It is sometimes used in refractories and foundry sands, and the clear kinds are polished as gemstones (peridot)."
   ]
+ },
+ "talc": {
+  "made": [
+   "Talc is hydrous magnesium silicate, Mg₃Si₄O₁₀(OH)₂. It forms by the metamorphism of rocks rich in magnesium such as serpentinite, and by the reaction of dolomite with silica-bearing solutions."
+  ],
+  "hand": [
+   "White, grey or pale green masses or flakes, with a pearly or greasy lustre. It is the first mineral on the Mohs scale: its hardness is 1, a fingernail scratches it and leaves a mark. Its feel is soapy, and its specific gravity is 2.7 to 2.8."
+  ],
+  "tell": [
+   "The soapy feel and the extreme softness distinguish it. Gypsum is soft but its feel is not greasy and it forms transparent sheets. Serpentine is harder and waxy. Kaolinite is earthy and sticks to the tongue. Muscovite gives flexible sheets that spring back."
+  ],
+  "where": [
+   "It occurs in metamorphic rocks rich in magnesium such as serpentinite, and with magnesite."
+  ],
+  "use": [
+   "It is used in cosmetic powders, paper, plastics, paints and pottery, and soapstone is carved from it."
+  ]
+ },
+ "kaolinite": {
+  "made": [
+   "Kaolinite is hydrous aluminium silicate, Al₂Si₂O₅(OH)₄. It forms by the weathering of feldspar and mica by acidic water, and by hydrothermal alteration, and it is the main component of kaolin clay."
+  ],
+  "hand": [
+   "Fine earthy masses that are white, yellowish or pale pink, with a dull earthy lustre. It is soft, it crumbles between the fingers, and it smells of clay when wetted. It sticks a little to the tongue. Its hardness is 2 to 2.5 and its specific gravity about 2.6."
+  ],
+  "tell": [
+   "It differs from gypsum in being earthy, forming neither sheets nor crystals, and from talc in not being soapy. It does not fizz with acid, which separates it from chalk and from fine limestone. The eye finds it hard to separate from other clays."
+  ],
+  "where": [
+   "It occurs in weathering soils above feldspathic rocks and in clay deposits."
+  ],
+  "use": [
+   "It is used in pottery, porcelain, paper, rubber and paints, and as a filler."
+  ]
+ },
+ "serpentine": {
+  "made": [
+   "Serpentine is a group of hydrous magnesium silicates, Mg₃Si₂O₅(OH)₄, formed when rocks rich in magnesium (ultrabasic) react with water, so olivine and pyroxene turn into serpentine. Its varieties include lizardite, chrysotile (asbestos) and antigorite."
+  ],
+  "hand": [
+   "Green masses in varying shades, often spotted or veined, with a waxy to silky lustre. Some varieties are fibrous. Its hardness is 2.5 to 4 and its specific gravity 2.5 to 2.7."
+  ],
+  "tell": [
+   "The spotted green colour and the waxy feel distinguish it. Olivine is harder and its grains are glassy. Talc is softer and soapy. Malachite is bright green and fizzes with acid, unlike serpentine. The fibrous variety may be asbestos, which harms the lung, so it is not broken and its dust is not breathed in."
+  ],
+  "where": [
+   "It occurs where ultrabasic rocks have been altered, and it makes up the rock serpentinite."
+  ],
+  "use": [
+   "An ornamental and carving stone, and a material for some refractories; the asbestos in it was used in the past and was then banned for its danger."
+  ]
+ },
+ "chlorite": {
+  "made": [
+   "Chlorite is a group of sheet silicates rich in magnesium, iron and aluminium. It forms by low-grade metamorphism of basic and clayey rocks, and by the breakdown of biotite, hornblende and augite. Chlorite is the name of a group and not a single species (the International Mineralogical Association has not counted it a species since 1998); its best known members are clinochlore and chamosite, and the formula given is approximate for the group."
+  ],
+  "hand": [
+   "Green flakes or scales that part into flexible sheets that do not spring back. Its lustre is glassy to pearly. Its hardness is 2 to 2.5 and its specific gravity 2.6 to 3.0. It gives the green colour to greenschist."
+  ],
+  "tell": [
+   "The green colour and the soft flakes separate it from muscovite and biotite. Its flexibility without springing back separates it from mica. Talc is soapy. Epidote is harder and does not flake."
+  ],
+  "where": [
+   "It occurs in greenschist, phyllite, slate and low-grade metamorphic rocks."
+  ],
+  "use": [
+   "It has no important industrial use, and its presence in a rock is evidence of the grade of metamorphism."
+  ]
  }
 }
