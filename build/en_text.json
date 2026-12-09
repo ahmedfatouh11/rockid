@@ -1561,5 +1561,79 @@
   "use": [
    "Ordinary anthracite goes to generating electricity, and its higher ranks go to the metallurgical industries."
   ]
+ },
+ "fullers_earth": {
+  "use": [
+   "About 79% of the fuller's earth consumed in the United States goes to absorbents: oils and greases, animal waste and other absorbent materials."
+  ]
+ },
+ "oil_shale": {
+  "where": [
+   "Oil shale occurs in all the oil provinces of the world, and most of it lies at depths that do not allow it to be extracted."
+  ],
+  "use": [
+   "Oil shale is burned as a low-rank fuel, or used as a chemical material and a building material."
+  ]
+ },
+ "bauxite": {
+  "where": [
+   "Bauxite occurs at or near the surface as residual deposits, which is why it is mined by open pit."
+  ],
+  "use": [
+   "About 63% of bauxite is refined to alumina by the Bayer process, and the rest goes to abrasives, cement, proppants and refractory materials."
+  ]
+ },
+ "laterite": {
+  "where": [
+   "Laterite forms in hot humid tropical climates by long weathering."
+  ],
+  "use": [
+   "Laterite is cut and used as a local building material in West Africa.",
+   "Wet laterite is cut into blocks for building."
+  ]
+ },
+ "coquina": {
+  "where": [
+   "Coquina forms in coastal shell deposits, as on the north-eastern coast of the Baja California peninsula in Mexico."
+  ],
+  "use": [
+   "Coquina was quarried as a building stone for foundations and forts.",
+   "It was also used as a paving material."
+  ]
+ },
+ "migmatite": {
+  "where": [
+   "The source describes a close association between migmatite and explosion breccia in the schists and phyllites neighbouring diorite and granite intrusions."
+  ]
+ },
+ "eclogite": {
+  "where": [
+   "Eclogite occurs as fragments inside kimberlite pipes."
+  ]
+ },
+ "skarn": {
+  "where": [
+   "Most skarns form where granite intrusions cut limestone or dolomite."
+  ],
+  "use": [
+   "Magnetite-bearing skarns are mined as iron ore of a grade between 40 and 60%."
+  ]
+ },
+ "marl": {
+  "where": [
+   "Marl accumulates as a lake deposit, and in recently glaciated regions where the water is alkaline and rich in calcium."
+  ],
+  "use": [
+   "Marl is used as a soil improver and to correct its acidity, and in making cement."
+  ]
+ },
+ "ignimbrite": {
+  "where": [
+   "Ignimbrite forms wide sheets around volcanic centres, as in the Hunter region of New South Wales."
+  ],
+  "use": [
+   "Welded ignimbrite is quarried in New Zealand and sold as a cladding stone under the name Hinuera stone.",
+   "Its bedding allows it to be split into slabs for paving and landscaping."
+  ]
  }
 }
