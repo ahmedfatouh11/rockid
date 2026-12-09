@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-952b2fa4";
+const BUILD = "b-1a65c29f";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1719,6 +1719,9 @@ function viewRocks() {
     h += '<h3>' + esc(fitPhrase(fits.length)) + '</h3>';
     h += '<p class="small">' + esc(fits.slice(0, 8).map(nm).join(" · ")) +
       (fits.length > 8 ? esc(L(" وغيرها", " and more")) : "") + '</p>';
+    const extra = loose.filter(r => !fits.some(f => f.id === r.id));
+    if (extra.length) h += '<p class="small">' + esc(L("وأنواع أخرى تحتملها لكن بياناتها ناقصة: ",
+      "Other types that could fit but have incomplete data: ")) + esc(extra.slice(0, 6).map(nm).join(" · ")) + '</p>';
     h += '<p class="small">' + esc(L("لا يمكن الفصل أكثر: هذه الأنواع متطابقة في الحقول المسجّلة حتى الآن.",
       "Cannot split further: these types match on the fields recorded so far.")) + '</p>';
   } else if (lead) {
