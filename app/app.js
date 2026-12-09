@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-bc089c1e";
+const BUILD = "b-75738992";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2209,7 +2209,7 @@ function viewProfile() {
   h += '<section class="panel"><p class="small">' + esc(L("بياناتك على هذا الجهاز", "Your data on this device")) + '</p>' +
     '<div class="stats">' + stat(S.specimens.length, L("عيناتك", "Your specimens")) + stat(tests, L("اختبارات مسجّلة", "Recorded tests")) + '</div>' +
     '<p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p>' +
-    (last ? '<p class="small">' + esc(L("آخر حفظ", "Last saved")) + ': <b>' + esc(last.result || t("no_result")) + '</b>' + (day ? ' · ' + esc(day) : '') + '</p>' : '') +
+    (last ? '<p class="small">' + esc(L("آخر حفظ", "Last saved")) + ': <bdi><b>' + esc(last.result || t("no_result")) + '</b></bdi>' + (day ? ' · <bdi>' + esc(day) + '</bdi>' : '') + '</p>' : '') +
     '</section>';
   h += '<section class="panel">' + prow("notebook", t("nav_notebook"), t("nb_count", { n: S.specimens.length })) +
     prow("settings", t("nav_settings"), L("اللغة والمظهر والمفتاح", "Language, theme, key")) +
