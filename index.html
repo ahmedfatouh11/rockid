@@ -695,7 +695,10 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style>/* desktop landing: the hero text was positioned for a layout that no longer exists, so it sat above the
    viewport; and the two content cards were hidden, leaving a hero with nothing under it */
 @media (min-width:900px){
-  .hero{height:auto;min-height:0;padding-top:96px}
+  .top{position:fixed;top:0;inset-inline:0;z-index:20;min-height:64px;padding:12px 32px;align-items:center;
+    background:linear-gradient(180deg,rgba(10,10,12,.94),rgba(10,10,12,.72) 70%,rgba(10,10,12,0))}
+  .top .brand{display:inline-flex}
+  .hero{height:auto;min-height:0;padding-top:104px}
   .herotext{position:static;top:auto;bottom:auto;transform:none;margin:0 auto;max-width:900px;padding:0 24px;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
   .herotext h1{font-size:clamp(40px,4.4vw,64px);max-width:20ch}
