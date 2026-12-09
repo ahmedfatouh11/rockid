@@ -1492,5 +1492,74 @@
   "where": [
    "Arkose generally forms in a tectonically unstable setting, in the late stage of a mountain-building movement and immediately after it, from the weathering of igneous or metamorphic rocks rich in feldspar, most commonly granite, consisting mainly of quartz and feldspar (whose crumbled sand is called grus). These sediments must be deposited quickly, or in a cold or dry environment, so that the feldspar is not exposed to much chemical weathering."
   ]
+ },
+ "phosphorite": {
+  "use": [
+   "About 90% of phosphate rock production is used as fertilisers and animal feed supplements, and the rest in industrial chemicals. The phosphorus extracted from it is also used in food preservatives, baking flour, pharmaceuticals, corrosion inhibitors, cosmetics, fungicides and insecticides, detergents, ceramics, water treatment and mining."
+  ]
+ },
+ "greenschist": {
+  "use": [
+   "Greenschist and blueschist were used in Minoan Crete for paving roads and courtyards between 1650 and 1600 BC, and they were probably quarried at Agia Pelagia on the north coast of central Crete. Across Europe greenschist rocks were used to make axes, and one of their known sources is Great Langdale in England."
+  ]
+ },
+ "soapstone": {
+  "use": [
+   "In the modern period soapstone is used mostly in architectural applications, such as kitchen counters, floor tiles, shower bases and interior cladding, and sometimes in fireplace surrounds and the cladding of wood stoves, and it is the preferred material for masonry heaters in which wood is burned because it absorbs heat, stores it and radiates it evenly."
+  ]
+ },
+ "greywacke": {
+  "use": [
+   "Greywacke was used widely for making vessels and for sculpture in ancient Egypt, and then in the Roman world. The greywacke of Wadi Hammamat is generally identified with the stone called bekhen in ancient Egyptian inscriptions, which are records of expeditions to fetch this material."
+  ]
+ },
+ "banded_iron_formation": {
+  "where": [
+   "Banded iron formations are almost all of Precambrian age: most of their deposits are from the late Archean (2800-2500 million years), with a second depositional peak in the Orosirian period of the Paleoproterozoic (1850 million years). Small amounts were deposited in the early Archean and in the Neoproterozoic (750 million years), and the most recent known banded formation is from the early Cambrian in western China."
+  ]
+ },
+ "oolitic_limestone": {
+  "where": [
+   "Some of the typical oolitic limestone in England formed during the Jurassic, and it makes up the Cotswold hills and the Isle of Portland with its well known \"Portland stone\", the Osmington Oolite, part of the North York Moors, and a particular kind, \"Bath stone\", which gives the buildings of the city of Bath, a World Heritage Site, their distinctive appearance. The Carboniferous Hunts Bay Oolite lies under a large area of south Wales. These are commercial names for beds of this stone and not rock names: \"Portland stone\", \"Bath stone\" and \"Osmington Oolite\"."
+  ]
+ },
+ "mylonite": {
+  "where": [
+   "Mylonite is a rock deformed in a ductile manner, formed by the accumulation of great shear strain in ductile fault zones. Views on how it forms are several, but it is generally agreed that ductile crystal deformation must have occurred, and that cracking and fragmental flow are secondary processes in its formation. Mechanical crushing of the grains by grinding does not occur, although that was at first thought to be the forming process, and from it the name is derived from the Greek μύλος, meaning mill."
+  ]
+ },
+ "breccia": {
+  "where": [
+   "Breccia forms where angular debris is cemented in place, as on slopes at the foot of a cliff."
+  ],
+  "use": [
+   "Breccia has been worked as a stone for sculpture and architecture for thousands of years.",
+   "The Romans counted it a precious stone, and used it in their prominent public buildings."
+  ]
+ },
+ "travertine": {
+  "where": [
+   "Travertine is deposited around mineral springs, especially hot springs."
+  ],
+  "use": [
+   "Travertine is used as a building material."
+  ]
+ },
+ "lignite": {
+  "where": [
+   "Lignite is mined around the world, and it is the lowest rank of coal."
+  ],
+  "use": [
+   "Lignite is burned as fuel to generate electricity by steam in most of its use."
+  ]
+ },
+ "anthracite": {
+  "where": [
+   "Anthracite arises from coal altered by low-grade metamorphism, as in the Narragansett basin.",
+   "It is about 1% of the world's coal reserves, and it is mined in only a few countries."
+  ],
+  "use": [
+   "Ordinary anthracite goes to generating electricity, and its higher ranks go to the metallurgical industries."
+  ]
  }
 }
