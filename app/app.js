@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-e3855e72";
+const BUILD = "b-0bfdbf80";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2179,32 +2179,30 @@ function accountBlock() {
 }
 
 function viewProfile() {
-  const A = window.RockAuth, u = A ? A.user() : null;
-  const tag = u ? "" : L("يحتاج حسابًا", "Needs an account");
-  const key = '<input id="profKey" type="password" autocomplete="new-password" spellcheck="false" placeholder="AIza..." value="' + esc(S.key) + '" style="background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--ink);margin:0 0 8px;padding:12px 14px;font-size:15px;width:100%">' +
-    '<div class="row"><button class="btn ghost sm" onclick="App.saveProfKey()">' + esc(L("حفظ المفتاح", "Save the key")) + '</button>' +
-    (S.key ? '<button class="btn ghost sm" onclick="App.clearProfKey()">' + esc(L("مسح المفتاح", "Clear the key")) + '</button>' : '') + '</div>';
-  const personal = profRow("mylib", L("مكتبتي وعيّناتي", "My library and samples"), "", { off: !u, tag: tag }) +
-    profRow("notebook", t("nav_notebook"), "", { off: !u, tag: tag });
-  const assistant = '<p class="small" style="margin:0 0 10px">' + esc(L("يُحفظ على هذا الجهاز وحده، ولا يُرسل إلى خوادمنا ولا إلى قاعدة البيانات ولا يُشارك مع أحد. يُستخدم حين تطلب رأيًا ثانيًا من جوجل، ويمكن مسحه في أي وقت.",
-      "Stored on this device alone. It is never sent to our servers or to the database and is never shared. It is used when you ask Google for a second opinion, and you can clear it at any time.")) + '</p>' +
-    '<p class="small" style="margin:0 0 10px;color:' + (S.key ? "var(--ok)" : "var(--muted)") + '">' + esc(S.key ? L("المفتاح محفوظ على هذا الجهاز.", "A key is saved on this device.") : L("لا يوجد مفتاح محفوظ، والمساعد متوقف.", "No key saved; the assistant is off.")) + '</p>' + key;
-  const prefs = '<h4 class="psub">' + esc(t("settings_lang")) + '</h4><div class="row" role="group">' +
-      '<button class="chip' + (ar() ? " on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">' + esc(t("lang_ar")) + '</button>' +
-      '<button class="chip' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button></div>' +
-    '<h4 class="psub">' + esc(t("settings_theme")) + '</h4><div class="row" role="group">' +
-      '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
-      '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button></div>' +
-    profRow("settings", t("nav_settings"), L("بقية التفضيلات", "The rest of the preferences"));
-  const about = profRow("about", t("about_title"), L("الإصدار والمصادر", "Version and sources")) +
-    profRow("rocks", L("تصنيف صخرة بالأسئلة", "Classify a rock by questions"), L("أجب بما تعرفه واترك الباقي", "Answer what you know"));
-  return '<div class="grid">' + accountBlock() +
-    '<section class="panel">' +
-      profGroup("personal", L("عيناتي ودفترتي", "My samples and notebook"), u ? L("ما يخصّك وحدك", "What belongs to you") : L("يحتاج حسابًا", "Needs an account"), personal) +
-      profGroup("assistant", L("المساعد الذكي", "The assistant"), S.key ? L("مفتاح محفوظ", "Key saved") : L("بلا مفتاح", "No key"), assistant) +
-      profGroup("prefs", L("الإعدادات", "Settings"), L("اللغة والمظهر", "Language and theme"), prefs) +
-      profGroup("about", L("عن البرنامج", "About"), L("الإصدار والمصادر", "Version and sources") + " · " + BUILD, about) +
-    '</section></div>';
+  const tests = S.specimens.reduce((n, sp) => n + ATTRS.filter(a => recorded(sp.tests, a) != null).length + (sp.tests && sp.tests.sg != null ? 1 : 0), 0);
+  const last = S.specimens[0];
+  const when = last && last.date ? new Date(String(last.date).replace(" ", "T")) : null;
+  const day = when && !isNaN(when) ? when.toLocaleDateString(ar() ? "ar-EG" : "en-GB", { day: "numeric", month: "short" }) : "";
+  const stat = (n, label) => '<div class="stat"><b>' + esc(String(n)) + '</b><span>' + esc(label) + '</span></div>';
+  const prow = (route, title, sub) => '<button class="drow" onclick="App.go(\'' + route + '\')">' +
+    '<span class="tmain"><b>' + esc(title) + '</b>' + (sub ? '<span class="tsub">' + esc(sub) + '</span>' : '') + '</span>' +
+    '<span class="chev">' + ICO.chev + '</span></button>';
+  let h = '<div class="grid">' + accountBlock();
+  h += '<section class="panel"><h1>' + esc(t("nav_profile")) + '</h1><p class="small">' + esc(L("بياناتك على هذا الجهاز", "Your data on this device")) + '</p>' +
+    '<div class="stats">' + stat(S.specimens.length, L("عيناتك", "Your specimens")) + stat(tests, L("اختبارات مسجّلة", "Recorded tests")) + '</div>' +
+    '<p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p>' +
+    (last ? '<p class="small">' + esc(L("آخر حفظ", "Last saved")) + ': <b>' + esc(last.result || t("no_result")) + '</b>' + (day ? ' · ' + esc(day) : '') + '</p>' : '') +
+    '</section>';
+  h += '<section class="panel">' + prow("notebook", t("nav_notebook"), t("nb_count", { n: S.specimens.length })) +
+    prow("settings", t("nav_settings"), L("اللغة والمظهر والمفتاح", "Language, theme, key")) +
+    prow("about", t("about_title"), L("الإصدار والمصادر", "Version and sources") + " · " + BUILD) + '</section>';
+  h += '<section class="panel"><div class="row"><button class="btn sm" onclick="App.exportCSV()">' + esc(t("nb_export_csv")) + '</button>' +
+    '<button class="btn ghost sm" onclick="App.exportJSON()">' + esc(t("nb_export_json")) + '</button></div>' +
+    '<p class="small">' + esc(L("المقارنة تجري على جهازك وحده؛ ومع مفتاح جوجل في الإعدادات تُرسل الصورة إلى جوجل أيضًا. تقدير من صورة، لا نتيجة معمل.",
+      "Compared on your device only; with your own Gemini key in Settings the photo is also sent to Google. An estimate from a photo, not a lab result.")) + '</p>' +
+    '<p class="small">' + esc(L("يعمل بلا إنترنت وبلا مفتاح: مقارنة بصرية بصور المكتبة المخزّنة على الجهاز.",
+      "Works with no internet and no key: a visual comparison against the library photos stored on the device.")) + '</p></section>';
+  return h + '</div>';
 }
 
 function routeView() {
