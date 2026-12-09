@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-0bfdbf80";
+const BUILD = "b-cd02b039";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2024,7 +2024,7 @@ function viewSettings() {
   h += '<section class="panel"><h3>' + esc(t("settings_lang")) + '</h3>' +
     '<div class="row" role="group" aria-label="' + esc(t("settings_lang")) + '">' +
       '<button class="chip' + (ar() ? " on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">' + esc(t("lang_ar")) + '</button>' +
-      '<button class="chip' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button>' +
+      '<button class="chip' + (ar() ? "" : " on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">' + esc(t("lang_en")) + '</button>' +
     '</div>' +
     '<p class="small">' + esc(t("settings_lang_note")) + '</p>' +
     '<h3>' + esc(t("settings_theme")) + '</h3>' +
