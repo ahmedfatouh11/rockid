@@ -1359,5 +1359,39 @@
   "use": [
    "Phyllite is used as decorative aggregate, as a building and cladding stone, and as paving stone."
   ]
+ },
+ "hornfels": {
+  "made": [
+   "Hornfels is a contact metamorphic rock, arising when rising magma heats the neighbouring rocks, of clay, sandstone or volcanic rock, so they alter by heat without directed pressure. Their minerals recrystallise in small interlocking grains of quartz, mica, feldspar, andalusite and garnet according to the parent rock."
+  ],
+  "hand": [
+   "Fine-grained, uniform, very hard and coherent, and usually dark: grey, black, brown or dark green. There is no foliation and no banding in it, its fracture is conchoidal or splintery with sharp edges, and it may ring when struck. Spots or small crystals such as garnet or andalusite may show in it according to its composition."
+  ],
+  "tell": [
+   "Andesite is also dark and fine but has large crystals scattered in it, and occurs in volcanic flows. Basalt is heavier and may hold vesicles. Chert does not react and scratches glass and can be confused with it, but it occurs as nodules in limestone. Schist and slate split. Granofels is coarser grained, and the boundary between them is not sharp. The name hornfels records the cause (contact heat) and not the texture, and most hornfels is granofels in texture: choose hornfels if you mean to point to the heat, and granofels if you mean to describe the texture."
+  ],
+  "where": [
+   "Hornfels forms in the contact aureole around granite intrusions."
+  ],
+  "use": [
+   "It is used as aggregate because it is little affected by weathering, and as a building stone. If you find it, look around it for an igneous intrusion, since it is evidence that you are near the margin of a granite body or another intrusion."
+  ]
+ },
+ "amphibolite": {
+  "made": [
+   "Amphibolite is a metamorphic rock of medium to high grade, arising mostly from the alteration of basaltic or gabbroic rocks, so their minerals alter into hornblende and plagioclase, and garnet may occur with them. Most of it consists of dark amphibole (hornblende) and pale plagioclase."
+  ],
+  "hand": [
+   "Dark: black or greenish black, medium grained, relatively heavy, with upright black hornblende crystals that shine and white plagioclase crystals between them. It may be slightly foliated, so the amphibole crystals become parallel, and red garnet grains may be scattered through it. It does not react with acid."
+  ],
+  "tell": [
+   "Hornblende gneiss is paler and has dense pale bands of quartz and feldspar, while amphibolite is almost entirely dark. Diorite is igneous and its crystals are not oriented. Gabbro has no foliation and contains pyroxene. Serpentinite is softer, finer and green."
+  ],
+  "where": [
+   "Amphibolite forms by the metamorphism of mafic igneous rocks such as basalt."
+  ],
+  "use": [
+   "Amphibolite is used as a building stone in construction, paving and the cladding of buildings."
+  ]
  }
 }
