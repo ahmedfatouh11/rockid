@@ -244,7 +244,7 @@ body[data-route="describe"] .capsule,body[data-route="describe"] nav.tabs{displa
 /* the assistant bar belongs to the two screens where the work happens: capture and the field-test questions.
    Everywhere else the screen is being read or managed, and nothing floats over it. */
 @media (max-width:899px){
-  body:not([data-route="home"]):not([data-route="capture"]):not([data-route="identify"]):not([data-route="enc"]) .capsule{display:none}
+  body:not([data-route="capture"]):not([data-route="identify"]) .capsule{display:none}
 }
 /* where the bar does not render, the space that kept it off the last card goes with it */
 body:not([data-route="home"]):not([data-route="capture"]):not([data-route="identify"]) .shell{padding-bottom:0}

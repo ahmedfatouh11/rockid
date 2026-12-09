@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-cd02b039";
+const BUILD = "b-cc1162d1";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2430,8 +2430,9 @@ function syncChrome() {
     if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
     b.setAttribute("aria-current", String(b.dataset.route === activeTab()));
   });
+  /* the floating capsule carries the button's own name; the top-bar pill keeps its own label */
   const cap = document.querySelector(".capsule .lbl");
-  if (cap) cap.textContent = t("capsule_lbl");
+  if (cap) cap.textContent = t("ask_lithos");
   const dcap = document.querySelector("#askdesk .lbl");
   if (dcap) dcap.textContent = t("capsule_lbl");
   /* the top-bar assistant carries a visible label on phones: it has to follow a language switch like the rest */
