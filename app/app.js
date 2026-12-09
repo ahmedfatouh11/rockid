@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-8f1a3385";
+const BUILD = "b-bc089c1e";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1950,11 +1950,29 @@ function viewNotebook() {
 }
 
 function viewAbout() {
-  return '<div class="grid"><section class="panel"><h2>' + esc(t("about_title")) + '</h2><p>' + esc(t("about_body", { m: typeTotal().m, r: typeTotal().r, f: typeTotal().f })) + '</p>' +
-    '<p class="small">' + esc(t("about_limits")) + '</p><p class="small">' + esc(t("about_privacy")) + '</p>' +
-    '<p class="small">' + esc(t("home_counts2", { m: typeTotal().m, r: typeTotal().r, f: typeTotal().f })) + '</p></section></div>';
+  const t2 = (D.tier2 || []).length;
+  const m = MIN.length + t2, r = ROCKS_ALL.length, f = UNITS.length;
+  /* every attribution the library actually holds, not the four-row preview the mock showed */
+  const rows = [];
+  const push = (name, cr) => { if (cr && cr[0]) rows.push([name, cr[0], cr[1]]); };
+  for (const x of MIN) push(nm(x), CREDITS[x.id]);
+  for (const x of (D.tier2 || [])) push(nm(x), CREDITS[x.id]);
+  for (const x of ROCKS_ALL) push(nm(x), RCREDITS[x.id]);
+  rows.sort((a, b) => a[0].localeCompare(b[0], ar() ? "ar" : "en"));
+  let h = '<div class="grid"><section class="panel"><h2>' + esc(t("about_title")) + '</h2>' +
+    '<p class="small">' + esc(L("نسخة الويب", "Web edition")) + '</p>' +
+    '<p>' + esc(t("about_body", { m: m, r: r, f: f })) + '</p>' +
+    '<p class="small">' + esc(t("about_limits")) + '</p>' +
+    '<p class="small">' + esc(t("about_privacy")) + '</p></section>';
+  h += '<section class="panel"><h3>' + esc(L("مصادر الصور وتراخيصها", "Photo sources and licences")) + '</h3>' +
+    '<p class="small">' + esc(L("ويكيميديا كومنز، والترخيص مذكور مع كل صورة.", "Wikimedia Commons, licence noted on each photo.")) + '</p>' +
+    '<div class="creds">';
+  for (const row of rows) {
+    h += '<div class="cred"><b>' + esc(row[0]) + '</b><span>' + esc(row[1]) + ' · ' + esc(row[2]) + '</span></div>';
+  }
+  h += '</div><p class="small">' + esc(L(rows.length + " صورة، لكل منها مصدرها وترخيصها.", rows.length + " photos, each with its source and licence.")) + '</p></section></div>';
+  return h;
 }
-
 
 function viewResult() {
   const a = S.answer || {};
