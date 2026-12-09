@@ -1796,5 +1796,106 @@
   "hand": [
    "It has perfect cleavage in four directions parallel to the faces of the octahedron, and its streak is colourless and its lustre adamantine to greasy."
   ]
+ },
+ "diopside": {
+  "made": [
+   "Diopside is a silicate of calcium and magnesium, CaMgSi₂O₆, and it crystallises in the monoclinic system. Its hardness is 5.5 to 6.5 and its specific gravity 3.22 to 3.38."
+  ],
+  "hand": [
+   "It has clear cleavage on {110} at an angle of about 87° between the two planes, and partings on {100}, and its fracture is uneven to conchoidal. Its lustre is glassy or dull, and its streak is white or grey or greenish grey."
+  ]
+ },
+ "kyanite": {
+  "made": [
+   "Kyanite is aluminium silicate, Al₂SiO₅, and it crystallises in the triclinic system. Its hardness is not one value: the reference says 5.5 along the c axis and 7 along a, and Wikipedia gives 4.5 to 5 parallel to one axis and 6.5 to 7 perpendicular to it, so the range recorded is 4.5 to 7."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {100} and good on {010} with an angle of 79° between them, and there is a parting on {001}, and its fracture is splintery. Its lustre is glassy to pearly and its streak is white."
+  ]
+ },
+ "marcasite": {
+  "made": [
+   "Marcasite is iron disulphide, FeS₂, the same formula recorded for pyrite in the library, but marcasite crystallises in the orthorhombic system. Its hardness is 6 to 6.5 and its specific gravity 4.87 to 4.89."
+  ],
+  "hand": [
+   "Its cleavage is relatively clear on {101} and there are traces on {110}, and its fracture is uneven. Its lustre is metallic and its streak grey or blackish brown."
+  ]
+ },
+ "montmorillonite": {
+  "made": [
+   "Montmorillonite is a clay mineral of the smectite group, with the formula (Na,Ca)₀.₃₃(Al,Mg)₂(Si₄O₁₀)(OH)₂·nH₂O, and it crystallises in the monoclinic system. Its hardness is 1 to 2, and its specific gravity 2 to 3."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {001} and its fracture is uneven, and its lustre is dull and earthy.",
+   "The reference notes that a definitive identification of the smectite group minerals may need thermal analysis and dehydration curves and X-ray patterns before and after treatment with heating, with organic liquids and after them."
+  ]
+ },
+ "opal": {
+  "made": [
+   "Opal is hydrous silica, SiO₂·nH₂O, and it is a mineraloid and not a mineral in the strict sense, because its structure is non-crystalline. Mindat says it is counted as one because its semi-crystalline constituents are variable and it is closer to a mixture."
+  ],
+  "hand": [
+   "Its structure is classified into three types that grade into one another: opal-A, which is amorphous to X-rays, opal-CT, which holds poorly crystalline tridymite and amorphous silica and sometimes poorly crystalline cristobalite, and opal-C, which is closer to poorly crystalline cristobalite.",
+   "Its water ranges from 3% to 21% by mass and usually between 6% and 10%, which is why its hardness and specific gravity vary: its hardness is 5.5 to 6.5 and its specific gravity 1.9 to 2.3. A single value for the specific gravity is misleading in this mineral.",
+   "Precious opal shows a play of colour, that is internal colours that change with the angle of view, which Wikipedia attributes to silica spheres 150 to 300 nanometres across arranged in a regular order. Common opal (potch) does not show it."
+  ]
+ },
+ "pyrolusite": {
+  "made": [
+   "Pyrolusite is manganese dioxide, MnO₂, and it crystallises in the tetragonal system. Its hardness is 6 to 6.5, but it drops to 2 in the massive bodies as the reference and Wikipedia note, so the range recorded is 2 to 6.5."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {110} and its fracture is uneven. Its lustre is metallic, and Wikipedia describes it as dull to earthy in the massive bodies, and its streak is black or bluish black."
+  ]
+ },
+ "rhodochrosite": {
+  "made": [
+   "Rhodochrosite is manganese carbonate, MnCO₃, and it crystallises in the trigonal system. Its hardness is 3.5 to 4 and its specific gravity 3.70, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {1011} with a parting on {0112}, and its fracture is uneven to conchoidal. Its lustre is glassy, and it becomes pearly in the aggregates."
+  ]
+ },
+ "rutile": {
+  "made": [
+   "Rutile is titanium dioxide, TiO₂, and it crystallises in the tetragonal system. Its hardness is 6 to 6.5 and its specific gravity about 4.23, and it rises with a higher niobium and tantalum content."
+  ],
+  "hand": [
+   "Its streak is pale brown to yellowish brown, and its lustre is adamantine to submetallic. It has good cleavage on {110} and fair on {100}, and its crystals are acicular to prismatic and striated."
+  ]
+ },
+ "spinel": {
+  "made": [
+   "Spinel is magnesium aluminium oxide, MgAl₂O₄, and it crystallises in the cubic system. Its hardness is 8 in Mindat and 7.5 to 8 in Wikipedia, and its specific gravity 3.5 to 4.1 according to its composition."
+  ],
+  "hand": [
+   "It has no true cleavage, but an octahedral parting on {111}, the same plane on which the twinning called the spinel law occurs. You may therefore see flat shiny fracture surfaces in it although it has no cleavage. Its fracture is conchoidal and its streak is white.",
+   "The name is also given to a larger mineral group: Wikipedia describes spinel as the magnesium aluminium member of the spinel group.",
+   "Red stones were all called ruby, and spinel was not distinguished chemically from ruby until 1783. The Black Prince's Ruby in the British Imperial State Crown is a red spinel weighing 170 carats."
+  ]
+ },
+ "stibnite": {
+  "made": [
+   "Stibnite is antimony sulphide, Sb₂S₃, and it crystallises in the orthorhombic system. Its hardness is 2, so it is soft, and its specific gravity 4.63. Its streak is lead grey and its lustre metallic."
+  ],
+  "hand": [
+   "It has perfect and easy cleavage in one direction, and it is flexible without springing back, that is it bends and does not return to its shape, according to the reference."
+  ]
+ },
+ "uraninite": {
+  "made": [
+   "Uraninite is uranium (IV) oxide, UO₂, and it crystallises in the cubic system. Its hardness is 5 to 6."
+  ],
+  "hand": [
+   "Its specific gravity is very high, from 10.63 to 10.95, and the Handbook of Mineralogy says it drops greatly on oxidation, to about 6.5. Its streak is brownish black or grey or olive green, and its lustre is submetallic to greasy. Its fracture is uneven to conchoidal, and its cleavage is indistinct."
+  ]
+ },
+ "zircon": {
+  "made": [
+   "Zircon is zirconium silicate, ZrSiO₄, and it crystallises in the tetragonal system. Its hardness is 7.5, that is higher than quartz, and its specific gravity 4.6 to 4.7, so it is heavy. Its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is indistinct, and its fracture is conchoidal. Its lustre is glassy to adamantine, and it becomes greasy when its internal structure is damaged, a state the references call metamict."
+  ]
  }
 }
