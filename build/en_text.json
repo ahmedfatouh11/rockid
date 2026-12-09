@@ -287,5 +287,73 @@
   "use": [
    "Gemstones (ruby and sapphire), abrasives (emery), and watch stones."
   ]
+ },
+ "calcite": {
+  "made": [
+   "Calcite is calcium carbonate (CaCO₃), the main component of limestone, chalk and marble. It is deposited in seas, caves and springs, and in veins, and marine creatures build it into their shells and skeletons."
+  ],
+  "hand": [
+   "Its colour is white, colourless, yellow or brown, and it may be transparent. Its hardness is 3, so a coin scratches it, and its rhombohedral cleavage is perfect in three directions: it breaks into rhombs (oblique-angled) with smooth shiny faces. Its streak is white. It fizzes strongly with dilute acid, vinegar gives it light bubbles, and they increase on powder."
+  ],
+  "tell": [
+   "Quartz is harder (7) and does not fizz. Gypsum is softer, a fingernail scratches it, and it does not fizz. Halite tastes salty. Dolomite fizzes slowly unless it is crushed. Aragonite looks like it but has different shapes and a slightly higher density. Test the fizzing before anything else."
+  ],
+  "where": [
+   "A major rock-forming mineral. It occurs in limestone, marble and chalk, it is a common cement in clastic sedimentary rocks, and it is a gangue mineral in hydrothermal veins. It also occurs in alkaline to mafic igneous rocks, and it is common as cave deposits (speleothems)."
+  ],
+  "use": [
+   "Cement and lime, building, agriculture (soil amendment), and the glass and paper industries."
+  ]
+ },
+ "dolomite": {
+  "made": [
+   "Dolomite is the double carbonate of calcium and magnesium, CaMg(CO₃)₂. It forms mostly by the alteration of limestone when water rich in magnesium replaces part of the calcium, and it is also deposited directly in shallow marine settings and sabkhas, and in hydrothermal veins."
+  ],
+  "hand": [
+   "Its colour is white, grey or pale pink, and its lustre is glassy to pearly. Its crystals are rhombohedral and their faces are often slightly curved like a saddle, and its cleavage is perfect rhombohedral. Its hardness is between 3.5 and 4, and its specific gravity about 2.85 to 2.95. In rock it shows sugary grains."
+  ],
+  "tell": [
+   "The mineral it is most often confused with is calcite. The practical difference is that calcite fizzes strongly with a drop of cold dilute acid, while dolomite barely reacts unless it is crushed or the acid is heated. Dolomite is also slightly harder. It resembles magnesite and siderite, but siderite is brown and heavy, and magnesite reacts only with hot acid and is mostly white and massive."
+  ],
+  "where": [
+   "It occurs in carbonate sedimentary rocks, it is the main component of the rock dolostone, and it accompanies limestone over wide areas."
+  ],
+  "use": [
+   "It is used as aggregate in building and roads, as a raw material for magnesium, as a flux in smelting, and in the glass and ceramic industries and in soil improvement."
+  ]
+ },
+ "malachite": {
+  "made": [
+   "Malachite is a basic hydrous copper carbonate, Cu₂CO₃(OH)₂. It forms in the oxidised zone above copper deposits, when meteoric water rich in carbon dioxide dissolves copper sulfide ores and deposits them again."
+  ],
+  "hand": [
+   "Its colour is bright green to dark green, and it very often shows concentric green bands in successive shades. Its form is kidney-shaped, botryoidal or fibrous, and it is sometimes a thin crust on rock or an earthy coating. Its lustre is silky in the fibres and dull in the masses. Its hardness is 3.5 to 4 and its specific gravity about 3.9 to 4.1, and its streak is pale green."
+  ],
+  "tell": [
+   "The green colour together with fizzing in acid points strongly to it. It resembles chrysocolla and turquoise, but chrysocolla is lighter, does not fizz, is less hard and has an earthy form, and turquoise is harder and does not fizz. Azurite is blue, often accompanies it, and turns into malachite with time. Green in rock alone may be epidote or chlorite, and those do not fizz."
+  ],
+  "where": [
+   "A common secondary mineral that forms in the oxidised zone of copper deposits, and it may be a local ore of copper."
+  ],
+  "use": [
+   "A secondary ore of copper, a decorative stone that is polished and carved, and an old green pigment once it is ground."
+  ]
+ },
+ "azurite": {
+  "made": [
+   "Azurite is a basic copper carbonate, Cu₃(CO₃)₂(OH)₂. It forms like malachite in the oxidised zone of copper, but under conditions where the carbon dioxide pressure is higher."
+  ],
+  "hand": [
+   "Its colour is deep blue tending to sky blue, and its lustre is glassy. It appears as small crystals or as masses or spheres. Its hardness is 3.5 to 4 and its specific gravity 3.7 to 3.9, and its streak is pale blue. It cleaves clearly."
+  ],
+  "tell": [
+   "The dark blue colour with fizzing in acid distinguishes it. Turquoise is paler and harder and does not fizz, chrysocolla does not fizz, and sodalite and other blue ornamental stones do not fizz. It turns into green malachite, so a specimen is sometimes seen half blue and half green."
+  ],
+  "where": [
+   "It occurs with malachite in the oxidised zones of copper deposits."
+  ],
+  "use": [
+   "A secondary ore of copper, an ornamental stone, and an old blue pigment."
+  ]
  }
 }
