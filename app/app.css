@@ -1594,3 +1594,8 @@ body:not([data-route="chat"]):not([data-route="describe"])::after{content:"";pos
 }
 @media (min-width:900px){.herocube{display:none}}
 body[data-route="home"] .herocard .btns{display:grid;gap:10px;margin-top:6px}
+/* home: the assistant moves inside the capture card as a third action, and the card's text is centred */
+body[data-route="home"] .capsule{display:none}
+body[data-route="home"] .herocard{text-align:center}
+body[data-route="home"] .herocard h1,body[data-route="home"] .herocard .leadbox p{text-align:center}
+body[data-route="home"] .herocard .btns .btn{justify-content:center}
