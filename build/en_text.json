@@ -925,5 +925,51 @@
    "It is used as a building, paving and cladding stone and as aggregate. It was quarried at Gebel el-Asr in Lower Nubia, about 65 to 70 kilometres north-west of Abu Simbel, the site that George Murray named in 1939 \"Chephren's Quarry\" because the statues of Khafre were carved from its stone. The gneiss there is a hornblende plagioclase gneiss containing anorthositic varieties, known in the quarry literature as \"Chephren gneiss\", and Egyptologists formerly called it \"Chephren diorite\" before geologists classified it as gneiss.",
    "Gneiss is also used as a building material, and one of its varieties is fasioli gneiss."
   ]
+ },
+ "quartzite": {
+  "made": [
+   "Quartzite is a metamorphic rock that arises from sandstone rich in quartz. When the sandstone is buried deep, or heated, or silica seeps in between its grains, the grains become cemented until the rock is a single mass of interlocking quartz. Quartz in it usually exceeds ninety per cent, and the rest is iron oxides, mica and a few heavy minerals.",
+   "Some rocks called quartzite in the field are sandstone cemented by silica without true metamorphism, and the eye cannot tell the two apart; only the microscope can."
+  ],
+  "hand": [
+   "Its colour is white, grey, pink, red or brown, caused by iron impurities, and its lustre is glassy to sugary. The decisive sign is that it breaks across the grains and not around them, so the fracture surface is relatively smooth, conchoidal or splintery, and not rough like sand grains. It is very hard, it scratches glass and a knife does not scratch it, and it does not react with acid.",
+   "It may keep the trace of the bedding of the original sandstone or of ancient sand ripples."
+  ],
+  "tell": [
+   "The simplest test to tell it from sandstone: rub the specimen with a finger or with another stone, and grains fall from sandstone so that it feels like sandpaper, while no grain falls from quartzite and the grains themselves break. Chert is finer than that, no grains can be seen in it and its surface is waxy, while quartzite shows a sugary texture even if a fine one.",
+   "Vein quartz is usually a single blocky mass with no grains, while quartzite is packed with small grains. Marble is softer, a knife scratches it, and it fizzes with acid."
+  ],
+  "where": [
+   "It occurs in metamorphic belts among basement rocks. Egyptology calls sandstone silicified by silica \"quartzite\", and that is a sedimentary rock and not a metamorphic one. Gebel Ahmar near Cairo was its main source, but not the only one, since the quarries of the Aswan area at Gebel Gulab, Gebel Tingar and Wadi Abu Agag supplied monuments too.",
+   "Quartzite resists chemical weathering, so it stands as raised edges and hill tops in the landscape."
+  ],
+  "use": [
+   "Colossal statues and sarcophagi were carved from the red \"quartzite\" of ancient Egypt. Each of the two Colossi of Memnon was carved from a single block of quartzite, and heavy mineral analysis has established that its source was Gebel Ahmar (el-Gabal el-Ahmar) near Cairo and not Aswan. The restoration blocks that Septimius Severus added to the northern colossus, however, are sandstone, probably from the Aswan quarries. Quartzite today is used as aggregate, paving stone and a source of silica.",
+   "Quartzite is sold as a building and cladding stone, and it falls in the group that accounts for the last 19% by weight of the stone carved in the United States.",
+   "Quartzite together with sandstone supplies about 3% of the crushed stone produced in the United States."
+  ]
+ },
+ "serpentinite": {
+  "made": [
+   "Serpentinite is a metamorphic rock that arises from the mantle rocks rich in magnesium, that is peridotite and dunite, when water seeps into them and turns olivine and pyroxene into the serpentine minerals (lizardite, antigorite and chrysotile). This process is called serpentinisation, and it happens on the ocean floor and at plate margins.",
+   "Magnetite forms with it in small amounts, chromite remains from the original rock, and it may carry talc, magnesite or brucite."
+  ],
+  "hand": [
+   "Its colour is green in shades from pale to darkened green, often spotted or wavy, and white or pale green veins often cut it. Its slip surfaces are smooth and shiny as if polished. It is much softer than quartz, so a knife can scratch it, and it does not react with acid.",
+   "It may attract a magnet slightly because of the magnetite that formed in it. Its grains are very fine and cannot be seen by eye."
+  ],
+  "tell": [
+   "Fresh peridotite is olive green, granular and harder, and its olivine crystals shine glassily, while serpentinite is more uniform, finer and softer. Green marble (ophicalcite) can look very like it but fizzes with acid. The green chlorite and talc rocks are softer and more scaly. Dark green amphibolite is harder and shows amphibole crystals.",
+   "If the rock has fibrous veins, be careful: chrysotile is a kind of asbestos, so do not break the specimen or rub it in an enclosed place, and do not breathe its dust."
+  ],
+  "where": [
+   "The library records it in the ophiolite belts of the Eastern Desert, which are mostly cut into blocks and slices in a serpentinite melange, so the full ophiolite sequence does not appear.",
+   "Outcrops of serpentinite are few and isolated, appearing as small scattered bodies.",
+   "No ancient quarry is known for it except near Wadi Um Esh in the Eastern Desert, and it is probably Roman or older."
+  ],
+  "use": [
+   "What it was mostly used for in ancient Egypt was vessels and small statues, from the Predynastic period to the Old Kingdom and sometimes after it, and then scarabs and funerary statuettes (shabtis) from the New Kingdom to the Roman period. Beads of it are common in the Predynastic and First Dynasty periods more than in others, and amulets of it are known in museum collections from the same period. We say serpentinite because that is the name of the rock, while serpentine is the name of the mineral group, and \"serpentine\" is considered an incorrect name for the rock in the geological literature. It is carved today for the ease of cutting it, and the polished green stone is used for ornament.",
+   "Serpentinite was used as a decorative stone, and its most famous variety is verde antico: a breccia of serpentinite fragments, calcium-silicate schist and crystalline marble, bound by a matrix of lemon-green serpentinite and not by a carbonate material. It is a Greek stone from Larissa in Thessaly, and Corsi in the Latin sources calls it Marmor Atracium after the Thessalian city of Atrax."
+  ]
  }
 }
