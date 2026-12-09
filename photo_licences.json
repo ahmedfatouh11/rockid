@@ -1448,5 +1448,77 @@
   "status": "landing hero",
   "licence_checked": "Commons file page, supplied by the images agent 2026-12-08",
   "changes": "resized to 1600 and 900 wide, re-encoded to webp (jpg fallback)"
+ },
+ "anorthosite": {
+  "kind": "r",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anorthosite_(Ankafotia_Anorthosite_Massif,_Neoproterozoic,_~660_Ma;_Madagascar)_18.jpg",
+  "file": "File:Anorthosite (Ankafotia Anorthosite Massif, Neoproterozoic, ~660 Ma; Madagascar) 18.jpg",
+  "width": 960,
+  "height": 731,
+  "status": "new",
+  "licence_checked": "2026-12-09",
+  "changes": "resized to 900px long side"
+ },
+ "breccia": {
+  "kind": "r",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Impact_breccia_(Middle_Ordovician;_Hummeln_Impact_Structure,_Sweden)_3.jpg",
+  "file": "File:Impact breccia (Middle Ordovician; Hummeln Impact Structure, Sweden) 3.jpg",
+  "width": 960,
+  "height": 657,
+  "status": "new",
+  "licence_checked": "2026-12-09",
+  "changes": "resized to 900px long side"
+ },
+ "migmatite": {
+  "kind": "r",
+  "author": "Bjoertvedt",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Barentsburg_museum_IMG_4493_migmatite_Ny-Friesland_Spitsbergen.JPG",
+  "file": "File:Barentsburg museum IMG 4493 migmatite Ny-Friesland Spitsbergen.JPG",
+  "width": 960,
+  "height": 640,
+  "status": "new",
+  "licence_checked": "2026-12-09",
+  "changes": "resized to 900px long side"
+ },
+ "tonalite": {
+  "kind": "r",
+  "author": "Khruner",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rocks_-_Tonalite.JPG",
+  "file": "File:Rocks - Tonalite.JPG",
+  "width": 960,
+  "height": 720,
+  "status": "new",
+  "licence_checked": "2026-12-09",
+  "changes": "resized to 900px long side"
+ },
+ "travertine": {
+  "kind": "r",
+  "author": "Dguendel",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sangerhausen,_Spengler-Museum,_Travertin_aus_Gangloffs%C3%B6mmern.jpg",
+  "file": "File:Sangerhausen, Spengler-Museum, Travertin aus Gangloffsömmern.jpg",
+  "width": 960,
+  "height": 690,
+  "status": "new",
+  "licence_checked": "2026-12-09",
+  "changes": "resized to 900px long side"
+ },
+ "kyanite": {
+  "kind": "m",
+  "author": "Raimond Spekking",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kyanite,_Tessin,_Switzerland-8823.jpg",
+  "file": "File:Kyanite, Tessin, Switzerland-8823.jpg",
+  "width": 960,
+  "height": 720,
+  "status": "new",
+  "licence_checked": "2026-12-09",
+  "changes": "resized to 900px long side"
  }
 }
