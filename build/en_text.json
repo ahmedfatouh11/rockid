@@ -1190,5 +1190,36 @@
   "use": [
    "Shale is mined along with clay, and most of it goes to brick, lightweight aggregate and drainage pipes."
   ]
+ },
+ "siltstone": {
+  "made": [
+   "Siltstone is a clastic sedimentary rock whose grains are between sand and clay, that is from about six thousandths to sixty thousandths of a millimetre. It forms from the accumulation of silt in relatively quiet water, such as rivers and lakes, and then becomes cemented. It usually consists of quartz, mica and clay minerals."
+  ],
+  "hand": [
+   "Its grains are too fine to be seen by the naked eye, but it gives a slightly floury feel if you draw it across a tooth or a fingernail, while shale feels completely smooth. Its colour is grey, brown or red. It may be thinly bedded, and it is harder than shale and less fissile."
+  ],
+  "tell": [
+   "Shale is finer and parts into papery sheets, and sandstone has visible coarse grains. The boundary between siltstone and shale is gradual and may not be settled by eye, so the name is approximate. Between it and mudstone the difference is grain size under a lens, and between it and shale the difference is fissility: shale splits into sheets and siltstone is usually blocky."
+  ],
+  "where": [
+   "Siltstone forms in quiet depositional environments where particles settle from air or water."
+  ],
+  "use": [
+   "Hard, fine-grained siltstone was quarried in Wadi Hammamat in Egypt as a working stone."
+  ]
+ },
+ "conglomerate": {
+  "made": [
+   "Conglomerate is a coarse clastic sedimentary rock, holding rounded pebbles more than two millimetres across cemented by a finer material of sand, clay, silica or calcite. The roundness of the pebbles is evidence that they were carried a long distance by water before they were deposited, as in old valley courses and on beaches."
+  ],
+  "hand": [
+   "Pebbles of various sizes show in it, rounded or nearly rounded, set in a finer cement. The pebbles may be of varied rocks such as quartz, granite and limestone, and its colour follows that variety. If you break the specimen, the pebbles may break with it or come away from the cement, depending on its strength."
+  ],
+  "tell": [
+   "Breccia resembles it but its pebbles are angular because they were not carried far. Sandstone has much smaller grains. Volcanic rocks that hold pebbles, such as volcanic agglomerate, are distinguished by a volcanic cement. It may be confused with a speckled granite if the pebbles are of similar colour."
+  ],
+  "use": [
+   "It is used in building and as aggregate, and it indicates a high-energy depositional environment and the proximity of the source of the pebbles."
+  ]
  }
 }
