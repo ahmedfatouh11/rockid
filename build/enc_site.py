@@ -142,6 +142,31 @@ details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;
 @media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
 '''
 THEME = '<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>'
+# ---------------------------------------------------------------- the language switch
+# One stored choice, the same key the app and the landing use (rockid.web.v1). Every page in both
+# editions carries the control and the twin link; a page opened in the other edition redirects to
+# its twin, so one language holds across the whole site.
+SW = '<div class="sw" role="group" aria-label="اللغة"><a href="#" data-sw="ar"%A%>العربية</a><a href="#" data-sw="en"%B%>English</a></div>'
+SW_CSS = '''
+.bar{flex-wrap:wrap}.bend{display:flex;align-items:center;gap:10px;flex:none}
+.sw{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.sw a{font-size:12.5px;padding:2px 10px;border-radius:999px;text-decoration:none;color:var(--muted);line-height:1.6}
+.sw a.on{background:var(--accbg);color:var(--acc);font-weight:700}
+'''
+SWJS = '''<script>(function(){function st(){try{return JSON.parse(localStorage.getItem("rockid.web.v1")||"{}")}catch(e){return{}}}
+var p=location.pathname,isEn=/\\/enc\\/en\\//.test(p),twin=isEn?p.replace("/enc/en/","/enc/"):p.replace("/enc/","/enc/en/");
+var s=st(),cur=isEn?"en":"ar";
+[].forEach.call(document.querySelectorAll("[data-sw]"),function(a){a.className=(a.getAttribute("data-sw")===cur)?"on":"";
+a.setAttribute("href",(a.getAttribute("data-sw")===cur)?p:twin);
+a.setAttribute("aria-current",(a.getAttribute("data-sw")===cur)?"true":"false");
+a.onclick=function(ev){ev.preventDefault();var w=a.getAttribute("data-sw");if(w===cur)return;
+var r=st();r.lang=w;r.langChosen=true;try{localStorage.setItem("rockid.web.v1",JSON.stringify(r))}catch(e){}
+location.href=(w==="en")?(isEn?p:p.replace("/enc/","/enc/en/")):(isEn?p.replace("/enc/en/","/enc/"):p)}})})();</script>'''
+REDIR = '''<script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
+var m=/[?&]lang=(ar|en)/.exec(location.search);if(m){r.lang=m[1];r.langChosen=true;localStorage.setItem("rockid.web.v1",JSON.stringify(r));}
+var want=(r.langChosen===true&&r.lang==="en")?"en":((r.langChosen===true)?"ar":""),p=location.pathname,isEn=/\\/enc\\/en\\//.test(p);
+if(want==="en"&&!isEn)location.replace(p.replace("/enc/","/enc/en/")+location.hash);
+else if(want==="ar"&&isEn)location.replace(p.replace("/enc/en/","/enc/")+location.hash);}catch(e){}})();</script>'''
 
 import hashlib
 DVER = hashlib.sha256(open('app/data.json','rb').read()).hexdigest()[:8]
@@ -170,11 +195,12 @@ CITE_JS = """<script>(function(){var pop=null;function close(){if(pop){pop.remov
 SW_JS = '<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register(SWPATH,{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script>'
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
-    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + '</style>' + extra_head + '</head><body><div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
+    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + '</style>' + extra_head + '</head><body><div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
 def bar(depth, crumbs):
     f = '../' * depth
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
-    return '<div class="bar"><div class="crumb">%s</div><a href="%sapp/">فتح التطبيق ←</a></div>' % (c.replace('</a><a', '</a><span class="mut">›</span><a').replace('</a><span>', '</a><span class="mut">›</span><span>'), f)
+    sw = SW.replace('%A%', ' class="on" aria-current="true"').replace('%B%', '')
+    return '<div class="bar"><div class="crumb">%s</div><div class="bend"><a href="%sapp/">فتح التطبيق ←</a>%s</div></div>' % (c.replace('</a><a', '</a><span class="mut">›</span><a').replace('</a><span>', '</a><span class="mut">›</span><span>'), f, sw)
 def norm_js(): return 'function nz(s){return String(s||"").toLowerCase().replace(/[\\u064B-\\u0652\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}'
 # ---------------------------------------------------------------- rows
 def row(e, depth):
@@ -222,7 +248,8 @@ def door():
     idx = [dict(k=e['kind'], i=e['id'], a=e['ar'], e=e['en'], f=e.get('formula') or '', s=(e.get('alias') or '')) for e in MINS + ROCKS]
     js = ('<script>(function(){%s var IDX=%s;var h=location.hash;if(/^#m-/.test(h))location.replace("m/"+h.slice(3)+"/");else if(/^#r-/.test(h))location.replace("r/"+h.slice(3)+"/");else if(h==="#minerals")location.replace("minerals/");else if(h==="#rocks")location.replace("rocks/");'
           'var q=document.getElementById("q"),res=document.getElementById("res"),AD="٠١٢٣٤٥٦٧٨٩";function LNK(x){return \'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}function starter(){res.innerHTML=\'<li class="mut" style="padding:12px 4px">اكتب اسمًا للبحث، أو ابدأ من أحد هذه المداخل:</li>\'+IDX.slice(0,8).map(LNK).join("")}q.addEventListener("input",function(){var s=nz(q.value.trim());if(!s){starter();return}var o=[];for(var i=0;i<IDX.length&&o.length<24;i++){var x=IDX[i];if(nz(x.a+" "+x.e+" "+x.f+" "+x.s).indexOf(s)>=0)o.push(x)}res.innerHTML=o.length?o.map(function(x){return\'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}).join(""):\'<li class="mut" style="padding:12px 4px">لا نتيجة في المكتبة.</li>\'});starter();})();</script>') % (norm_js(), json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
-    body = '<div class="bar"><div class="crumb"><a href="../">← الرئيسية</a></div><a href="../app/">فتح التطبيق ←</a></div>'
+    sw = SW.replace('%A%', ' class="on" aria-current="true"').replace('%B%', '')
+    body = '<div class="bar"><div class="crumb"><a href="../">← الرئيسية</a></div><div class="bend"><a href="../app/">فتح التطبيق ←</a>' + sw + '</div></div>'
     body += '<div class="hero"><h1>موسوعة الصخور والمعادن</h1><p>%s مادة، لكل منها مقال بمصادره.</p></div>' % an(len(MINS) + len(ROCKS))
     body += '<input id="q" class="search" type="search" placeholder="ابحث عن معدن أو صخر" autocomplete="off"><ul id="res" class="res"></ul>'
     body += '<div class="ways"><a class="way" href="minerals/"><h2>معادن</h2><span class="c">%s</span><span class="s">مجموعة بحسب الصنف الكيميائي</span></a><a class="way" href="rocks/"><h2>صخور</h2><span class="c">%s</span><span class="s">نارية ورسوبية ومتحولة</span></a></div>' % (an(len(MINS)), an(len(ROCKS)))
@@ -258,7 +285,8 @@ def cit_ref_html(c):
     au = c.get('authors') or ''
     au = au if au.count(';') < 3 else au.split(';')[0] + ' et al.'
     pub = c.get('journal') or c.get('publisher') or ''
-    vol = (' ' + c['volume'] if c.get('volume') else '') + ('(' + c['issue'] + ')' if c.get('issue') else '') + (', ' + c['pages'] if c.get('pages') else '')
+    pg = (c.get('pages') or '').replace('-None', '').replace('-None.', '.')
+    vol = (' ' + c['volume'] if c.get('volume') else '') + ('(' + c['issue'] + ')' if c.get('issue') else '') + (', ' + pg if pg else '')
     kind = {'article': 'مقالة محكَّمة', 'review': 'مقالة مراجعة', 'report': 'تقرير', 'book': 'كتاب', 'book-chapter': 'فصل في كتاب', 'conference-paper': 'ورقة مؤتمر'}.get(c['type'], 'مرجع')
     if 'usgs' in (pub + (c.get('url') or '')).lower() or 'geological survey' in (pub + au).lower(): kind = 'منشور المسح الجيولوجي الأمريكي (USGS)'
     doi = (' DOI: ' + c['doi']) if c.get('doi') else ''

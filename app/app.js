@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-1abb1d0f";
+const BUILD = "b-fa2c6286";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2236,7 +2236,7 @@ function routeView() {
     case "chat": return viewChat();
     /* only library hands off to the static site. Tree used to be swept along with it, which made
        the in-app tree unreachable: the router matched this case before the tree case below. */
-    case "library": setTimeout(function () { location.replace("../enc/"); }, 0); return "";
+    case "library": setTimeout(function () { location.replace(S.lang === "en" ? "../enc/en/" : "../enc/"); }, 0); return "";
     case "enc": return viewLibrary();
     case "more": setTimeout(function () { if (!S.menu) { S.menu = true; render(); } }, 0); return viewHome();
     case "rocks": return viewRocks();

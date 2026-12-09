@@ -400,7 +400,10 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </div>
 <script>
 (function(){
-  var ar = (navigator.language || "ar").slice(0,2) !== "en";
+  /* the same stored choice the app and the landing use; the browser language only decides
+     for someone who has never chosen one in the app */
+  var st = {}; try { st = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}"); } catch (e) {}
+  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.language || "ar").slice(0,2) !== "en");
   document.documentElement.lang = ar ? "ar" : "en";
   document.documentElement.dir = ar ? "rtl" : "ltr";
   document.title = ar ? "دليل الاستخدام — الصخور والمعادن" : "How to use it — Rocks & Minerals";

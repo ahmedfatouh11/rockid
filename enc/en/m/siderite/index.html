@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark"><head><script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
+var m=/[?&]lang=(ar|en)/.exec(location.search);if(m){r.lang=m[1];r.langChosen=true;localStorage.setItem("rockid.web.v1",JSON.stringify(r));}
+var want=(r.langChosen===true&&r.lang==="en")?"en":((r.langChosen===true)?"ar":""),p=location.pathname,isEn=/\/enc\/en\//.test(p);
+if(want==="en"&&!isEn)location.replace(p.replace("/enc/","/enc/en/")+location.hash);
+else if(want==="ar"&&isEn)location.replace(p.replace("/enc/en/","/enc/")+location.hash);}catch(e){}})();</script><script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Siderite · Encyclopedia</title><link rel="alternate" hreflang="ar" href="https://ahmedfatouh11.github.io/rockid/enc/m/siderite/"><link rel="alternate" hreflang="en" href="https://ahmedfatouh11.github.io/rockid/enc/en/m/siderite/"><link rel="alternate" hreflang="x-default" href="https://ahmedfatouh11.github.io/rockid/enc/m/siderite/"><style>
+@font-face{font-family:"Almarai";src:url(../../../../fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(../../../../fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(../../../../fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../../../../fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0B0B0D;--ink:#F3F3F6;--muted:#A2A2AC;--line:rgba(255,255,255,.11);--card:#151518;--card2:#1B1B1F;--mat:rgba(255,255,255,.11);--acc:#A78BFA;--accbg:rgba(139,92,246,.16);--warn:#F5B76B;--warnbg:rgba(245,183,107,.10)}
+[data-theme="light"]{--bg:#F6F5F8;--ink:#17171B;--muted:#5E5E69;--line:rgba(23,23,27,.13);--card:#FFFFFF;--card2:#F0EFF4;--mat:rgba(23,23,27,.13);--acc:#6D3FD6;--accbg:rgba(109,63,214,.10);--warn:#8A4B00;--warnbg:rgba(176,100,0,.09)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Almarai","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.95;overflow-x:hidden}
+a{color:var(--acc);text-underline-offset:3px}
+.w{max-width:680px;margin:0 auto;padding:0 18px 56px}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:0 -18px;background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}
+.bar a{text-decoration:none;color:var(--muted)}.bar a:hover{color:var(--acc)}.bar .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1,h2,h3{font-family:"ElMessiri","Almarai",serif;font-weight:600;line-height:1.5;margin:0}
+h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
+.lat{font-family:"Montserrat",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mut{color:var(--muted)}.sm{font-size:14.5px;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack>*+*{margin-top:22px}
+.sec{margin-top:30px}.sec>h2{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec h2 .n{font-family:"Almarai";font-size:15px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:999px;padding:1px 12px;margin-inline-start:10px;vertical-align:middle}
+/* door */
+.hero{padding:34px 0 10px}.hero p{margin:8px 0 0;color:var(--muted)}
+.search{display:block;width:100%;margin:22px 0 8px;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.res{margin:0;padding:0;list-style:none}.res li a{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res .k{font-size:12.5px;color:var(--acc);background:var(--accbg);border-radius:999px;padding:0 10px;flex:none}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.way{display:block;text-decoration:none;color:var(--ink);padding:24px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.way:hover{border-color:var(--acc)}.way h2{font-size:27px}.way .c{display:block;margin-top:8px;color:var(--acc);font-weight:700}.way .s{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.7}
+.foot{margin-top:26px;color:var(--muted);font-size:14px}
+/* indexes */
+.row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.row:last-child{border-bottom:0}.row:hover .an{color:var(--acc)}
+.row img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--card2)}
+.row .tx{flex:1;min-width:0}.row .an{display:block;font-weight:700;font-size:18px;line-height:1.6}.row .en{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+.row .fm{font-size:13.5px;color:var(--muted);flex:none;max-width:42%;text-align:end;overflow-wrap:anywhere}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-top:12px}
+.box.refb{border-color:var(--acc);background:var(--accbg)}
+.badge.refb{background:var(--accbg);color:var(--acc);border:1px solid var(--acc)}
+.note{background:var(--accbg);border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.8;margin:14px 0}
+.note a{font-weight:700}
+.empty{display:none;color:var(--muted);padding:16px 4px}
+/* article */
+.head{padding:18px 0 4px}.head h1{margin:0}.head .en{display:block;font-size:19px;color:var(--muted);margin-top:2px}.head .fm{display:block;font-size:17px;margin-top:6px;color:var(--ink)}
+.alias{font-size:14.5px;color:var(--muted);margin-top:6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badge{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 12px;color:var(--muted);background:var(--card)}
+.ph{margin:18px 0 0}.ph img{display:block;width:100%;max-width:420px;height:auto;margin-inline:auto;border:6px solid var(--mat);border-radius:14px;background:var(--card2)}.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.lead{font-size:18.5px;line-height:2.05;margin:20px 0 0}
+.box{border-radius:14px;padding:12px 16px;margin:16px 0;font-size:15.5px;line-height:1.9;background:var(--card2)}
+.box.warn{background:var(--warnbg);border:1px solid var(--warn);color:var(--ink)}.box b{color:var(--warn)}
+.props{margin:0;display:grid;gap:0}.pr{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.8}.pr:last-child{border-bottom:0}
+.pr dt{color:var(--muted)}.pr dd{margin:0;overflow-wrap:anywhere}.pr dd.l{direction:ltr;unicode-bidi:isolate;text-align:start;font-family:"Montserrat",sans-serif;font-size:15px}
+.txt p{margin:0 0 13px}.pending{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0}
+.rf{font-size:11px;line-height:0;vertical-align:super;white-space:nowrap}.rf a{text-decoration:none;font-weight:700;padding:0 1px}.rf .ne{color:var(--warn)}
+.srcs{margin:10px 0 0;padding-inline-start:1.5em;font-size:14.5px;line-height:1.85}.srcs li:target{background:var(--accbg);border-radius:8px}.srcs li{margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 14px;text-decoration:none;font-size:15px}
+.spec img{width:100%;height:auto;border-radius:14px;margin:8px 0}
+details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;color:var(--acc)}details.chk li{margin:6px 0}
+@media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
+sup.rf{font-size:12px;margin-inline-start:3px;line-height:0}sup.rf a{color:var(--acc);text-decoration:none;padding:2px 3px;border-radius:6px}sup.rf.part a{border-bottom:1px dashed var(--acc)}
+.srcs li{margin:10px 0;line-height:1.8}.srcs .rk{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-end:6px;color:var(--muted)}.srcs .bt{font-size:12px;color:var(--muted)}
+.pop{position:fixed;inset-inline:12px;bottom:12px;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.8;max-height:50vh;overflow:auto}.pop a{word-break:break-all}.pop .x{float:inline-end;background:none;border:0;color:var(--muted);font-size:18px}
+.acc{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;font-size:21px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.chev{flex:none;width:10px;height:10px;border-inline-end:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg);transition:transform .2s;margin-inline-end:4px}
+.acc[open]>summary .chev{transform:rotate(-135deg)}
+.acc[open]>summary{border-bottom:1px solid var(--line)}
+.accb{padding:6px 18px 16px}
+.ver{margin:36px 0 8px;font-size:12px;color:var(--muted);text-align:center}
+
+.bar{flex-wrap:wrap}.bend{display:flex;align-items:center;gap:10px;flex:none}
+.sw{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.sw a{font-size:12.5px;padding:2px 10px;border-radius:999px;text-decoration:none;color:var(--muted);line-height:1.6}
+.sw a.on{background:var(--accbg);color:var(--acc);font-weight:700}
+
+body{font-family:"Montserrat",-apple-system,"Segoe UI",system-ui,sans-serif;line-height:1.75;font-size:16.5px}
+h1,h2,h3{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+h1{font-size:34px;line-height:1.25}h2{font-size:24px;line-height:1.3}h3{font-size:19px;line-height:1.35}
+.lead{font-size:18px;line-height:1.85}
+.bar{flex-wrap:wrap;font-size:14px}.bend{display:flex;align-items:center;gap:10px;flex:none}
+.sw{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.sw a{font-size:12.5px;padding:2px 10px;border-radius:999px;text-decoration:none;color:var(--muted);line-height:1.6}
+.sw a.on{background:var(--accbg);color:var(--acc);font-weight:700}
+.pr{grid-template-columns:11em 1fr}
+.pend{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0;line-height:1.7}
+.pend a{font-weight:700}
+.head .en{font-size:15px;letter-spacing:.02em}
+.note{line-height:1.7}
+@media (max-width:520px){h1{font-size:29px}.pr{grid-template-columns:9em 1fr}.bar{gap:8px}.bend{gap:8px}}
+.ar{font-family:"Almarai","Noto Naskh Arabic",sans-serif;direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:14px;color:var(--muted)}.row .ar{display:block;font-size:13px;line-height:1.5}</style></head><body><div class="w"><div class="bar"><div class="crumb"><a href="../../../">Encyclopedia</a><span class="mut">›</span><a href="../../../minerals/">Minerals</a><span class="mut">›</span><span>Siderite</span></div><div class="bend"><a href="../../../../app/">Open the app →</a><div class="sw" role="group" aria-label="اللغة"><a href="#" data-sw="ar">العربية</a><a href="#" data-sw="en" class="on" aria-current="true">English</a></div></div></div><div class="head"><h1>Siderite</h1><span class="ar" style="font-size:19px">سيدريت</span><span class="fm lat">FeCO3</span><div class="badges"></div></div><figure class="ph"><img src="../../../m_siderite.jpg" alt="Siderite" width="900" height="645" style="aspect-ratio:900/645" decoding="async"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_Natural_History._Siderite._Gilman,_Eagle_Co.,_CO_(DerHexer)_2012-07-20.jpg" rel="noopener">DerHexer, Wikimedia Commons</a> · Licence: <span class="lat">CC BY-SA 4.0</span></figcaption></figure><p class="lead">Siderite, an iron carbonate, brown, fairly heavy. It reacts with warm acid, and it turns to hematite or goethite as it oxidises.</p><div class="box"><b>Quick check:</b> White streak. Hardness 3.5-4.25. Weak bubbles with warm acid. Weak attraction to a magnet after heating.</div><section class="sec"><h2>Properties</h2><dl class="props"><div class="pr"><dt>Class</dt><dd>Carbonate</dd></div><div class="pr"><dt>Formula</dt><dd class="l">FeCO3<sup class="rf"><a href="#s1">[1]</a></sup></dd></div><div class="pr"><dt>Crystal system</dt><dd>Trigonal<sup class="rf"><a href="#s1">[1]</a></sup></dd></div><div class="pr"><dt>Hardness (Mohs)</dt><dd>3.75–4.25<sup class="rf"><a href="#s1">[1]</a></sup></dd></div><div class="pr"><dt>Specific gravity</dt><dd>3.9–4<sup class="rf"><a href="#s1">[1]</a></sup></dd></div><div class="pr"><dt>Colour</dt><dd>pale to dark brown, sometimes grey</dd></div><div class="pr"><dt>Streak</dt><dd>white<sup class="rf"><a href="#s1">[1]</a></sup></dd></div><div class="pr"><dt>Lustre</dt><dd>vitreous, pearly<sup class="rf"><a href="#s1">[1]</a></sup></dd></div><div class="pr"><dt>Cleavage</dt><dd>perfect rhombohedral<sup class="rf"><a href="#s1">[1]</a></sup></dd></div><div class="pr"><dt>Fracture</dt><dd>uneven</dd></div><div class="pr"><dt>Habit</dt><dd>masses, rhombohedra</dd></div><div class="pr"><dt>Wikidata ID</dt><dd class="l">Q192669</dd></div></dl></section><div class="note">The five sections below are written in Arabic only so far, and this edition does not machine-translate them. Read them in the <a href="../../../../enc/m/siderite/">Arabic article: سيدريت</a>.</div><details class="acc" id="s-made" open><summary><span>What it is made of</span><i class="chev" aria-hidden="true"></i></summary><div class="accb"><p class="pend">Not written in English yet. The Arabic article carries this section.</p></div></details><details class="acc" id="s-hand" open><summary><span>In the hand</span><i class="chev" aria-hidden="true"></i></summary><div class="accb"><p class="pend">Not written in English yet. The Arabic article carries this section.</p></div></details><details class="acc" id="s-tell" open><summary><span>Telling it apart</span><i class="chev" aria-hidden="true"></i></summary><div class="accb"><p class="pend">Not written in English yet. The Arabic article carries this section.</p></div></details><details class="acc" id="s-where" open><summary><span>Where it is found</span><i class="chev" aria-hidden="true"></i></summary><div class="accb"><p class="pend">Not written in English yet. The Arabic article carries this section.</p></div></details><details class="acc" id="s-use" open><summary><span>What it is used for</span><i class="chev" aria-hidden="true"></i></summary><div class="accb"><p class="pend">Not written in English yet. The Arabic article carries this section.</p></div></details><section class="sec"><h2>Sources</h2><p class="sm mut">A bracketed number beside a value opens its source. A dashed underline means the source supports the value only in part.</p><ol class="srcs"><li id="s1"><a href="https://www.handbookofmineralogy.org/pdfs/siderite.pdf" rel="noopener"><span class="rk">Handbook entry</span> <bdi dir="ltr" class="lat">Mineralogical Society of America. Handbook of Mineralogy: Siderite. Mineralogical Society of America (Mineral Data Publishing).</bdi> <span class="bt">(full entry text)</span></a></li><li id="s2"><a href="https://doi.org/10.1111/j.1365-3091.1990.tb00962.x" rel="noopener"><span class="rk">Peer-reviewed article</span> <bdi dir="ltr" class="lat">Kenneth Pye et al. (1990). Formation of siderite‐Mg‐calcite‐iron sulphide concretions in intertidal marsh and sandflat sediments, north Norfolk, England. Sedimentology 37(2), 325-343. DOI: 10.1111/j.1365-3091.1990.tb00962.x</bdi> <span class="bt">(we read the abstract)</span></a></li></ol></section><section class="sec"><h2>Related articles</h2><div class="chips"><a href="../hematite/">Hematite</a><a href="../goethite/">Goethite</a><a href="../calcite/">Calcite</a><a href="../dolomite/">Dolomite</a><a href="../malachite/">Malachite</a><a href="../azurite/">Azurite</a></div></section><p class="sm mut">Arabic article: <a href="../../../../enc/m/siderite/">سيدريت</a></p><p class="ver">Data version: f8bbbba1</p></div><script>(function(){var ds=[].slice.call(document.querySelectorAll("details.acc"));if(!ds.length)return;var key="enc-open:"+location.pathname;function openOnly(d){ds.forEach(function(x){x.open=(x===d)})}
+function fromHash(){var h=decodeURIComponent(location.hash.slice(1));var d=h&&document.getElementById(h);return d&&d.classList&&d.classList.contains("acc")?d:null}
+var st=null;try{st=sessionStorage.getItem(key)}catch(e){}
+var t=fromHash()||(st&&document.getElementById(st));ds.forEach(function(x){x.open=false});if(t&&t.classList.contains("acc")){t.open=true;if(fromHash())setTimeout(function(){t.scrollIntoView()},0)}
+ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open){ds.forEach(function(x){if(x!==d)x.open=false});try{sessionStorage.setItem(key,d.id)}catch(e){}}else{try{if(sessionStorage.getItem(key)===d.id)sessionStorage.removeItem(key)}catch(e){}}})});
+addEventListener("hashchange",function(){var d=fromHash();if(d){openOnly(d);d.scrollIntoView()}})})();</script><script>(function(){var pop=null;function close(){if(pop){pop.remove();pop=null}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("sup.rf a[href^='#s']");if(!a){if(pop&&!e.target.closest(".pop"))close();return}var li=document.getElementById(a.getAttribute("href").slice(1));if(!li)return;e.preventDefault();close();pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.innerHTML='<button class="x" aria-label="Close">✕</button>'+li.innerHTML;document.body.appendChild(pop);pop.querySelector(".x").onclick=close});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script><script>(function(){function st(){try{return JSON.parse(localStorage.getItem("rockid.web.v1")||"{}")}catch(e){return{}}}
+var p=location.pathname,isEn=/\/enc\/en\//.test(p),twin=isEn?p.replace("/enc/en/","/enc/"):p.replace("/enc/","/enc/en/");
+var s=st(),cur=isEn?"en":"ar";
+[].forEach.call(document.querySelectorAll("[data-sw]"),function(a){a.className=(a.getAttribute("data-sw")===cur)?"on":"";
+a.setAttribute("href",(a.getAttribute("data-sw")===cur)?p:twin);
+a.setAttribute("aria-current",(a.getAttribute("data-sw")===cur)?"true":"false");
+a.onclick=function(ev){ev.preventDefault();var w=a.getAttribute("data-sw");if(w===cur)return;
+var r=st();r.lang=w;r.langChosen=true;try{localStorage.setItem("rockid.web.v1",JSON.stringify(r))}catch(e){}
+location.href=(w==="en")?(isEn?p:p.replace("/enc/","/enc/en/")):(isEn?p.replace("/enc/en/","/enc/"):p)}})})();</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("../../../../sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script></body></html>

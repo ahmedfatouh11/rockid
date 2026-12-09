@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark"><head><script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
+var m=/[?&]lang=(ar|en)/.exec(location.search);if(m){r.lang=m[1];r.langChosen=true;localStorage.setItem("rockid.web.v1",JSON.stringify(r));}
+var want=(r.langChosen===true&&r.lang==="en")?"en":((r.langChosen===true)?"ar":""),p=location.pathname,isEn=/\/enc\/en\//.test(p);
+if(want==="en"&&!isEn)location.replace(p.replace("/enc/","/enc/en/")+location.hash);
+else if(want==="ar"&&isEn)location.replace(p.replace("/enc/en/","/enc/")+location.hash);}catch(e){}})();</script><script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var t=(r.theme==="light"||r.theme==="dark")?r.theme:"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mineral species index · Encyclopedia</title><link rel="alternate" hreflang="ar" href="https://ahmedfatouh11.github.io/rockid/enc/species/index.html"><link rel="alternate" hreflang="en" href="https://ahmedfatouh11.github.io/rockid/enc/en/species/index.html"><link rel="alternate" hreflang="x-default" href="https://ahmedfatouh11.github.io/rockid/enc/species/index.html"><style>
+@font-face{font-family:"Almarai";src:url(../../../fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(../../../fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(../../../fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../../../fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#0B0B0D;--ink:#F3F3F6;--muted:#A2A2AC;--line:rgba(255,255,255,.11);--card:#151518;--card2:#1B1B1F;--mat:rgba(255,255,255,.11);--acc:#A78BFA;--accbg:rgba(139,92,246,.16);--warn:#F5B76B;--warnbg:rgba(245,183,107,.10)}
+[data-theme="light"]{--bg:#F6F5F8;--ink:#17171B;--muted:#5E5E69;--line:rgba(23,23,27,.13);--card:#FFFFFF;--card2:#F0EFF4;--mat:rgba(23,23,27,.13);--acc:#6D3FD6;--accbg:rgba(109,63,214,.10);--warn:#8A4B00;--warnbg:rgba(176,100,0,.09)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Almarai","Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.95;overflow-x:hidden}
+a{color:var(--acc);text-underline-offset:3px}
+.w{max-width:680px;margin:0 auto;padding:0 18px 56px}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:0 -18px;background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}
+.bar a{text-decoration:none;color:var(--muted)}.bar a:hover{color:var(--acc)}.bar .crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1,h2,h3{font-family:"ElMessiri","Almarai",serif;font-weight:600;line-height:1.5;margin:0}
+h1{font-size:32px}h2{font-size:23px}h3{font-size:19px}
+.lat{font-family:"Montserrat",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mut{color:var(--muted)}.sm{font-size:14.5px;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack>*+*{margin-top:22px}
+.sec{margin-top:30px}.sec>h2{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec h2 .n{font-family:"Almarai";font-size:15px;font-weight:700;color:var(--acc);background:var(--accbg);border-radius:999px;padding:1px 12px;margin-inline-start:10px;vertical-align:middle}
+/* door */
+.hero{padding:34px 0 10px}.hero p{margin:8px 0 0;color:var(--muted)}
+.search{display:block;width:100%;margin:22px 0 8px;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.res{margin:0;padding:0;list-style:none}.res li a{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.res .k{font-size:12.5px;color:var(--acc);background:var(--accbg);border-radius:999px;padding:0 10px;flex:none}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.way{display:block;text-decoration:none;color:var(--ink);padding:24px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:150px}
+.way:hover{border-color:var(--acc)}.way h2{font-size:27px}.way .c{display:block;margin-top:8px;color:var(--acc);font-weight:700}.way .s{display:block;margin-top:6px;color:var(--muted);font-size:14px;line-height:1.7}
+.foot{margin-top:26px;color:var(--muted);font-size:14px}
+/* indexes */
+.row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.row:last-child{border-bottom:0}.row:hover .an{color:var(--acc)}
+.row img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--card2)}
+.row .tx{flex:1;min-width:0}.row .an{display:block;font-weight:700;font-size:18px;line-height:1.6}.row .en{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+.row .fm{font-size:13.5px;color:var(--muted);flex:none;max-width:42%;text-align:end;overflow-wrap:anywhere}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-top:12px}
+.box.refb{border-color:var(--acc);background:var(--accbg)}
+.badge.refb{background:var(--accbg);color:var(--acc);border:1px solid var(--acc)}
+.note{background:var(--accbg);border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.8;margin:14px 0}
+.note a{font-weight:700}
+.empty{display:none;color:var(--muted);padding:16px 4px}
+/* article */
+.head{padding:18px 0 4px}.head h1{margin:0}.head .en{display:block;font-size:19px;color:var(--muted);margin-top:2px}.head .fm{display:block;font-size:17px;margin-top:6px;color:var(--ink)}
+.alias{font-size:14.5px;color:var(--muted);margin-top:6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badge{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:0 12px;color:var(--muted);background:var(--card)}
+.ph{margin:18px 0 0}.ph img{display:block;width:100%;max-width:420px;height:auto;margin-inline:auto;border:6px solid var(--mat);border-radius:14px;background:var(--card2)}.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.lead{font-size:18.5px;line-height:2.05;margin:20px 0 0}
+.box{border-radius:14px;padding:12px 16px;margin:16px 0;font-size:15.5px;line-height:1.9;background:var(--card2)}
+.box.warn{background:var(--warnbg);border:1px solid var(--warn);color:var(--ink)}.box b{color:var(--warn)}
+.props{margin:0;display:grid;gap:0}.pr{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.8}.pr:last-child{border-bottom:0}
+.pr dt{color:var(--muted)}.pr dd{margin:0;overflow-wrap:anywhere}.pr dd.l{direction:ltr;unicode-bidi:isolate;text-align:start;font-family:"Montserrat",sans-serif;font-size:15px}
+.txt p{margin:0 0 13px}.pending{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0}
+.rf{font-size:11px;line-height:0;vertical-align:super;white-space:nowrap}.rf a{text-decoration:none;font-weight:700;padding:0 1px}.rf .ne{color:var(--warn)}
+.srcs{margin:10px 0 0;padding-inline-start:1.5em;font-size:14.5px;line-height:1.85}.srcs li:target{background:var(--accbg);border-radius:8px}.srcs li{margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 14px;text-decoration:none;font-size:15px}
+.spec img{width:100%;height:auto;border-radius:14px;margin:8px 0}
+details.chk{margin-top:12px;font-size:14.5px}details.chk summary{cursor:pointer;color:var(--acc)}details.chk li{margin:6px 0}
+@media (max-width:420px){h1{font-size:28px}.pr{grid-template-columns:7em 1fr}.ways{gap:10px}.way{padding:20px 14px}.way h2{font-size:24px}}
+sup.rf{font-size:12px;margin-inline-start:3px;line-height:0}sup.rf a{color:var(--acc);text-decoration:none;padding:2px 3px;border-radius:6px}sup.rf.part a{border-bottom:1px dashed var(--acc)}
+.srcs li{margin:10px 0;line-height:1.8}.srcs .rk{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-inline-end:6px;color:var(--muted)}.srcs .bt{font-size:12px;color:var(--muted)}
+.pop{position:fixed;inset-inline:12px;bottom:12px;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-size:14px;line-height:1.8;max-height:50vh;overflow:auto}.pop a{word-break:break-all}.pop .x{float:inline-end;background:none;border:0;color:var(--muted);font-size:18px}
+.acc{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.acc>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;font-size:21px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.chev{flex:none;width:10px;height:10px;border-inline-end:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg);transition:transform .2s;margin-inline-end:4px}
+.acc[open]>summary .chev{transform:rotate(-135deg)}
+.acc[open]>summary{border-bottom:1px solid var(--line)}
+.accb{padding:6px 18px 16px}
+.ver{margin:36px 0 8px;font-size:12px;color:var(--muted);text-align:center}
+
+.bar{flex-wrap:wrap}.bend{display:flex;align-items:center;gap:10px;flex:none}
+.sw{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.sw a{font-size:12.5px;padding:2px 10px;border-radius:999px;text-decoration:none;color:var(--muted);line-height:1.6}
+.sw a.on{background:var(--accbg);color:var(--acc);font-weight:700}
+
+body{font-family:"Montserrat",-apple-system,"Segoe UI",system-ui,sans-serif;line-height:1.75;font-size:16.5px}
+h1,h2,h3{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+h1{font-size:34px;line-height:1.25}h2{font-size:24px;line-height:1.3}h3{font-size:19px;line-height:1.35}
+.lead{font-size:18px;line-height:1.85}
+.bar{flex-wrap:wrap;font-size:14px}.bend{display:flex;align-items:center;gap:10px;flex:none}
+.sw{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+.sw a{font-size:12.5px;padding:2px 10px;border-radius:999px;text-decoration:none;color:var(--muted);line-height:1.6}
+.sw a.on{background:var(--accbg);color:var(--acc);font-weight:700}
+.pr{grid-template-columns:11em 1fr}
+.pend{color:var(--muted);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0;line-height:1.7}
+.pend a{font-weight:700}
+.head .en{font-size:15px;letter-spacing:.02em}
+.note{line-height:1.7}
+@media (max-width:520px){h1{font-size:29px}.pr{grid-template-columns:9em 1fr}.bar{gap:8px}.bend{gap:8px}}
+.ar{font-family:"Almarai","Noto Naskh Arabic",sans-serif;direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:14px;color:var(--muted)}.row .ar{display:block;font-size:13px;line-height:1.5}</style></head><body><div class="w"><div class="bar"><div class="crumb"><a href="../../">Encyclopedia</a><span class="mut">›</span><a href="../minerals/">Minerals</a><span class="mut">›</span><span>Species index</span></div><div class="bend"><a href="../../../app/">Open the app →</a><div class="sw" role="group" aria-label="اللغة"><a href="#" data-sw="ar">العربية</a><a href="#" data-sw="en" class="on" aria-current="true">English</a></div></div></div><div class="hero"><h1>Mineral species index</h1><p>6,328 species: names, formulas, crystal systems and approval status, not articles. Minerals that have an article in the encyclopedia come first and open it.</p></div><div class="note">Arabic names are shown only for minerals in the encyclopedia, because we do not show an Arabic name unless a second source agrees on it.</div><p class="sm mut">The status beside each name is the status of the name itself in the International Mineralogical Association (IMA) nomenclature, not an owner of the mineral: approved, grandfathered, redefined, renamed, or discredited. Tap a status to read what it means.</p><input id="q" class="search" type="search" placeholder="Search by Latin name or formula" autocomplete="off"><select id="st" class="search" style="padding:12px 16px"><option value="valid">Valid species only</option><option value="">Every status</option></select><div id="statbox" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card2);box-shadow:0 12px 30px rgba(0,0,0,.45)"><div class="txt" style="flex:1"><b></b><p class="sm mut" style="margin:4px 0 0"></p></div></div><p class="sm mut" id="cnt"></p><div class="grp" id="list" style="padding:6px 14px"></div><button id="more" hidden class="search" style="text-align:center;cursor:pointer">Show more</button><p class="sm mut" id="src"></p><p class="ver">Data version: f8bbbba1</p></div><script>(function(){var LIB={"Q898406":["gold","Gold","photos/t/t_m_gold.jpg","ذهب"],"Q583353":["copper","Copper","photos/t/t_m_copper.jpg","نحاس"],"Q1157552":["sulfur","Sulfur","photos/t/t_m_sulfur.jpg","كبريت"],"Q5309":["graphite","Graphite","photos/t/t_m_graphite.jpg","جرافيت"],"Q50769":["pyrite","Pyrite","photos/t/t_m_pyrite.jpg","بيريت"],"Q111044":["chalcopyrite","Chalcopyrite","photos/t/t_m_chalcopyrite.jpg","كالكوبيريت"],"Q191939":["arsenopyrite","Arsenopyrite","photos/t/t_m_arsenopyrite.jpg","أرسينوبيريت"],"Q37559":["galena","Galena","photos/t/t_m_galena.jpg","جالينا"],"Q105006":["sphalerite","Sphalerite","photos/t/t_m_sphalerite.jpg","سفاليريت"],"Q103223":["hematite","Hematite","photos/t/t_m_hematite.jpg","هيماتيت"],"Q181395":["magnetite","Magnetite","photos/t/t_m_magnetite.jpg","ماجنتيت"],"Q189703":["goethite","Goethite","photos/t/t_m_goethite.jpg","جويثيت"],"Q193565":["limonite","Limonite","photos/t/t_m_limonite.jpg","ليمونيت"],"Q190729":["ilmenite","Ilmenite","photos/t/t_m_ilmenite.jpg","إلمنيت"],"Q107172":["chromite","Chromite","photos/t/t_m_chromite.jpg","كروميت"],"Q191222":["cassiterite","Cassiterite","photos/t/t_m_cassiterite.jpg","كاسيتريت"],"Q131777":["corundum","Corundum","photos/t/t_m_corundum.jpg","كوراندوم"],"Q171917":["calcite","Calcite","photos/t/t_m_calcite.jpg","كالسيت"],"Q167741":["dolomite","Dolomite","photos/t/t_m_dolomite.jpg","دولوميت"],"Q164411":["malachite","Malachite","photos/t/t_m_malachite.jpg","مالاكيت"],"Q108212":["azurite","Azurite","photos/t/t_m_azurite.jpg","أزوريت"],"Q409122":["cerussite","Cerussite","photos/t/t_m_cerussite.jpg","سيروسيت"],"Q425450":["magnesite","Magnesite","photos/t/t_m_magnesite.jpg","ماغنيسيت"],"Q192669":["siderite","Siderite","photos/t/t_m_siderite.jpg","سيدريت"],"Q82658":["gypsum","Gypsum","photos/t/t_m_gypsum.jpg","جبس"],"Q105439":["anhydrite","Anhydrite","photos/t/t_m_anhydrite.jpg","أنهيدريت"],"Q184196":["barite","Barite","photos/t/t_m_barite.jpg","باريت"],"Q5314":["halite","Halite","photos/t/t_m_halite.jpg","هاليت"],"Q102151":["fluorite","Fluorite","photos/t/t_m_fluorite.jpg","فلوريت"],"Q43010":["quartz","Quartz","photos/t/t_m_quartz.jpg","كوارتز"],"Q21813710":["orthoclase","Orthoclase","photos/t/t_m_orthoclase.jpg","أورثوكلاز"],"Q714830":["plagioclase","Plagioclase","photos/t/t_m_plagioclase.jpg","بلاجيوكليز"],"Q106532":["muscovite","Muscovite","photos/t/t_m_muscovite.jpg","مسكوفيت"],"Q105794":["biotite","Biotite","photos/t/t_m_biotite.jpg","بيوتيت"],"Q1057300":["hornblende","Hornblende (amphibole)","photos/t/t_m_hornblende.jpg","هورنبلند"],"Q192141":["augite","Augite","photos/t/t_m_augite.jpg","أوجيت"],"Q22693":["olivine","Olivine","photos/t/t_m_olivine.jpg","أوليفين"],"Q134583":["talc","Talc","photos/t/t_m_talc.jpg","تلك"],"Q223197":["kaolinite","Kaolinite","photos/t/t_m_kaolinite.jpg","كاولينيت"],"Q335249":["serpentine","Serpentine","photos/t/t_m_serpentine.jpg","سربنتين"],"Q427254":["chlorite","Chlorite","photos/t/t_m_chlorite.jpg","كلوريت"],"Q272844":["epidote","Epidote","photos/t/t_m_epidote.jpg","إيبيدوت"],"Q103480":["beryl","Beryl","photos/t/t_m_beryl.jpg","بيريل"],"Q134985":["topaz","Topaz","photos/t/t_m_topaz.jpg","توباز"],"Q407485":["chrysocolla","Chrysocolla","photos/t/t_m_chrysocolla.jpg","كريسوكولا"],"Q165254":["turquoise","Turquoise","photos/t/t_m_turquoise.jpg","فيروز"],"Q178397":["apatite","Apatite","photos/t/t_m_apatite.jpg","أباتيت"],"Q541128":["wolframite","Wolframite","photos/t/t_m_wolframite.jpg","ولفراميت"],"Q109746":["realgar","Realgar","photos/t/t_m_realgar.jpg","رهج أحمر"],"Q419183":["orpiment","Orpiment","photos/t/t_m_orpiment.jpg","رهج أصفر"],"Q104692":["actinolite","Actinolite","photos/t/t_m_actinolite.jpg","أكتينوليت"],"Q182264":["albite","Albite","photos/t/t_m_albite.jpg","ألبيت"],"Q192637":["andalusite","Andalusite","photos/t/t_m_andalusite.jpg","أندلسيت"],"Q244994":["anorthite","Anorthite","photos/t/t_m_anorthite.jpg","أنورثيت"],"Q23775":["aragonite","Aragonite","photos/t/t_m_aragonite.jpg","أراجونيت"],"Q108694":["bornite","Bornite","photos/t/t_m_bornite.jpg","بورنيت"],"Q407221":["celestine","Celestine","photos/t/t_m_celestine.jpg","سليستيت"],"Q422179":["chrysoberyl","Chrysoberyl","photos/t/t_m_chrysoberyl.jpg","كريسوبيريل"],"Q104614":["cinnabar","Cinnabar","photos/t/t_m_cinnabar.jpg","زنجفر"],"Q193502":["cryolite","Cryolite","photos/t/t_m_cryolite.jpg","كريوليت"],"Q407335":["cuprite","Cuprite","photos/t/t_m_cuprite.jpg","كوبريت"],"Q5283":["diamond","Diamond","photos/t/t_m_diamond.jpg","ألماس"],"Q316671":["diopside","Diopside","photos/t/t_m_diopside.jpg","ديوبسيد"],"Q193450":["kyanite","Kyanite","photos/t/t_m_kyanite.jpg","كيانيت"],"Q409087":["marcasite","Marcasite","photos/t/t_m_marcasite.jpg","مرقشيت"],"Q422131":["montmorillonite","Montmorillonite","photos/t/t_m_montmorillonite.jpg","مونتموريلونيت"],"Q171058":["opal","Opal","photos/t/t_m_opal.jpg","أوبال"],"Q413293":["pyrolusite","Pyrolusite","photos/t/t_m_pyrolusite.jpg","بيرولوسيت"],"Q409793":["rhodochrosite","Rhodochrosite","photos/t/t_m_rhodochrosite.jpg","رودوكروسيت"],"Q320603":["rutile","Rutile","photos/t/t_m_rutile.jpg","روتيل"],"Q191310":["spinel","Spinel","photos/t/t_m_spinel.jpg","إسبينل"],"Q421831":["stibnite","Stibnite","photos/t/t_m_stibnite.jpg","إستبنيت"],"Q206467":["uraninite","Uraninite","photos/t/t_m_uraninite.jpg","يورانينيت"],"Q178928":["zircon","Zircon","photos/t/t_m_zircon.jpg","زركون"]},STAT={"A":"Approved name","G":"Grandfathered name","Rd":"Redefined name","Rn":"Renamed","Q":"Questionable","D":"Discredited","N":"Published without approval","H":"Hypothetical","unnamed - invalid":"Unnamed, invalid"},STATD={"A":["Approved name","The name is approved by the International Mineralogical Association and is used as it stands."],"G":["Grandfathered name","The name predates the current naming rules and the association keeps it unchanged."],"Rd":["Redefined name","The mineral was redefined, so the name now points to a new definition."],"Rn":["Renamed","The old name was replaced by a new approved name."],"Q":["Questionable","The validity or the definition of the mineral is in doubt and has not been settled."],"D":["Discredited","The association no longer recognises it as a valid species."],"N":["Published without approval","The name was published before the association approved it."],"H":["Hypothetical","Its existence is inferred from its composition; it has not been found in nature."],"unnamed - invalid":["Unnamed, invalid","It carries no approved name and is not a valid species."]};
+var items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function stat(x){return x.ima[0]||""}
+function code(x){var m=/\(([A-Za-z]+)\)$/.exec(stat(x));return m?m[1]:stat(x)}
+function valid(x){return /\((A|G|Rd|Rn)\)$/.test(stat(x))}
+function rank(x){return LIB[x.q]?0:(valid(x)?1:2)}
+function draw(reset){if(reset){list.innerHTML="";shown=0}
+var end=Math.min(view.length,shown+STEP),h="";
+for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[2]?'<img src="../../../app/'+L[2]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
+var meta=esc((x.f[0]||"-")+" · "+(x.sys[0]||"-").replace(" crystal system","")),sl=STAT[stat(x)]||"";
+var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span><span class="ar">'+esc(L[3])+'</span>':'<span class="an">'+esc(x.en)+'</span>')+'<span class="en lat">'+meta+'</span></span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
+h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
+list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=view.length.toLocaleString("en-US")+" of "+items.length.toLocaleString("en-US")+" species"}
+function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0||(LIB[x.q]&&String(LIB[x.q][1]).toLowerCase().indexOf(s)>=0))});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+fetch("../../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="Source: Wikidata (CC0). The name is shown in Latin, the formula and crystal system come from there, and the approval status from the International Mineralogical Association (IMA).";
+var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=code(x);o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
+function statInfo(c){var d=STATD[c]||[STAT[c]||c,""];var b=document.getElementById("statbox");
+b.innerHTML='<div class="txt"><b>'+esc(d[0])+'</b><p>'+esc(d[1])+'</p></div><button type="button" class="chip" onclick="document.getElementById(&#39;statbox&#39;).hidden=true">Close</button>';b.hidden=false}
+list.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("button[data-st]"):null;if(t){e.preventDefault();statInfo(t.getAttribute("data-st"))}});
+q.addEventListener("input",filter);st.addEventListener("change",filter);more.addEventListener("click",function(){draw(false)});})();</script><script>(function(){function st(){try{return JSON.parse(localStorage.getItem("rockid.web.v1")||"{}")}catch(e){return{}}}
+var p=location.pathname,isEn=/\/enc\/en\//.test(p),twin=isEn?p.replace("/enc/en/","/enc/"):p.replace("/enc/","/enc/en/");
+var s=st(),cur=isEn?"en":"ar";
+[].forEach.call(document.querySelectorAll("[data-sw]"),function(a){a.className=(a.getAttribute("data-sw")===cur)?"on":"";
+a.setAttribute("href",(a.getAttribute("data-sw")===cur)?p:twin);
+a.setAttribute("aria-current",(a.getAttribute("data-sw")===cur)?"true":"false");
+a.onclick=function(ev){ev.preventDefault();var w=a.getAttribute("data-sw");if(w===cur)return;
+var r=st();r.lang=w;r.langChosen=true;try{localStorage.setItem("rockid.web.v1",JSON.stringify(r))}catch(e){}
+location.href=(w==="en")?(isEn?p:p.replace("/enc/","/enc/en/")):(isEn?p.replace("/enc/en/","/enc/"):p)}})})();</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("../../../sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})})}</script></body></html>
