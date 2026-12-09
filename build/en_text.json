@@ -219,5 +219,73 @@
   "use": [
    "A pigment (yellow ochre), and a secondary iron ore."
   ]
+ },
+ "ilmenite": {
+  "made": [
+   "Ilmenite is the oxide of iron and titanium (FeTiO₃), the most important ore of titanium. It occurs as an accessory mineral in basic igneous rocks, and it gathers as black grains in heavy beach sands."
+  ],
+  "hand": [
+   "It is black with a submetallic lustre, in masses and grains. Its hardness is between 5 and 6 and its specific gravity about 4.7. Its pull to a magnet is weak, and its streak is black to reddish brown."
+  ],
+  "tell": [
+   "Here we say it plainly: ilmenite, magnetite, chromite and black tourmaline can look alike to the eye. Magnetite is pulled strongly by a magnet. Chromite has a brown streak. Hematite has a red streak. Certainty about ilmenite needs a microscope or an analysis."
+  ],
+  "where": [
+   "It gathers in heavy black beach sands."
+  ],
+  "use": [
+   "The main ore of titanium dioxide, used as a white pigment in paints and paper, and of titanium metal."
+  ]
+ },
+ "chromite": {
+  "made": [
+   "Chromite is the oxide of iron and chromium (FeCr₂O₄), the only important ore of chromium. It crystallises early from magmas rich in magnesium, so it occurs as grains and layers in peridotite and dunite, and it remains in the serpentinite that forms from them."
+  ],
+  "hand": [
+   "Black to dark brown, with a submetallic lustre, as grains and masses. Its streak is dark brown, its hardness about 5.5 and it is heavy (about 4.6). Its pull to a magnet is weak."
+  ],
+  "tell": [
+   "It resembles magnetite, ilmenite and black tourmaline, and the eye alone does not settle it. Magnetite pulls a magnet strongly. The dark brown streak is a good sign. The strongest evidence is where it sits: black grains in olive green peridotite or serpentinite."
+  ],
+  "where": [
+   "It occurs in serpentine and olivine rocks, according to the library's records."
+  ],
+  "use": [
+   "Chromium for stainless steel, for plating metals, and for refractories."
+  ]
+ },
+ "cassiterite": {
+  "made": [
+   "Cassiterite is tin oxide (SnO₂), the main ore of tin. It forms in veins associated with granite and in pegmatites, and it is released by weathering because it resists it, so it gathers in river deposits."
+  ],
+  "hand": [
+   "Dark brown to black, sometimes honey yellow, with an adamantine or glassy lustre. Its crystals are short prisms or grains. It is very heavy (about 7) and hard (6 to 7), its streak is white to pale brown, and it is not drawn to a magnet."
+  ],
+  "tell": [
+   "Wolframite is darker, it has cleavage, and its streak is brown. Sphalerite is softer and has cleavage. Garnet is lighter. Its unexpected weight in a small dark grain, its hardness and the absence of cleavage are the clearest things about it."
+  ],
+  "where": [
+   "It occurs in mesothermal to hypothermal veins and in greisen, in granite and granitic pegmatite and rhyolite, rarely in contact metamorphic deposits, and in large placers."
+  ],
+  "use": [
+   "The main ore of tin: soldering metals, coating cans, and bronze."
+  ]
+ },
+ "corundum": {
+  "made": [
+   "Corundum is aluminium oxide (Al₂O₃), the second hardest natural mineral after diamond. It forms in silica-poor metamorphic rocks and in some igneous rocks, and it resists weathering, so it gathers in sands and gravels."
+  ],
+  "hand": [
+   "Its crystals are barrel-shaped or hexagonal prisms, and its colour is grey, brown, blue, red or pink. Red is ruby, and the other transparent colours are called sapphire. Its hardness is 9: it scratches quartz and topaz easily, and only diamond scratches it. Its specific gravity is about 4, so it is heavier than quartz."
+  ],
+  "tell": [
+   "Quartz is lighter and softer (7), its crystals are prismatic and its fracture is conchoidal. Beryl and topaz are softer (8 and 7.5), and topaz has cleavage. Anything that scratches quartz easily is a candidate for corundum, but settling it needs test minerals or instruments."
+  ],
+  "where": [
+   "It occurs in metamorphic rocks and in river deposits."
+  ],
+  "use": [
+   "Gemstones (ruby and sapphire), abrasives (emery), and watch stones."
+  ]
  }
 }
