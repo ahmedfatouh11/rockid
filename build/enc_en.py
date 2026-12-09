@@ -437,7 +437,12 @@ def mineral_article_en(e):
             body += A.acc(k, a, '<div class="txt">%s</div>' % ''.join(
                 '<p>%s%s</p>' % (E(x), R.mark([c for c in ks if c in R.ix])) for x, ks in items))
         else:
-            body += A.acc(k, a, pend if (ar_lg.get(k) or t2) else noar)
+            if t2:
+                has = {'made': bool(t2.get('desc')), 'hand': len(t2.get('desc') or []) > 1,
+                       'where': bool(t2.get('where'))}.get(k, False)
+            else:
+                has = bool(ar_lg.get(k))
+            body += A.acc(k, a, pend if has else noar)
     if t2:
         body += ('<div class="note">Some properties of this mineral are recorded in Arabic only: streak, lustre, '
                  'cleavage, fracture, colour and habit. They are in the <a href="../../../../enc/m/%s/">Arabic article</a>.</div>' % e['id'])

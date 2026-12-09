@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-eb4ae5f3";
+const BUILD = "b-64624c5b";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
