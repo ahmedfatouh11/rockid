@@ -1221,5 +1221,41 @@
   "use": [
    "It is used in building and as aggregate, and it indicates a high-energy depositional environment and the proximity of the source of the pebbles."
   ]
+ },
+ "limestone": {
+  "made": [
+   "Limestone is a carbonate sedimentary rock, consisting mainly of calcite (calcium carbonate). It arises mostly in warm shallow seas from the accumulation of the shells and skeletons of organisms and of carbonate mud, or by direct chemical precipitation, and is then buried and hardened."
+  ],
+  "hand": [
+   "Its colour is white, grey, yellow or brown, its grains usually fine, and it may hold visible fossils such as shells. It is softer than glass, and a knife scratches it. The most important sign is the reaction with acid: a drop of vinegar or dilute acid gives clear bubbles, and if the fizzing is weak on the surface, try it on powder scratched from the rock with a knife. It may contain nodules of darker, harder flint."
+  ],
+  "tell": [
+   "Dolostone reacts slowly with vinegar and fizzes only as powder or with a stronger acid. Marble is limestone recrystallised by heat and pressure, so its crystals are visible, interlocking and shiny, and it is a little harder, and the difference between it and crystalline limestone may not be visible by eye. Chert does not react and scratches glass. Gypsum is scratched by a fingernail and does not fizz."
+  ],
+  "where": [
+   "Limestone is exposed over wide areas of the Earth's surface, and its outcrops turn under weathering into karst landscapes."
+  ],
+  "use": [
+   "Limestone and dolomite supply about 70% of the crushed stone in the United States, most of it construction aggregate.",
+   "Limestone is the dimension stone of greatest weight in the United States."
+  ]
+ },
+ "dolostone": {
+  "made": [
+   "Dolostone is a carbonate rock rich in the mineral dolomite, which is calcium magnesium carbonate. It usually arises when magnesium replaces some of the calcium in limestone after its deposition, by processes called dolomitisation."
+  ],
+  "hand": [
+   "It resembles limestone in its colour and feel, white or grey or yellow or brown, and its grains are fine to medium, and it is a little harder than limestone. It does not fizz with a drop of dilute acid on the hard surface, but it fizzes slowly and as powder, and more strongly with concentrated or hot acid."
+  ],
+  "tell": [
+   "The difference between it and limestone is the slowness of the reaction: scratch the specimen to get powder and put the acid on that. The full difference is only settled by analysis. Marble is crystalline, and chert does not react."
+  ],
+  "where": [
+   "Dolostone is widespread in its localities, but less common than limestone."
+  ],
+  "use": [
+   "Dolomite together with limestone is a raw material for making lime.",
+   "Dolomite together with limestone supplies about 70% of the crushed stone in the United States."
+  ]
  }
 }
