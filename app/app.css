@@ -1554,3 +1554,7 @@ body[data-route="rocks"] main{padding-bottom:calc(var(--tabs-h,69px) + 22px + en
 [data-route="rocks"] main .nmtap{border-bottom:0}
 /* the tab bar is a surface: a list scrolling under it must not show through as stray bars */
 nav.tabs{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* the tab bar floats 10px above the bottom edge, and in that strip the page used to show through as stray
+   bars: a cover behind the capsule, on the routes where the bar is present */
+body:not([data-route="chat"]):not([data-route="describe"])::after{content:"";position:fixed;inset-inline:0;bottom:0;
+  height:calc(10px + env(safe-area-inset-bottom));background:var(--bg);z-index:29;pointer-events:none}
