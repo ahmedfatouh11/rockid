@@ -1120,5 +1120,40 @@
    "Pegmatites are explored and mined as a source of rare element raw materials for clean energy technologies.",
    "Feldspar, the main mineral in many pegmatites, is produced as a flux for glass and pottery."
   ]
+ },
+ "peridotite": {
+  "made": [
+   "Peridotite is an ultrabasic plutonic igneous rock, coming from the Earth's mantle or from the accumulation of olivine in magmas. It consists mostly of olivine (forsterite) and pyroxene, and it may contain chromite. It holds no feldspar, or very little."
+  ],
+  "hand": [
+   "Olive green to greenish black, with medium to coarse interlocking grains, and the olivine crystals glassy in lustre and olive in colour. It is very heavy and it weathers to a yellowish brown surface. It alters easily with water into serpentinite, so you find pieces in which sound green is mixed with darkened green."
+  ],
+  "tell": [
+   "Gabbro contains visible white feldspar and is paler, while peridotite is olive green with no feldspar. Serpentinite is finer and softer, and a knife scratches it. Dunite is a variety of peridotite that is almost entirely olivine."
+  ],
+  "where": [
+   "Peridotite occurs in ophiolites, which are slices raised from the oceanic crust and the upper mantle, as in the Semail ophiolite in Oman."
+  ],
+  "use": [
+   "Olivine, the main mineral in peridotite and dunite, is consumed as a refractory material."
+  ]
+ },
+ "syenite": {
+  "made": [
+   "Syenite is a plutonic igneous rock resembling granite but with little quartz or none, and rich in potassium feldspar. It consists of orthoclase with hornblende and biotite, and sometimes a little plagioclase."
+  ],
+  "hand": [
+   "Its grains are medium to coarse, its colour pink or pale grey, its feldspar rectangular with clear faces, and its dark minerals relatively few. The absence of grey glassy quartz is what distinguishes it from granite. There is no banding in it, and it does not react with acid."
+  ],
+  "tell": [
+   "Granite has visible quartz; diorite is richer in plagioclase and darker; pegmatite is far coarser. Telling it from granite rests on the absence of quartz, and the eye can be misled because a small amount of quartz may be overlooked."
+  ],
+  "where": [
+   "Nepheline syenite forms plutons in alkaline complexes, and here it is emplaced as one mass was pushed over another."
+  ],
+  "use": [
+   "Nepheline syenite is produced and used as a flux in glass and pottery.",
+   "Syenite was used as a building stone in ancient Egypt."
+  ]
  }
 }
