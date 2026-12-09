@@ -1652,3 +1652,17 @@ body[data-route="profile"] main{padding-bottom:170px}
   .grid > .panel,.authcard,.chatwrap .bub,.composer .crow,.capsule{
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--panel)}
 }
+/* desktop: the phone card layout was stretching across the window, and the top bar showed the desk pill
+   next to the assistant pill. One centred column, one assistant entry. */
+@media (min-width:900px){
+  #askdesk{display:none!important}
+  main{max-width:1080px;margin:0 auto}
+  body[data-route="home"] .herocard{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;
+    text-align:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 24px}
+  body[data-route="home"] .herocard .herocube{display:block;width:96px;height:96px;margin:0 auto 4px}
+  body[data-route="home"] .herocard h1,body[data-route="home"] .herocard .leadbox p{text-align:center}
+  body[data-route="home"] .herocard .leadbox{border:0;background:transparent;padding:0;margin:0}
+  body[data-route="home"] .herocard .btns{display:grid;gap:10px;width:100%;max-width:420px;margin-top:8px}
+  body[data-route="home"] .herocard .btns .btn{justify-content:center}
+  body[data-route="home"] .howto.dest{max-width:560px;margin:14px auto 0}
+}
