@@ -1011,5 +1011,42 @@
   "use": [
    "A building, cladding and paving stone, and good aggregate. The Rosetta Stone (British Museum EA24) is a grey and pink granodiorite, and the name here is a rock classification and not a common label: the stone went on being described in the older literature as basalt until Middleton and Klemm examined it in 2003 by petrographic examination and scanning electron microscope analysis, and established that it is not basalt but a granodiorite finer grained than the Aswan \"black granite\", and they concluded that its block was probably taken from the Ptolemaic quarries south of Aswan."
   ]
+ },
+ "granofels": {
+  "made": [
+   "Granofels is not a rock of one composition but a name that describes a texture. It is a metamorphic rock that is granular and even-grained with no foliation and no banding, that is non-foliated, arising mostly by thermal metamorphism near an igneous intrusion or under conditions in which there was no directed pressure. It may consist of quartz, feldspar and mica, or of amphibole or pyroxene, depending on the parent rock."
+  ],
+  "hand": [
+   "Its texture is uniform, its grains interlock and are fine to medium in size, and their size is close to that of granite. There is no banding and no direction of cleavage, and it breaks with a coherent granular surface. The colour follows the minerals: it may be pinkish brown, grey or green. It is hard and coherent, and a red or brown discolouration forms on its weathered surface from the oxidation of iron."
+  ],
+  "tell": [
+   "The rock most like it is granite, and after that hornfels. Granite is igneous: its feldspar crystals usually take interlocking rectangular shapes and its quartz fills the spaces between them, while the grains of granofels are more even and resemble a mosaic pavement. It cannot be settled by eye alone.",
+   "Hornfels is finer and darker, and the boundary between the two is not sharp, so some geologists call coarse hornfels granofels. Quartzite is quartz alone, and marble fizzes with acid."
+  ],
+  "where": [
+   "It is associated with contact aureoles around granite intrusions and with metamorphosed basement rocks."
+  ],
+  "use": [
+   "It has no special use, and it goes into construction stone and aggregate. Its importance is scientific: it indicates the kind of metamorphism the area underwent."
+  ]
+ },
+ "granite": {
+  "made": [
+   "Granite is an acid plutonic igneous rock: its magma froze slowly at great depth, so its crystals grew until they were visible. It consists of quartz and potassium feldspar (orthoclase) with some plagioclase, and black mica (biotite) or white mica (muscovite), and sometimes hornblende.",
+   "It is defined by the ratio of potassium feldspar to plagioclase and by the amount of visible quartz, and so it grades into granodiorite with no sharp boundary."
+  ],
+  "hand": [
+   "Its colour is pale: pink, red, grey or white, and its grains are coarse to medium, interlocking and covering the whole surface, with no banding and no direction. The quartz is grey and glassy with no cleavage, the feldspar is rectangular with flat shining faces, and the mica is black or silver shiny sheets. It is hard and heavy, it scratches glass and it does not react with acid."
+  ],
+  "tell": [
+   "The rock nearest to it is granodiorite, and the boundary between them cannot be seen by eye in most specimens, since it depends on the ratio of two kinds of feldspar. The working rule is that frankly pink stone is granite, but there is grey and white granite and granodiorite tending to pink, so do not rely on colour alone. Syenite resembles it but has little quartz or none, gneiss has bands, and rhyolite is its fine-grained volcanic equivalent."
+  ],
+  "where": [
+   "Granite outcrops usually appear as prominent rounded-topped rocks, and as domes and rounded blocks."
+  ],
+  "use": [
+   "Granite is sold as a building and cladding stone, and it comes second after limestone in the weight of dimension stone sold or used in the United States.",
+   "Granite supplies about 14% of the crushed stone produced in the United States in 2025, as construction aggregate."
+  ]
  }
 }
