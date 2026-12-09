@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-88be265a";
+const BUILD = "b-e6569b74";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2430,6 +2430,13 @@ function syncChrome() {
   if (cap) cap.textContent = t("capsule_lbl");
   const dcap = document.querySelector("#askdesk .lbl");
   if (dcap) dcap.textContent = t("capsule_lbl");
+  /* the top-bar assistant carries a visible label on phones: it has to follow a language switch like the rest */
+  const ail = document.querySelector("#askbtn .ailbl");
+  if (ail) ail.textContent = L("\u0627\u0644\u0645\u0633\u0627\u0639\u062f \u0627\u0644\u0630\u0643\u064a", "AI assistant");
+  const abtn = document.getElementById("askbtn");
+  if (abtn) abtn.setAttribute("aria-label", L("\u0627\u0644\u0645\u0633\u0627\u0639\u062f \u0627\u0644\u0630\u0643\u064a", "AI assistant"));
+  const acb = document.getElementById("accbtn");
+  if (acb) acb.setAttribute("aria-label", (window.RockAuth && window.RockAuth.user()) ? L("\u0627\u0644\u062d\u0633\u0627\u0628", "Account") : L("\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644", "Sign in"));
   const lb = document.getElementById("langbtn");
   if (lb) { const sp = lb.querySelector("span"); if (sp) sp.textContent = ar() ? "EN" : "AR"; lb.setAttribute("aria-label", L("\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629", "Switch language to Arabic")); }
   const av = document.querySelector("nav.tabs .avatar");
