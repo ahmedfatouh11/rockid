@@ -1697,5 +1697,104 @@
   "where": [
    "Granulite is a high-grade metamorphic rock of the continental crust, containing pyroxene and plagioclase and often garnet."
   ]
+ },
+ "actinolite": {
+  "made": [
+   "Actinolite is a hydrous silicate of calcium, magnesium and iron, Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂, and it crystallises in the monoclinic system. Its hardness is 5 to 6 and its specific gravity 3.03 to 3.24, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is good on {110}, the cleavage planes meeting at 56° and 124°, and there is a parting on {100}. Its lustre is glassy, or silky in the fibrous aggregates.",
+   "The reference notes that its fibrous aggregates are brittle but tough, and calls that state nephrite jade."
+  ]
+ },
+ "albite": {
+  "made": [
+   "Albite is the sodium feldspar, NaAlSi₃O₈, and it crystallises in the triclinic system. Its hardness is 6 to 6.5 and its specific gravity 2.60 to 2.65, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is perfect in one direction and very good in another, and its fracture is uneven to conchoidal. Its lustre is glassy and becomes pearly on the cleavage surfaces."
+  ]
+ },
+ "andalusite": {
+  "made": [
+   "Andalusite is aluminium silicate, Al₂SiO₅, and it crystallises in the orthorhombic system. Its hardness is 6.5 to 7.5 and its specific gravity 3.13 to 3.17, and its streak is white."
+  ],
+  "hand": [
+   "It appears in columnar crystals of nearly square section, and it has good cleavage in one direction and poor cleavage in another, and its fracture is uneven to subconchoidal."
+  ]
+ },
+ "anorthite": {
+  "made": [
+   "Anorthite is the calcium feldspar, CaAl₂Si₂O₈, and it crystallises in the triclinic system. Its hardness is 6 to 6.5 and its specific gravity 2.74 to 2.76, and its streak is white and its lustre glassy."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {001} and less so on {010} and imperfect on {110}, and its fracture is conchoidal to uneven."
+  ]
+ },
+ "aragonite": {
+  "made": [
+   "Aragonite is calcium carbonate, CaCO₃. Its formula is the same one recorded in the library for calcite, but calcite is trigonal and aragonite is orthorhombic, so the formula alone does not tell them apart."
+  ],
+  "hand": [
+   "Its hardness is 3.5 to 4 and its specific gravity 2.93 to 2.95, and its streak is white. Its cleavage is clear in one direction, and its fracture is subconchoidal. The Handbook of Mineralogy says it turns into calcite over geological time."
+  ]
+ },
+ "bornite": {
+  "made": [
+   "Bornite is copper iron sulphide, Cu₅FeS₄, and it crystallises in the orthorhombic system, though its crystals look nearly cubic as Wikipedia records. Its hardness is 3 to 3.25 and its specific gravity 5.06 to 5.08, and its streak is pale greyish black and its lustre metallic."
+  ],
+  "hand": [
+   "It has no cleavage beyond traces on {111}, and its fracture is uneven to subconchoidal. Its fresh surface is copper red, and on exposure it quickly takes on a purple iridescent tarnish."
+  ]
+ },
+ "celestine": {
+  "made": [
+   "Celestine is strontium sulphate, SrSO₄, and it crystallises in the orthorhombic system. Its hardness is 3 to 3.5 and its specific gravity 3.97, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {001}, good on {210} and poor on {010}, and its fracture is uneven. Its lustre is glassy, and it becomes pearly on the cleavage surfaces."
+  ]
+ },
+ "chrysoberyl": {
+  "made": [
+   "Chrysoberyl is beryllium aluminium oxide, BeAl₂O₄, and it crystallises in the orthorhombic system. Its hardness is 8.5 and its specific gravity 3.69 to 3.75."
+  ],
+  "hand": [
+   "Its name resembles that of beryl but it is not beryl: the formula of beryl recorded in the library is Be₃Al₂Si₆O₁₈ and it is a silicate, while chrysoberyl is an oxide with no silicon.",
+   "Its streak is white and its lustre glassy, and it has clear cleavage in one direction and its fracture is uneven to conchoidal."
+  ]
+ },
+ "cinnabar": {
+  "made": [
+   "Cinnabar is mercury sulphide, HgS, and it crystallises in the trigonal system. Its hardness is 2 to 2.5, its specific gravity about 8.1 to 8.2, and it is heavy for its size. Its streak is vermilion."
+  ],
+  "hand": [
+   "It has perfect cleavage parallel to the prism, and its fracture is subconchoidal to uneven."
+  ]
+ },
+ "cryolite": {
+  "made": [
+   "Cryolite is sodium aluminium fluoride, Na₃AlF₆, and it crystallises in the monoclinic system, and its rare crystals look nearly cubic. Its hardness is 2.5 and its specific gravity 2.97, and its streak is white."
+  ],
+  "hand": [
+   "It has no true cleavage, but partings on {001} and {110}, and its fracture is uneven. Its lustre is glassy to greasy or waxy, and it is pearly on {001}.",
+   "The reference notes that it may glow bright yellow under short-wave ultraviolet, with yellow phosphorescence, and a faint yellow glow under long wave."
+  ]
+ },
+ "cuprite": {
+  "made": [
+   "Cuprite is cuprous oxide, Cu₂O, and it crystallises in the cubic system. Its hardness is 3.5 to 4 and its specific gravity 6.14."
+  ],
+  "hand": [
+   "Its cleavage is interrupted on {111} and rare on {001}, and its fracture is conchoidal to uneven. Its lustre is adamantine to submetallic or earthy, and its streak is shining reddish brown."
+  ]
+ },
+ "diamond": {
+  "made": [
+   "Diamond is a crystalline form of carbon with the formula C, and it crystallises in the cubic system. Its hardness is 10 on the Mohs scale, the highest grade in it, and Wikipedia describes it as the mineral that defines that grade."
+  ],
+  "hand": [
+   "It has perfect cleavage in four directions parallel to the faces of the octahedron, and its streak is colourless and its lustre adamantine to greasy."
+  ]
  }
 }
