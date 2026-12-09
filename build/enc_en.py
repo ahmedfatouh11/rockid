@@ -415,10 +415,15 @@ def mineral_article_en(e):
         t2codes['made'] = [list(pr[0][2])] if pr else []
         t2codes['hand'] = [list(x[2]) for x in pr[1:]]
         t2codes['where'] = [['h']] if t2.get('where') else []
-    missing = [k for k, _a in SECS if not en.get(k)]
+    ar_lg = L.get(e['id']) or {}
+    def ar_has_min(k):
+        if not t2:
+            return bool(ar_lg.get(k))
+        return {'made': bool(t2.get('desc')), 'hand': len(t2.get('desc') or []) > 1,
+                'where': bool(t2.get('where'))}.get(k, False)
+    missing = [k for k, _a in SECS if not en.get(k) and ar_has_min(k)]
     if missing:
         body += AR_NOTE % ('m', e['id'], E(e['ar']))
-    ar_lg = L.get(e['id']) or {}
     for k, a in SECS:
         tx = en.get(k) or []
         items = []
@@ -437,12 +442,7 @@ def mineral_article_en(e):
             body += A.acc(k, a, '<div class="txt">%s</div>' % ''.join(
                 '<p>%s%s</p>' % (E(x), R.mark([c for c in ks if c in R.ix])) for x, ks in items))
         else:
-            if t2:
-                has = {'made': bool(t2.get('desc')), 'hand': len(t2.get('desc') or []) > 1,
-                       'where': bool(t2.get('where'))}.get(k, False)
-            else:
-                has = bool(ar_lg.get(k))
-            body += A.acc(k, a, pend if has else noar)
+            body += A.acc(k, a, pend if ar_has_min(k) else noar)
     if t2:
         body += ('<div class="note">Some properties of this mineral are recorded in Arabic only: streak, lustre, '
                  'cleavage, fracture, colour and habit. They are in the <a href="../../../../enc/m/%s/">Arabic article</a>.</div>' % e['id'])
@@ -541,10 +541,10 @@ def rock_article_en(e):
     noar = '<p class="pend">This section has not been written yet. Nothing goes in it unless we have a source for it.</p>'
     en = EN_TEXT.get(e['id']) or {}
     psrc = (r2.get('psrc') if r2 else lg.get('psrc')) or {}
-    missing = [k for k, _a in SECS if not en.get(k)]
+    ar_sec = (lambda kk: ((r2.get('secs') or {}).get(kk)) if r2 else lg.get(kk))
+    missing = [k for k, _a in SECS if not en.get(k) and ar_sec(k)]
     if missing:
         body += AR_NOTE % ('r', e['id'], E(e['ar']))
-    ar_sec = (lambda kk: ((r2.get('secs') or {}).get(kk)) if r2 else lg.get(kk))
     for k, a in SECS:
         inner = pend
         tx = en.get(k) or []
