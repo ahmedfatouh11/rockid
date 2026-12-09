@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-1aa18237";
+const BUILD = "b-b25c17fb";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1657,10 +1657,26 @@ function viewRocks() {
   h += '</div><div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="App.resetTraits()">' + esc(t("rocks_reset")) + '</button></div></section>';
 
   h += '<section class="panel"><h2>' + esc(t("rocks_result")) + '</h2>';
+  /* a tie is the honest answer when several types match everything he recorded: saying "not sure" hid the
+     fact that the library holds several equally good fits, so the headline names how many there are */
+  const pos = res.ranked.filter(c => c.score > 0);
+  const lead = pos[0] || null;
+  const near = lead ? pos.filter(c => (lead.score - c.score) < 2) : [];
   if (!res.any) h += '<p class="small">' + esc(t("rocks_none")) + '</p>';
-  else {
-    h += '<h3>' + esc(res.confident ? nm(res.best.r) : t("notsure")) + '</h3>';
-    if (!res.confident) h += '<p class="small">' + esc(t("rocks_notsure")) + '</p>';
+  else if (res.confident) {
+    h += '<h3>' + esc(nm(res.best.r)) + '</h3>';
+  } else if (near.length > 1) {
+    h += '<h3>' + esc(L(near.length + " أنواع تنطبق بالتساوي", near.length + " types fit equally")) + '</h3>';
+    h += '<p class="small">' + esc(near.slice(0, 6).map(c => nm(c.r)).join(" · ")) +
+      (near.length > 6 ? esc(L(" وغيرها", " and more")) : "") + '</p>';
+    h += '<p class="small">' + esc(t("rocks_notsure")) + '</p>';
+  } else if (lead) {
+    h += '<h3>' + esc(nm(lead.r)) + '</h3>';
+    h += '<p class="small">' + esc(t("rocks_notsure")) + '</p>';
+  } else {
+    h += '<h3>' + esc(t("notsure")) + '</h3><p class="small">' + esc(t("rocks_notsure")) + '</p>';
+  }
+  if (res.any) {
     const max = Math.max(1, Math.abs(res.ranked[0].score));
     res.ranked.slice(0, 5).forEach((c, i) => {
       h += '<div class="rank"><div style="flex:1"><div>' + (i + 1) + '. <a href="#" onclick="App.openRock(\'' + c.r.id + '\');return false">' + esc(nm(c.r)) + '</a> <span class="small">' + esc(lab("cls", c.r.cls)) + '</span></div><div class="bar"><i style="width:' + Math.max(0, Math.min(100, (c.score / max) * 100)) + '%"></i></div></div></div>';

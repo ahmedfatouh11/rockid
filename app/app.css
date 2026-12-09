@@ -1547,3 +1547,5 @@ body[data-route="tree"] main{--clear:calc(var(--tabs-h,69px) + 22px + env(safe-a
 [dir="rtl"] .treebtn .chev{transform:scaleX(-1)}
 .treebtn.open .chev{transform:rotate(90deg)}
 [dir="rtl"] .treebtn.open .chev{transform:scaleX(-1) rotate(90deg)}
+/* the rocks result panel clears the tab bar the same measured way the tree does */
+body[data-route="rocks"] main{padding-bottom:calc(var(--tabs-h,69px) + 22px + env(safe-area-inset-bottom))}
