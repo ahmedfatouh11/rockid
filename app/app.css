@@ -1593,3 +1593,4 @@ body:not([data-route="chat"]):not([data-route="describe"])::after{content:"";pos
   body[data-route="home"] .dest{margin:0;max-width:none;padding:4px 16px}
 }
 @media (min-width:900px){.herocube{display:none}}
+body[data-route="home"] .herocard .btns{display:grid;gap:10px;margin-top:6px}

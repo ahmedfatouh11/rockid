@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-6783f8b2";
+const BUILD = "b-6ba63a46";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1362,7 +1362,6 @@ function viewHome() {
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
   if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</div>';
-  h += '</div>';
   h += '<div class="btns">';
   h += '<label class="btn big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>';
   h += '<label class="btn ghost big" onclick="event.preventDefault();this.firstElementChild.click()"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>';
@@ -1371,9 +1370,9 @@ function viewHome() {
   const dr = (route, col, title, sub) => '<button class="drow" onclick="App.' + (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' +
     '<span class="tico" aria-hidden="true">' + treeCube(col) + '</span><span class="tmain"><b>' + esc(title) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
     '<span class="chev">' + ICO.chev + '</span></button>';
-  const tt = typeTotal();
+  const tt = typeTotal(), ent = tt.m + (D.tier2 || []).length + tt.r;
   h += '<section class="howto dest">' +
-    dr("enc", "x", L("الموسوعة", "Encyclopedia"), L((tt.m + tt.r) + " مدخلًا", (tt.m + tt.r) + " entries")) +
+    dr("enc", "x", L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا", ent + " entries")) +
     dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length })) +
     dr("map", "m", L("الخريطة الجيولوجية", "Geological map"), L("تكوينات مصر", "Egypt formations")) + '</section>';
   return h;
