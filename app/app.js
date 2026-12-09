@@ -21,7 +21,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-b25c17fb";
+const BUILD = "b-affe1089";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1644,25 +1644,66 @@ function viewTree() {
 
 function viewRocks() {
   const res = classify(S.traits);
+
+  /* how many types still fit every answer he has given: this is the number that makes the screen read as a
+     key rather than a form, and the groups below are ordered by how much they would cut it */
+  const fits = ROCKS_ALL.filter(r => (!S.traits.structure || r.structure === S.traits.structure) &&
+    (!S.traits.grain || r.grain === "any" || r.grain === S.traits.grain) &&
+    (!S.traits.acid || r.acid === "any" || r.acid === S.traits.acid) &&
+    (!S.traits.shade || r.shade === "any" || r.shade === S.traits.shade));
+  const spread = key => {
+    const seen = {};
+    for (const r of fits) { const v = r[key]; if (v && v !== "any") seen[v] = 1; }
+    return Object.keys(seen).length;
+  };
   let h = '<div class="grid">';
   h += '<section class="panel"><h2>' + esc(t("rocks_title")) + '</h2><p class="small">' + esc(t("rocks_intro")) + '</p>';
   h += '<label class="f">' + esc(t("rocks_structure")) + '</label><div class="chips">';
   for (const k of Object.keys(LAB.structure)) h += chip(lab("structure", k), S.traits.structure === k, "App.trait('structure','" + k + "')");
-  h += '</div><label class="f">' + esc(t("rocks_grain")) + '</label><div class="chips">';
-  for (const k of Object.keys(LAB.grain)) h += chip(lab("grain", k), S.traits.grain === k, "App.trait('grain','" + k + "')");
-  h += '</div><label class="f">' + esc(t("rocks_acid")) + '</label><div class="chips">';
-  for (const k of Object.keys(LAB.acid)) h += chip(lab("acid", k), S.traits.acid === k, "App.trait('acid','" + k + "')");
-  h += '</div><label class="f">' + esc(t("rocks_shade")) + '</label><div class="chips">';
-  for (const k of Object.keys(LAB.shade)) h += chip(lab("shade", k), S.traits.shade === k, "App.trait('shade','" + k + "')");
+  h += '</div>';
+  /* a key narrows: every group says how many candidates it would cut, the groups are ordered by that, and a
+     group that can no longer split the remaining set is not shown as if it could */
+  if (fits.length > 1) {
+    const clastic = S.traits.structure === "clastic";
+    const crystal = !!S.traits.structure && !clastic;
+    const grainLabel = clastic ? L("حجم الفتات", "Clast size")
+      : crystal ? L("حجم البلورات", "Crystal size") : t("rocks_grain");
+    const grainHelp = clastic
+      ? L("قِس أكبر الشظايا: ما يُرى بالعين خشن، وما يُرى بالعدسة متوسط، وما لا يُرى ناعم.",
+          "Measure the largest fragments: visible to the eye is coarse, visible under a lens is medium, not visible is fine.")
+      : crystal
+        ? L("البلورات التي تُرى بالعين خشن، والتي يصعب رؤيتها متوسط، وغير المرئية ناعم.",
+            "Crystals visible to the eye are coarse, hard to see is medium, not visible is fine.")
+        : L("اختر البنية أولًا ليأخذ هذا القياس اسمه الصحيح.", "Choose the structure first and this measurement takes its right name.");
+    const groups = [
+      { key: "grain", title: grainLabel, kind: "grain", help: grainHelp },
+      { key: "acid", title: t("rocks_acid"), kind: "acid" },
+      { key: "shade", title: t("rocks_shade"), kind: "shade" }
+    ].map(g => { g.split = spread(g.key); return g; })
+      .filter(g => g.split >= 2 || S.traits[g.key])
+      .sort((a, b) => b.split - a.split);
+    for (const g of groups) {
+      h += '<label class="f">' + esc(g.title) + '</label>' +
+        (g.help ? '<p class="small" style="margin:-2px 0 6px">' + esc(g.help) + '</p>' : '') +
+        '<div class="chips">';
+      for (const k of Object.keys(LAB[g.kind])) h += chip(lab(g.kind, k), S.traits[g.key] === k, "App.trait('" + g.key + "','" + k + "')");
+      h += '</div>';
+    }
+  }
   h += '</div><div class="row" style="margin-top:12px"><button class="btn ghost sm" onclick="App.resetTraits()">' + esc(t("rocks_reset")) + '</button></div></section>';
 
   h += '<section class="panel"><h2>' + esc(t("rocks_result")) + '</h2>';
+  h += '<p class="small">' + esc(L(fits.length + " من " + ROCKS_ALL.length + " نوعًا تنطبق على ما اخترته",
+    fits.length + " of " + ROCKS_ALL.length + " types fit what you picked")) + '</p>';
   /* a tie is the honest answer when several types match everything he recorded: saying "not sure" hid the
      fact that the library holds several equally good fits, so the headline names how many there are */
   const pos = res.ranked.filter(c => c.score > 0);
   const lead = pos[0] || null;
   const near = lead ? pos.filter(c => (lead.score - c.score) < 2) : [];
-  if (!res.any) h += '<p class="small">' + esc(t("rocks_none")) + '</p>';
+  if (fits.length === 1 && S.traits.structure) {
+    h += '<h3>' + esc(nm(fits[0])) + '</h3><p class="small">' +
+      esc(L("هذا النوع الوحيد الذي ينطبق على كل ما اخترته.", "This is the only type that fits everything you picked.")) + '</p>';
+  } else if (!res.any) h += '<p class="small">' + esc(t("rocks_none")) + '</p>';
   else if (res.confident) {
     h += '<h3>' + esc(nm(res.best.r)) + '</h3>';
   } else if (near.length > 1) {
