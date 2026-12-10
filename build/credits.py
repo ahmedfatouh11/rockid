@@ -44,7 +44,7 @@ def _drop_bracket(inner):
     if any(k in low for k in _PLUMBING):
         return True
     t = inner.strip()
-    if t.isupper() and 2 <= len(t) <= 6:   # USGS, NASA: keep the institution's abbreviation
+    if t.isupper() and t.isalpha() and 2 <= len(t) <= 6:   # USGS, NASA: keep the institution's abbreviation
         return False
     return ' ' not in t                      # a single token is a wiki username, not a name
 
@@ -53,7 +53,14 @@ def clean_author(a):
     if not s:
         return ''
     s = re.sub(r'(?i)^\s*no machine-readable author provided\.?\s*', '', s)
+    # Whole Commons credit sentences, not names: "The original uploader was Tillman at English Wikipedia."
+    s = re.sub(r'(?i)^\s*(the\s+)?original\s+uploader\s+(was|is)\s+', '', s)
+    s = re.sub(r'(?i)^\s*uploader\s+(was|is)\s+', '', s)
+    s = re.sub(r'(?i)^\s*uploaded\s+(with permission\s+)?(from\s+)?(user\s+)?\S+\s+by\s+', '', s)
+    s = re.sub(r'(?i)^\s*uploaded\s+by\s+', '', s)
     s = re.sub(r'(?i)^\s*(photo by and|photo by|photograph by|picture by)\s*(\(c\)\s*\d{0,4})?\s*', '', s)
+    s = re.sub(r'(?i)\s+(at|on)\s+(the\s+)?(english|german|french|spanish|italian|dutch|russian|japanese|polish|portuguese)?\s*'
+               r'((de|en|fr|es|it|nl|ru|ja|pl|pt)\.)?wikipedia\.?\s*$', '', s)
     prev = None
     while prev != s:
         prev = s
@@ -62,15 +69,19 @@ def clean_author(a):
     s = re.sub(r'https?://\S+', '', s)
     s = re.sub(r'www\.\S+', '', s)
     s = _DOMAIN.sub(' ', s)                  # a bare hostname is the source's job, not the name's
+    # A connector left holding nothing once the address is gone: "(upload on by)" or a trailing "from".
+    s = re.sub(r'(?i)(?<=\()\s*(upload\w*\s+(on\s+)?by|uploaded by|uploader(\s+(was|is))?|courtesy of|from|via|source)\s+', '', s)
+    s = re.sub(r'(?i)\s*[,;]?\s*(upload\w*\s+(on\s+)?by|uploaded by|uploader(\s+(was|is))?|courtesy of|from|via|source)\s*$', '', s)
     s = re.sub(r'\S+@\S+', '', s)
     s = re.sub(r'(?i)\b(own work|own photo|self-photographed|self photographed)\b', '', s)
     s = re.sub(r'(?i)\(c\)\s*\d{0,4}', '', s)
     s = re.sub(r'(?i)\s*assumed\.?\s*$', '', s)
+    s = re.sub(r'(?i)[,;]?\s*credited as\b.*$', '', s)
     s = s.replace('\u00a9', '')
     s = re.sub(r'^\s*\d{4}\s+', '', s)
+    s = re.sub(r'\(\s*[,;:/\-\s]*\)', '', s)   # a bracket the clean-up emptied
     s = re.sub(r'\s{2,}', ' ', s)
-    s = _CONNECTOR.sub('', s)                # "Joan Rosell, from" once the domain is gone
-    s = re.sub(r'\s*[\-\u2013\u2014]\s*(?=$|[,;])', '', s)   # a dash left holding nothing
+    s = re.sub(r'\s*[\-\u2013\u2014]\s*(?=$|[,;])', '', s)
     s = re.sub(r'\s*[,;]\s*(?=$|[,;])', '', s)
     s = re.sub(r'\s{2,}', ' ', s).strip(' ,;:-\u201c\u201d\"\'')
     return s
