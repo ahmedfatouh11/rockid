@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-174554c0";
+const BUILD = "b-402bf24c";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1849,11 +1849,10 @@ function viewRocks() {
     '<span class="res-badge">' + esc(badge) + '</span></div>' +
     '<p class="res-body">' + esc(verdict) + '</p>' +
     (sub ? '<p class="res-sub">' + esc(sub.trim()) + '</p>' : '') +
-    '<p class="res-sub">' + esc(answered
-      ? L(ranked + " من " + ROCKS.length + " نوعًا يرتّبها المُعرِّف تنطبق على ما اخترته",
-          ranked + " of " + ROCKS.length + " types the identifier ranks fit what you picked")
-      : L(ranked + " من " + ROCKS.length + " نوعًا يرتّبها المُعرِّف",
-          ranked + " of " + ROCKS.length + " types the identifier ranks")) + '</p>' +
+    /* the count only appears once there is an answer to count: with none, "30 of 30" beside
+       "no answers yet" reads as thirty candidates that all fit, which is not what the card says */
+    (answered ? '<p class="res-sub">' + esc(L(ranked + " من " + ROCKS.length + " نوعًا يرتّبها المُعرِّف تنطبق على ما اخترته",
+      ranked + " of " + ROCKS.length + " types the identifier ranks fit what you picked")) + '</p>' : '') +
     '</section>';
 
   const r = ROCKS_ALL.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
