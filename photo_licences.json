@@ -3349,5 +3349,77 @@
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
   "changes": "resized to 900px long side"
+ },
+ "tectonite": {
+  "kind": "r",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:L-tectonite_23.jpg",
+  "file": "File:L-tectonite 23.jpg",
+  "width": 2510,
+  "height": 1853,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "fault_gouge": {
+  "kind": "r",
+  "author": "Qfl247 (talk) (Transferred by Citypeek/Original up",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FaultGouge.JPG",
+  "file": "File:FaultGouge.JPG",
+  "width": 2048,
+  "height": 1536,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "spongolite": {
+  "kind": "r",
+  "author": "Titus Tscharntke",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mountain_Barker_stone_spongolite_texture.jpg",
+  "file": "File:Mountain Barker stone spongolite texture.jpg",
+  "width": 2560,
+  "height": 1920,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "jadeitite": {
+  "kind": "r",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jadeitite_(jadeite_jade)_(Burma)_2_(24666650906).jpg",
+  "file": "File:Jadeitite (jadeite jade) (Burma) 2 (24666650906).jpg",
+  "width": 2610,
+  "height": 2280,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "coralline_rock": {
+  "kind": "r",
+  "author": "Paul Christian B. Yang-ed",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coralline_limestone_outcrop_along_Puray-Mascap_road,_Rodriguez,_Rizal_Province,_Philippines_01.jpg",
+  "file": "File:Coralline limestone outcrop along Puray-Mascap road, Rodriguez, Rizal Province, Philippines 01.jpg",
+  "width": 4624,
+  "height": 2604,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "purbeck_marble": {
+  "kind": "r",
+  "author": "Suffolk County Council Archaeology Service, Andrew",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Medieval_Purbeck_Limestone_Mortar_(FindID_290927).jpg",
+  "file": "File:Medieval Purbeck Limestone Mortar (FindID 290927).jpg",
+  "width": 1772,
+  "height": 821,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
  }
 }

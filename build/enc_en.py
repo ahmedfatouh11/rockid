@@ -387,13 +387,15 @@ def mineral_article_en(e):
     if ph:
         capt = ''
         if cr:
-            capt = ('<figcaption>Photo: <a href="%s" rel="noopener">%s</a> · Licence: <span class="lat">%s</span>%s</figcaption>'
-                    % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else ''))
+            capt = ('<figcaption>Photo: <a href="%s" rel="noopener">%s</a> · Licence: %s%s</figcaption>'
+                    % (E(cr[2]), E(cr[0]), A.lic_html(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else ''))
         w_, h_ = A.dims(ph)
         fig = ('<figure class="ph"><img src="../../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>'
                % (ph, E(e['en']), w_, h_, w_, h_, capt))
+    elif (A.d.get('photoHot') or {}).get(e['id']):
+        fig = A.hot_box(A.d['photoHot'][e['id']], 'en')
     else:
-        fig = '<p class="sm mut">No photograph of this mineral yet.</p>'
+        fig = '<p class="sm mut">No photo — a colour sketch only</p>'
     lead = (m.get('descEn') or '').strip()
     if cit and eg_removed(cit):
         lead = drop_s(lead, EGP_EN)
@@ -526,8 +528,8 @@ def rock_article_en(e):
     if ph:
         capt = ''
         if cr:
-            capt = ('<figcaption>Photo: <a href="%s" rel="noopener">%s</a> · Licence: <span class="lat">%s</span>%s</figcaption>'
-                    % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else ''))
+            capt = ('<figcaption>Photo: <a href="%s" rel="noopener">%s</a> · Licence: %s%s</figcaption>'
+                    % (E(cr[2]), E(cr[0]), A.lic_html(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else ''))
         w_, h_ = A.dims(ph)
         fig = ('<figure class="ph"><img src="../../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>'
                % (ph, E(e['en']), w_, h_, w_, h_, capt))
@@ -543,12 +545,9 @@ def rock_article_en(e):
                    ) % (E(hot['url']), E(e['en']), E(e['id']), E(hot['page']), E(hot['author']), lic,
                         (' · ' + E(hot.get('noteEn') or hot.get('note'))) if (hot.get('noteEn') or hot.get('note')) else '', E(e['id']), E(hot['page']))
         else:
-            fig = ('<div class="box"><b>Photo at the source.</b> <span class="badge">%s</span> '
-                   '<a href="%s" rel="noopener">%s</a>%s</div>'
-                   ) % (E(hot.get('labelEn') or hot.get('label') or 'Rights not confirmed'), E(hot['page']), E(hot['author']),
-                        (' · ' + E(hot.get('noteEn') or hot.get('note'))) if (hot.get('noteEn') or hot.get('note')) else '')
+            fig = A.hot_box(hot, 'en')
     else:
-        fig = '<p class="sm mut">No photograph of this rock yet.</p>'
+        fig = '<p class="sm mut">No photo — a colour sketch only</p>'
     lead = ((r2.get('leadEn') if r2 else r.get('descEn')) or '').strip()
     if cit and eg_removed(cit):
         lead = drop_s(lead, EGP_EN)

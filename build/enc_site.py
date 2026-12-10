@@ -241,6 +241,22 @@ def licence_url(name):
         return 'https://creativecommons.org/licenses/%s/%s/' % ('-'.join(parts), m.group(3))
     return None
 
+def lic_html(name):
+    n = (name or '').strip()
+    u = licence_url(n)
+    return ('<a href="%s" rel="noopener" class="lat">%s</a>' % (E(u), E(n))) if u else ('<span class="lat">%s</span>' % E(n))
+
+def hot_box(hot, lang='ar'):
+    if lang == 'ar':
+        return ('<div class="box">لا صورة مرخّصة معروضة لهذا المدخل. الصورة على صفحة مصدرها: <span class="badge">%s</span> '
+                '<a href="%s" rel="noopener">%s</a>%s</div>') % (
+            E(hot.get('label') or 'حقوق الصورة غير مؤكدة'), E(hot['page']), E(hot['author']),
+            (' · ' + E(hot['note'])) if hot.get('note') else '')
+    return ('<div class="box">No licensed photo is shown for this entry. The picture is on its source page: <span class="badge">%s</span> '
+            '<a href="%s" rel="noopener">%s</a>%s</div>') % (
+        E(hot.get('labelEn') or hot.get('label') or 'Rights not confirmed'), E(hot['page']), E(hot['author']),
+        (' · ' + E(hot.get('noteEn') or hot.get('note'))) if (hot.get('noteEn') or hot.get('note')) else '')
+
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
     return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + LBG_CSS + '</style>' + extra_head + '</head><body>' + LBG_HTML + '<div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + LBG_JS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
@@ -424,9 +440,10 @@ def mineral_article(e):
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
         capt = ''
-        if cr: capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '')
+        if cr: capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: %s%s</figcaption>' % (E(cr[2]), E(cr[0]), lic_html(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '')
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
-    else: fig = '<p class="sm mut">لا توجد صورة لهذا المعدن بعد.</p>'
+    elif (d.get('photoHot') or {}).get(e['id']): fig = hot_box(d['photoHot'][e['id']])
+    else: fig = '<p class="sm mut">لا توجد صورة — رسم تقريبي للون فقط</p>'
     lead = e['lead']; tests = e.get('tests')
     if cit:
         if eg_removed(cit): lead = drop_s(lead, EGP)
@@ -507,9 +524,10 @@ def rock2_article(e):
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span>%s<div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), al, badges)
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
-        capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
+        capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: %s%s</figcaption>' % (E(cr[2]), E(cr[0]), lic_html(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
-    else: fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
+    elif (d.get('photoHot') or {}).get(e['id']): fig = hot_box(d['photoHot'][e['id']])
+    else: fig = '<p class="sm mut">لا توجد صورة — رسم تقريبي للون فقط</p>'
     body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(lead_keys))
     if r.get('ref'): body += '<div class="box refb"><b>مدخل مرجعي.</b> %s</div>' % E(r['ref'])
     if r.get('caveat'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(r['caveat'])
@@ -562,7 +580,7 @@ def rock_article(e):
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span>%s%s</div>' % (E(e['ar']), E(e['en']), al, ('<div class="badges"><span class="badge refb">مدخل مرجعي</span></div>' if lg.get('ref') else ''))
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
-        capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
+        capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: %s%s</figcaption>' % (E(cr[2]), E(cr[0]), lic_html(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     elif (d.get('photoHot') or {}).get(e['id']):
         hot = d['photoHot'][e['id']]
@@ -576,11 +594,8 @@ def rock_article(e):
                    ) % (E(hot['url']), E(e['en']), E(e['id']), E(hot['page']), E(hot['author']), lic,
                         (' · ' + E(hot['note'])) if hot.get('note') else '', E(e['id']), E(hot['page']))
         else:
-            fig = ('<div class="box"><b>صورة عند المصدر.</b> <span class="badge">%s</span> '
-                   '<a href="%s" rel="noopener">%s</a>%s</div>'
-                   ) % (E(hot.get('label') or 'حقوق الصورة غير مؤكدة / Rights not confirmed'), E(hot['page']), E(hot['author']),
-                        (' · ' + E(hot['note'])) if hot.get('note') else '')
-    elif e['kind'] == 'r': fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
+            fig = hot_box(hot)
+    elif e['kind'] == 'r': fig = '<p class="sm mut">لا توجد صورة — رسم تقريبي للون فقط</p>'
     rlead = e['lead']
     if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)
     dm = cc.get('description')
