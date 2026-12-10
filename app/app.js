@@ -8,9 +8,33 @@ const ROCKS_ALL = D.rocks.concat(D.rocks2 || []);
    and an <img> pointing at that token would be a broken picture. */
 const okImg = u => typeof u === "string" && (u.indexOf("data:image/") === 0 || /^photos\/[\w.-]+\.jpg$/.test(u));
 const onlyImgs = o => { const r = {}; for (const k in (o || {})) if (okImg(o[k])) r[k] = o[k]; return r; };
-const PHOTOS = onlyImgs(D.photos), CREDITS = D.credits || {}, THUMBS = D.thumbs || {};
+const CREDITS = D.credits || {}, RCREDITS = D.rcredits || {}, THUMBS = D.thumbs || {};
 const PHNOTE = D.photoNotes || {};
-const RPHOTOS = onlyImgs(D.rphotos), RCREDITS = D.rcredits || {}, FEAT = D.feat || {m:{},r:{}};
+const FEAT = D.feat || {m:{},r:{}};
+
+/* ---------- photo licences: three states, the same rule the encyclopedia follows ----------
+   1  our record names a licence            -> embed the photo, credit it, link the licence
+   2  a file with no licence, no permission -> never embed it; link the source page instead
+   3  source page only                      -> link only
+   The unlicensed badge belongs to 2 and 3, never to 1. A photo without a named licence is
+   filtered out here, so no screen can embed one by accident. */
+const LIC_NONE = {"": 1, "not licensed": 1, "no licence": 1, "no license": 1, "unknown": 1, "none": 1, "n/a": 1};
+function licUrl(l) {
+  const s = String(l || "").trim();
+  if (/^cc0/i.test(s)) return "https://creativecommons.org/publicdomain/zero/1.0/";
+  const m = /^CC BY(-SA)? (\d\.\d)(?: ([a-z]{2}))?$/i.exec(s);
+  if (!m) return "";
+  return "https://creativecommons.org/licenses/" + (m[1] ? "by-sa" : "by") + "/" + m[2] + "/" + (m[3] ? m[3] + "/" : "");
+}
+function licOK(kind, id) {
+  const cr = (kind === "r" ? RCREDITS : CREDITS)[id];
+  if (!cr || !cr[1] || LIC_NONE[String(cr[1]).trim().toLowerCase()]) return false;
+  if (!cr[2]) return false;
+  return true;
+}
+const licOnly = (o, kind) => { const r = {}; for (const k in (o || {})) if (licOK(kind, k)) r[k] = o[k]; return r; };
+const PHOTOS = licOnly(onlyImgs(D.photos), "m");
+const RPHOTOS = licOnly(onlyImgs(D.rphotos), "r");
 const SPEC = D.specimens || [], LONG = D.long || {}, SPHOTOS = (function () { const r = {}; for (const k in (D.sphotos || {})) { const l = [].concat(D.sphotos[k]).filter(okImg); if (l.length) r[k] = l; } return r; })();
 const LS = "rockid.web.v1";
 
@@ -22,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-b0be5b22";
+const BUILD = "b-7832f35a";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -424,6 +448,19 @@ function CNT() {
   const t = typeTotal();
   return { entries: t.m + (D.tier2 || []).length + t.r, minerals: t.m + (D.tier2 || []).length,
            rocks_encyclopedia: t.r, rocks_identified: ROCKS.length, rocks_extra: Math.max(0, t.r - ROCKS.length) };
+}
+/* the credit: author, the licence as a link, then the source page */
+function creditLine(cr) {
+  const lu = licUrl(cr[1]);
+  const lic = lu ? '<a href="' + esc(lu) + '" target="_blank" rel="noopener">' + esc(cr[1]) + '</a>' : esc(cr[1]);
+  return '<p class="small">' + esc(L("الصورة", "Photo")) + ': ' + (cr[0] ? esc(cr[0]) + ' — ' : '') + lic + '</p>' +
+    (cr[2] ? '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '');
+}
+/* states 2 and 3: no embed, a link to the page that holds the picture */
+function sourceOnly(cr) {
+  return '<p class="small">' + esc(L("لا صورة مرخّصة معروضة لهذا المدخل. الصورة على صفحة مصدرها:",
+    "No licensed photo is shown for this entry. The picture is on its source page:")) + '</p>' +
+    (cr[2] ? '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '');
 }
 function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
 function thumb(id, cls) {
@@ -1553,15 +1590,14 @@ function viewLibrary() {
       esc(L("امسح البحث", "Clear the search")) + '</button></div></section>';
     return h + '</div>';
   }
-  const cr = PHOTOS[m.id] ? CREDITS[m.id] : null;
+  const cr = CREDITS[m.id];
   h += '<section class="panel" id="minpanel">';
   h += '<h2>' + esc(nm(m)) + ' <span class="small">' + esc(ar() ? m.en : m.ar) + '</span></h2>';
   h += '<div class="minphoto">';
   h += thumb(m.id, "thumb big");
-  h += cr ? '<p class="small">' + esc(t("photo_credit", { a: cr[0], l: cr[1] })) + '</p>' +
-            '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' +
-            '<p class="small">' + esc(t("photo_full_note")) + '</p>'
-          : '<p class="small">' + esc(t("no_photo")) + '</p><p class="small">' + esc(t("no_photo_note")) + '</p>';
+  h += (PHOTOS[m.id] && licOK("m", m.id)) ? creditLine(cr) + '<p class="small">' + esc(t("photo_full_note")) + '</p>'
+      : (cr && cr[2]) ? sourceOnly(cr)
+      : '<p class="small">' + esc(t("no_photo")) + '</p><p class="small">' + esc(t("no_photo_note")) + '</p>';
   h += '</div><div class="minfacts">';
   h += '<dl class="kv">' + kv(t("library_formula"), m.formula) + kv(t("library_group"), m.group) + (m.system ? kv(t("library_system"), ar() ? m.system : m.systemEn) : "") +
        kvr(t("library_hardness"), m.hMin + (m.hMax !== m.hMin ? " - " + m.hMax : "")) +
@@ -1805,10 +1841,9 @@ function viewRocks() {
   const r = ROCKS_ALL.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
   const rp = RPHOTOS[r.id], rc = RCREDITS[r.id];
   h += '<section class="panel" id="rockpanel"><h2>' + esc(nm(r)) + ' <span class="small">' + esc(ar() ? r.en : r.ar) + '</span></h2>' +
-    (rp ? '<img class="shot" src="' + rp + '" alt="">' +
-      (rc ? '<p class="small">' + esc(t("photo_credit", { a: rc[0], l: rc[1] })) + '</p>' +
-        (PHNOTE[r.id] ? '<p class="small">' + esc(ar() ? (PHNOTE[r.id].ar || "") : (PHNOTE[r.id].en || "")) + '</p>' : '') +
-        '<p><a class="btn ghost sm" href="' + esc(rc[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '') : '') +
+    (rp ? '<img class="shot" src="' + rp + '" alt="">' + creditLine(rc) +
+        (PHNOTE[r.id] ? '<p class="small">' + esc(ar() ? (PHNOTE[r.id].ar || "") : (PHNOTE[r.id].en || "")) + '</p>' : '')
+      : (rc && rc[2] ? sourceOnly(rc) : '')) +
     '<p class="small">' + esc(lab("cls", r.cls)) + '</p>' +
     (r.ref ? '<p class="small"><b>' + esc(ar() ? 'مدخل مرجعي.' : 'Reference entry.') + '</b> ' + esc(r.ref) + '</p>' : '') +
     '<p>' + esc(body(r, "desc") || r.lead || "") + '</p>' +
