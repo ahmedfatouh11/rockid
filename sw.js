@@ -296,6 +296,7 @@ var PRECACHE = [
  "enc/r/purbeck_marble/index.html",
  "enc/species/index.html",
  "guide/index.html",
+ "guide/en/index.html",
  "manifest.webmanifest",
  "fonts/Montserrat-latin.woff2",
  "fonts/Plex-Regular.woff2",
