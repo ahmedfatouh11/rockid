@@ -187,15 +187,8 @@ var u=/^(https?:|\/)/.test(p.thumb)?p.thumb:"../../app/"+p.thumb;
 /* a span, not a link: a row that is already a link cannot hold another one, and the browser
    would hoist this out of the row. The source page is linked from the credit line instead. */
 return '<span class="th" title="'+esc(p.author+" — "+p.licence)+'"><img src="'+esc(u)+'" alt="" width="56" height="56" loading="lazy" decoding="async"></span>'}
-function cleanAuthor(a){a=String(a||"");
-/* a bare domain in a name is the site, not the person: drop the domain and the word it leaves behind */
-a=a.replace(/(^|[\s\-–—·,(])(?:https?:\/\/)?(?:www\.)?[\w.-]+\.(?:com|org|net|de|edu|gov|uk|fr|it|nl|es|ca|au|info|io|co|ru|cz|at|ch|se|no|dk|fi|pl|be|jp|cn|in|br|mx)[^\s),;]*/gi,"$1");
-a=a.replace(/\(\s*upload(?:ed)?\s+on\s+/i,"(");
-a=a.replace(/\(\s*\)/g,"");
-a=a.replace(/[\s\-–—·,]+(?:from|by|on)\s*$/i,"");
-return a.replace(/[\s\-–—·,]+$/,"").replace(/\s{2,}/g," ").trim()}
 function credOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";var lu=licUrl(p.licence);
-var who=cleanAuthor(p.author)||p.author;
+var who=p.author;
 var full=esc(who)+" · "+esc(p.licence);
 return '<span class="en lat cr" title="'+full+'"><a class="au" href="'+esc(p.source)+'" target="_blank" rel="noopener" title="'+esc(who)+'">'+esc(who)+"</a><span class='sep'> · </span>"+(lu?'<a class="lic" href="'+esc(lu)+'" target="_blank" rel="noopener" class="lat">'+esc(p.licence)+"</a>":'<span class="lic">'+esc(p.licence)+"</span>")+"</span>"}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
