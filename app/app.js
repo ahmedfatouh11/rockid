@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-0ae2aa91";
+const BUILD = "b-ccc37a99";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2077,6 +2077,22 @@ function viewSettings() {
   const keyOn = !!String(S.key || "").trim();
   let h = '<div class="grid"><section class="panel"><h1>' + esc(t("nav_settings")) + '</h1>' +
     '<p class="small">' + esc(L("اللغة والمظهر والمفتاح", "Language, theme, key")) + '</p></section>';
+  /* the account sits here too: the notebook and the saved samples are the parts that need one */
+  const acc = (window.RockAuth && RockAuth.user()) || null;
+  h += '<section class="panel"><h3>' + esc(L("الحساب", "Account")) + '</h3>';
+  if (acc) {
+    h += '<p class="small" style="margin:0">' + esc(L("مسجّل الدخول", "Signed in")) + ': <bdi><b>' + esc(acc.email) + '</b></bdi></p>' +
+      '<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn ghost sm" onclick="App.go(\'profile\')">' +
+      esc(L("ملفي الشخصي", "My profile")) + '</button>' +
+      '<button class="btn ghost sm" onclick="App.authOut()">' + esc(L("تسجيل الخروج", "Sign out")) + '</button></div>';
+  } else {
+    h += '<p class="small" style="margin:0">' + esc(L("عيّناتك ودفترك يحتاجان حسابًا. التصوير والموسوعة يعملان بلا حساب.",
+      "Your samples and notebook need an account. Capture and the encyclopedia work without one.")) + '</p>' +
+      '<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn sm" onclick="App.go(\'signin\')">' +
+      esc(L("تسجيل الدخول", "Sign in")) + '</button>' +
+      '<button class="btn ghost sm" onclick="App.go(\'signup\')">' + esc(L("إنشاء حساب", "Create an account")) + '</button></div>';
+  }
+  h += '</section>';
   /* the two preferences share one card */
   h += '<section class="panel"><h3>' + esc(t("settings_lang")) + '</h3>' +
     '<div class="row" role="group" aria-label="' + esc(t("settings_lang")) + '">' +
@@ -2450,6 +2466,11 @@ function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
   h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
   h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(L("الرئيسية", "Home")) + '</button>';
+  /* the account first: it is what the notebook and the saved samples hang on */
+  const du = (window.RockAuth && RockAuth.user()) || null;
+  h += '<button class="draweritem" onclick="App.go(\'' + (du ? 'profile' : 'signin') + '\')">' +
+    esc(du ? L("حسابي", "My account") : L("تسجيل الدخول", "Sign in")) +
+    (du && du.email ? '<span class="small" style="display:block;opacity:.72;font-weight:500">' + esc(du.email) + '</span>' : '') + '</button>';
   const GROUPS = [
     [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
     [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["about", "about_title"]]],

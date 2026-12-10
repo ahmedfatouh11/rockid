@@ -60,12 +60,12 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
     .burger:hover{background:rgba(124,58,237,.30);border-color:rgba(124,58,237,.65)}
   }
   /* drawer */
-  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .18s ease-out;z-index:8}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .18s ease-out;z-index:35}
   .scrim.on{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(88vw,380px);z-index:9;background:#101012;
+  .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(88vw,380px);z-index:40;background:#101012;
     border-inline-start:1px solid var(--line);transform:translateX(-105%);visibility:hidden;
     transition:transform .22s cubic-bezier(.2,.7,.2,1);
-    display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:-12px 0 40px rgba(0,0,0,.5)}
+    display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:-12px 0 40px rgba(0,0,0,.5)}
   html[dir="ltr"] .drawer{transform:translateX(105%)}
   .drawer.on,html[dir] .drawer.on{transform:none;visibility:visible}
   .dhead{position:sticky;top:0;background:#101012;display:flex;align-items:center;justify-content:space-between;
@@ -84,7 +84,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   .drow .hint{color:var(--muted);font-size:12.5px;font-weight:500}
   .drow.big{font-size:16px;font-weight:800;border-top:1px solid var(--line)}
   .dsep{height:1px;background:var(--line);margin:6px 16px}
-  .dlabel{padding:10px 16px 4px;color:var(--muted);font-size:11.5px;letter-spacing:.14em;font-weight:700}
+  .dlabel{padding:14px 16px 6px;color:var(--muted);font-size:11.5px;letter-spacing:.14em;font-weight:700}
   .dgrp{border-top:1px solid rgba(255,255,255,.06)}
   .dgrp>summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:14px;font-weight:600;display:flex;
     align-items:center;gap:8px;transition:background .13s ease-out}
@@ -680,7 +680,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   .arrchev{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;
     border-radius:14px;text-decoration:none;flex:0 0 auto;color:inherit}
   /* the about copy and the sources live in the menu now */
-  .dfoot{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .dfoot{margin:0;padding:0 16px;color:var(--muted);font-size:12.5px;line-height:1.7}
   .dfoot.meta{margin-top:8px;color:#C9B8F2;font-size:12px;font-weight:600}
 
   /* narrow and short screens: the photograph gives way so the two cards still end on the first screen */
@@ -756,7 +756,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   
 </div>
 <button id="gotop" type="button" aria-label="لأول الصفحة"><svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>
-<aside id="drawer" class="drawer" aria-hidden="true"><div class="dhead"><b><span data-ar="الصخور والمعادن" data-en="Rocks &amp; Minerals">الصخور والمعادن</span></b><button class="x" id="dclose" type="button" aria-label="إغلاق">✕</button></div><div class="dhalf"><a class="drow" href="guide/"><span data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</span><span class="hint"><span data-ar="خطوة بخطوة" data-en="step by step">خطوة بخطوة</span></span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="الموسوعة" data-en="ENCYCLOPEDIA">الموسوعة</span></div><div class="dhalf"><a class="drow big" href="enc/minerals/"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar="٧٦" data-en="76">٧٦</span></a><a class="drow big" href="enc/rocks/"><span data-ar="الصخور" data-en="Rocks">الصخور</span><span class="hint" data-ar="٨١" data-en="81">٨١</span></a><a class="drow big" href="enc/species/"><span data-ar="فهرس الأنواع المعدنية" data-en="Mineral Species Index">فهرس الأنواع المعدنية</span><span class="hint" data-ar="٦٣٢٨" data-en="6328">٦٣٢٨</span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="عن التطبيق" data-en="ABOUT">عن التطبيق</span></div><div class="dhalf"><p class="dfoot" data-ar="المطابقة تعمل على الجهاز بدون إنترنت، والنتيجة تقدير من صورة لا تحليل معملي. وبياناتك تبقى على جهازك." data-en="Matching runs on the device with no internet, and the answer is an estimate from a photo, not a lab result. Your data stays on your device.">المطابقة تعمل على الجهاز بدون إنترنت، والنتيجة تقدير من صورة لا تحليل معملي. وبياناتك تبقى على جهازك.</p></div><div class="dsep"></div><div class="dlabel"><span data-ar="المصادر" data-en="SOURCES">المصادر</span></div><div class="dhalf"><p class="dfoot" data-ar="صور المكتبة من ويكيميديا كومنز ومتحف Naturalis: ملكية عامة، CC0، ورخص CC BY-SA مع ذكر المصدر لكل صورة." data-en="Library photographs come from Wikimedia Commons and Naturalis: public domain, CC0, and CC BY-SA with the source named for each image.">صور المكتبة من ويكيميديا كومنز ومتحف Naturalis: ملكية عامة، CC0، ورخص CC BY-SA مع ذكر المصدر لكل صورة.</p><p class="dfoot meta" data-ar="١٥٧ مادة · ٧٦ معدناً · ٨١ صخراً · ٦٣٢٨ نوعاً" data-en="157 entries · 76 minerals · 81 rocks · 6,328 species">١٥٧ مادة · ٧٦ معدناً · ٨١ صخراً · ٦٣٢٨ نوعاً</p></div></aside>
+<aside id="drawer" class="drawer" aria-hidden="true"><div class="dhead"><b><span data-ar="الصخور والمعادن" data-en="Rocks &amp; Minerals">الصخور والمعادن</span></b><button class="x" id="dclose" type="button" aria-label="إغلاق">✕</button></div><div class="dhalf"><a class="drow" id="auth" href="app/#signin" rel="nofollow"><span id="authlabel" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span class="hint" id="authhint"></span></a><a class="drow" href="guide/"><span data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</span><span class="hint"><span data-ar="خطوة بخطوة" data-en="step by step">خطوة بخطوة</span></span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="الموسوعة" data-en="ENCYCLOPEDIA">الموسوعة</span></div><div class="dhalf"><a class="drow big" href="enc/minerals/"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar="٧٦" data-en="76">٧٦</span></a><a class="drow big" href="enc/rocks/"><span data-ar="الصخور" data-en="Rocks">الصخور</span><span class="hint" data-ar="٨١" data-en="81">٨١</span></a><a class="drow big" href="enc/species/"><span data-ar="فهرس الأنواع المعدنية" data-en="Mineral Species Index">فهرس الأنواع المعدنية</span><span class="hint" data-ar="٦٣٢٨" data-en="6328">٦٣٢٨</span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="عن التطبيق" data-en="ABOUT">عن التطبيق</span></div><div class="dhalf"><p class="dfoot" data-ar="المطابقة تعمل على الجهاز بدون إنترنت، والنتيجة تقدير من صورة لا تحليل معملي. وبياناتك تبقى على جهازك." data-en="Matching runs on the device with no internet, and the answer is an estimate from a photo, not a lab result. Your data stays on your device.">المطابقة تعمل على الجهاز بدون إنترنت، والنتيجة تقدير من صورة لا تحليل معملي. وبياناتك تبقى على جهازك.</p></div><div class="dsep"></div><div class="dlabel"><span data-ar="المصادر" data-en="SOURCES">المصادر</span></div><div class="dhalf"><p class="dfoot" data-ar="صور المكتبة من ويكيميديا كومنز ومتحف Naturalis: ملكية عامة، CC0، ورخص CC BY-SA مع ذكر المصدر لكل صورة." data-en="Library photographs come from Wikimedia Commons and Naturalis: public domain, CC0, and CC BY-SA with the source named for each image.">صور المكتبة من ويكيميديا كومنز ومتحف Naturalis: ملكية عامة، CC0، ورخص CC BY-SA مع ذكر المصدر لكل صورة.</p><p class="dfoot meta" data-ar="١٥٧ مادة · ٧٦ معدناً · ٨١ صخراً · ٦٣٢٨ نوعاً" data-en="157 entries · 76 minerals · 81 rocks · 6,328 species">١٥٧ مادة · ٧٦ معدناً · ٨١ صخراً · ٦٣٢٨ نوعاً</p></div></aside>
 <div class="scrim" id="scrim"></div>
 
 
@@ -770,6 +770,22 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   document.documentElement.dir = ar ? "rtl" : "ltr";
   document.title = ar ? "الصخور والمعادن" : "Rocks & Minerals";
   var els = document.querySelectorAll("[data-ar]");
+  /* the sign-in row opens the app's own account screens, and names the account when this device has one */
+  (function paintAuth(){
+    var row = document.getElementById("auth"), lab = document.getElementById("authlabel"), hint = document.getElementById("authhint");
+    if (!row) return;
+    var u = null;
+    try { var st = JSON.parse(localStorage.getItem("rockid.auth.v1") || "null"); if (st && st.access) u = st; } catch (e) {}
+    var name = u ? (u.email || ((u.first || "") + " " + (u.last || "")).trim()) : "";
+    row.setAttribute("href", u ? "app/#profile" : "app/#signin");
+    if (lab) {
+      lab.setAttribute("data-ar", u ? "حسابي" : "تسجيل الدخول");
+      lab.setAttribute("data-en", u ? "My account" : "Sign in");
+      lab.setAttribute("data-live", "1");
+      lab.textContent = u ? (ar ? "حسابي" : "My account") : (ar ? "تسجيل الدخول" : "Sign in");
+    }
+    if (hint) hint.textContent = name;
+  })();
   for (var i = 0; i < els.length; i++) {
     if (els[i].hasAttribute("data-live")) continue;
     els[i].textContent = ar ? els[i].getAttribute("data-ar") : els[i].getAttribute("data-en");
