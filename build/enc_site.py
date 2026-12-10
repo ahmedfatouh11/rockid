@@ -644,22 +644,40 @@ STATD = {'A': ['اسم معتمد', 'اسم معتمدته الجمعية الد
  'H': ['افتراضي', 'وجوده مفترض بحسب التركيب، ولم يُعثر عليه في الطبيعة.'],
  'unnamed - invalid': ['بلا اسم، غير صالح', 'لا يحمل اسمًا معتمدًا، ولا يُعدّ نوعًا صالحًا.']}
 SPJS = '''<script>(function(){%NZ% var LIB=%LIB%,STAT=%STAT%,STATD=%STATD%;
-var items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
+var SP={},items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function AD(n){return String(n)}
 function stat(x){return x.ima[0]||""}
 function code(x){var m=/\(([A-Za-z]+)\)$/.exec(stat(x));return m?m[1]:stat(x)}
 function valid(x){return /\((A|G|Rd|Rn)\)$/.test(stat(x))}
 function rank(x){return LIB[x.q]?0:(valid(x)?1:2)}
+/* the licence link is the same mapping the articles use, so a species thumb is credited the same way */
+function licUrl(n){n=String(n||"").trim();if(!n)return "";
+if(n==="CC0")return "https://creativecommons.org/publicdomain/zero/1.0/";
+if(n==="Public domain")return "https://creativecommons.org/publicdomain/mark/1.0/";
+var m=/^CC BY(-[A-Z]{2})?(-SA)? ([0-9.]+)(?: ([a-z]{2}))?/.exec(n);if(!m)return "";
+var parts=["by"];if(m[1])parts.push(m[1].replace("-","").toLowerCase());if(m[2])parts.push("sa");
+return "https://creativecommons.org/licenses/"+parts.join("-")+"/"+m[3]+"/"+(m[4]?m[4]+"/":"")}
+/* one species thumb, only when the record carries its credit too: a thumb without its author and licence is not shown */
+function thumbOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";
+var u=/^(https?:|\/)/.test(p.thumb)?p.thumb:"../../app/"+p.thumb;
+return '<a class="th" href="'+esc(p.source)+'" target="_blank" rel="noopener" title="'+esc(p.author+" — "+p.licence)+'"><img src="'+esc(u)+'" alt="" width="56" height="56" loading="lazy" decoding="async"></a>'}
+function credOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";var lu=licUrl(p.licence);
+return '<span class="en lat cr">'+esc(p.author)+" · "+(lu?'<a href="'+esc(lu)+'" rel="noopener" class="lat">'+esc(p.licence)+"</a>":esc(p.licence))+"</span>"}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[3]?'<img src="../../app/'+L[3]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
+var th=thumbOf(x.q),cr=credOf(x.q);
 var meta=esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")),sl=STAT[stat(x)]||"";
-var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+'</span></span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
+var inner=(th||im)+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+'</span>'+cr+'</span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
 h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
 list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=AD(view.length)+" من "+AD(items.length)+" نوعًا"}
 function hays(x){if(!x._h){x._h=nzs(x.en)+" "+nzs(x.f[0]||"")+" "+nzs((LIB[x.q]||[])[1]||"")}return x._h}
 function filter(){var s=nzs(q.value.trim()),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||qscore(s,hays(x))>0)});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+/* app/species_photos.json is written by the photo pipeline and may not exist yet: a missing file leaves
+   every row exactly as it was, and a row with no record gets no image and no gap */
+fetch("../../app/species_photos.json").then(function(r){return r.ok?r.json():null}).then(function(j){
+if(j&&typeof j==="object"&&!Array.isArray(j)){SP=j;if(items.length)draw(true)}}).catch(function(){});
 fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: ويكيداتا (CC0). الاسم المعروض لاتيني، والصيغة والنظام البلوري منها، وحالة الاسم من تسمية الجمعية الدولية للمعادن (IMA).";
 var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=code(x);o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
 function statInfo(c){var d=STATD[c]||[STAT[c]||c,""];var b=document.getElementById("statbox");
@@ -670,6 +688,7 @@ def species():
     lib = {m['qid']: [m['id'], m['ar'], 0, d['thumbs'].get(m['id'], '')] for m in MINS if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
     n = len(json.load(open('app/mineral_index.json'))['items'])
     body = bar(2, [('../', 'الموسوعة'), ('../minerals/', 'المعادن'), (None, 'فهرس الأنواع')])
+    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card2);display:block}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .cr{font-size:11px;line-height:1.4;opacity:.8}.row .cr a{color:inherit;text-decoration:underline}</style>'
     body += '<div class="hero"><h1>فهرس الأنواع المعدنية</h1><p>%s نوعًا: أسماء وصيغ ونظام بلوري وحالة الاعتماد، وليست مقالات. المعادن التي لها مقال في الموسوعة تظهر أولًا وتفتح مقالها.</p></div>' % an(n)
     body += '<div class="note"> الأسماء العربية لا تُعرض إلا لمعادن الموسوعة، فلا نعرض اسمًا عربيًّا ما لم يتفق عليه مصدر ثانٍ.</div>'
     body += '<p class="sm mut">الحالة بجانب كل اسم هي حالة الاسم نفسه في تسمية الجمعية الدولية للمعادن (IMA)، لا جهة تملك المعدن: اسم معتمد، أو قديم معتمد، أو أُعيد تعريفه، أو تغيّر، أو غير معتمد. اضغط الحالة ليُشرح معناها.</p>'
