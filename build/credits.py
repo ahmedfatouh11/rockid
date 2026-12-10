@@ -14,29 +14,79 @@ guide_en.py is last because it builds guide/en/index.html from the Arabic guide,
 already carry the current wording and the current build stamp.
 """
 import json
+import re
 
 d = json.load(open('app/data.json'))
 man = json.load(open('photo_licences.json'))
 rocks = [e['id'] for e in d['rocks']] + [e['id'] for e in d.get('rocks2', [])]
 mins = [e['id'] for e in d['minerals']] + [e['id'] for e in d.get('tier2', [])]
 
+
+# Author strings come out of the Commons wiki, so they arrive with wiki plumbing attached:
+# "(talk)", bracketed URLs, bare www hosts, "Photo by and (c)2015" prefixes, "own work".
+# Nobody reading a credit line should see any of that, so the name is cleaned here on every
+# build as well as in the manifest, and the source page link stays the place for a website.
+_BRACKET = re.compile(r'\s*\(([^()]*)\)')
+_PLUMBING = ('http', 'www.', 'talk', 'transferred by', 'on flickr', 'uploader', 'original',
+             'machine-readable', 'assumed', 'based on copyright')
+
+def _drop_bracket(inner):
+    low = inner.lower()
+    if any(k in low for k in _PLUMBING):
+        return True
+    t = inner.strip()
+    if t.isupper() and 2 <= len(t) <= 6:   # USGS, NASA: keep the institution's abbreviation
+        return False
+    return ' ' not in t                      # a single token is a wiki username, not a name
+
+def clean_author(a):
+    s = (a or '').strip()
+    if not s:
+        return ''
+    s = re.sub(r'(?i)^\s*no machine-readable author provided\.?\s*', '', s)
+    s = re.sub(r'(?i)^\s*(photo by and|photo by|photograph by|picture by)\s*(\(c\)\s*\d{0,4})?\s*', '', s)
+    prev = None
+    while prev != s:
+        prev = s
+        s = _BRACKET.sub(lambda m: '' if _drop_bracket(m.group(1)) else m.group(0), s)
+    s = re.sub(r'\([^()]*$', '', s)          # an unclosed bracket from a truncated string
+    s = re.sub(r'https?://\S+', '', s)
+    s = re.sub(r'www\.\S+', '', s)
+    s = re.sub(r'\S+@\S+', '', s)
+    s = re.sub(r'(?i)\b(own work|own photo|self-photographed|self photographed)\b', '', s)
+    s = re.sub(r'(?i)\(c\)\s*\d{0,4}', '', s)
+    s = re.sub(r'(?i)\s*assumed\.?\s*$', '', s)
+    s = s.replace('\u00a9', '')
+    s = re.sub(r'^\s*\d{4}\s+', '', s)
+    s = re.sub(r'\s{2,}', ' ', s).strip(' ,;:-\u201c\u201d\"\'')
+    return s
+
 def row(rec):
     """[author, licence, source page] - the three things a caption prints."""
-    return [rec.get('author') or '', rec.get('licence') or '', rec.get('source') or '']
+    return [clean_author(rec.get('author')), rec.get('licence') or '', rec.get('source') or '']
+
+def _more(more):
+    """The gallery list with its credit names cleaned the same way the main credit is."""
+    out = []
+    for m in more:
+        m = dict(m)
+        m['author'] = clean_author(m.get('author'))
+        out.append(m)
+    return out
 
 rcredits, credits, rmore, mmore, skipped = {}, {}, {}, {}, []
 for rid in rocks:
     rec = man.get(rid)
     if rec and rec.get('source'):
         rcredits[rid] = row(rec)
-        if rec.get('more'): rmore[rid] = rec['more']
+        if rec.get('more'): rmore[rid] = _more(rec['more'])
     elif rec:
         skipped.append(rid)
 for mid in mins:
     rec = man.get(mid)
     if rec and rec.get('source'):
         credits[mid] = row(rec)
-        if rec.get('more'): mmore[mid] = rec['more']
+        if rec.get('more'): mmore[mid] = _more(rec['more'])
     elif rec:
         skipped.append(mid)
 
