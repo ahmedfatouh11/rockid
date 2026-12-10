@@ -1,6 +1,6 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-60c8ada8';
+var CACHE = 'rockid-root-4891b2d2';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
@@ -280,6 +280,14 @@ var PRECACHE = [
  "enc/r/orbicular_granite/index.html",
  "enc/r/till/index.html",
  "enc/r/evaporite/index.html",
+ "enc/r/impactite/index.html",
+ "enc/r/geyserite/index.html",
+ "enc/r/bog_iron/index.html",
+ "enc/r/hertfordshire_puddingstone/index.html",
+ "enc/r/horsham_stone/index.html",
+ "enc/r/ruin_marble/index.html",
+ "enc/r/sarsen/index.html",
+ "enc/r/volcanic_ash/index.html",
  "enc/species/index.html",
  "guide/index.html",
  "manifest.webmanifest",

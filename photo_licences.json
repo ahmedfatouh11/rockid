@@ -3253,5 +3253,101 @@
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
   "changes": "resized to 900px long side"
+ },
+ "impactite": {
+  "kind": "r",
+  "author": "Dr. Martin Schmieder, Perth",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Acraman_Ejecta_Flinders_Ranges.jpg",
+  "file": "File:Acraman Ejecta Flinders Ranges.jpg",
+  "width": 1200,
+  "height": 720,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "geyserite": {
+  "kind": "r",
+  "author": "Miguel Hermoso Cuesta",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Biscuit_Basin_15.JPG",
+  "file": "File:Biscuit Basin 15.JPG",
+  "width": 5184,
+  "height": 3456,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "bog_iron": {
+  "kind": "r",
+  "author": "Darla Sondrol",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bog_iron_(GeoDIL_number_-_1323).jpg",
+  "file": "File:Bog iron (GeoDIL number - 1323).jpg",
+  "width": 2728,
+  "height": 1257,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "hertfordshire_puddingstone": {
+  "kind": "r",
+  "author": "Daderot",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hertfordshire_puddingstone,_pebbles_within_pebbles_-_Natural_History_Museum,_London_-_DSC05332.jpg",
+  "file": "File:Hertfordshire puddingstone, pebbles within pebbles - Natural History Museum, London - DSC05332.jpg",
+  "width": 3291,
+  "height": 2626,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "horsham_stone": {
+  "kind": "r",
+  "author": "Acabashi",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Horsham_Stone.jpg",
+  "file": "File:Horsham Stone.jpg",
+  "width": 2260,
+  "height": 2260,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "ruin_marble": {
+  "kind": "r",
+  "author": "Michel-georges bernard",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Marbre_de_Toscane.1.JPG",
+  "file": "File:Marbre de Toscane.1.JPG",
+  "width": 2290,
+  "height": 1261,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "sarsen": {
+  "kind": "r",
+  "author": "Adamsan",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coffinstone1.jpg",
+  "file": "File:Coffinstone1.jpg",
+  "width": 2048,
+  "height": 1536,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
+ },
+ "volcanic_ash": {
+  "kind": "r",
+  "author": "Bouke ten Cate",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ancient_ash_deposits_on_Lesbos.jpg",
+  "file": "File:Ancient ash deposits on Lesbos.jpg",
+  "width": 5608,
+  "height": 3739,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side"
  }
 }
