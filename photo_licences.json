@@ -21,7 +21,19 @@
   "height": 900,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Copper specimen on display.jpg",
+    "author": "JohnRakovan",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Copper_specimen_on_display.jpg",
+    "width": 2872,
+    "height": 2036,
+    "local": "photos/m_copper_g1.jpg",
+    "thumb": "photos/t/t_m_copper_g1.jpg"
+   }
+  ]
  },
  "hematite": {
   "kind": "m",
@@ -33,7 +45,19 @@
   "height": 900,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Pyrit-with-hematite-01.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrit-with-hematite-01.jpg",
+    "width": 4865,
+    "height": 3243,
+    "local": "photos/m_hematite_g1.jpg",
+    "thumb": "photos/t/t_m_hematite_g1.jpg"
+   }
+  ]
  },
  "sphalerite": {
   "kind": "m",
@@ -45,7 +69,29 @@
   "height": 900,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Fluorite on Sphalerite Specimen 2.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fluorite_on_Sphalerite_Specimen_2.JPG",
+    "width": 4608,
+    "height": 3456,
+    "local": "photos/m_sphalerite_g1.jpg",
+    "thumb": "photos/t/t_m_sphalerite_g1.jpg"
+   },
+   {
+    "file": "File:Chalcopyrite on Sphalerite Specimen 39.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chalcopyrite_on_Sphalerite_Specimen_39.JPG",
+    "width": 2320,
+    "height": 2060,
+    "local": "photos/m_sphalerite_g2.jpg",
+    "thumb": "photos/t/t_m_sphalerite_g2.jpg"
+   }
+  ]
  },
  "granite": {
   "kind": "r",
@@ -356,7 +402,29 @@
   "height": "",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Anhydrite HMNH1.jpg",
+    "author": "Alcinoe",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Anhydrite_HMNH1.jpg",
+    "width": 1323,
+    "height": 1377,
+    "local": "photos/m_anhydrite_g1.jpg",
+    "thumb": "photos/t/t_m_anhydrite_g1.jpg"
+   },
+   {
+    "file": "File:Anhydrite-rom39a.jpg",
+    "author": "Robert M. Lavinsky",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anhydrite-rom39a.jpg",
+    "width": 800,
+    "height": 800,
+    "local": "photos/m_anhydrite_g2.jpg",
+    "thumb": "photos/t/t_m_anhydrite_g2.jpg"
+   }
+  ]
  },
  "apatite": {
   "kind": "m",
@@ -380,7 +448,29 @@
   "height": 932,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Arsenopyrite - USGS Mineral Specimens 072.jpg",
+    "author": "Andrew Silver",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Arsenopyrite_-_USGS_Mineral_Specimens_072.jpg",
+    "width": 1400,
+    "height": 1092,
+    "local": "photos/m_arsenopyrite_g1.jpg",
+    "thumb": "photos/t/t_m_arsenopyrite_g1.jpg"
+   },
+   {
+    "file": "File:Arsenopyrite - USGS Mineral Specimens 073.jpg",
+    "author": "Andrew Silver",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Arsenopyrite_-_USGS_Mineral_Specimens_073.jpg",
+    "width": 1400,
+    "height": 1055,
+    "local": "photos/m_arsenopyrite_g2.jpg",
+    "thumb": "photos/t/t_m_arsenopyrite_g2.jpg"
+   }
+  ]
  },
  "augite": {
   "kind": "m",
@@ -404,7 +494,29 @@
   "height": 1050,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Azurite Specimen China 3.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Azurite_Specimen_China_3.JPG",
+    "width": 4608,
+    "height": 3259,
+    "local": "photos/m_azurite_g1.jpg",
+    "thumb": "photos/t/t_m_azurite_g1.jpg"
+   },
+   {
+    "file": "File:Azurite, Burra Mine, South Australia.jpg",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Azurite,_Burra_Mine,_South_Australia.jpg",
+    "width": 1738,
+    "height": 1254,
+    "local": "photos/m_azurite_g2.jpg",
+    "thumb": "photos/t/t_m_azurite_g2.jpg"
+   }
+  ]
  },
  "barite": {
   "kind": "m",
@@ -484,7 +596,29 @@
   "height": 933,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Calcite Specimen 22.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Calcite_Specimen_22.JPG",
+    "width": 3907,
+    "height": 3297,
+    "local": "photos/m_calcite_g1.jpg",
+    "thumb": "photos/t/t_m_calcite_g1.jpg"
+   },
+   {
+    "file": "File:Conichalcite and Calcite Specimen 25.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Conichalcite_and_Calcite_Specimen_25.JPG",
+    "width": 4415,
+    "height": 2406,
+    "local": "photos/m_calcite_g2.jpg",
+    "thumb": "photos/t/t_m_calcite_g2.jpg"
+   }
+  ]
  },
  "cassiterite": {
   "kind": "m",
@@ -508,7 +642,19 @@
   "height": 1167,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Cerussite. Tsumeb, Namibia-8886.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cerussite._Tsumeb,_Namibia-8886.jpg",
+    "width": 6720,
+    "height": 4480,
+    "local": "photos/m_cerussite_g1.jpg",
+    "thumb": "photos/t/t_m_cerussite_g1.jpg"
+   }
+  ]
  },
  "chalcopyrite": {
   "kind": "m",
@@ -520,7 +666,29 @@
   "height": 1050,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Chalcopyrite on Sphalerite Specimen 39.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chalcopyrite_on_Sphalerite_Specimen_39.JPG",
+    "width": 2320,
+    "height": 2060,
+    "local": "photos/m_chalcopyrite_g1.jpg",
+    "thumb": "photos/t/t_m_chalcopyrite_g1.jpg"
+   },
+   {
+    "file": "File:Chalcopyrite, Quartz, Siderite. Friedrich Wilhelm mine, Herdorf, Westphalia, Germany-8890.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chalcopyrite,_Quartz,_Siderite._Friedrich_Wilhelm_mine,_Herdorf,_Westphalia,_Germany-8890.jpg",
+    "width": 6720,
+    "height": 4480,
+    "local": "photos/m_chalcopyrite_g2.jpg",
+    "thumb": "photos/t/t_m_chalcopyrite_g2.jpg"
+   }
+  ]
  },
  "chert": {
   "kind": "r",
@@ -578,7 +746,29 @@
   "height": 1066,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Chromite - USGS Mineral Specimens 289.jpg",
+    "author": "Andrew Silver",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chromite_-_USGS_Mineral_Specimens_289.jpg",
+    "width": 1400,
+    "height": 962,
+    "local": "photos/m_chromite_g1.jpg",
+    "thumb": "photos/t/t_m_chromite_g1.jpg"
+   },
+   {
+    "file": "File:Chromite - USGS Mineral Specimens 295.jpg",
+    "author": "Andrew Silver",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chromite_-_USGS_Mineral_Specimens_295.jpg",
+    "width": 1400,
+    "height": 842,
+    "local": "photos/m_chromite_g2.jpg",
+    "thumb": "photos/t/t_m_chromite_g2.jpg"
+   }
+  ]
  },
  "chrysocolla": {
   "kind": "m",
@@ -682,7 +872,29 @@
   "height": 922,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Quartz with dolomite (GeoDIL number - 788).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quartz_with_dolomite_(GeoDIL_number_-_788).jpg",
+    "width": 2122,
+    "height": 1753,
+    "local": "photos/m_dolomite_g1.jpg",
+    "thumb": "photos/t/t_m_dolomite_g1.jpg"
+   },
+   {
+    "file": "File:Dolomite and calcite (GeoDIL number - 1028).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dolomite_and_calcite_(GeoDIL_number_-_1028).jpg",
+    "width": 2494,
+    "height": 1830,
+    "local": "photos/m_dolomite_g2.jpg",
+    "thumb": "photos/t/t_m_dolomite_g2.jpg"
+   }
+  ]
  },
  "dolostone": {
   "kind": "r",
@@ -796,7 +1008,19 @@
   "height": 1167,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Amgueddfa Cymru - Galena - 211806.jpeg",
+    "author": "",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amgueddfa_Cymru_-_Galena_-_211806.jpeg",
+    "width": 2944,
+    "height": 2000,
+    "local": "photos/m_galena_g1.jpg",
+    "thumb": "photos/t/t_m_galena_g1.jpg"
+   }
+  ]
  },
  "garnet": {
   "kind": "m",
@@ -820,7 +1044,19 @@
   "height": 1120,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Corkite-Goethite.jpg",
+    "author": "Joan Rosell, from rosellminerals.com",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Corkite-Goethite.jpg",
+    "width": 900,
+    "height": 889,
+    "local": "photos/m_goethite_g1.jpg",
+    "thumb": "photos/t/t_m_goethite_g1.jpg"
+   }
+  ]
  },
  "gold": {
   "kind": "m",
@@ -890,7 +1126,19 @@
   "height": 1256,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Gypsum var. selenite from Andamooka Ranges - Lake Torrens area, South Australia.jpg",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Gypsum_var._selenite_from_Andamooka_Ranges_-_Lake_Torrens_area,_South_Australia.jpg",
+    "width": 1944,
+    "height": 1296,
+    "local": "photos/m_gypsum_g1.jpg",
+    "thumb": "photos/t/t_m_gypsum_g1.jpg"
+   }
+  ]
  },
  "halite": {
   "kind": "m",
@@ -960,7 +1208,29 @@
   "height": 722,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Ilmenite. Blankbruch am Dornberg, Haibach, Spessart, Germany-9090.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ilmenite._Blankbruch_am_Dornberg,_Haibach,_Spessart,_Germany-9090.jpg",
+    "width": 5844,
+    "height": 3902,
+    "local": "photos/m_ilmenite_g1.jpg",
+    "thumb": "photos/t/t_m_ilmenite_g1.jpg"
+   },
+   {
+    "file": "File:Ilmenite. Blankbruch am Dornberg, Haibach, Spessart, Germany-9091.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ilmenite._Blankbruch_am_Dornberg,_Haibach,_Spessart,_Germany-9091.jpg",
+    "width": 6694,
+    "height": 4463,
+    "local": "photos/m_ilmenite_g2.jpg",
+    "thumb": "photos/t/t_m_ilmenite_g2.jpg"
+   }
+  ]
  },
  "kaolinite": {
   "kind": "m",
@@ -1008,7 +1278,29 @@
   "height": 933,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Geode-with-encrustation-of-quartz-crystals-on-a-base-of-limonite-01.jpg",
+    "author": "CEphoto, Uwe Aranas",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Geode-with-encrustation-of-quartz-crystals-on-a-base-of-limonite-01.jpg",
+    "width": 5133,
+    "height": 3422,
+    "local": "photos/m_limonite_g1.jpg",
+    "thumb": "photos/t/t_m_limonite_g1.jpg"
+   },
+   {
+    "file": "File:Pyrargyrite with limonite and malachite (GeoDIL number - 1266).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrargyrite_with_limonite_and_malachite_(GeoDIL_number_-_1266).jpg",
+    "width": 2728,
+    "height": 1806,
+    "local": "photos/m_limonite_g2.jpg",
+    "thumb": "photos/t/t_m_limonite_g2.jpg"
+   }
+  ]
  },
  "magnesite": {
   "kind": "m",
@@ -1032,7 +1324,19 @@
   "height": 1050,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Magnetite.jpg",
+    "author": "Archaeodontosaurus",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnetite.jpg",
+    "width": 5977,
+    "height": 3953,
+    "local": "photos/m_magnetite_g1.jpg",
+    "thumb": "photos/t/t_m_magnetite_g1.jpg"
+   }
+  ]
  },
  "malachite": {
   "kind": "m",
@@ -1044,7 +1348,29 @@
   "height": 933,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Malachite Specimen 26.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Malachite_Specimen_26.JPG",
+    "width": 4344,
+    "height": 3202,
+    "local": "photos/m_malachite_g1.jpg",
+    "thumb": "photos/t/t_m_malachite_g1.jpg"
+   },
+   {
+    "file": "File:Chrysocolla and Malachite Specimen 37.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysocolla_and_Malachite_Specimen_37.JPG",
+    "width": 4608,
+    "height": 3456,
+    "local": "photos/m_malachite_g2.jpg",
+    "thumb": "photos/t/t_m_malachite_g2.jpg"
+   }
+  ]
  },
  "marble": {
   "kind": "r",
@@ -1218,7 +1544,19 @@
   "height": 1100,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Pyrite elbe.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrite_elbe.jpg",
+    "width": 5196,
+    "height": 3376,
+    "local": "photos/m_pyrite_g1.jpg",
+    "thumb": "photos/t/t_m_pyrite_g1.jpg"
+   }
+  ]
  },
  "quartz": {
   "kind": "m",
@@ -1396,7 +1734,29 @@
   "height": 1004,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Siderite late 1800s Redruth.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Siderite_late_1800s_Redruth.jpg",
+    "width": 5392,
+    "height": 3997,
+    "local": "photos/m_siderite_g1.jpg",
+    "thumb": "photos/t/t_m_siderite_g1.jpg"
+   },
+   {
+    "file": "File:Siderite - USGS Mineral Specimens 012.jpg",
+    "author": "Unknown authorUnknown author",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Siderite_-_USGS_Mineral_Specimens_012.jpg",
+    "width": 5416,
+    "height": 3838,
+    "local": "photos/m_siderite_g2.jpg",
+    "thumb": "photos/t/t_m_siderite_g2.jpg"
+   }
+  ]
  },
  "siltstone": {
   "kind": "r",
@@ -1476,7 +1836,19 @@
   "height": 1167,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Celestite on Sulfur Specimen 1.JPG",
+    "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Celestite_on_Sulfur_Specimen_1.JPG",
+    "width": 4608,
+    "height": 3456,
+    "local": "photos/m_sulfur_g1.jpg",
+    "thumb": "photos/t/t_m_sulfur_g1.jpg"
+   }
+  ]
  },
  "syenite": {
   "kind": "r",
