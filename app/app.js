@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-18a90abc";
+const BUILD = "b-f5270392";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -453,7 +453,11 @@ function CNT() {
 function creditLine(cr) {
   const lu = licUrl(cr[1]);
   const lic = lu ? '<a href="' + esc(lu) + '" target="_blank" rel="noopener">' + esc(cr[1]) + '</a>' : esc(cr[1]);
-  return '<p class="small">' + esc(L("الصورة", "Photo")) + ': ' + (cr[0] ? esc(cr[0]) + ' — ' : '') + lic + '</p>' +
+  /* a credit with no named author prints the licence alone: a placeholder phrase in the name slot
+     reads as if someone had been named */
+  const who = String(cr[0] || '').trim();
+  const named = who && !/^(غير مذكور|not stated|unknown|n\/a)/i.test(who);
+  return '<p class="small">' + esc(L("الصورة", "Photo")) + ': ' + (named ? esc(who) + ' — ' : '') + lic + '</p>' +
     (cr[2] ? '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '');
 }
 /* states 2 and 3: no embed, a link to the page that holds the picture */

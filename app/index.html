@@ -23,7 +23,7 @@ and its "Open the app" link carries ?open=1, which sets the flag for the rest of
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
-<link rel="stylesheet" href="app.css?v=18a90abc">
+<link rel="stylesheet" href="app.css?v=f5270392">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -76,12 +76,23 @@ setTimeout(function(){ var b = document.getElementById('boot'); if (b) b.classLi
 <script src="bg.js"></script><script>
 (function(){
   var load = function(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.async = false; s.onload = res; s.onerror = function(){ rej(new Error(src)); }; document.body.appendChild(s); }); };
-  fetch('data.json?v=18a90abc').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
+  Promise.all([
+    fetch('data.json?v=f5270392').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }),
+    /* the credit lines come from the licence manifest; if this file is missing the app still opens */
+    fetch('licences.json?v=f5270392').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+  ]).then(function(both){
+    var d = both[0], lc = both[1];
+    if (lc) {
+      /* the manifest is the record of what a photo's credit is: it wins over the copy in data.json */
+      var merge = function (map, src) { for (var i in src) { if (map[i]) { map[i][0] = src[i][0]; map[i][1] = src[i][1]; map[i][2] = src[i][2]; } else { map[i] = src[i]; } } };
+      d.credits = d.credits || {}; d.rcredits = d.rcredits || {};
+      merge(d.credits, lc.m || {}); merge(d.rcredits, lc.r || {});
+    }
     window.__DATA__ = d;
     /* fetched together, run in the order they are listed: async=false keeps the sequence these modules
        were written for, and takes the serial network wait out of the boot */
     return Promise.all(['ui.js','identify.js','rock.js','db.js','auth.js','app.js'].map(function(f){
-      return load(f + '?v=18a90abc');
+      return load(f + '?v=f5270392');
     }));
   }).catch(function(e){
     document.body.innerHTML = '<pre style="color:#f66;padding:24px;font:13px/1.5 monospace"></pre>';
