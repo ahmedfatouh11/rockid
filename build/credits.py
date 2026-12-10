@@ -30,6 +30,15 @@ _BRACKET = re.compile(r'\s*\(([^()]*)\)')
 _PLUMBING = ('http', 'www.', 'talk', 'transferred by', 'on flickr', 'uploader', 'original',
              'machine-readable', 'assumed', 'based on copyright')
 
+# A bare domain is a source address, not part of a person's name: "Henk Smeets - tomeikminerals.com"
+# and "Joan Rosell, from rosellminerals.com" both belong in the source link, not the credit.
+# Only dotted hostnames ending in a real TLD match, so initials like "Robert M. Lavinsky" survive.
+_TLDS = ('com|org|net|edu|gov|mil|info|biz|io|eu|co|uk|de|fr|nl|be|ch|at|it|es|pt|se|no|dk|fi|pl|cz|sk'
+         '|hu|ro|bg|gr|tr|ru|ua|by|il|in|jp|cn|kr|tw|au|nz|ca|mx|br|ar|cl|za|us|tv|me|cc|xyz|online|site'
+         '|art|museum|name|pro|shop|store')
+_DOMAIN = re.compile(r'(?i)(?<![\w.])(?:[a-z0-9][a-z0-9\-]*\.)+(?:' + _TLDS + r')(?:/[^\s,;]*)?(?![\w])')
+_CONNECTOR = re.compile(r'(?i)[,;]?\s*\b(?:from|via|at|courtesy of|photo by|photo)\b\s*$')
+
 def _drop_bracket(inner):
     low = inner.lower()
     if any(k in low for k in _PLUMBING):
@@ -52,12 +61,17 @@ def clean_author(a):
     s = re.sub(r'\([^()]*$', '', s)          # an unclosed bracket from a truncated string
     s = re.sub(r'https?://\S+', '', s)
     s = re.sub(r'www\.\S+', '', s)
+    s = _DOMAIN.sub(' ', s)                  # a bare hostname is the source's job, not the name's
     s = re.sub(r'\S+@\S+', '', s)
     s = re.sub(r'(?i)\b(own work|own photo|self-photographed|self photographed)\b', '', s)
     s = re.sub(r'(?i)\(c\)\s*\d{0,4}', '', s)
     s = re.sub(r'(?i)\s*assumed\.?\s*$', '', s)
     s = s.replace('\u00a9', '')
     s = re.sub(r'^\s*\d{4}\s+', '', s)
+    s = re.sub(r'\s{2,}', ' ', s)
+    s = _CONNECTOR.sub('', s)                # "Joan Rosell, from" once the domain is gone
+    s = re.sub(r'\s*[\-\u2013\u2014]\s*(?=$|[,;])', '', s)   # a dash left holding nothing
+    s = re.sub(r'\s*[,;]\s*(?=$|[,;])', '', s)
     s = re.sub(r'\s{2,}', ' ', s).strip(' ,;:-\u201c\u201d\"\'')
     return s
 
@@ -99,3 +113,19 @@ json.dump(d, open('app/data.json', 'w'), ensure_ascii=False, separators=(',', ':
 print('credits', {'rocks': len(rcredits), 'minerals': len(credits), 'no_source_skipped': skipped,
                   'gallery_entries': len(rmore) + len(mmore),
                   'gallery_photos': sum(len(v) for v in rmore.values()) + sum(len(v) for v in mmore.values())})
+
+# The species map carries the same author strings from the same wiki, so it is cleaned by the
+# same function here. Nothing else in the map changes; only a name that actually moved is written.
+_species = 'app/species_photos.json'
+sp = json.load(open(_species))
+sp_changed = 0
+for q, rec in sp.items():
+    a = rec.get('author')
+    if a:
+        c = clean_author(a)
+        if c != a:
+            rec['author'] = c
+            sp_changed += 1
+if sp_changed:
+    json.dump(sp, open(_species, 'w'), ensure_ascii=False, separators=(',', ':'))
+print('species_authors_cleaned', sp_changed)
