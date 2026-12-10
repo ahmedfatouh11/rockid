@@ -80,7 +80,7 @@ def mentry(m):
 
 
 def rentry(r):
-    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], raw=r if r.get('keyMinerals') else None,
+    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], alias=r.get('alias'), raw=r if r.get('keyMinerals') else None,
                 r2=None if r.get('keyMinerals') else r)
 
 
@@ -517,8 +517,9 @@ def rock_article_en(e):
             ', '.join('<a href="../../m/%s/">%s</a>' % (m['id'], E(m['en'])) for m in km),
             R.mark(kc['by'], part=kc['status'] == 'partially supported') if kc else '')
     ref_entry = bool(r2.get('ref') if r2 else lg.get('ref'))
-    h = '<div class="head"><h1>%s</h1><span class="ar" style="font-size:19px">%s</span>%s</div>' % (
-        E(e['en']), E(e['ar']),
+    al = '<div class="alias">Also called: %s</div>' % E(e['alias']) if e.get('alias') else ''
+    h = '<div class="head"><h1>%s</h1><span class="ar" style="font-size:19px">%s</span>%s%s</div>' % (
+        E(e['en']), E(e['ar']), al,
         '<div class="badges"><span class="badge">Short article</span>' + ('<span class="badge refb">Reference entry</span>' if ref_entry else '') + '</div>' if r2
         else ('<div class="badges">%s</div>' % ('<span class="badge refb">Reference entry</span>' if ref_entry else '')))
     ph = A.photo_of(dict(kind='r', id=e['id'])); cr = A.credit_of(dict(kind='r', id=e['id']))

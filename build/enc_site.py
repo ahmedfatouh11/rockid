@@ -57,9 +57,9 @@ MINS = [mineral_lib(m) for m in d['minerals']] + [mineral_t2(m) for m in T2]
 MBY = {m['id']: m for m in MINS}
 def rock(r):
     km = [k for k in r['keyMinerals']]
-    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], sub=r.get('sub'), keym=km, lead=r.get('descAr'), where=r.get('whereAr'), raw=r)
+    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], sub=r.get('sub'), alias=r.get('alias'), keym=km, lead=r.get('descAr'), where=r.get('whereAr'), raw=r)
 def rock2(r):
-    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], keym=[], lead=r['lead'], where=None, raw=None, r2=r)
+    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], alias=r.get('alias'), keym=[], lead=r['lead'], where=None, raw=None, r2=r)
 ROCKS = [rock(r) for r in d['rocks']] + [rock2(r) for r in d.get('rocks2', [])]
 RBY = {r['id']: r for r in ROCKS}
 def thumb_of(e):
@@ -493,7 +493,8 @@ def rock2_article(e):
     for key, rv in rrefs.items(): R.add(key, rv[0], rv[1] if len(rv) > 1 else None)
     lead_keys = (['w1'] if 'w1' in rrefs else []) or (['u'] if u else (['p'] if r.get('wp') else []))
     badges = '<span class="badge">مقال قصير</span>' + ('<span class="badge refb">مدخل مرجعي</span>' if r.get('ref') else '')
-    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), badges)
+    al = '<div class="alias">اسم بديل: %s</div>' % E(e['alias']) if e.get('alias') else ''
+    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span>%s<div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), al, badges)
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
@@ -547,7 +548,8 @@ def rock_article(e):
         dl += '<div class="pr"><dt>الصنف الفرعي</dt><dd>%s%s</dd></div>' % (E(LAB.get('sub', {}).get(e['sub'], {}).get('ar', e['sub'])), R.mark(['w']))
     kc = cc.get('key')
     if km: dl += '<div class="pr"><dt>المعادن الأساسية</dt><dd>%s%s</dd></div>' % ('، '.join('<a href="../../m/%s/">%s</a>' % (m['id'], E(m['ar'])) for m in km), R.mark(kc['by'], part=kc['status'] == 'partially supported') if kc else '')
-    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span>%s</div>' % (E(e['ar']), E(e['en']), ('<div class="badges"><span class="badge refb">مدخل مرجعي</span></div>' if lg.get('ref') else ''))
+    al = '<div class="alias">اسم بديل: %s</div>' % E(e['alias']) if e.get('alias') else ''
+    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span>%s%s</div>' % (E(e['ar']), E(e['en']), al, ('<div class="badges"><span class="badge refb">مدخل مرجعي</span></div>' if lg.get('ref') else ''))
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''

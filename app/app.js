@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-55ab6d03";
+const BUILD = "b-893a9027";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1544,7 +1544,7 @@ function viewLibrary() {
   const m = picked || list[0];
   if (!m) {
     const q = String(S.search || "").trim();
-    const near = MIN.map(z => [qscore(nzs(q), hayOf(z, [z.ar, z.en, z.id])), z]).filter(p => p[0] > 0).sort((a, b) => a[0] - b[0]).slice(0, 3).map(p => p[1]);
+    const near = MIN.map(z => [qscore(nzs(q), hayOf(z, [z.ar, z.en, z.id, z.alias || ""])), z]).filter(p => p[0] > 0).sort((a, b) => a[0] - b[0]).slice(0, 3).map(p => p[1]);
     const shown = near.length ? near : MIN.slice(0, 3);
     h += '<section class="panel" id="minpanel"><h2>' + esc(L("لا مطابقة تامة", "No exact match")) + '</h2>' +
       '<p class="small">' + esc(L("لا يوجد في المكتبة نوع بهذا الاسم. أقرب ما عندنا:", "Nothing in the library has that name. The nearest entries are:")) + '</p>' +
@@ -3612,7 +3612,7 @@ function viewSave() {
     h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("ابحث عن نوع آخر", "Search another type")) +
       '" value="' + esc(sp.q || "") + '" oninput="App.saveSearch(this.value)" style="margin-top:10px">';
     const q = nzs(sp.q || "");
-    const hits = list.map(o => [q ? qscore(q, hayOf(o, [o.ar, o.en, o.id])) : 0, o]).filter(p => !q || p[0] > 0)
+    const hits = list.map(o => [q ? qscore(q, hayOf(o, [o.ar, o.en, o.id, o.alias || ""])) : 0, o]).filter(p => !q || p[0] > 0)
       .sort((a, b) => a[0] - b[0]).slice(0, q ? 12 : 8).map(p => p[1]);
     h += '<div class="list" style="margin-top:8px">';
     for (const o of hits) h += '<button class="item" onclick="App.saveTarget(\'' + o.id + '\')"><span><b>' + esc(nm(o)) +
