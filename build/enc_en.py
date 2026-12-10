@@ -118,10 +118,10 @@ def page(title, body, depth, path, extra_head='', script=''):
            '<link rel="alternate" hreflang="x-default" href="' + BASE + 'enc/' + path + '">')
     return ('<!doctype html>\n<html lang="en" dir="ltr" data-theme="dark"><head>' + REDIR + A.THEME +
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>' + E(title) + '</title>' + alt + '<style>' + A.CSS.replace('FDIR', f) + A.ACC_CSS + A.SW_CSS + EN_CSS + A.DENSE_CSS + A.BTN_CSS + A.PRESS_CSS + '</style>' + extra_head +
-            '</head><body><div class="w">' + body + '<p class="ver">Data version: ' + DVER + '</p></div>' + script +
+            '<title>' + E(title) + '</title>' + alt + '<style>' + A.CSS.replace('FDIR', f) + A.ACC_CSS + A.SW_CSS + EN_CSS + A.DENSE_CSS + A.BTN_CSS + A.PRESS_CSS + A.LBG_CSS + '</style>' + extra_head +
+            '</head><body>' + A.LBG_HTML + '<div class="w">' + body + '<p class="ver">Data version: ' + DVER + '</p></div>' + script +
             (A.ACC_JS if 'class="acc"' in body else '') + (CITE_JS_EN if 'class="rf' in body else '') +
-            SWJS + A.SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n')
+            SWJS + A.LBG_JS + A.SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n')
 
 
 CITE_JS_EN = """<script>(function(){var pop=null;function close(){if(pop){pop.remove();pop=null}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("sup.rf a[href^='#s']");if(!a){if(pop&&!e.target.closest(".pop"))close();return}var li=document.getElementById(a.getAttribute("href").slice(1));if(!li)return;e.preventDefault();close();pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.innerHTML='<button class="x" aria-label="Close">✕</button>'+li.innerHTML;document.body.appendChild(pop);pop.querySelector(".x").onclick=close});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script>"""

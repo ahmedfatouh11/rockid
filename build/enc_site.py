@@ -198,9 +198,31 @@ DENSE_CSS = '\n/* phones: the long lists should show more than one row per scree
 BTN_CSS = '\n/* one button system, encyclopedia: every tappable pill is at least 36px tall and fully rounded */\n.chips a{min-height:36px;display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px}\n.sw a{min-height:32px;display:inline-flex;align-items:center;border-radius:999px;padding:2px 12px}\n.badge{min-height:26px;display:inline-flex;align-items:center;border-radius:999px}\n'
 PRESS_CSS = '\n/* press: no grey tap flash and no square outline; a short scale on the pills */\nhtml{-webkit-tap-highlight-color:transparent}\n.chips a,.sw a,.badge,a,touch{}.chips a,.sw a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .11s ease-out,background-color .11s ease-out}\n.chips a:active,.sw a:active,.chips a.is-pressed{transform:scale(.97)}\n.chips a:focus-visible,.sw a:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}\n@media (prefers-reduced-motion:reduce){.chips a,.sw a{transition:none}.chips a:active{transform:none}}\n'
 
+# ---------------------------------------------------------------- the living background
+# The same drawing as the landing and the app: one static SVG, three slow transform-only
+# animations, fixed behind the page. No image, no canvas loop, no font. Pages stay readable
+# because it sits under the content and is dimmer here than on the landing.
+LBG_CSS = ('.lbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.55}'
+           '.lbg svg{position:absolute;inset:0;width:100%;height:100%}'
+           '.lbg .lbg-a{animation:lbgFloat 34s ease-in-out infinite alternate;will-change:transform}'
+           '.lbg .lbg-b{animation:lbgFloat2 47s ease-in-out infinite alternate;will-change:transform}'
+           '.lbg .lbg-c{animation:lbgPulse 19s ease-in-out infinite alternate;will-change:transform,opacity}'
+           '.lbg.paused .lbg-a,.lbg.paused .lbg-b,.lbg.paused .lbg-c{animation-play-state:paused}'
+           '@keyframes lbgFloat{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(-14px,-22px,0) rotate(3deg)}}'
+           '@keyframes lbgFloat2{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(16px,14px,0) rotate(-4deg)}}'
+           '@keyframes lbgPulse{from{opacity:.24}to{opacity:.44}}'
+           '.w{position:relative;z-index:1}'
+           '@media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}')
+LBG_HTML = '<div class="lbg" id="lbg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">\n    <defs>\n    <linearGradient id="lbgG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".8"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".22"/></linearGradient>\n    <linearGradient id="lbgG2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E8388F" stop-opacity=".62"/><stop offset="1" stop-color="#7C3AED" stop-opacity=".18"/></linearGradient>\n    <linearGradient id="lbgG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".32"/><stop offset="1" stop-color="#7C3AED" stop-opacity=".04"/></linearGradient>\n    </defs>\n    <g class="lbg-a" opacity=".26">\n    <polygon points="58,142 84,176 84,268 32,268 32,176" fill="url(#lbgG1)"/>\n    <polygon points="96,196 116,222 116,286 76,286 76,222" fill="url(#lbgG2)"/>\n    <polygon points="34,238 50,260 50,300 18,300 18,260" fill="url(#lbgG3)"/>\n    <path d="M58 142 L58 268 M32 176 L84 176" stroke="#F3F1FB" stroke-opacity=".16" stroke-width="1" fill="none"/>\n    </g>\n    <g class="lbg-b" opacity=".22">\n    <polygon points="320,392 342,420 342,486 298,486 298,420" fill="url(#lbgG2)"/>\n    <polygon points="284,436 302,458 302,504 266,504 266,458" fill="url(#lbgG1)"/>\n    <path d="M320 392 L320 486" stroke="#F3F1FB" stroke-opacity=".14" stroke-width="1" fill="none"/>\n    </g>\n    <g class="lbg-c" opacity=".24">\n    <polygon points="200,606 236,628 236,672 200,694 164,672 164,628" fill="url(#lbgG1)"/>\n    <polygon points="200,606 236,628 200,650 164,628" fill="#F3F1FB" fill-opacity=".10"/>\n    <polygon points="164,628 200,650 200,694" fill="#000" fill-opacity=".16"/>\n    <polygon points="236,628 200,650 200,694" fill="#fff" fill-opacity=".07"/>\n    </g>\n    <g opacity=".13">\n    <path d="M0 724 Q100 704 200 724 T400 718 L400 800 L0 800 Z" fill="url(#lbgG3)"/>\n    <path d="M0 752 Q110 734 210 754 T400 746 L400 800 L0 800 Z" fill="url(#lbgG1)"/>\n    </g>\n    </svg></div>'
+LBG_JS = ('<script>(function(){var l=document.getElementById("lbg");if(!l)return;'
+          'var weak=(navigator.hardwareConcurrency===1&&(navigator.deviceMemory||2)===1);'
+          'if(weak){l.remove();return}'
+          'document.addEventListener("visibilitychange",function(){l.classList.toggle("paused",document.hidden)});'
+          '})();</script>')
+
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
-    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + '</style>' + extra_head + '</head><body><div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
+    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + LBG_CSS + '</style>' + extra_head + '</head><body>' + LBG_HTML + '<div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + LBG_JS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
 def bar(depth, crumbs):
     f = '../' * depth
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
