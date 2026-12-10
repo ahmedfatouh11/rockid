@@ -1745,3 +1745,17 @@ html{-webkit-tap-highlight-color:transparent}
 @keyframes lbgPulse{from{opacity:.24}to{opacity:.44}}
 @media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}
 .shell,main#app,header.top,nav.tabs{position:relative;z-index:1}
+
+/* ---- the app shell is one screen tall. The chrome rule further up puts main and the tab bar back into
+   normal flow, so the bar sat at the end of the document and only turned up once the page was scrolled.
+   On the home and capture screens the shell now measures the visible height and holds everything inside it. */
+body[data-route="home"],body[data-route="capture"]{-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  touch-action:manipulation;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+body[data-route="home"] .shell,body[data-route="capture"] .shell{
+  height:calc(var(--vvh,100dvh) - var(--top-h,56px) - var(--tabs-h,69px) - env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;overflow:hidden}
+body[data-route="home"] main#app,body[data-route="capture"] main#app{flex:1 1 auto;min-height:0;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;padding-bottom:0}
+body[data-route="home"] .hero,body[data-route="capture"] .hero{min-height:0;max-height:100%;overflow:hidden}
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;transform:none}
+body[data-route="home"][data-nav="0"] nav.tabs,body[data-route="capture"][data-nav="0"] nav.tabs{transform:none}
