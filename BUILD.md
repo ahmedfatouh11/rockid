@@ -99,13 +99,15 @@ code it installs over the previous APK as an update.
 
 ## Signing
 
-The APK is signed with `/downloads/rockid-release-c387c349.jks`, alias `rockid`. **Neither the keystore nor
-its passphrase is in this repository, and the repository is public - never commit either.** Without that
-file and passphrase the signing step in `build.sh` fails and the APK cannot be installed over the existing
-one (Android rejects a different certificate). Get them from the user's agent before rebuilding.
+The release APK is signed with the keystore at `/home/sandbox/lithos-signing/lithos-release.jks`, alias
+`lithos`. Updates must be signed with that same key: a build signed with any other key cannot install over
+the existing app, and the user has to uninstall first. **Neither the keystore nor its passphrase is in this
+repository, and the repository is public - never commit either.**
 
-Certificate the builds have used so far, SHA-256:
-`2952c11202b5f8cb34c873e974324f6f035944c68d82897a639c372e707fa1de`
+The earlier keystore, `/downloads/rockid-release-c387c349.jks` (alias `rockid`), is gone. Version 3.5 was
+the first release signed with the new key above, so anyone still on an older build has to uninstall before
+installing it. Certificate the current builds use, SHA-256:
+`4ad760cb583c1ef06f340f2a0ac95588a317f15fa8bb203ffc470b039791f3de`
 
 ## 4. The matcher harness
 
