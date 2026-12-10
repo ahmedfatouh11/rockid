@@ -5,7 +5,7 @@ import hashlib, re, pathlib, json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 app = ROOT / "app"
 h = hashlib.sha256()
-for f in sorted(list(app.glob("*.js")) + list(app.glob("*.css")) + list(app.glob("licences.json"))):
+for f in sorted(list(app.glob("*.js")) + list(app.glob("*.css"))):
     h.update(f.name.encode()); h.update(f.read_bytes())
 ver = h.hexdigest()[:8]
 idx = app / "index.html"; s = idx.read_text()

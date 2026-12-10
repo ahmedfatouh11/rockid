@@ -265,8 +265,8 @@ Object.assign(UI.en, {
   settings_free: "Use the free tier only. If the quota runs out the app says so and you carry on with the tests."
 });
 
-Object.assign(UI.ar, { photo_full: "صفحة الصورة الأصلية على ويكيميديا", photo_full_note: "تُفتح في تبويب جديد وتحتاج شبكة. الصورة أعلاه تعمل دون اتصال." });
-Object.assign(UI.en, { photo_full: "The original image page on Wikimedia", photo_full_note: "Opens in a new tab and needs a network. The photo above works offline." });
+Object.assign(UI.ar, { photo_full: "صفحة الصورة على {h}", photo_full_note: "تُفتح في تبويب جديد وتحتاج شبكة. الصورة أعلاه تعمل دون اتصال." });
+Object.assign(UI.en, { photo_full: "Image page on {h}", photo_full_note: "Opens in a new tab and needs a network. The photo above works offline." });
 
 
 Object.assign(UI.ar, {

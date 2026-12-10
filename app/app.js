@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-1e062707";
+const BUILD = "b-5a177f29";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -449,7 +449,15 @@ function CNT() {
   return { entries: t.m + (D.tier2 || []).length + t.r, minerals: t.m + (D.tier2 || []).length,
            rocks_encyclopedia: t.r, rocks_identified: ROCKS.length, rocks_extra: Math.max(0, t.r - ROCKS.length) };
 }
-/* the credit: author, the licence as a link, then the source page */
+/* where a source link goes: the button names the host, so it never claims Wikimedia for a museum page */
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
+function sourceBtn(cr) {
+  if (!cr || !cr[2]) return '';
+  const h = hostOf(cr[2]);
+  return '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' +
+    esc(t("photo_full", { h: h || cr[2] })) + '</a></p>';
+}
+/* the credit: author, the licence as a link, then the page the picture came from */
 function creditLine(cr) {
   const lu = licUrl(cr[1]);
   const lic = lu ? '<a href="' + esc(lu) + '" target="_blank" rel="noopener">' + esc(cr[1]) + '</a>' : esc(cr[1]);
@@ -457,14 +465,12 @@ function creditLine(cr) {
      reads as if someone had been named */
   const who = String(cr[0] || '').trim();
   const named = who && !/^(غير مذكور|not stated|unknown|n\/a)/i.test(who);
-  return '<p class="small">' + esc(L("الصورة", "Photo")) + ': ' + (named ? esc(who) + ' — ' : '') + lic + '</p>' +
-    (cr[2] ? '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '');
+  return '<p class="small">' + esc(L("الصورة", "Photo")) + ': ' + (named ? esc(who) + ' — ' : '') + lic + '</p>' + sourceBtn(cr);
 }
-/* states 2 and 3: no embed, a link to the page that holds the picture */
+/* states 2 and 3: no embed, the same credit and licence, and a link to the page that holds the picture */
 function sourceOnly(cr) {
   return '<p class="small">' + esc(L("لا صورة مرخّصة معروضة لهذا المدخل. الصورة على صفحة مصدرها:",
-    "No licensed photo is shown for this entry. The picture is on its source page:")) + '</p>' +
-    (cr[2] ? '<p><a class="btn ghost sm" href="' + esc(cr[2]) + '" target="_blank" rel="noopener">' + esc(t("photo_full")) + '</a></p>' : '');
+    "No licensed photo is shown for this entry. The picture is on its source page:")) + '</p>' + creditLine(cr);
 }
 function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
 function thumb(id, cls) {
