@@ -6,7 +6,12 @@ encyclopedia read the credit maps in app/data.json, so those maps are generated 
 every build instead of being hand-written. A credit cannot appear in the app that the
 manifest does not hold, and it cannot go stale either, because the next build overwrites it.
 
-Run before build/counts.py: python3 build/credits.py && python3 build/counts.py && python3 build/enc_from_data.py && python3 build/enc_en.py && python3 build/stamp.py
+Run before build/counts.py. The whole chain, in order:
+
+    python3 build/credits.py && python3 build/counts.py && python3 build/enc_from_data.py && python3 build/enc_en.py && python3 build/stamp.py && python3 build/guide_en.py
+
+guide_en.py is last because it builds guide/en/index.html from the Arabic guide, which must
+already carry the current wording and the current build stamp.
 """
 import json
 
