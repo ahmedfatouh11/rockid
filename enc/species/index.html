@@ -184,9 +184,11 @@ return "https://creativecommons.org/licenses/"+parts.join("-")+"/"+m[3]+"/"+(m[4
 /* one species thumb, only when the record carries its credit too: a thumb without its author and licence is not shown */
 function thumbOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";
 var u=/^(https?:|\/)/.test(p.thumb)?p.thumb:"../../app/"+p.thumb;
-return '<a class="th" href="'+esc(p.source)+'" target="_blank" rel="noopener" title="'+esc(p.author+" — "+p.licence)+'"><img src="'+esc(u)+'" alt="" width="56" height="56" loading="lazy" decoding="async"></a>'}
+/* a span, not a link: a row that is already a link cannot hold another one, and the browser
+   would hoist this out of the row. The source page is linked from the credit line instead. */
+return '<span class="th" title="'+esc(p.author+" — "+p.licence)+'"><img src="'+esc(u)+'" alt="" width="56" height="56" loading="lazy" decoding="async"></span>'}
 function credOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";var lu=licUrl(p.licence);
-return '<span class="en lat cr">'+esc(p.author)+" · "+(lu?'<a href="'+esc(lu)+'" rel="noopener" class="lat">'+esc(p.licence)+"</a>":esc(p.licence))+"</span>"}
+return '<span class="en lat cr"><a href="'+esc(p.source)+'" target="_blank" rel="noopener">'+esc(p.author)+"</a> · "+(lu?'<a href="'+esc(lu)+'" target="_blank" rel="noopener" class="lat">'+esc(p.licence)+"</a>":esc(p.licence))+"</span>"}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[3]?'<img src="../../app/'+L[3]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
