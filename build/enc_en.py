@@ -496,6 +496,9 @@ def rock_article_en(e):
             R.add(k, E(lbl) + (' · ' + E(u) if u else ''), u, raw=True)
     dl = ''
     rows = [('Class', RCLS_EN.get(e['cls'], e['cls']))]
+    _ent = next((x for x in A.d['rocks'] + A.d.get('rocks2', []) if x['id'] == e['id']), {})
+    if _ent.get('sub'):
+        rows += [('Sub-class', A.LAB.get('sub', {}).get(_ent['sub'], {}).get('en', _ent['sub']))]
     if not r2:
         rows += [('Texture', A.lab('structure', r['structure']).get('en')),
                  ('Grain size', 'variable' if r['grain'] == 'any' else A.lab('grain', r['grain']).get('en')),

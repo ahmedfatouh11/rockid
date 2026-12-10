@@ -47,7 +47,7 @@ MINS = [mineral_lib(m) for m in d['minerals']] + [mineral_t2(m) for m in T2]
 MBY = {m['id']: m for m in MINS}
 def rock(r):
     km = [k for k in r['keyMinerals']]
-    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], keym=km, lead=r.get('descAr'), where=r.get('whereAr'), raw=r)
+    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], sub=r.get('sub'), keym=km, lead=r.get('descAr'), where=r.get('whereAr'), raw=r)
 def rock2(r):
     return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], keym=[], lead=r['lead'], where=None, raw=None, r2=r)
 ROCKS = [rock(r) for r in d['rocks']] + [rock2(r) for r in d.get('rocks2', [])]
@@ -510,6 +510,8 @@ def rock_article(e):
         if not v: continue
         cl = cc.get('class') if k in ('الصنف', 'النسيج', 'الحبيبات', 'اللون العام') else None
         dl += '<div class="pr"><dt>%s</dt><dd>%s%s</dd></div>' % (E(k), E(v), R.mark(cl['by'], part=cl['status'] == 'partially supported') if cl else '')
+    if e.get('sub'):
+        dl += '<div class="pr"><dt>الصنف الفرعي</dt><dd>%s%s</dd></div>' % (E(LAB.get('sub', {}).get(e['sub'], {}).get('ar', e['sub'])), R.mark(['w']))
     kc = cc.get('key')
     if km: dl += '<div class="pr"><dt>المعادن الأساسية</dt><dd>%s%s</dd></div>' % ('، '.join('<a href="../../m/%s/">%s</a>' % (m['id'], E(m['ar'])) for m in km), R.mark(kc['by'], part=kc['status'] == 'partially supported') if kc else '')
     h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span>%s</div>' % (E(e['ar']), E(e['en']), ('<div class="badges"><span class="badge refb">مدخل مرجعي</span></div>' if lg.get('ref') else ''))
