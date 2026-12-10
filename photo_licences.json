@@ -862,15 +862,15 @@
  },
  "sandstone": {
   "kind": "r",
-  "author": "Nessa Eull",
-  "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Volcaniclastic_sandstone_(GeoDIL_number_-_475).jpg",
-  "file": "File:Volcaniclastic sandstone (GeoDIL number - 475).jpg",
-  "width": 1920,
-  "height": 1329,
-  "status": "replaced",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "author": "Szilas",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_sandstone,_Balatonrendes.jpg",
+  "file": "File:Red sandstone, Balatonrendes.jpg",
+  "width": 4264,
+  "height": 2094,
+  "status": "new",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side; replaced the volcaniclastic photo that this entry shared with the volcaniclastics entry"
  },
  "serpentine": {
   "kind": "m",
