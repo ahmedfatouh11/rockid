@@ -609,21 +609,37 @@ def rock_article_en(e):
 
 
 SPJS_EN = '''<script>(function(){var LIB=%LIB%,STAT=%STAT%,STATD=%STATD%;
-var items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
+var SP={},items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function stat(x){return x.ima[0]||""}
 function code(x){var m=/\\(([A-Za-z]+)\\)$/.exec(stat(x));return m?m[1]:stat(x)}
 function valid(x){return /\\((A|G|Rd|Rn)\\)$/.test(stat(x))}
 function rank(x){return LIB[x.q]?0:(valid(x)?1:2)}
+/* the licence link is the same mapping the Arabic index uses */
+function licUrl(n){n=String(n||"").trim();if(!n)return "";
+if(n==="CC0")return "https://creativecommons.org/publicdomain/zero/1.0/";
+if(n==="Public domain")return "https://creativecommons.org/publicdomain/mark/1.0/";
+var m=/^CC BY(-[A-Z]{2})?(-SA)? ([0-9.]+)(?: ([a-z]{2}))?/.exec(n);if(!m)return "";
+var parts=["by"];if(m[1])parts.push(m[1].replace("-","").toLowerCase());if(m[2])parts.push("sa");
+return "https://creativecommons.org/licenses/"+parts.join("-")+"/"+m[3]+"/"+(m[4]?m[4]+"/":"")}
+/* a thumb shows only when its record also carries the credit for it */
+function thumbOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";
+var u=/^(https?:|\/)/.test(p.thumb)?p.thumb:"%APPDIR%"+p.thumb;
+return '<span class="th" title="'+esc(p.author+" — "+p.licence)+'"><img src="'+esc(u)+'" alt="" width="56" height="56" loading="lazy" decoding="async"></span>'}
+function credOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";var lu=licUrl(p.licence);
+return '<span class="en lat cr"><a href="'+esc(p.source)+'" target="_blank" rel="noopener">'+esc(p.author)+"</a> · "+(lu?'<a href="'+esc(lu)+'" target="_blank" rel="noopener" class="lat">'+esc(p.licence)+"</a>":esc(p.licence))+"</span>"}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[2]?'<img src="%APPDIR%'+L[2]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
 var meta=esc((x.f[0]||"-")+" · "+(x.sys[0]||"-").replace(" crystal system","")),sl=STAT[stat(x)]||"";
-var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span><span class="ar">'+esc(L[3])+'</span>':'<span class="an">'+esc(x.en)+'</span>')+'<span class="en lat">'+meta+'</span></span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
-h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
+var th=thumbOf(x.q),cr=credOf(x.q);
+var names=(L?'<a class="nm" href="../m/'+L[0]+'/"><span class="an">'+esc(L[1])+'</span><span class="ar">'+esc(L[3])+'</span></a>':'<span class="nm"><span class="an">'+esc(x.en)+'</span></span>');
+var inner=(th||im)+'<span class="tx">'+names+'<span class="en lat">'+meta+'</span>'+cr+'</span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
+h+='<div class="row">'+inner+'</div>'}
 list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=view.length.toLocaleString("en-US")+" of "+items.length.toLocaleString("en-US")+" species"}
 function hays(x){if(!x._h){x._h=nzs(x.en)+" "+nzs(x.f[0]||"")+" "+nzs((LIB[x.q]||[])[1]||"")}return x._h}
 function filter(){var s=nzs(q.value.trim()),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||qscore(s,hays(x))>0)});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+fetch("%APPDIR%species_photos.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j==="object"&&!Array.isArray(j)){SP=j;if(items.length)draw(true)}}).catch(function(){});
 fetch("%MJ%").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="Source: Wikidata (CC0). The name is shown in Latin, the formula and crystal system come from there, and the approval status from the International Mineralogical Association (IMA).";
 var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=code(x);o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
 function statInfo(c){var d=STATD[c]||[STAT[c]||c,""];var b=document.getElementById("statbox");
@@ -639,6 +655,7 @@ def species_en():
             lib[m['qid']] = [m['id'], m['en'], d['thumbs'].get(m['id'], ''), m['ar']]
     n = len(json.load(open('app/mineral_index.json'))['items'])
     body = bar(3, [('../../', 'Encyclopedia'), ('../minerals/', 'Minerals'), (None, 'Species index')], 'species/index.html')
+    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card2);display:block}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .nm{display:block;text-decoration:none;color:inherit}.row .cr{display:block;margin-top:2px;font-size:11px;line-height:1.4;opacity:.8}.row .cr a{color:inherit;text-decoration:underline}</style>'
     body += '<div class="hero"><h1>Mineral species index</h1><p>%s species: names, formulas, crystal systems and approval status, not articles. Minerals that have an article in the encyclopedia come first and open it.</p></div>' % format(n, ',')
     body += '<div class="note">Arabic names are shown only for minerals in the encyclopedia, because we do not show an Arabic name unless a second source agrees on it.</div>'
     body += ('<p class="sm mut">The status beside each name is the status of the name itself in the International Mineralogical '

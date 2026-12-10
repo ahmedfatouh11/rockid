@@ -690,8 +690,9 @@ var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[3]?'<img src="../../app/'+L[3]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
 var th=thumbOf(x.q),cr=credOf(x.q);
 var meta=esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system","")),sl=STAT[stat(x)]||"";
-var inner=(th||im)+(L?'<a class="tx" href="../m/'+L[0]+'/">':'<span class="tx">')+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+'</span>'+(L?'</a>':'</span>')+cr+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
-h+='<div class="row'+(cr?' hasph':'')+'">'+inner+'</div>'}
+var names=(L?'<a class="nm" href="../m/'+L[0]+'/">':'<span class="nm">')+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span>'+(L?'</a>':'</span>');
+var inner=(th||im)+'<span class="tx">'+names+'<span class="en lat">'+meta+'</span>'+cr+'</span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
+h+='<div class="row">'+inner+'</div>'}
 list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=AD(view.length)+" من "+AD(items.length)+" نوعًا"}
 function hays(x){if(!x._h){x._h=nzs(x.en)+" "+nzs(x.f[0]||"")+" "+nzs((LIB[x.q]||[])[1]||"")}return x._h}
 function filter(){var s=nzs(q.value.trim()),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||qscore(s,hays(x))>0)});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
@@ -709,7 +710,7 @@ def species():
     lib = {m['qid']: [m['id'], m['ar'], 0, d['thumbs'].get(m['id'], '')] for m in MINS if m.get('qid') and m['id'] not in ('garnet', 'tourmaline')}
     n = len(json.load(open('app/mineral_index.json'))['items'])
     body = bar(2, [('../', 'الموسوعة'), ('../minerals/', 'المعادن'), (None, 'فهرس الأنواع')])
-    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card2);display:block}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .cr{font-size:11px;line-height:1.4;opacity:.8}.row .cr a{color:inherit;text-decoration:underline}.row a.tx{text-decoration:none;color:inherit;display:block}.row.hasph{flex-wrap:wrap}.row.hasph .cr{flex:0 0 100%;order:9;margin-top:2px}</style>'
+    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card2);display:block}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .cr{font-size:11px;line-height:1.4;opacity:.8}.row .cr a{color:inherit;text-decoration:underline}.row .nm{display:block;text-decoration:none;color:inherit}.row .cr{display:block;margin-top:2px}</style>'
     body += '<div class="hero"><h1>فهرس الأنواع المعدنية</h1><p>%s نوعًا: أسماء وصيغ ونظام بلوري وحالة الاعتماد، وليست مقالات. المعادن التي لها مقال في الموسوعة تظهر أولًا وتفتح مقالها.</p></div>' % an(n)
     body += '<div class="note"> الأسماء العربية لا تُعرض إلا لمعادن الموسوعة، فلا نعرض اسمًا عربيًّا ما لم يتفق عليه مصدر ثانٍ.</div>'
     body += '<p class="sm mut">الحالة بجانب كل اسم هي حالة الاسم نفسه في تسمية الجمعية الدولية للمعادن (IMA)، لا جهة تملك المعدن: اسم معتمد، أو قديم معتمد، أو أُعيد تعريفه، أو تغيّر، أو غير معتمد. اضغط الحالة ليُشرح معناها.</p>'
