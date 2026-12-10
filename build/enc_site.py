@@ -446,7 +446,7 @@ def mineral_article(e):
         if cr: capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: %s%s</figcaption>' % (E(cr[2]), E(cr[0]), lic_html(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '')
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     elif (d.get('photoHot') or {}).get(e['id']): fig = hot_box(d['photoHot'][e['id']])
-    else: fig = '<p class="sm mut">لا توجد صورة — رسم تقريبي للون فقط</p>'
+    else: fig = '<p class="sm mut">لا توجد صورة</p>'
     lead = e['lead']; tests = e.get('tests')
     if cit:
         if eg_removed(cit): lead = drop_s(lead, EGP)
@@ -530,7 +530,7 @@ def rock2_article(e):
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: %s%s</figcaption>' % (E(cr[2]), E(cr[0]), lic_html(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     elif (d.get('photoHot') or {}).get(e['id']): fig = hot_box(d['photoHot'][e['id']])
-    else: fig = '<p class="sm mut">لا توجد صورة — رسم تقريبي للون فقط</p>'
+    else: fig = '<p class="sm mut">لا توجد صورة</p>'
     body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(lead_keys))
     if r.get('ref'): body += '<div class="box refb"><b>مدخل مرجعي.</b> %s</div>' % E(r['ref'])
     if r.get('caveat'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(r['caveat'])
@@ -598,7 +598,7 @@ def rock_article(e):
                         (' · ' + E(hot['note'])) if hot.get('note') else '', E(e['id']), E(hot['page']))
         else:
             fig = hot_box(hot)
-    elif e['kind'] == 'r': fig = '<p class="sm mut">لا توجد صورة — رسم تقريبي للون فقط</p>'
+    elif e['kind'] == 'r': fig = '<p class="sm mut">لا توجد صورة</p>'
     rlead = e['lead']
     if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)
     dm = cc.get('description')

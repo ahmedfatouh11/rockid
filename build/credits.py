@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""The one credit writer. Builds the credit maps inside app/data.json from photo_licences.json.
+
+photo_licences.json is the only file anyone edits for photo rights. The app and the
+encyclopedia read the credit maps in app/data.json, so those maps are generated here on
+every build instead of being hand-written. A credit cannot appear in the app that the
+manifest does not hold, and it cannot go stale either, because the next build overwrites it.
+
+Run before build/counts.py: python3 build/credits.py && python3 build/counts.py && python3 build/enc_from_data.py && python3 build/enc_en.py && python3 build/stamp.py
+"""
+import json
+
+d = json.load(open('app/data.json'))
+man = json.load(open('photo_licences.json'))
+rocks = [e['id'] for e in d['rocks']] + [e['id'] for e in d.get('rocks2', [])]
+mins = [e['id'] for e in d['minerals']] + [e['id'] for e in d.get('tier2', [])]
+
+def row(rec):
+    """[author, licence, source page] - the three things a caption prints."""
+    return [rec.get('author') or '', rec.get('licence') or '', rec.get('source') or '']
+
+rcredits, credits, skipped = {}, {}, []
+for rid in rocks:
+    rec = man.get(rid)
+    if rec and rec.get('source'):
+        rcredits[rid] = row(rec)
+    elif rec:
+        skipped.append(rid)
+for mid in mins:
+    rec = man.get(mid)
+    if rec and rec.get('source'):
+        credits[mid] = row(rec)
+    elif rec:
+        skipped.append(mid)
+
+d['rcredits'] = rcredits
+d['credits'] = credits
+json.dump(d, open('app/data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print('credits', {'rocks': len(rcredits), 'minerals': len(credits), 'no_source_skipped': skipped})

@@ -23,7 +23,7 @@ and its "Open the app" link carries ?open=1, which sets the flag for the rest of
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
-<link rel="stylesheet" href="app.css?v=af020a0e">
+<link rel="stylesheet" href="app.css?v=1e062707">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -77,9 +77,9 @@ setTimeout(function(){ var b = document.getElementById('boot'); if (b) b.classLi
 (function(){
   var load = function(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.async = false; s.onload = res; s.onerror = function(){ rej(new Error(src)); }; document.body.appendChild(s); }); };
   Promise.all([
-    fetch('data.json?v=af020a0e').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }),
+    fetch('data.json?v=1e062707').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }),
     /* the credit lines come from the licence manifest; if this file is missing the app still opens */
-    fetch('licences.json?v=af020a0e').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    fetch('licences.json?v=1e062707').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
   ]).then(function(both){
     var d = both[0], lc = both[1];
     if (lc) {
@@ -92,7 +92,7 @@ setTimeout(function(){ var b = document.getElementById('boot'); if (b) b.classLi
     /* fetched together, run in the order they are listed: async=false keeps the sequence these modules
        were written for, and takes the serial network wait out of the boot */
     return Promise.all(['ui.js','identify.js','rock.js','db.js','auth.js','app.js'].map(function(f){
-      return load(f + '?v=af020a0e');
+      return load(f + '?v=1e062707');
     }));
   }).catch(function(e){
     document.body.innerHTML = '<pre style="color:#f66;padding:24px;font:13px/1.5 monospace"></pre>';

@@ -395,7 +395,7 @@ def mineral_article_en(e):
     elif (A.d.get('photoHot') or {}).get(e['id']):
         fig = A.hot_box(A.d['photoHot'][e['id']], 'en')
     else:
-        fig = '<p class="sm mut">No photo — a colour sketch only</p>'
+        fig = '<p class="sm mut">No photo</p>'
     lead = (m.get('descEn') or '').strip()
     if cit and eg_removed(cit):
         lead = drop_s(lead, EGP_EN)
@@ -547,7 +547,7 @@ def rock_article_en(e):
         else:
             fig = A.hot_box(hot, 'en')
     else:
-        fig = '<p class="sm mut">No photo — a colour sketch only</p>'
+        fig = '<p class="sm mut">No photo</p>'
     lead = ((r2.get('leadEn') if r2 else r.get('descEn')) or '').strip()
     if cit and eg_removed(cit):
         lead = drop_s(lead, EGP_EN)

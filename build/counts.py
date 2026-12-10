@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """The one count writer. Writes d['counts'] into app/data.json (the source every screen reads)
 and mirrors the same numbers into build/counts.json for the landing build.
-Run before the page generators: python3 build/counts.py && python3 build/enc_from_data.py && python3 build/stamp.py
+Run after build/credits.py and before the page generators: python3 build/credits.py && python3 build/counts.py && python3 build/enc_from_data.py && python3 build/enc_en.py && python3 build/stamp.py
 Do not add a second script that computes counts: every number here is derived from app/data.json."""
 import json, os
 d = json.load(open('app/data.json'))
