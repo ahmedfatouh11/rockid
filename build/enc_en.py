@@ -403,7 +403,7 @@ def mineral_article_en(e):
     if cit:
         dm = cc.get('description')
         lead_mark = R.mark((dm or {}).get('by') or [], part=bool(dm and dm['status'] == 'partially supported'))
-    body = h + fig
+    body = h + fig + A.gallery(e, 'en')
     body += ('<p class="lead">%s%s</p>' % (E(lead), lead_mark)) if lead else \
         '<p class="pend">The English description of this mineral has not been written yet. The Arabic article carries it.</p>'
     tests = (m.get('testsEn') or '').strip() if not t2 else ''
@@ -555,7 +555,7 @@ def rock_article_en(e):
     if cit:
         dm = cc.get('description')
         lead_mark = R.mark((dm or {}).get('by') or [], part=bool(dm and dm['status'] == 'partially supported'))
-    body = h + fig
+    body = h + fig + A.gallery(e, 'en')
     body += ('<p class="lead">%s%s</p>' % (E(lead), lead_mark)) if lead else \
         '<p class="pend">The English description of this rock has not been written yet. The Arabic article carries it.</p>'
     body += '<section class="sec"><h2>Properties</h2><dl class="props">%s</dl></section>' % dl

@@ -24,21 +24,28 @@ def row(rec):
     """[author, licence, source page] - the three things a caption prints."""
     return [rec.get('author') or '', rec.get('licence') or '', rec.get('source') or '']
 
-rcredits, credits, skipped = {}, {}, []
+rcredits, credits, rmore, mmore, skipped = {}, {}, {}, {}, []
 for rid in rocks:
     rec = man.get(rid)
     if rec and rec.get('source'):
         rcredits[rid] = row(rec)
+        if rec.get('more'): rmore[rid] = rec['more']
     elif rec:
         skipped.append(rid)
 for mid in mins:
     rec = man.get(mid)
     if rec and rec.get('source'):
         credits[mid] = row(rec)
+        if rec.get('more'): mmore[mid] = rec['more']
     elif rec:
         skipped.append(mid)
 
 d['rcredits'] = rcredits
 d['credits'] = credits
+# the extra photos of an entry's gallery, straight from the manifest: local file, thumb, credit
+d['rmore'] = rmore
+d['mmore'] = mmore
 json.dump(d, open('app/data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print('credits', {'rocks': len(rcredits), 'minerals': len(credits), 'no_source_skipped': skipped})
+print('credits', {'rocks': len(rcredits), 'minerals': len(credits), 'no_source_skipped': skipped,
+                  'gallery_entries': len(rmore) + len(mmore),
+                  'gallery_photos': sum(len(v) for v in rmore.values()) + sum(len(v) for v in mmore.values())})

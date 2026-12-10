@@ -260,9 +260,28 @@ def hot_box(hot, lang='ar'):
         E(hot.get('labelEn') or hot.get('label') or 'Rights not confirmed'), E(hot['page']), E(hot['author']),
         (' · ' + E(hot.get('noteEn') or hot.get('note'))) if (hot.get('noteEn') or hot.get('note')) else '')
 
+GAL_CSS = ('.gal{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}'
+           '.gal figure{margin:0;flex:1 1 200px;max-width:240px}'
+           '.gal img{width:100%;height:auto;border-radius:10px;display:block}'
+           '.gal figcaption{font-size:11.5px;line-height:1.45;color:var(--muted);margin-top:4px}')
+def gallery(e, lang='ar'):
+    """The extra licensed photos of one entry, from the manifest through d['rmore'] / d['mmore']."""
+    more = ((d.get('mmore') if e['kind'] == 'm' else d.get('rmore')) or {}).get(e['id']) or []
+    if not more: return ''
+    items = ''
+    for m in more:
+        fname = (m.get('local') or '').split('/')[-1]
+        if not fname: continue
+        items += ('<figure><img src="../../%s" alt="%s" loading="lazy" decoding="async">'
+                  '<figcaption>%s <a href="%s" rel="noopener">%s</a> · %s %s</figcaption></figure>') % (
+            E(fname), E(e['en']), E('صورة:' if lang == 'ar' else 'Photo:'), E(m.get('source') or ''),
+            E(m.get('author') or ''), E('الترخيص:' if lang == 'ar' else 'Licence:'), lic_html(m.get('licence') or ''))
+    head = 'صور أخرى' if lang == 'ar' else 'More photos'
+    return '<section class="sec"><h2>%s</h2><div class="gal">%s</div></section>' % (E(head), items)
+
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
-    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + LBG_CSS + '</style>' + extra_head + '</head><body>' + LBG_HTML + '<div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + LBG_JS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
+    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + LBG_CSS + GAL_CSS + '</style>' + extra_head + '</head><body>' + LBG_HTML + '<div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + LBG_JS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
 def bar(depth, crumbs):
     f = '../' * depth
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
@@ -462,7 +481,7 @@ def mineral_article(e):
     if cit and occ and not eg_removed(cit) and lead:
         lead_html = ' '.join(E(x) + (R.mark(eg_only(cit) or occ) if EGP.search(x) else '') for x in sents(lead)) + lead_mark
     else: lead_html = E(lead) + lead_mark if lead else ''
-    body = h + fig + ('<p class="lead">%s</p>' % lead_html if lead else '')
+    body = h + fig + ('<p class="lead">%s</p>' % lead_html if lead else '') + gallery(e, 'ar')
     if tests: body += '<div class="box"><b>للتأكد بسرعة:</b> %s</div>' % E(tests)
     if t2 and t2.get('caution'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(an(t2['caution']))
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
@@ -531,7 +550,7 @@ def rock2_article(e):
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     elif (d.get('photoHot') or {}).get(e['id']): fig = hot_box(d['photoHot'][e['id']])
     else: fig = '<p class="sm mut">لا توجد صورة</p>'
-    body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(lead_keys))
+    body = h + fig + '<p class="lead">%s%s</p>' % (E(r['lead']), R.mark(lead_keys)) + gallery(e)
     if r.get('ref'): body += '<div class="box refb"><b>مدخل مرجعي.</b> %s</div>' % E(r['ref'])
     if r.get('caveat'): body += '<div class="box warn"><b>تنبيه.</b> %s</div>' % E(r['caveat'])
     if r.get('nameTag'): body += '<div class="box"><b>عن الاسم.</b> %s</div>' % E(r['nameTag'])
@@ -602,7 +621,7 @@ def rock_article(e):
     rlead = e['lead']
     if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)
     dm = cc.get('description')
-    body = h + fig + ('<p class="lead">%s%s</p>' % (E(rlead), R.mark(dm['by'], part=dm['status'] == 'partially supported') if dm else '') if rlead else '')
+    body = h + fig + ('<p class="lead">%s%s</p>' % (E(rlead), R.mark(dm['by'], part=dm['status'] == 'partially supported') if dm else '') if rlead else '') + gallery(e)
     if lg.get('ref'): body += '<div class="box refb"><b>مدخل مرجعي.</b> %s</div>' % E(lg['ref'])
     nt = lg.get('nameTag')
     if nt:

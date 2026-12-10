@@ -57,7 +57,19 @@
   "height": 900,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Granite rock, Greatrock Copse - geograph.org.uk - 6135541.jpg",
+    "author": "Derek Harper",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Granite_rock,_Greatrock_Copse_-_geograph.org.uk_-_6135541.jpg",
+    "width": 4288,
+    "height": 2848,
+    "local": "photos/r_granite_g1.jpg",
+    "thumb": "photos/t/t_r_granite_g1.jpg"
+   }
+  ]
  },
  "coal": {
   "kind": "r",
@@ -69,7 +81,19 @@
   "height": 900,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Bituminous coal specimen, Coalmont, British Columbia, Canada.jpg",
+    "author": "Adam Kelliher / Rubble Rock and Gem",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bituminous_coal_specimen,_Coalmont,_British_Columbia,_Canada.jpg",
+    "width": 1670,
+    "height": 1670,
+    "local": "photos/r_coal_g1.jpg",
+    "thumb": "photos/t/t_r_coal_g1.jpg"
+   }
+  ]
  },
  "gneiss": {
   "kind": "r",
@@ -81,7 +105,19 @@
   "height": 1256,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Augen gneiss (GeoDIL number - 338).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Augen_gneiss_(GeoDIL_number_-_338).jpg",
+    "width": 3040,
+    "height": 2016,
+    "local": "photos/r_gneiss_g1.jpg",
+    "thumb": "photos/t/t_r_gneiss_g1.jpg"
+   }
+  ]
  },
  "pegmatite": {
   "kind": "r",
@@ -93,7 +129,29 @@
   "height": 900,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Pegmatite with arsenopyrite (GeoDIL number - 1128).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pegmatite_with_arsenopyrite_(GeoDIL_number_-_1128).jpg",
+    "width": 2224,
+    "height": 1884,
+    "local": "photos/r_pegmatite_g1.jpg",
+    "thumb": "photos/t/t_r_pegmatite_g1.jpg"
+   },
+   {
+    "file": "File:Zircon in pegmatite (GeoDIL number - 251).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zircon_in_pegmatite_(GeoDIL_number_-_251).jpg",
+    "width": 2080,
+    "height": 1753,
+    "local": "photos/r_pegmatite_g2.jpg",
+    "thumb": "photos/t/t_r_pegmatite_g2.jpg"
+   }
+  ]
  },
  "schist": {
   "kind": "r",
@@ -105,7 +163,19 @@
   "height": 900,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Staurolite schist (Keivy Schist; Mt. Ploskaya, Kola Peninsula, Russia) 8.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Staurolite_schist_(Keivy_Schist;_Mt._Ploskaya,_Kola_Peninsula,_Russia)_8.jpg",
+    "width": 2613,
+    "height": 1854,
+    "local": "photos/r_schist_g1.jpg",
+    "thumb": "photos/t/t_r_schist_g1.jpg"
+   }
+  ]
  },
  "s_gabbro": {
   "kind": "s",
@@ -198,7 +268,29 @@
   "height": 1135,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Garnet amphibolite (Elmers Rock Greenstone Belt, Archean, )2.54 Ga; Laramie Range, Wyoming, USA) 2.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garnet_amphibolite_(Elmers_Rock_Greenstone_Belt,_Archean,_)2.54_Ga;_Laramie_Range,_Wyoming,_USA)_2.jpg",
+    "width": 4288,
+    "height": 2848,
+    "local": "photos/r_amphibolite_g1.jpg",
+    "thumb": "photos/t/t_r_amphibolite_g1.jpg"
+   },
+   {
+    "file": "File:Garnet amphibolite (Elmers Rock Greenstone Belt, Archean, )2.54 Ga; Laramie Range, Wyoming, USA).jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garnet_amphibolite_(Elmers_Rock_Greenstone_Belt,_Archean,_)2.54_Ga;_Laramie_Range,_Wyoming,_USA).jpg",
+    "width": 3920,
+    "height": 1469,
+    "local": "photos/r_amphibolite_g2.jpg",
+    "thumb": "photos/t/t_r_amphibolite_g2.jpg"
+   }
+  ]
  },
  "andesite": {
   "kind": "r",
@@ -210,7 +302,29 @@
   "height": 905,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Basaltic Andesite from Paricutin volcano in Mexico - Smithsonian Rock Sample.jpg",
+    "author": "Smithsonian Institution",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Basaltic_Andesite_from_Paricutin_volcano_in_Mexico_-_Smithsonian_Rock_Sample.jpg",
+    "width": 3072,
+    "height": 2048,
+    "local": "photos/r_andesite_g1.jpg",
+    "thumb": "photos/t/t_r_andesite_g1.jpg"
+   },
+   {
+    "file": "File:Hornblende andesite (GeoDIL number - 91).jpg",
+    "author": "Twyla Baker",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hornblende_andesite_(GeoDIL_number_-_91).jpg",
+    "width": 2584,
+    "height": 1956,
+    "local": "photos/r_andesite_g2.jpg",
+    "thumb": "photos/t/t_r_andesite_g2.jpg"
+   }
+  ]
  },
  "anhydrite": {
   "kind": "m",
@@ -294,7 +408,19 @@
   "height": 1253,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Olivine nodule in basalt from Smrčí, Czech Republic.jpg",
+    "author": "Zbynek Burival",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olivine_nodule_in_basalt_from_Smrčí,_Czech_Republic.jpg",
+    "width": 5184,
+    "height": 3888,
+    "local": "photos/r_basalt_g1.jpg",
+    "thumb": "photos/t/t_r_basalt_g1.jpg"
+   }
+  ]
  },
  "biotite": {
   "kind": "m",
@@ -414,7 +540,29 @@
   "height": 1136,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Travertine-cemented conglomerate 7.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Travertine-cemented_conglomerate_7.jpg",
+    "width": 3998,
+    "height": 2763,
+    "local": "photos/r_conglomerate_g1.jpg",
+    "thumb": "photos/t/t_r_conglomerate_g1.jpg"
+   },
+   {
+    "file": "File:Travertine-cemented conglomerate 3.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Travertine-cemented_conglomerate_3.jpg",
+    "width": 3469,
+    "height": 2544,
+    "local": "photos/r_conglomerate_g2.jpg",
+    "thumb": "photos/t/t_r_conglomerate_g2.jpg"
+   }
+  ]
  },
  "corundum": {
   "kind": "m",
@@ -438,7 +586,19 @@
   "height": 1310,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Diorite (GeoDIL number - 35).jpg",
+    "author": "Joseph H. Hartman",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Diorite_(GeoDIL_number_-_35).jpg",
+    "width": 3040,
+    "height": 2016,
+    "local": "photos/r_diorite_g1.jpg",
+    "thumb": "photos/t/t_r_diorite_g1.jpg"
+   }
+  ]
  },
  "dolomite": {
   "kind": "m",
@@ -462,7 +622,29 @@
   "height": 1377,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Vanadinite on Jurassic dolostone (Mibladen, Morocco) 6 (23213560474).jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vanadinite_on_Jurassic_dolostone_(Mibladen,_Morocco)_6_(23213560474).jpg",
+    "width": 3299,
+    "height": 2693,
+    "local": "photos/r_dolostone_g1.jpg",
+    "thumb": "photos/t/t_r_dolostone_g1.jpg"
+   },
+   {
+    "file": "File:Fluorite-barite on fossiliferous dolostone (Columbus Limestone, Middle Devonian; Ottawa County, Ohio, USA) 2.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fluorite-barite_on_fossiliferous_dolostone_(Columbus_Limestone,_Middle_Devonian;_Ottawa_County,_Ohio,_USA)_2.jpg",
+    "width": 2894,
+    "height": 2047,
+    "local": "photos/r_dolostone_g2.jpg",
+    "thumb": "photos/t/t_r_dolostone_g2.jpg"
+   }
+  ]
  },
  "epidote": {
   "kind": "m",
@@ -498,7 +680,19 @@
   "height": 1208,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Gabbro (Duluth Complex, Mesoproterozoic, 1099 Ma; near Duluth, Minnesota, USA) 1.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gabbro_(Duluth_Complex,_Mesoproterozoic,_1099_Ma;_near_Duluth,_Minnesota,_USA)_1.jpg",
+    "width": 3319,
+    "height": 2560,
+    "local": "photos/r_gabbro_g1.jpg",
+    "thumb": "photos/t/t_r_gabbro_g1.jpg"
+   }
+  ]
  },
  "galena": {
   "kind": "m",
@@ -558,7 +752,29 @@
   "height": 928,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Grey granodiorite.jpg",
+    "author": "Solarence",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grey_granodiorite.jpg",
+    "width": 4000,
+    "height": 4000,
+    "local": "photos/r_granodiorite_g1.jpg",
+    "thumb": "photos/t/t_r_granodiorite_g1.jpg"
+   },
+   {
+    "file": "File:Granodiorite fine-grained.jpg",
+    "author": "Rudolf Pohl",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Granodiorite_fine-grained.jpg",
+    "width": 3264,
+    "height": 2448,
+    "local": "photos/r_granodiorite_g2.jpg",
+    "thumb": "photos/t/t_r_granodiorite_g2.jpg"
+   }
+  ]
  },
  "graphite": {
   "kind": "m",
@@ -618,7 +834,29 @@
   "height": 878,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Hornfels from Mikata on Honshu in Japan.jpg",
+    "author": "James St. John (jsj1771) (https://www.flickr.com/people/jsjgeology/)",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hornfels_from_Mikata_on_Honshu_in_Japan.jpg",
+    "width": 2908,
+    "height": 1723,
+    "local": "photos/r_hornfels_g1.jpg",
+    "thumb": "photos/t/t_r_hornfels_g1.jpg"
+   },
+   {
+    "file": "File:Hornfels (GeoDIL number - 502).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hornfels_(GeoDIL_number_-_502).jpg",
+    "width": 2386,
+    "height": 1801,
+    "local": "photos/r_hornfels_g2.jpg",
+    "thumb": "photos/t/t_r_hornfels_g2.jpg"
+   }
+  ]
  },
  "ilmenite": {
   "kind": "m",
@@ -654,7 +892,19 @@
   "height": 1322,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Fish specimen of the Family Leptolepidae in Limestone.jpg",
+    "author": "T.Voekler",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_specimen_of_the_Family_Leptolepidae_in_Limestone.jpg",
+    "width": 4000,
+    "height": 3000,
+    "local": "photos/r_limestone_g1.jpg",
+    "thumb": "photos/t/t_r_limestone_g1.jpg"
+   }
+  ]
  },
  "limonite": {
   "kind": "m",
@@ -774,7 +1024,29 @@
   "height": 1396,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Garnet peridotite (Almklovdalen Peridotite, Precambrian; near Åheim, Norway) 1.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garnet_peridotite_(Almklovdalen_Peridotite,_Precambrian;_near_Åheim,_Norway)_1.jpg",
+    "width": 3824,
+    "height": 2113,
+    "local": "photos/r_peridotite_g1.jpg",
+    "thumb": "photos/t/t_r_peridotite_g1.jpg"
+   },
+   {
+    "file": "File:Peridotite (GeoDIL number - 465).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peridotite_(GeoDIL_number_-_465).jpg",
+    "width": 2878,
+    "height": 1908,
+    "local": "photos/r_peridotite_g2.jpg",
+    "thumb": "photos/t/t_r_peridotite_g2.jpg"
+   }
+  ]
  },
  "phyllite": {
   "kind": "r",
@@ -786,7 +1058,29 @@
   "height": 1207,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Native copper in phyllite (late Precambrian; Blue Ridge Summit, Adams County, Pennsylvania, USA) 4.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Native_copper_in_phyllite_(late_Precambrian;_Blue_Ridge_Summit,_Adams_County,_Pennsylvania,_USA)_4.jpg",
+    "width": 3997,
+    "height": 1888,
+    "local": "photos/r_phyllite_g1.jpg",
+    "thumb": "photos/t/t_r_phyllite_g1.jpg"
+   },
+   {
+    "file": "File:Native copper in phyllite (late Precambrian; Blue Ridge Summit, Adams County, Pennsylvania, USA) 1.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Native_copper_in_phyllite_(late_Precambrian;_Blue_Ridge_Summit,_Adams_County,_Pennsylvania,_USA)_1.jpg",
+    "width": 3532,
+    "height": 2090,
+    "local": "photos/r_phyllite_g2.jpg",
+    "thumb": "photos/t/t_r_phyllite_g2.jpg"
+   }
+  ]
  },
  "plagioclase": {
   "kind": "m",
@@ -834,7 +1128,19 @@
   "height": 1217,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Quartzite, Marbach - saxony.jpg",
+    "author": "Lysippos",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quartzite,_Marbach_-_saxony.jpg",
+    "width": 3691,
+    "height": 2705,
+    "local": "photos/r_quartzite_g1.jpg",
+    "thumb": "photos/t/t_r_quartzite_g1.jpg"
+   }
+  ]
  },
  "realgar": {
   "kind": "m",
@@ -858,7 +1164,29 @@
   "height": 1273,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Rhyolite tuff (GeoDIL number - 51).jpg",
+    "author": "Joseph H. Hartman",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhyolite_tuff_(GeoDIL_number_-_51).jpg",
+    "width": 3040,
+    "height": 2016,
+    "local": "photos/r_rhyolite_g1.jpg",
+    "thumb": "photos/t/t_r_rhyolite_g1.jpg"
+   },
+   {
+    "file": "File:Rhyolite Porphyry (GeoDIL number - 53).jpg",
+    "author": "Joseph H. Hartman",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhyolite_Porphyry_(GeoDIL_number_-_53).jpg",
+    "width": 3040,
+    "height": 2016,
+    "local": "photos/r_rhyolite_g2.jpg",
+    "thumb": "photos/t/t_r_rhyolite_g2.jpg"
+   }
+  ]
  },
  "sandstone": {
   "kind": "r",
@@ -894,7 +1222,19 @@
   "height": 1513,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Serpentinite (55158801924).jpg",
+    "author": "Kevin M. Gill",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Serpentinite_(55158801924).jpg",
+    "width": 6780,
+    "height": 4521,
+    "local": "photos/r_serpentinite_g1.jpg",
+    "thumb": "photos/t/t_r_serpentinite_g1.jpg"
+   }
+  ]
  },
  "shale": {
   "kind": "r",
@@ -906,7 +1246,19 @@
   "height": 1036,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Schwarzer Schiefer - Black shale sample.jpg",
+    "author": "Der_Messer",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Schwarzer_Schiefer_-_Black_shale_sample.jpg",
+    "width": 3888,
+    "height": 2592,
+    "local": "photos/r_shale_g1.jpg",
+    "thumb": "photos/t/t_r_shale_g1.jpg"
+   }
+  ]
  },
  "siderite": {
   "kind": "m",
@@ -930,7 +1282,29 @@
   "height": 830,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Permian leaves in Siltstone at 500m depth.jpg",
+    "author": "Bt1993",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Permian_leaves_in_Siltstone_at_500m_depth.jpg",
+    "width": 4288,
+    "height": 3216,
+    "local": "photos/r_siltstone_g1.jpg",
+    "thumb": "photos/t/t_r_siltstone_g1.jpg"
+   },
+   {
+    "file": "File:Siltstone (Bedford Shale, Upper Devonian; Rocky Fork, Gahanna, Ohio, USA) 1.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Siltstone_(Bedford_Shale,_Upper_Devonian;_Rocky_Fork,_Gahanna,_Ohio,_USA)_1.jpg",
+    "width": 2926,
+    "height": 2419,
+    "local": "photos/r_siltstone_g2.jpg",
+    "thumb": "photos/t/t_r_siltstone_g2.jpg"
+   }
+  ]
  },
  "slate": {
   "kind": "r",
@@ -966,7 +1340,19 @@
   "height": 1054,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Syenite-Granite Boulder, Adirondacks - Brooklyn Botanic Garden - Brooklyn, NY - DSC07965.JPG",
+    "author": "Daderot",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Syenite-Granite_Boulder,_Adirondacks_-_Brooklyn_Botanic_Garden_-_Brooklyn,_NY_-_DSC07965.JPG",
+    "width": 5472,
+    "height": 3648,
+    "local": "photos/r_syenite_g1.jpg",
+    "thumb": "photos/t/t_r_syenite_g1.jpg"
+   }
+  ]
  },
  "talc": {
   "kind": "m",
@@ -1038,7 +1424,19 @@
   "height": 1336,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Ganganagar Gypsum rock.jpg",
+    "author": "",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ganganagar_Gypsum_rock.jpg",
+    "width": 1600,
+    "height": 1200,
+    "local": "photos/r_gypsum_rock_g1.jpg",
+    "thumb": "photos/t/t_r_gypsum_rock_g1.jpg"
+   }
+  ]
  },
  "rock_salt": {
   "kind": "r",
@@ -1050,7 +1448,19 @@
   "height": 1669,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Rock salt. Wieliczka, Poland-8851.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_salt._Wieliczka,_Poland-8851.jpg",
+    "width": 6478,
+    "height": 4213,
+    "local": "photos/r_rock_salt_g1.jpg",
+    "thumb": "photos/t/t_r_rock_salt_g1.jpg"
+   }
+  ]
  },
  "diamond": {
   "kind": "m",
