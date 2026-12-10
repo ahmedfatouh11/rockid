@@ -10,8 +10,14 @@ The identifier never reads d['tier2']; only this site does."""
 import json, re, html, os, shutil
 d = json.load(open('app/data.json'))
 E = lambda x: html.escape(str(x), quote=True)
-AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
-def an(t): return re.sub(r'\d+(?:\.\d+)?', lambda m: m.group(0).translate(AR).replace('.', '٫'), str(t))
+AR = str.maketrans('0123456789', '0123456789')   # the user's rule: western digits in Arabic body copy too
+def an(t): return re.sub(r'\d+(?:\.\d+)?', lambda m: m.group(0), str(t))
+
+# formulas are written the same way everywhere: every digit that follows an element or a bracket
+# becomes a real subscript, so SiO2 on an article page reads like NaAlSi₃O₈ in the index row.
+SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
+def fsub(x):
+    return re.sub(r'(?<=[A-Za-z\)\]])(\d+)', lambda m: m.group(1).translate(SUB), str(x or ''))
 def num(v): return an('%g' % v)
 def rng(a, b):
     if a is None or b is None: return None
@@ -33,14 +39,14 @@ def mineral_lib(m):
     st = [lab('streak', k) for k in m['streak']]; lu = [lab('lustre', k) for k in m['lustre']]
     fr = FRAC.get(m['fracture'])
     return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m['formula'], group=m['group'], qid=m.get('qid'), tier2=False, alias=None,
-        props=[('الصنف', m['group']), ('الصيغة', m['formula']), ('النظام البلوري', m.get('system')), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])),
+        props=[('الصنف', m['group']), ('الصيغة', fsub(m['formula'])), ('النظام البلوري', m.get('system')), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])),
                ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])), ('اللون', m['coloursAr']), ('المخدش', '، '.join(x['ar'] for x in st)), ('اللمعان', '، '.join(x['ar'] for x in lu)),
                ('الانفصال', m.get('cleavageAr')), ('الكسر', fr[0] if fr else None), ('الهيئة', m['habitAr'])],
         lead=m.get('descAr'), tests=m.get('testsAr'), related=m.get('assoc', []))
 RN = {'الصيغة'}
 def mineral_t2(m):
     return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m['formula'], group=m['group'], qid=m['qid'], tier2=True, alias=m.get('alias'), mineraloid=m.get('kind') == 'mineraloid',
-        props=[('الصنف', m['group']), ('الصيغة', m['formula']), ('النظام البلوري', m['system']), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])), ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])),
+        props=[('الصنف', m['group']), ('الصيغة', fsub(m['formula'])), ('النظام البلوري', m['system']), ('الصلابة (موس)', rng(m['hMin'], m['hMax'])), ('الوزن النوعي', rng(m['sgMin'], m['sgMax'])),
                ('اللون', m['colours']), ('المخدش', m['streak']), ('اللمعان', m['lustre']), ('الانفصال', m['cleavage']), ('الكسر', m['fracture']), ('الهيئة', m['habit']), ('معرّف ويكيداتا', m['qid'])],
         lead=None, tests=None, related=[], t2=m)
 MINS = [mineral_lib(m) for m in d['minerals']] + [mineral_t2(m) for m in T2]
@@ -212,7 +218,8 @@ LBG_CSS = ('.lbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:h
            '@keyframes lbgFloat2{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(16px,14px,0) rotate(-4deg)}}'
            '@keyframes lbgPulse{from{opacity:.24}to{opacity:.44}}'
            '.w{position:relative;z-index:1}'
-           '@media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}')
+           '@media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}'
+           '@media (min-width:641px){.lbg svg{width:min(100%,50vh);inset-inline-end:0;inset-inline-start:auto;transform:none}}')
 LBG_HTML = '<div class="lbg" id="lbg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">\n    <defs>\n    <linearGradient id="lbgG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".8"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".22"/></linearGradient>\n    <linearGradient id="lbgG2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E8388F" stop-opacity=".62"/><stop offset="1" stop-color="#7C3AED" stop-opacity=".18"/></linearGradient>\n    <linearGradient id="lbgG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".32"/><stop offset="1" stop-color="#7C3AED" stop-opacity=".04"/></linearGradient>\n    </defs>\n    <g class="lbg-a" opacity=".26">\n    <polygon points="58,142 84,176 84,268 32,268 32,176" fill="url(#lbgG1)"/>\n    <polygon points="96,196 116,222 116,286 76,286 76,222" fill="url(#lbgG2)"/>\n    <polygon points="34,238 50,260 50,300 18,300 18,260" fill="url(#lbgG3)"/>\n    <path d="M58 142 L58 268 M32 176 L84 176" stroke="#F3F1FB" stroke-opacity=".16" stroke-width="1" fill="none"/>\n    </g>\n    <g class="lbg-b" opacity=".22">\n    <polygon points="320,392 342,420 342,486 298,486 298,420" fill="url(#lbgG2)"/>\n    <polygon points="284,436 302,458 302,504 266,504 266,458" fill="url(#lbgG1)"/>\n    <path d="M320 392 L320 486" stroke="#F3F1FB" stroke-opacity=".14" stroke-width="1" fill="none"/>\n    </g>\n    <g class="lbg-c" opacity=".24">\n    <polygon points="200,606 236,628 236,672 200,694 164,672 164,628" fill="url(#lbgG1)"/>\n    <polygon points="200,606 236,628 200,650 164,628" fill="#F3F1FB" fill-opacity=".10"/>\n    <polygon points="164,628 200,650 200,694" fill="#000" fill-opacity=".16"/>\n    <polygon points="236,628 200,650 200,694" fill="#fff" fill-opacity=".07"/>\n    </g>\n    <g opacity=".13">\n    <path d="M0 724 Q100 704 200 724 T400 718 L400 800 L0 800 Z" fill="url(#lbgG3)"/>\n    <path d="M0 752 Q110 734 210 754 T400 746 L400 800 L0 800 Z" fill="url(#lbgG1)"/>\n    </g>\n    </svg></div>'
 LBG_JS = ('<script>(function(){var l=document.getElementById("lbg");if(!l)return;'
           'var weak=(navigator.hardwareConcurrency===1&&(navigator.deviceMemory||2)===1);'
@@ -235,7 +242,7 @@ def row(e, depth):
     t = thumb_of(e)
     img = '<img src="%sapp/%s" alt="" width="56" height="56" loading="lazy" decoding="async">' % (f, E(t)) if t else ''
     href = '%s%s/%s/' % (f if depth == 0 else '', 'm' if e['kind'] == 'm' else 'r', e['id']) if depth == 0 else '../%s/%s/' % ('m' if e['kind'] == 'm' else 'r', e['id'])
-    fm = '<span class="fm lat">%s</span>' % E(e['formula']) if e['kind'] == 'm' and e.get('formula') else ''
+    fm = '<span class="fm lat">%s</span>' % E(fsub(e['formula'])) if e['kind'] == 'm' and e.get('formula') else ''
     s = an(e['ar']) + ' ' + e['en'] + ' ' + (e.get('formula') or '') + ' ' + (e.get('alias') or '')
     return '<a class="row" href="%s" data-s="%s">%s<span class="tx"><span class="an">%s</span><span class="en lat">%s</span></span>%s</a>' % (href, E(s), img, E(e['ar']), E(e['en']), fm)
 def group_of(e):
@@ -251,7 +258,7 @@ def mineral_groups():
     for g in sorted({m['group'] for m in MINS} - known):
         out.append(('other', g, g, sorted([m for m in MINS if m['group'] == g], key=lambda m: m['en'].lower())))
     return out
-FILTER_JS = '<script>(function(){%s var q=document.getElementById("q"),secs=[].slice.call(document.querySelectorAll("[data-grp]")),none=document.getElementById("none");var ROWS=[].slice.call(document.querySelectorAll(".row")).map(function(r){return [r,nzs(r.getAttribute("data-s")),r.parentNode]});function grp(el){while(el&&!el.getAttribute)el=el.parentNode;while(el&&!el.getAttribute("data-grp"))el=el.parentNode;return el}function go(){var s=nzs(q.value.trim()),any=false;ROWS.forEach(function(t){t[0].style.display=(!s||qscore(s,t[1])>0)?"":"none"});secs.forEach(function(g){var n=0;[].forEach.call(g.querySelectorAll(".row"),function(r){if(r.style.display!=="none")n++});g.style.display=n?"":"none";var c=g.querySelector(".n");if(c)c.textContent=String(n).replace(/\\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]});if(n)any=true});none.style.display=any?"none":"block"}q.addEventListener("input",go)})();</script>' % norm_js()
+FILTER_JS = '<script>(function(){%s var q=document.getElementById("q"),secs=[].slice.call(document.querySelectorAll("[data-grp]")),none=document.getElementById("none");var ROWS=[].slice.call(document.querySelectorAll(".row")).map(function(r){return [r,nzs(r.getAttribute("data-s")),r.parentNode]});function grp(el){while(el&&!el.getAttribute)el=el.parentNode;while(el&&!el.getAttribute("data-grp"))el=el.parentNode;return el}function go(){var s=nzs(q.value.trim()),any=false;ROWS.forEach(function(t){t[0].style.display=(!s||qscore(s,t[1])>0)?"":"none"});secs.forEach(function(g){var n=0;[].forEach.call(g.querySelectorAll(".row"),function(r){if(r.style.display!=="none")n++});g.style.display=n?"":"none";var c=g.querySelector(".n");if(c)c.textContent=String(n);if(n)any=true});none.style.display=any?"none":"block"}q.addEventListener("input",go)})();</script>' % norm_js()
 def minerals_index():
     gs = mineral_groups(); total = len(MINS)
     body = bar(2, [('../', 'الموسوعة'), (None, 'المعادن')])
@@ -399,7 +406,7 @@ def mineral_article(e):
     badges = ''
     if e.get('mineraloid'): badges += '<span class="badge">شبه معدن (<bdi dir="ltr" class="lat">mineraloid</bdi>)</span>'
     if t2 and t2['short']: badges += '<span class="badge">مقال قصير</span>'
-    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><span class="fm lat">%s</span>%s<div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), E(e['formula']), alias, badges)
+    h = '<div class="head"><h1>%s</h1><span class="en lat">%s</span><span class="fm lat">%s</span>%s<div class="badges">%s</div></div>' % (E(e['ar']), E(e['en']), E(fsub(e['formula'])), alias, badges)
     ph = photo_of(e); cr = credit_of(e); fig = ''
     if ph:
         capt = ''
@@ -597,7 +604,7 @@ STATD = {'A': ['اسم معتمد', 'اسم معتمدته الجمعية الد
 SPJS = '''<script>(function(){%NZ% var LIB=%LIB%,STAT=%STAT%,STATD=%STATD%;
 var items=[],view=[],shown=0,STEP=120,list=document.getElementById("list"),more=document.getElementById("more"),cnt=document.getElementById("cnt"),q=document.getElementById("q"),st=document.getElementById("st");
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function AD(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function AD(n){return String(n)}
 function stat(x){return x.ima[0]||""}
 function code(x){var m=/\(([A-Za-z]+)\)$/.exec(stat(x));return m?m[1]:stat(x)}
 function valid(x){return /\((A|G|Rd|Rn)\)$/.test(stat(x))}

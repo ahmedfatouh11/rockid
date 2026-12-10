@@ -1729,6 +1729,7 @@ html{-webkit-tap-highlight-color:transparent}
 /* the living background: fixed behind everything, moved with transforms only */
 .lbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.9}
 .lbg svg{position:absolute;inset:0;width:100%;height:100%}
+@media (min-width:641px){.lbg svg{width:min(100%,50vh);inset-inline-end:0;inset-inline-start:auto;transform:none}}
 .lbg .lbg-a{animation:lbgFloat 34s ease-in-out infinite alternate;transform-origin:50% 60%;will-change:transform}
 .lbg .lbg-b{animation:lbgFloat2 47s ease-in-out infinite alternate;transform-origin:40% 40%;will-change:transform}
 .lbg .lbg-c{animation:lbgPulse 19s ease-in-out infinite alternate;will-change:transform,opacity}

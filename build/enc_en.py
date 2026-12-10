@@ -226,7 +226,7 @@ def row(e, depth):
     t = d['thumbs'].get(e['id'])
     img = '<img src="%sapp/%s" alt="" width="56" height="56" loading="lazy" decoding="async">' % (f, E(t)) if t else ''
     href = '../%s/%s/' % ('m' if e['kind'] == 'm' else 'r', e['id'])
-    fm = '<span class="fm lat">%s</span>' % E(e['formula']) if e['kind'] == 'm' and e.get('formula') else ''
+    fm = '<span class="fm lat">%s</span>' % E(A.fsub(e['formula'])) if e['kind'] == 'm' and e.get('formula') else ''
     s = e['en'] + ' ' + e['ar'] + ' ' + (e.get('formula') or '')
     return ('<a class="row" href="%s" data-s="%s">%s<span class="tx"><span class="an">%s</span><span class="ar">%s</span></span>%s</a>'
             % (href, E(s), img, E(e['en']), E(e['ar']), fm))
