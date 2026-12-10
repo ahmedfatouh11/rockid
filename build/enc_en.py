@@ -265,7 +265,7 @@ def minerals_index_en():
     for g in sorted(extra):
         order.append(('other:' + g, GROUP_EN.get(g, g), sorted(extra[g], key=lambda m: m['en'].lower())))
     body = bar(3, [('../../', 'Encyclopedia'), (None, 'Minerals')], 'minerals/index.html')
-    body += '<div class="hero"><h1>Minerals</h1><p>%d minerals, grouped by chemical class. Open any mineral to read its article.</p></div>' % len(MINS)
+    body += '<div class="hero"><h1>Minerals</h1><p>%d minerals in the encyclopedia, grouped by chemical class; the identifier ranks %d of them. Open any mineral to read its article.</p></div>' % (len(MINS), len(d['minerals']))
     body += '<input id="q" class="search" type="search" placeholder="Search by name or formula" autocomplete="off">'
     body += ('<div class="note">The full list of mineral species names (%s names, names and formulas only, not articles) is in the '
              '<a href="../species/">mineral species index</a>. It needs a network connection.</div>') % format(len(json.load(open('app/mineral_index.json'))['items']), ',')
@@ -277,7 +277,7 @@ def minerals_index_en():
 
 def rocks_index_en():
     body = bar(3, [('../../', 'Encyclopedia'), (None, 'Rocks')], 'rocks/index.html')
-    body += '<div class="hero"><h1>Rocks</h1><p>%d rocks, grouped by origin.</p></div>' % len(ROCKS)
+    body += '<div class="hero"><h1>Rocks</h1><p>%d rock types in the encyclopedia, grouped by origin; the identifier ranks %d of them.</p></div>' % (len(ROCKS), len(d['rocks']))
     body += '<input id="q" class="search" type="search" placeholder="Search by name" autocomplete="off">'
     for c, a, en in A.RCLS:
         items = sorted([r for r in ROCKS if r['cls'] == c], key=lambda r: r['en'].lower())

@@ -233,7 +233,7 @@ FILTER_JS = '<script>(function(){%s var q=document.getElementById("q"),secs=[].s
 def minerals_index():
     gs = mineral_groups(); total = len(MINS)
     body = bar(2, [('../', 'الموسوعة'), (None, 'المعادن')])
-    body += '<div class="hero"><h1>المعادن</h1><p>%s معدنًا، مجموعة بحسب الصنف الكيميائي. اضغط على أي معدن لتقرأ مقاله.</p></div>' % an(total)
+    body += '<div class="hero"><h1>المعادن</h1><p>%s معدنًا في الموسوعة، مجموعة بحسب الصنف الكيميائي؛ والمُعرِّف يرتّب %s منها. اضغط على أي معدن لتقرأ مقاله.</p></div>' % (an(total), an(len(d['minerals'])))
     body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي أو الصيغة" autocomplete="off">'
     body += '<div class="note">القائمة الكاملة لأسماء الأنواع المعدنية (%s اسمًا، أسماء وصيغ فقط وليست مقالات) في <a href="../species/">فهرس الأنواع المعدنية</a>. يحتاج اتصالًا بالشبكة.</div>' % an(len(json.load(open('app/mineral_index.json'))['items']))
     for k, a, en, items in gs:
@@ -242,7 +242,7 @@ def minerals_index():
     return page('المعادن — الموسوعة', body, 2, script=FILTER_JS)
 def rocks_index():
     body = bar(2, [('../', 'الموسوعة'), (None, 'الصخور')])
-    body += '<div class="hero"><h1>الصخور</h1><p>%s صخرًا، مجموعة بحسب نشأتها.</p></div>' % an(len(ROCKS))
+    body += '<div class="hero"><h1>الصخور</h1><p>%s صخرًا في الموسوعة، مجموعة بحسب نشأتها؛ والمُعرِّف يرتّب %s منها.</p></div>' % (an(len(ROCKS)), an(len(d['rocks'])))
     body += '<input id="q" class="search" type="search" placeholder="ابحث بالاسم العربي أو الإنجليزي" autocomplete="off">'
     for c, a, en in RCLS:
         items = sorted([r for r in ROCKS if r['cls'] == c], key=lambda r: r['en'].lower())

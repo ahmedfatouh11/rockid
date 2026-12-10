@@ -15,6 +15,7 @@ d['counts'] = {
     'rocks_identified': rocks_id,              # the ones the identifier can recognise
     'rocks_extra': rocks2,                     # browse-only entries
     'minerals': mins,
+    'minerals_identified': len(d['minerals']),   # the ones the identifier can recognise
     'entries': rocks_id + rocks2 + mins,
     'species': len(idx),
     'rocks_with_photo': rocks_with_photo,

@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-5983003c";
+const BUILD = "b-75fdf4f2";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -414,6 +414,16 @@ function typeTotal() {
   /* count the types the library actually holds. Counting only the ones with a photo made the
      About screen say 29 rock types while the library screen listed 30, from the same data. */
   return { m: MIN.length, r: ROCKS_ALL.length, f: UNITS.length };
+}
+/* Every number the screens print comes from d.counts (build/counts.py writes it into
+   data.json), so the app and the site can never drift apart. The fallback only runs if an
+   older data.json is still cached on a device. */
+function CNT() {
+  const c = D && D.counts;
+  if (c && c.entries) return c;
+  const t = typeTotal();
+  return { entries: t.m + (D.tier2 || []).length + t.r, minerals: t.m + (D.tier2 || []).length,
+           rocks_encyclopedia: t.r, rocks_identified: ROCKS.length, rocks_extra: Math.max(0, t.r - ROCKS.length) };
 }
 function hueOf(id) { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 360; return h; }
 function thumb(id, cls) {
@@ -1373,7 +1383,7 @@ function viewHome() {
   const dr = (route, col, title, sub) => '<button class="drow" onclick="App.' + (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' +
     '<span class="tico" aria-hidden="true">' + treeCube(col) + '</span><span class="tmain"><b>' + esc(title) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
     '<span class="chev">' + ICO.chev + '</span></button>';
-  const tt = typeTotal(), ent = tt.m + (D.tier2 || []).length + tt.r;
+  const ent = CNT().entries;
   h += '<section class="howto dest">' +
     dr("enc", "x", L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا", ent + " entries")) +
     dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length })) +
@@ -1700,8 +1710,8 @@ function viewTree() {
     }
     h += '</div>';
   }
-  if (!grid) h += '</section><p class="small treenote">' + esc(L(ROCKS_ALL.length + " نوعًا في المكتبة، موزّعة على " + TREE_CLASSES.length + " أصناف.",
-    ROCKS_ALL.length + " entries in the library, across " + TREE_CLASSES.length + " classes.")) + '</p>';
+  if (!grid) h += '</section><p class="small treenote">' + esc(L(CNT().rocks_encyclopedia + " نوعًا صخريًا في المكتبة، موزّعة على " + TREE_CLASSES.length + " أصناف؛ والمُعرِّف يرتّب " + CNT().rocks_identified + " منها.",
+    CNT().rocks_encyclopedia + " rock types in the library, across " + TREE_CLASSES.length + " classes; the identifier ranks " + CNT().rocks_identified + " of them.")) + '</p>';
   return h + '</div>';
 }
 
@@ -1788,8 +1798,8 @@ function viewRocks() {
     '<span class="res-badge">' + esc(badge) + '</span></div>' +
     '<p class="res-body">' + esc(verdict) + '</p>' +
     (sub ? '<p class="res-sub">' + esc(sub.trim()) + '</p>' : '') +
-    '<p class="res-sub">' + esc(L(fits.length + " من " + ROCKS_ALL.length + " نوعًا تنطبق على ما اخترته",
-      fits.length + " of " + ROCKS_ALL.length + " types fit what you picked")) + '</p>' +
+    '<p class="res-sub">' + esc(L(fits.length + " من " + ROCKS.length + " نوعًا يرتّبها المُعرِّف تنطبق على ما اخترته",
+      fits.length + " of " + ROCKS.length + " types the identifier ranks fit what you picked")) + '</p>' +
     '</section>';
 
   const r = ROCKS_ALL.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
@@ -1990,7 +2000,7 @@ function viewNotebook() {
 
 function viewAbout() {
   const t2 = (D.tier2 || []).length;
-  const m = MIN.length + t2, r = ROCKS_ALL.length, f = UNITS.length;
+  const m = CNT().minerals, r = CNT().rocks_encyclopedia, f = UNITS.length;
   /* every attribution the library actually holds, not the four-row preview the mock showed */
   const rows = [];
   const push = (name, cr) => { if (cr && cr[0]) rows.push([name, cr[0], cr[1]]); };
@@ -2000,7 +2010,7 @@ function viewAbout() {
   rows.sort((a, b) => a[0].localeCompare(b[0], ar() ? "ar" : "en"));
   let h = '<div class="grid"><section class="panel"><h2>' + esc(t("about_title")) + '</h2>' +
     '<p class="small">' + esc(L("نسخة الويب", "Web edition")) + '</p>' +
-    '<p>' + esc(t("about_body", { m: m, r: r, f: f })) + '</p>' +
+    '<p>' + esc(t("about_body", { m: m, r: r, f: f, mi: CNT().minerals_identified, ri: CNT().rocks_identified })) + '</p>' +
     '<p class="small">' + esc(t("about_limits")) + '</p>' +
     '<p class="small">' + esc(t("about_privacy")) + '</p></section>';
   h += '<section class="panel"><h3>' + esc(L("مصادر الصور وتراخيصها", "Photo sources and licences")) + '</h3>' +
