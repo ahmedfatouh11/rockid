@@ -1667,3 +1667,19 @@ body[data-route="profile"] main{padding-bottom:170px}
   body[data-route="home"] .herocard .btns .btn{justify-content:center}
   body[data-route="home"] .howto.dest{max-width:560px;margin:14px auto 0}
 }
+
+/* one button system: 46px tall, pill, the same purple gradient as the landing, a press you can see */
+.btn{min-height:46px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 20px;font-weight:700;background:linear-gradient(135deg,#8B5CF6 0%,#6D28D9 55%,#4F46E5 100%);
+  color:#fff;border:0;box-shadow:0 8px 22px rgba(124,58,237,.28);
+  transition:transform .12s ease-out,box-shadow .12s ease-out,filter .12s ease-out}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.98);box-shadow:0 4px 14px rgba(124,58,237,.26)}
+.btn.ghost{background:var(--panel2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost:active{transform:scale(.98)}
+.btn.sm{min-height:40px;padding:8px 15px;font-size:14px}
+.btn.big{min-height:54px;font-size:17px}
+.chip{min-height:38px;display:inline-flex;align-items:center;border-radius:999px}
+.iconbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.draweritem{min-height:46px;border-radius:14px}
+nav.tabs button{min-height:44px}
