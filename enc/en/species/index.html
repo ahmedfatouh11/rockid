@@ -203,7 +203,7 @@ return '<span class="en lat cr"><a href="'+esc(p.source)+'" target="_blank" rel=
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[2]?'<img src="../../../app/'+L[2]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
-var meta=esc((x.f[0]||"-")+" · "+(x.sys[0]||"-").replace(" crystal system","")),sl=STAT[stat(x)]||"";
+var meta=esc((x.f[0]||"-")+" · "+(x.sys[0]||"-").replace(" crystal system","")),sl=STAT[code(x)]||"";
 var th=thumbOf(x.q),cr=credOf(x.q);
 var names=(L?'<a class="nm" href="../m/'+L[0]+'/"><span class="an">'+esc(L[1])+'</span><span class="ar">'+esc(L[3])+'</span></a>':'<span class="nm"><span class="an">'+esc(x.en)+'</span></span>');
 var inner=(th||im)+'<span class="tx">'+names+'<span class="en lat">'+meta+'</span>'+cr+'</span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
