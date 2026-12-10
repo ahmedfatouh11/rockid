@@ -1974,15 +1974,15 @@
  },
  "anhydrite_rock": {
   "kind": "r",
-  "author": "Didier Descouens",
-  "licence": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Anhydrite_Arnave.jpg",
-  "file": "File:Anhydrite Arnave.jpg",
-  "width": "",
-  "height": "",
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rock_anhydrite_(Lockport_Dolomite,_Middle_Silurian;_Penfield_Quarry,_Monroe_County,_western_New_York_State,_USA)_2.jpg",
+  "file": "File:Rock anhydrite (Lockport Dolomite, Middle Silurian; Penfield Quarry, Monroe County, western New York State, USA) 2.jpg",
+  "width": 2988,
+  "height": 2684,
   "status": "new",
-  "licence_checked": "2026-12-09",
-  "changes": "same licensed photograph as the anhydrite mineral entry, not re-edited"
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side; replaces the Arnave specimen that this entry shared with the anhydrite mineral entry"
  },
  "flint": {
   "kind": "r",
@@ -2346,16 +2346,15 @@
  },
  "trachybasalt": {
   "kind": "r",
-  "author": "David.Monniaux",
-  "licence": "CC BY 2.0 fr",
-  "source": "https://commons.wikimedia.org/wiki/File:Reunion_geologie_hawaiite_Mare_a_Vieille_Place_dsc09326.jpg",
-  "file": "File:Reunion geologie hawaiite Mare a Vieille Place dsc09326.jpg",
-  "width": 1188,
-  "height": 746,
+  "author": "James St. John",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Columnar-jointed_trachybasalt_(Postpile_Flow,_Upper_Pleistocene,_82_ka;_Devils_Postpile_National_Monument,_eastern_California,_USA)_83.jpg",
+  "file": "File:Columnar-jointed trachybasalt (Postpile Flow, Upper Pleistocene, 82 ka; Devils Postpile National Monument, eastern California, USA) 83.jpg",
+  "width": 3008,
+  "height": 2000,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
-  "changes": "resized to 900px long side",
-  "note": "the Commons file page has no Artist field; the uploader is David.Monniaux, credited as the licensor"
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side; replaces the Reunion hawaiite photo that this entry shared with the hawaiite entry"
  },
  "radiolarite": {
   "kind": "r",
