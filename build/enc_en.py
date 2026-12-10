@@ -118,7 +118,7 @@ def page(title, body, depth, path, extra_head='', script=''):
            '<link rel="alternate" hreflang="x-default" href="' + BASE + 'enc/' + path + '">')
     return ('<!doctype html>\n<html lang="en" dir="ltr" data-theme="dark"><head>' + REDIR + A.THEME +
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>' + E(title) + '</title>' + alt + '<style>' + A.CSS.replace('FDIR', f) + A.ACC_CSS + A.SW_CSS + EN_CSS + '</style>' + extra_head +
+            '<title>' + E(title) + '</title>' + alt + '<style>' + A.CSS.replace('FDIR', f) + A.ACC_CSS + A.SW_CSS + EN_CSS + A.DENSE_CSS + '</style>' + extra_head +
             '</head><body><div class="w">' + body + '<p class="ver">Data version: ' + DVER + '</p></div>' + script +
             (A.ACC_JS if 'class="acc"' in body else '') + (CITE_JS_EN if 'class="rf' in body else '') +
             SWJS + A.SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n')
