@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-05590dc6";
+const BUILD = "b-5983003c";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2454,6 +2454,7 @@ function shell() {
 
 
     '</header>' +
+    (window.LBG ? window.LBG.mount() : '') +
     '<div class="shell"><main id="app"></main></div>' +
     '<button id="totop" onclick="App.top()" aria-label="' + esc(L("لأول الصفحة", "Back to top")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>' +

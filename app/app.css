@@ -1725,3 +1725,16 @@ html{-webkit-tap-highlight-color:transparent}
 .iconbtn:active,.iconbtn.is-pressed{transform:scale(.94);background:rgba(139,92,246,.28)}
 @media (prefers-reduced-motion:reduce){.btn,.chip,.iconbtn,.draweritem{transition:none}
   .btn:active,.btn.is-pressed,.chip:active,.chip.is-pressed,.iconbtn:active,.iconbtn.is-pressed,.draweritem:active{transform:none}}
+
+/* the living background: fixed behind everything, moved with transforms only */
+.lbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.9}
+.lbg svg{position:absolute;inset:0;width:100%;height:100%}
+.lbg .lbg-a{animation:lbgFloat 34s ease-in-out infinite alternate;transform-origin:50% 60%;will-change:transform}
+.lbg .lbg-b{animation:lbgFloat2 47s ease-in-out infinite alternate;transform-origin:40% 40%;will-change:transform}
+.lbg .lbg-c{animation:lbgPulse 19s ease-in-out infinite alternate;will-change:transform,opacity}
+.lbg.paused .lbg-a,.lbg.paused .lbg-b,.lbg.paused .lbg-c{animation-play-state:paused}
+@keyframes lbgFloat{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(-14px,-22px,0) rotate(3deg)}}
+@keyframes lbgFloat2{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(16px,14px,0) rotate(-4deg)}}
+@keyframes lbgPulse{from{opacity:.24}to{opacity:.44}}
+@media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}
+.shell,main#app,header.top,nav.tabs{position:relative;z-index:1}

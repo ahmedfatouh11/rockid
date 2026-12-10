@@ -734,9 +734,48 @@ html{-webkit-tap-highlight-color:transparent}
 .burger:active,.burger.is-pressed{transform:scale(.94);background:rgba(139,92,246,.32)}
 @media (prefers-reduced-motion:reduce){.cta a,.arrowrow,.drow,.burger{transition:none}
   .cta a:active,.cta a.is-pressed,.arrowrow:active,.burger:active{transform:none}}
+</style><style>/* the living background on the landing: same drawing, same motion, transforms only */
+.lbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.9}
+.lbg svg{position:absolute;inset:0;width:100%;height:100%}
+.lbg .lbg-a{animation:lbgFloat 34s ease-in-out infinite alternate;will-change:transform}
+.lbg .lbg-b{animation:lbgFloat2 47s ease-in-out infinite alternate;will-change:transform}
+.lbg .lbg-c{animation:lbgPulse 19s ease-in-out infinite alternate;will-change:transform,opacity}
+.lbg.paused .lbg-a,.lbg.paused .lbg-b,.lbg.paused .lbg-c{animation-play-state:paused}
+@keyframes lbgFloat{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(-14px,-22px,0) rotate(3deg)}}
+@keyframes lbgFloat2{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(16px,14px,0) rotate(-4deg)}}
+@keyframes lbgPulse{from{opacity:.24}to{opacity:.44}}
+@media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}
+body>.lp,body>.top,body>.glow{position:relative;z-index:1}
 </style></head>
 <body data-build="r2-1216c">
-<div class="glow"></div>
+<div class="lbg" id="lbg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+    <defs>
+    <linearGradient id="lbgG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".8"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="lbgG2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#E8388F" stop-opacity=".62"/><stop offset="1" stop-color="#7C3AED" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="lbgG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".32"/><stop offset="1" stop-color="#7C3AED" stop-opacity=".04"/></linearGradient>
+    </defs>
+    <g class="lbg-a" opacity=".26">
+    <polygon points="58,142 84,176 84,268 32,268 32,176" fill="url(#lbgG1)"/>
+    <polygon points="96,196 116,222 116,286 76,286 76,222" fill="url(#lbgG2)"/>
+    <polygon points="34,238 50,260 50,300 18,300 18,260" fill="url(#lbgG3)"/>
+    <path d="M58 142 L58 268 M32 176 L84 176" stroke="#F3F1FB" stroke-opacity=".16" stroke-width="1" fill="none"/>
+    </g>
+    <g class="lbg-b" opacity=".22">
+    <polygon points="320,392 342,420 342,486 298,486 298,420" fill="url(#lbgG2)"/>
+    <polygon points="284,436 302,458 302,504 266,504 266,458" fill="url(#lbgG1)"/>
+    <path d="M320 392 L320 486" stroke="#F3F1FB" stroke-opacity=".14" stroke-width="1" fill="none"/>
+    </g>
+    <g class="lbg-c" opacity=".24">
+    <polygon points="200,606 236,628 236,672 200,694 164,672 164,628" fill="url(#lbgG1)"/>
+    <polygon points="200,606 236,628 200,650 164,628" fill="#F3F1FB" fill-opacity=".10"/>
+    <polygon points="164,628 200,650 200,694" fill="#000" fill-opacity=".16"/>
+    <polygon points="236,628 200,650 200,694" fill="#fff" fill-opacity=".07"/>
+    </g>
+    <g opacity=".13">
+    <path d="M0 724 Q100 704 200 724 T400 718 L400 800 L0 800 Z" fill="url(#lbgG3)"/>
+    <path d="M0 752 Q110 734 210 754 T400 746 L400 800 L0 800 Z" fill="url(#lbgG1)"/>
+    </g>
+    </svg></div><div class="glow"></div>
 <div class="facet" aria-hidden="true"><svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity=".07"/><stop offset=".55" stop-color="#3B82F6" stop-opacity=".035"/><stop offset="1" stop-color="#A231FD" stop-opacity=".06"/></linearGradient></defs><path d="M-9.3 117.6 L27.5 7.9 L99.9 8.3 L135.4 118.4 L98.6 228.1 L26.2 227.7 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="-9.3" y1="117.6" x2="27.5" y2="7.9" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="-9.3" y1="117.6" x2="99.9" y2="8.3" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="-9.3" y1="117.6" x2="98.6" y2="228.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="27.5" y1="7.9" x2="98.6" y2="228.1" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M150.2 70.6 L205.7 -42.1 L262.1 -29.2 L263.1 96.4 L207.6 209.1 L151.1 196.2 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="150.2" y1="70.6" x2="205.7" y2="-42.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="150.2" y1="70.6" x2="262.1" y2="-29.2" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="150.2" y1="70.6" x2="207.6" y2="209.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="205.7" y1="-42.1" x2="207.6" y2="209.1" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M259.8 88.0 L301.2 -43.0 L343.9 -36.6 L345.2 100.8 L303.7 231.8 L261.1 225.4 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="259.8" y1="88.0" x2="301.2" y2="-43.0" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="259.8" y1="88.0" x2="343.9" y2="-36.6" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="259.8" y1="88.0" x2="303.7" y2="231.8" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="301.2" y1="-43.0" x2="303.7" y2="231.8" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M-41.6 375.3 L6.1 255.0 L79.6 261.6 L105.3 388.4 L57.6 508.7 L-15.9 502.1 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="-41.6" y1="375.3" x2="6.1" y2="255.0" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="-41.6" y1="375.3" x2="79.6" y2="261.6" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="-41.6" y1="375.3" x2="57.6" y2="508.7" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="6.1" y1="255.0" x2="57.6" y2="508.7" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M117.1 306.7 L126.8 222.5 L183.7 208.8 L230.8 279.1 L221.1 363.2 L164.3 377.0 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="117.1" y1="306.7" x2="126.8" y2="222.5" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="117.1" y1="306.7" x2="183.7" y2="208.8" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="117.1" y1="306.7" x2="221.1" y2="363.2" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="126.8" y1="222.5" x2="221.1" y2="363.2" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M259.4 279.6 L314.7 182.6 L369.0 197.3 L368.0 308.9 L312.8 405.9 L258.5 391.3 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="259.4" y1="279.6" x2="314.7" y2="182.6" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="259.4" y1="279.6" x2="369.0" y2="197.3" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="259.4" y1="279.6" x2="312.8" y2="405.9" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="314.7" y1="182.6" x2="312.8" y2="405.9" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M10.7 577.3 L35.3 451.7 L92.8 449.8 L125.6 573.5 L100.9 699.1 L43.5 701.0 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="10.7" y1="577.3" x2="35.3" y2="451.7" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="10.7" y1="577.3" x2="92.8" y2="449.8" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="10.7" y1="577.3" x2="100.9" y2="699.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="35.3" y1="451.7" x2="100.9" y2="699.1" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M109.2 596.4 L168.1 466.1 L242.0 478.0 L257.0 620.2 L198.2 750.5 L124.3 738.6 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="109.2" y1="596.4" x2="168.1" y2="466.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="109.2" y1="596.4" x2="242.0" y2="478.0" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="109.2" y1="596.4" x2="198.2" y2="750.5" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="168.1" y1="466.1" x2="198.2" y2="750.5" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M270.2 527.5 L311.1 453.9 L360.1 464.1 L368.4 547.8 L327.5 621.3 L278.5 611.1 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="270.2" y1="527.5" x2="311.1" y2="453.9" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="270.2" y1="527.5" x2="360.1" y2="464.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="270.2" y1="527.5" x2="327.5" y2="621.3" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="311.1" y1="453.9" x2="327.5" y2="621.3" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M7.5 805.3 L72.0 670.7 L123.6 684.8 L110.7 833.5 L46.2 968.1 L-5.4 954.0 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="7.5" y1="805.3" x2="72.0" y2="670.7" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="7.5" y1="805.3" x2="123.6" y2="684.8" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="7.5" y1="805.3" x2="46.2" y2="968.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="72.0" y1="670.7" x2="46.2" y2="968.1" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M95.0 734.9 L168.3 645.0 L235.3 670.9 L229.1 786.7 L155.8 876.6 L88.8 850.7 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="95.0" y1="734.9" x2="168.3" y2="645.0" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="95.0" y1="734.9" x2="235.3" y2="670.9" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="95.0" y1="734.9" x2="155.8" y2="876.6" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="168.3" y1="645.0" x2="155.8" y2="876.6" stroke="rgba(167,139,250,.10)" stroke-width="1"/><path d="M264.5 759.1 L271.5 622.4 L332.6 611.5 L386.6 737.3 L379.5 874.1 L318.5 885.0 Z" fill="url(#ff)" stroke="rgba(167,139,250,.20)" stroke-width="1.1"/><line x1="264.5" y1="759.1" x2="271.5" y2="622.4" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="264.5" y1="759.1" x2="332.6" y2="611.5" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="264.5" y1="759.1" x2="379.5" y2="874.1" stroke="rgba(107,123,255,.13)" stroke-width="1"/><line x1="271.5" y1="622.4" x2="379.5" y2="874.1" stroke="rgba(167,139,250,.10)" stroke-width="1"/></svg></div>
 <div class="lp">
   <section class="hero" id="top">
@@ -858,5 +897,5 @@ html{-webkit-tap-highlight-color:transparent}
 })();
 </script>
 <script>/* rockid-root-sw */ if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
-</body>
+<script>(function(){document.addEventListener("visibilitychange",function(){var l=document.getElementById("lbg");if(l)l.classList.toggle("paused",document.hidden)})})();</script></body>
 </html>
