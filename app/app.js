@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-6b41b2c6";
+const BUILD = "b-9d949a89";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2557,13 +2557,32 @@ function measureChrome() {
   const tb = document.querySelector("nav.tabs");
   if (tb) document.documentElement.style.setProperty("--tabs-h", Math.round(tb.getBoundingClientRect().height) + "px");
 }
+/* the home screen is one screen: if the user's font setting makes the card taller than the space between
+   the top bar and the tab bar, the card scales down to fit instead of pushing the rows under the bar */
+function fitHomeScreen() {
+  const hero = document.querySelector("main#app .hero");
+  if (!hero) return;
+  hero.style.transform = ""; hero.style.transformOrigin = "";
+  const main = document.querySelector("main#app");
+  if (!main) return;
+  const cs = getComputedStyle(main);
+  const avail = main.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
+  const need = hero.scrollHeight;
+  if (!avail || !need || need <= avail + 1) return;
+  const k = Math.max(0.72, avail / need);
+  hero.style.transformOrigin = "center center";
+  hero.style.transform = "scale(" + k.toFixed(4) + ")";
+}
 addEventListener("resize", measureChrome);
+addEventListener("resize", fitHomeScreen);
 function syncChrome() {
   measureChrome();
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
   const cs = document.getElementById("chatscroll");
   if (cs) requestAnimationFrame(function(){ cs.scrollTop = cs.scrollHeight; });
+  requestAnimationFrame(fitHomeScreen);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHomeScreen);
   const acc = document.getElementById("accbtn");
   if (acc) acc.setAttribute("data-on", (window.RockAuth && window.RockAuth.user()) ? "1" : "0");
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
