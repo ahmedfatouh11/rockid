@@ -1200,6 +1200,8 @@ body[data-route="home"],body[data-route="capture"],body[data-route="signin"],bod
 body[data-route="capture"] #cground,body[data-route="home"] #cground,
 body[data-route="signin"] #cground,body[data-route="signup"] #cground{display:block}
 #cground svg{width:100%;height:100%;display:block;transform:scale(1.1);filter:blur(10px) saturate(1.1) brightness(1.5)}
+/* desktop: the same facets stay crisp instead of blurring into a smear, matching the encyclopedia */
+@media (min-width:900px){#cground svg{filter:saturate(1.1) brightness(1.5)}}
 /* the landing's facets are hairlines at 13% opacity, which a blur erases: give the same geometry enough
    weight to survive the blur and read as planes of light behind the cards */
 #cground svg path{stroke:rgba(167,139,250,.55);stroke-width:2.4;fill:rgba(139,92,246,.14);fill-opacity:1}
