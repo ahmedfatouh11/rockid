@@ -516,6 +516,14 @@ def rock_article(e):
     if ph:
         capt = '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>' % (E(cr[2]), E(cr[0]), E(cr[1]), (' · ' + E(note_of(e))) if note_of(e) else '') if cr else ''
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
+    elif (d.get('photoHot') or {}).get(e['id']):
+        hot = d['photoHot'][e['id']]
+        fig = ('<figure class="ph"><img src="%s" alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+               'onerror="this.style.display=\'none\';document.getElementById(\'hotfb-%s\').style.display=\'block\'">'
+               '<figcaption><span class="badge">%s</span> صورة من <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>'
+               '<p class="sm mut" id="hotfb-%s" style="display:none">الصورة مستضافة عند مصدرها ولم تُنسخ إلى هذا الموقع. <a href="%s" rel="noopener">عرض الصورة في المصدر</a></p></figure>'
+               ) % (E(hot['url']), E(e['en']), E(e['id']), E(hot['label']), E(hot['page']), E(hot['author']), E(hot['licence']),
+                    (' · ' + E(hot['note'])) if hot.get('note') else '', E(e['id']), E(hot['page']))
     elif e['kind'] == 'r': fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
     rlead = e['lead']
     if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)

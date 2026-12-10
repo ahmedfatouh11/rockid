@@ -527,6 +527,14 @@ def rock_article_en(e):
         w_, h_ = A.dims(ph)
         fig = ('<figure class="ph"><img src="../../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>'
                % (ph, E(e['en']), w_, h_, w_, h_, capt))
+    elif (A.d.get('photoHot') or {}).get(e['id']):
+        hot = A.d['photoHot'][e['id']]
+        fig = ('<figure class="ph"><img src="%s" alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+               'onerror="this.style.display=\'none\';document.getElementById(\'hotfb-%s\').style.display=\'block\'">'
+               '<figcaption><span class="badge">Not licensed</span> Photo from <a href="%s" rel="noopener">%s</a> · Licence: <span class="lat">%s</span>%s</figcaption>'
+               '<p class="sm mut" id="hotfb-%s" style="display:none">The photo is hosted by its source and was not copied to this site. <a href="%s" rel="noopener">See it at the source</a></p></figure>'
+               ) % (E(hot['url']), E(e['en']), E(e['id']), E(hot['page']), E(hot['author']), E(hot['licence']),
+                    (' · ' + E(hot['note'])) if hot.get('note') else '', E(e['id']), E(hot['page']))
     else:
         fig = '<p class="sm mut">No photograph of this rock yet.</p>'
     lead = ((r2.get('leadEn') if r2 else r.get('descEn')) or '').strip()
