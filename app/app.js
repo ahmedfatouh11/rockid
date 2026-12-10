@@ -22,7 +22,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-2e6d289a";
+const BUILD = "b-0ae2aa91";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1458,15 +1458,54 @@ function viewIdentify() {
 }
 
 function normQ(x) {
-  return String(x || "").toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").trim();
+  return nzs(x);
+}
+/* Forgiving matching, the same functions the encyclopedia pages use. nzs() folds case,
+   diacritics, and the Arabic letter variants (alef forms, ta marbuta, alef maqsura,
+   hamza seats). qscore() ranks a hit: exact 1, starts-with 2, contains 3, one or two
+   typos 4, nothing 0. So a misspelled name still finds its entry, offline. */
+function nzs(s){s=String(s==null?"":s).toLowerCase();if(s.normalize){s=s.normalize("NFKD").replace(/[\u0300-\u036f\u0653-\u0655]/g,"")}return s.replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,"").replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0626/g,"\u064A").replace(/\u0624/g,"\u0648").replace(/\u0621/g,"").replace(/\u0629/g,"\u0647").replace(/[^\w\u0600-\u06FF]+/g," ").replace(/\s+/g," ").trim()}
+function lev(a,b,max){var la=a.length,lb=b.length;if(Math.abs(la-lb)>max)return max+1;var i,j,prev=[],cur=[],best;for(j=0;j<=lb;j++)prev[j]=j;for(i=1;i<=la;i++){cur[0]=i;best=cur[0];for(j=1;j<=lb;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));if(cur[j]<best)best=cur[j]}if(best>max)return max+1;prev=cur.slice(0)}return prev[lb]}
+function qscore(q,hay){
+ if(!q)return 1;
+ if(!hay)return 0;
+ if(hay===q||hay.indexOf(q+" ")===0)return 1;
+ if(hay.indexOf(q)>=0)return 2;
+ var qt=q.split(" "),ht=hay.split(" "),i,j,t,u,d,hit,soft;
+ for(i=0;i<qt.length;i++){
+  t=qt[i];hit=false;soft=false;
+  d=t.length<=3?0:(t.length<=5?1:2);
+  for(j=0;j<ht.length;j++){
+   u=ht[j];
+   if(u===t||u.indexOf(t)===0){hit=true;break}
+   if(u.indexOf(t)>=0||lev(t,u,d)<=d){hit=true;soft=true;break}
+  }
+  if(!hit)return 0;
+ }
+ return soft?4:3;
+}
+function qhit(q,hay){return qscore(q,hay)>0}
+
+var HAY = new Map();
+function hayOf(x, parts) {
+  var h = HAY.get(x);
+  if (h === undefined) { h = nzs((parts || []).join(" ")); HAY.set(x, h); }
+  return h;
+}
+function rankHits(list, partsOf) {
+  const q = nzs(S.search);
+  if (!q) return list;
+  const out = [];
+  for (const x of list) { const sc = qscore(q, hayOf(x, partsOf(x))); if (sc) out.push([sc, x]); }
+  out.sort((a, b) => a[0] - b[0]);
+  return out.map(p => p[1]);
 }
 function mineralFiltered() {
-  const q = normQ(S.search);
-  return MIN.filter(m => !q || normQ(m.ar + " " + m.en + " " + m.formula + " " + m.id).indexOf(q) >= 0);
+  return rankHits(MIN, m => [m.ar, m.en, m.formula, m.id]);
 }
 function rockFiltered() {
-  const q = normQ(S.search);
-  return q ? ROCKS_ALL.filter(r => normQ(r.ar + " " + r.en + " " + r.id).indexOf(q) >= 0) : [];
+  if (!nzs(S.search)) return [];
+  return rankHits(ROCKS_ALL, r => [r.ar, r.en, r.id]);
 }
 function mineralListHTML(list) {
   let h = "";
@@ -1495,7 +1534,7 @@ function viewLibrary() {
   const m = picked || list[0];
   if (!m) {
     const q = String(S.search || "").trim();
-    const near = MIN.filter(z => q && (nm(z).indexOf(q) >= 0 || String(z.en).toLowerCase().indexOf(q.toLowerCase()) >= 0)).slice(0, 3);
+    const near = MIN.map(z => [qscore(nzs(q), hayOf(z, [z.ar, z.en, z.id])), z]).filter(p => p[0] > 0).sort((a, b) => a[0] - b[0]).slice(0, 3).map(p => p[1]);
     const shown = near.length ? near : MIN.slice(0, 3);
     h += '<section class="panel" id="minpanel"><h2>' + esc(L("لا مطابقة تامة", "No exact match")) + '</h2>' +
       '<p class="small">' + esc(L("لا يوجد في المكتبة نوع بهذا الاسم. أقرب ما عندنا:", "Nothing in the library has that name. The nearest entries are:")) + '</p>' +
@@ -3540,8 +3579,9 @@ function viewSave() {
     h += '</div>';
     h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("ابحث عن نوع آخر", "Search another type")) +
       '" value="' + esc(sp.q || "") + '" oninput="App.saveSearch(this.value)" style="margin-top:10px">';
-    const q = (sp.q || "").trim().toLowerCase();
-    const hits = list.filter(o => !q || (o.ar + " " + o.en + " " + o.id).toLowerCase().indexOf(q) >= 0).slice(0, q ? 12 : 8);
+    const q = nzs(sp.q || "");
+    const hits = list.map(o => [q ? qscore(q, hayOf(o, [o.ar, o.en, o.id])) : 0, o]).filter(p => !q || p[0] > 0)
+      .sort((a, b) => a[0] - b[0]).slice(0, q ? 12 : 8).map(p => p[1]);
     h += '<div class="list" style="margin-top:8px">';
     for (const o of hits) h += '<button class="item" onclick="App.saveTarget(\'' + o.id + '\')"><span><b>' + esc(nm(o)) +
       '</b><br><span class="small">' + esc(ar() ? o.en : o.ar) + '</span></span></button>';

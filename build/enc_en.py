@@ -13,6 +13,7 @@ landing use (rockid.web.v1), and a link to its twin in the other edition."""
 import json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import enc_site as A
+from search_core import core as search_core_js
 
 d = A.d
 E = A.E
@@ -211,10 +212,12 @@ def eg_only(cit):
 EN_CSS += '.ar{font-family:"Almarai","Noto Naskh Arabic",sans-serif;direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:14px;color:var(--muted)}'
 EN_CSS += '.row .ar{display:block;font-size:13px;line-height:1.5}'
 
-FILTER_JS = '''<script>(function(){var q=document.getElementById("q"),secs=[].slice.call(document.querySelectorAll("[data-grp]")),none=document.getElementById("none");
+_OLD_NZ = 'function nz(s){return String(s||"").toLowerCase().replace(/[\\\\u064B-\\\\u0652\\\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}'
+def with_core(js): return js.replace('<script>', '<script>' + search_core_js(), 1) if '<script>' in js else search_core_js() + js
+
+FILTER_JS = '''<script>(function(){var q=document.getElementById("q"),secs=[].slice.call(document.querySelectorAll("[data-grp]")),none=document.getElementById("none");var ROWS=[].slice.call(document.querySelectorAll(".row")).map(function(r){return [r,nzs(r.getAttribute("data-s")),r.parentNode]});function grp(el){while(el&&!el.getAttribute)el=el.parentNode;while(el&&!el.getAttribute("data-grp"))el=el.parentNode;return el}
 function nz(s){return String(s||"").toLowerCase().replace(/[\\u064B-\\u0652\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}
-function go(){var s=nz(q.value.trim()),any=false;secs.forEach(function(g){var n=0;[].forEach.call(g.querySelectorAll(".row"),function(r){var ok=!s||nz(r.getAttribute("data-s")).indexOf(s)>=0;r.style.display=ok?"":"none";if(ok)n++});
-g.style.display=n?"":"none";var c=g.querySelector(".n");if(c)c.textContent=String(n);if(n)any=true});none.style.display=any?"none":"block"}
+function go(){var s=nzs(q.value.trim()),any=false;ROWS.forEach(function(t){t[0].style.display=(!s||qscore(s,t[1])>0)?"":"none"});secs.forEach(function(g){var n=0;[].forEach.call(g.querySelectorAll(".row"),function(r){if(r.style.display!=="none")n++});g.style.display=n?"":"none";var c=g.querySelector(".n");if(c)c.textContent=String(n);if(n)any=true});none.style.display=any?"none":"block"}
 q.addEventListener("input",go)})();</script>'''
 
 
@@ -235,15 +238,15 @@ def door_en():
           'function nz(s){return String(s||"").toLowerCase().replace(/[\\u064B-\\u0652\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}'
           'function LNK(x){return \'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"mineral":"rock")+\'</span><b>\'+x.a+\'</b><span class="ar">\'+x.b+\'</span></a></li>\'}'
           'function starter(){res.innerHTML=\'<li class="mut" style="padding:12px 4px">Type a name to search, or start from one of these entries:</li>\'+IDX.slice(0,8).map(LNK).join("")}'
-          'q.addEventListener("input",function(){var s=nz(q.value.trim());if(!s){starter();return}var o=[];for(var i=0;i<IDX.length&&o.length<24;i++){var x=IDX[i];if(nz(x.a+" "+x.b+" "+x.f).indexOf(s)>=0)o.push(x)}'
-          'res.innerHTML=o.length?o.map(LNK).join(""):\'<li class="mut" style="padding:12px 4px">No match in the library.</li>\'});starter();})();</script>') % json.dumps(idx, ensure_ascii=False, separators=(',', ':'))
+          'q.addEventListener("input",function(){var s=nzs(q.value.trim());if(!s){starter();return}var o=[];for(var i=0;i<IDX.length;i++){var x=IDX[i];var sc=qscore(s,nzs(x.a+" "+x.b+" "+x.f));if(sc)o.push([sc,i])}'
+          'o.sort(function(p,r){return p[0]-r[0]||p[1]-r[1]});o=o.slice(0,24).map(function(p){return IDX[p[1]]});res.innerHTML=o.length?o.map(LNK).join(""):\'<li class="mut" style="padding:12px 4px">No match in the library.</li>\'});starter();})();</script>') % json.dumps(idx, ensure_ascii=False, separators=(',', ':'))
     body = bar(2, [('../', 'Home')], 'index.html')
     body += '<div class="hero"><h1>Rocks and minerals encyclopedia</h1><p>%d entries, each with an article and its sources.</p></div>' % (len(MINS) + len(ROCKS))
     body += '<input id="q" class="search" type="search" placeholder="Search a mineral or a rock" autocomplete="off"><ul id="res" class="res"></ul>'
     body += ('<div class="ways"><a class="way" href="minerals/"><h2>Minerals</h2><span class="c">%d</span><span class="s">Grouped by chemical class</span></a>'
              '<a class="way" href="rocks/"><h2>Rocks</h2><span class="c">%d</span><span class="s">Igneous, sedimentary and metamorphic</span></a></div>' % (len(MINS), len(ROCKS)))
     body += '<p class="foot">Also: the <a href="species/">mineral species index</a>, %s names with formulas and approval status. Arabic edition: <a href="../">الموسوعة</a>.</p>' % format(len(json.load(open('app/mineral_index.json'))['items']), ',')
-    return page('Rocks and minerals encyclopedia', body, 2, 'index.html', script=js)
+    return page('Rocks and minerals encyclopedia', body, 2, 'index.html', script=with_core(js))
 
 
 def minerals_index_en():
@@ -269,7 +272,7 @@ def minerals_index_en():
     for k, en, items in order:
         body += '<section class="sec" data-grp="%s"><h2>%s<span class="n">%d</span></h2><div class="grp">%s</div></section>' % (E(k), E(en), len(items), ''.join(row(m, 3) for m in items))
     body += '<p id="none" class="empty">No mineral by that name in the library. Try the <a href="../species/">mineral species index</a>.</p>'
-    return page('Minerals · Encyclopedia', body, 3, 'minerals/index.html', script=FILTER_JS)
+    return page('Minerals · Encyclopedia', body, 3, 'minerals/index.html', script=with_core(FILTER_JS))
 
 
 def rocks_index_en():
@@ -281,7 +284,7 @@ def rocks_index_en():
         if items:
             body += '<section class="sec" data-grp="%s"><h2>%s<span class="n">%d</span></h2><div class="grp">%s</div></section>' % (E(c), E(en), len(items), ''.join(row(r, 3) for r in items))
     body += '<p id="none" class="empty">No rock by that name in the library.</p>'
-    return page('Rocks · Encyclopedia', body, 3, 'rocks/index.html', script=FILTER_JS)
+    return page('Rocks · Encyclopedia', body, 3, 'rocks/index.html', script=with_core(FILTER_JS))
 
 
 ARABIC = re.compile('[\u0600-\u06FF]')
@@ -600,7 +603,8 @@ var meta=esc((x.f[0]||"-")+" · "+(x.sys[0]||"-").replace(" crystal system",""))
 var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span><span class="ar">'+esc(L[3])+'</span>':'<span class="an">'+esc(x.en)+'</span>')+'<span class="en lat">'+meta+'</span></span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
 h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
 list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=view.length.toLocaleString("en-US")+" of "+items.length.toLocaleString("en-US")+" species"}
-function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0||(LIB[x.q]&&String(LIB[x.q][1]).toLowerCase().indexOf(s)>=0))});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+function hays(x){if(!x._h){x._h=nzs(x.en)+" "+nzs(x.f[0]||"")+" "+nzs((LIB[x.q]||[])[1]||"")}return x._h}
+function filter(){var s=nzs(q.value.trim()),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||qscore(s,hays(x))>0)});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
 fetch("%MJ%").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="Source: Wikidata (CC0). The name is shown in Latin, the formula and crystal system come from there, and the approval status from the International Mineralogical Association (IMA).";
 var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=code(x);o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
 function statInfo(c){var d=STATD[c]||[STAT[c]||c,""];var b=document.getElementById("statbox");
@@ -631,7 +635,7 @@ def species_en():
           .replace('%STAT%', json.dumps(STAT_EN, ensure_ascii=False, separators=(',', ':')))
           .replace('%STATD%', json.dumps(STATD_EN, ensure_ascii=False, separators=(',', ':')))
           .replace('%MJ%', '../../../app/mineral_index.json').replace('%APPDIR%', '../../../app/'))
-    return page('Mineral species index · Encyclopedia', body, 3, 'species/index.html', script=js)
+    return page('Mineral species index · Encyclopedia', body, 3, 'species/index.html', script=with_core(js))
 
 
 def build():

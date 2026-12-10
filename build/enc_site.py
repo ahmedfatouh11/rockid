@@ -169,6 +169,7 @@ if(want==="en"&&!isEn)location.replace(p.replace("/enc/","/enc/en/")+location.ha
 else if(want==="ar"&&isEn)location.replace(p.replace("/enc/en/","/enc/")+location.hash);}catch(e){}})();</script>'''
 
 import hashlib
+from search_core import core as search_core_js
 DVER = hashlib.sha256(open('app/data.json','rb').read()).hexdigest()[:8]
 def acc(k, a, inner):
     return '<details class="acc" id="s-%s" open><summary><span>%s</span><i class="chev" aria-hidden="true"></i></summary><div class="accb">%s</div></details>' % (k, a, inner)
@@ -201,7 +202,7 @@ def bar(depth, crumbs):
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
     sw = SW.replace('%A%', ' class="on" aria-current="true"').replace('%B%', '')
     return '<div class="bar"><div class="crumb">%s</div><div class="bend"><a href="%sapp/">فتح التطبيق ←</a>%s</div></div>' % (c.replace('</a><a', '</a><span class="mut">›</span><a').replace('</a><span>', '</a><span class="mut">›</span><span>'), f, sw)
-def norm_js(): return 'function nz(s){return String(s||"").toLowerCase().replace(/[\\u064B-\\u0652\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}'
+def norm_js(): return search_core_js() + '\n' + 'function nz(s){return String(s||"").toLowerCase().replace(/[\\\\u064B-\\\\u0652\\\\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")}'
 # ---------------------------------------------------------------- rows
 def row(e, depth):
     f = '../' * depth
@@ -224,7 +225,7 @@ def mineral_groups():
     for g in sorted({m['group'] for m in MINS} - known):
         out.append(('other', g, g, sorted([m for m in MINS if m['group'] == g], key=lambda m: m['en'].lower())))
     return out
-FILTER_JS = '<script>(function(){%s var q=document.getElementById("q"),secs=[].slice.call(document.querySelectorAll("[data-grp]")),none=document.getElementById("none");function go(){var s=nz(q.value.trim()),any=false;secs.forEach(function(g){var n=0;[].forEach.call(g.querySelectorAll(".row"),function(r){var ok=!s||nz(r.getAttribute("data-s")).indexOf(s)>=0;r.style.display=ok?"":"none";if(ok)n++});g.style.display=n?"":"none";var c=g.querySelector(".n");if(c)c.textContent=String(n).replace(/\\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]});if(n)any=true});none.style.display=any?"none":"block"}q.addEventListener("input",go)})();</script>' % norm_js()
+FILTER_JS = '<script>(function(){%s var q=document.getElementById("q"),secs=[].slice.call(document.querySelectorAll("[data-grp]")),none=document.getElementById("none");var ROWS=[].slice.call(document.querySelectorAll(".row")).map(function(r){return [r,nzs(r.getAttribute("data-s")),r.parentNode]});function grp(el){while(el&&!el.getAttribute)el=el.parentNode;while(el&&!el.getAttribute("data-grp"))el=el.parentNode;return el}function go(){var s=nzs(q.value.trim()),any=false;ROWS.forEach(function(t){t[0].style.display=(!s||qscore(s,t[1])>0)?"":"none"});secs.forEach(function(g){var n=0;[].forEach.call(g.querySelectorAll(".row"),function(r){if(r.style.display!=="none")n++});g.style.display=n?"":"none";var c=g.querySelector(".n");if(c)c.textContent=String(n).replace(/\\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]});if(n)any=true});none.style.display=any?"none":"block"}q.addEventListener("input",go)})();</script>' % norm_js()
 def minerals_index():
     gs = mineral_groups(); total = len(MINS)
     body = bar(2, [('../', 'الموسوعة'), (None, 'المعادن')])
@@ -247,7 +248,7 @@ def rocks_index():
 def door():
     idx = [dict(k=e['kind'], i=e['id'], a=e['ar'], e=e['en'], f=e.get('formula') or '', s=(e.get('alias') or '')) for e in MINS + ROCKS]
     js = ('<script>(function(){%s var IDX=%s;var h=location.hash;if(/^#m-/.test(h))location.replace("m/"+h.slice(3)+"/");else if(/^#r-/.test(h))location.replace("r/"+h.slice(3)+"/");else if(h==="#minerals")location.replace("minerals/");else if(h==="#rocks")location.replace("rocks/");'
-          'var q=document.getElementById("q"),res=document.getElementById("res"),AD="٠١٢٣٤٥٦٧٨٩";function LNK(x){return \'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}function starter(){res.innerHTML=\'<li class="mut" style="padding:12px 4px">اكتب اسمًا للبحث، أو ابدأ من أحد هذه المداخل:</li>\'+IDX.slice(0,8).map(LNK).join("")}q.addEventListener("input",function(){var s=nz(q.value.trim());if(!s){starter();return}var o=[];for(var i=0;i<IDX.length&&o.length<24;i++){var x=IDX[i];if(nz(x.a+" "+x.e+" "+x.f+" "+x.s).indexOf(s)>=0)o.push(x)}res.innerHTML=o.length?o.map(function(x){return\'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}).join(""):\'<li class="mut" style="padding:12px 4px">لا نتيجة في المكتبة.</li>\'});starter();})();</script>') % (norm_js(), json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+          'var q=document.getElementById("q"),res=document.getElementById("res"),AD="٠١٢٣٤٥٦٧٨٩";function LNK(x){return \'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}function starter(){res.innerHTML=\'<li class="mut" style="padding:12px 4px">اكتب اسمًا للبحث، أو ابدأ من أحد هذه المداخل:</li>\'+IDX.slice(0,8).map(LNK).join("")}q.addEventListener("input",function(){var s=nzs(q.value.trim());if(!s){starter();return}var o=[];for(var i=0;i<IDX.length;i++){var x=IDX[i];var sc=qscore(s,nzs(x.a+" "+x.e+" "+x.f+" "+x.s));if(sc)o.push([sc,i])}o.sort(function(p,r){return p[0]-r[0]||p[1]-r[1]});o=o.slice(0,24).map(function(p){return IDX[p[1]]});res.innerHTML=o.length?o.map(LNK).join(""):\'<li class="mut" style="padding:12px 4px">لا نتيجة في المكتبة.</li>\'});starter();})();</script>') % (norm_js(), json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     sw = SW.replace('%A%', ' class="on" aria-current="true"').replace('%B%', '')
     body = '<div class="bar"><div class="crumb"><a href="../">← الرئيسية</a></div><div class="bend"><a href="../app/">فتح التطبيق ←</a>' + sw + '</div></div>'
     body += '<div class="hero"><h1>موسوعة الصخور والمعادن</h1><p>%s مادة، لكل منها مقال بمصادره.</p></div>' % an(len(MINS) + len(ROCKS))
@@ -565,7 +566,8 @@ var meta=esc((x.f[0]||"—")+" · "+(x.sys[0]||"—").replace(" crystal system",
 var inner=im+'<span class="tx">'+(L?'<span class="an">'+esc(L[1])+'</span>':"")+'<span class="'+(L?"en":"an")+' lat" style="'+(L?"":"font-size:17px")+'">'+esc(x.en)+'</span><span class="en lat">'+meta+'</span></span>'+(sl?'<button type="button" class="badge" style="flex:none;cursor:pointer" data-st="'+esc(code(x))+'">'+sl+'</button>':"");
 h+=L?'<a class="row" href="../m/'+L[0]+'/">'+inner+'</a>':'<div class="row">'+inner+'</div>'}
 list.insertAdjacentHTML("beforeend",h);shown=end;more.hidden=shown>=view.length;cnt.textContent=AD(view.length)+" من "+AD(items.length)+" نوعًا"}
-function filter(){var s=q.value.trim().toLowerCase(),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||x.en.toLowerCase().indexOf(s)>=0||(x.f[0]||"").toLowerCase().indexOf(s)>=0||(LIB[x.q]&&nz(LIB[x.q][1]).indexOf(nz(s))>=0))});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
+function hays(x){if(!x._h){x._h=nzs(x.en)+" "+nzs(x.f[0]||"")+" "+nzs((LIB[x.q]||[])[1]||"")}return x._h}
+function filter(){var s=nzs(q.value.trim()),t=st.value;view=items.filter(function(x){return(!t||(t==="valid"?valid(x):code(x)===t))&&(!s||qscore(s,hays(x))>0)});if(!view.length&&t&&s){st.value="";return filter()}view.sort(function(a,b){return rank(a)-rank(b)});draw(true)}
 fetch("../../app/mineral_index.json").then(function(r){return r.json()}).then(function(j){items=j.items;document.getElementById("src").textContent="المصدر: ويكيداتا (CC0). الاسم المعروض لاتيني، والصيغة والنظام البلوري منها، وحالة الاسم من تسمية الجمعية الدولية للمعادن (IMA).";
 var seen={};items.forEach(function(x){var s=stat(x);if(s&&!seen[s]){seen[s]=1;var o=document.createElement("option");o.value=code(x);o.textContent=STAT[s]||s;st.appendChild(o)}});st.value="valid";filter()});
 function statInfo(c){var d=STATD[c]||[STAT[c]||c,""];var b=document.getElementById("statbox");
