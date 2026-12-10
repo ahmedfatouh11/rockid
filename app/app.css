@@ -1683,3 +1683,45 @@ body[data-route="profile"] main{padding-bottom:170px}
 .iconbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
 .draweritem{min-height:46px;border-radius:14px}
 nav.tabs button{min-height:44px}
+
+/* the chat wears the mineral theme: a violet glow at the top, a faint facet weave, a cooler glow at the foot.
+   Painted as layered gradients so there is no image to load and nothing to composite on every frame. */
+.chatwrap{position:relative;background-color:#0B141A;
+  background-image:
+    radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.30),rgba(139,92,246,0) 62%),
+    radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.16),rgba(34,211,238,0) 66%),
+    repeating-linear-gradient(118deg,rgba(255,255,255,.022) 0 1px,rgba(255,255,255,0) 1px 22px),
+    linear-gradient(180deg,rgba(124,58,237,.10) 0%,rgba(124,58,237,0) 42%)}
+[data-theme="light"] .chatwrap{background-color:#F7F4EF;
+  background-image:
+    radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.16),rgba(139,92,246,0) 62%),
+    radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.12),rgba(34,211,238,0) 66%),
+    repeating-linear-gradient(118deg,rgba(20,20,30,.025) 0 1px,rgba(20,20,30,0) 1px 22px)}
+.chatwrap .bub{box-shadow:0 2px 10px rgba(0,0,0,.18)}
+
+/* the chat theme, forced above any later rule: violet glow at the top, facet weave, cooler glow at the foot */
+body[data-route="chat"] .chatwrap{position:relative;background-color:#0B141A;background-image:
+  radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.30),rgba(139,92,246,0) 62%),
+  radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.16),rgba(34,211,238,0) 66%),
+  repeating-linear-gradient(118deg,rgba(255,255,255,.022) 0 1px,rgba(255,255,255,0) 1px 22px),
+  linear-gradient(180deg,rgba(124,58,237,.10) 0%,rgba(124,58,237,0) 42%)}
+[data-theme="light"] body[data-route="chat"] .chatwrap{background-color:#F7F4EF;background-image:
+  radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.16),rgba(139,92,246,0) 62%),
+  radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.12),rgba(34,211,238,0) 66%),
+  repeating-linear-gradient(118deg,rgba(20,20,30,.025) 0 1px,rgba(20,20,30,0) 1px 22px)}
+
+/* press: no grey tap flash, no square outline, a short scale with the gradient's own glow */
+html{-webkit-tap-highlight-color:transparent}
+.btn,.chip,.iconbtn,.draweritem,.capsule,nav.tabs button,.btn.ghost,.avatar,.accbtn,a.btn{touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;transition:transform .11s ease-out,box-shadow .11s ease-out,filter .11s ease-out,background-color .11s ease-out}
+.btn:focus{outline:none}
+.btn:focus-visible,.chip:focus-visible,.iconbtn:focus-visible,.draweritem:focus-visible,nav.tabs button:focus-visible{
+  outline:2px solid #A78BFA;outline-offset:2px;border-radius:inherit}
+.btn:active,.btn.is-pressed{transform:scale(.97);filter:brightness(1.04);
+  box-shadow:0 4px 14px rgba(124,58,237,.45),0 0 0 3px rgba(139,92,246,.22)}
+.btn.ghost:active,.btn.ghost.is-pressed{transform:scale(.97);background:var(--line);box-shadow:none;filter:none}
+.chip:active,.chip.is-pressed{transform:scale(.96);filter:brightness(1.12)}
+.draweritem:active,.draweritem.is-pressed{transform:scale(.99);background:rgba(139,92,246,.26)}
+.iconbtn:active,.iconbtn.is-pressed{transform:scale(.94);background:rgba(139,92,246,.28)}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.iconbtn,.draweritem{transition:none}
+  .btn:active,.btn.is-pressed,.chip:active,.chip.is-pressed,.iconbtn:active,.iconbtn.is-pressed,.draweritem:active{transform:none}}
