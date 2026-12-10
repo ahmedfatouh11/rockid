@@ -84,6 +84,8 @@ def clean_author(a):
     s = re.sub(r'\s*[\-\u2013\u2014]\s*(?=$|[,;])', '', s)
     s = re.sub(r'\s*[,;]\s*(?=$|[,;])', '', s)
     s = re.sub(r'\s{2,}', ' ', s).strip(' ,;:-\u201c\u201d\"\'')
+    if s.lower() in ('original', 'source', 'original source', 'unknown', 'n/a', 'na', 'none'):
+        return ''                               # a placeholder is not an author
     return s
 
 def row(rec):
