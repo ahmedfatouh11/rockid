@@ -68,6 +68,26 @@
     "height": 2848,
     "local": "photos/r_granite_g1.jpg",
     "thumb": "photos/t/t_r_granite_g1.jpg"
+   },
+   {
+    "file": "File:Graphic granite (GeoDIL number - 2919).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Graphic_granite_(GeoDIL_number_-_2919).jpg",
+    "width": 1880,
+    "height": 1508,
+    "local": "photos/r_granite_g2.jpg",
+    "thumb": "photos/t/t_r_granite_g2.jpg"
+   },
+   {
+    "file": "File:Granite and arkose (GeoDIL number - 2).jpg",
+    "author": "Dexter Perkins",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Granite_and_arkose_(GeoDIL_number_-_2).jpg",
+    "width": 1192,
+    "height": 800,
+    "local": "photos/r_granite_g3.jpg",
+    "thumb": "photos/t/t_r_granite_g3.jpg"
    }
   ]
  },
@@ -419,6 +439,26 @@
     "height": 3888,
     "local": "photos/r_basalt_g1.jpg",
     "thumb": "photos/t/t_r_basalt_g1.jpg"
+   },
+   {
+    "file": "File:Basalt (GeoDIL number - 140).jpg",
+    "author": "Mike Davis",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Basalt_(GeoDIL_number_-_140).jpg",
+    "width": 2200,
+    "height": 1484,
+    "local": "photos/r_basalt_g2.jpg",
+    "thumb": "photos/t/t_r_basalt_g2.jpg"
+   },
+   {
+    "file": "File:Basalt (GeoDIL number - 455).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Basalt_(GeoDIL_number_-_455).jpg",
+    "width": 2518,
+    "height": 1842,
+    "local": "photos/r_basalt_g3.jpg",
+    "thumb": "photos/t/t_r_basalt_g3.jpg"
    }
   ]
  },
@@ -492,7 +532,29 @@
   "height": 1400,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Dover Chert (St. Louis Limestone, Middle Mississippian; Tennessee, USA) 4 (31997112335).jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dover_Chert_(St._Louis_Limestone,_Middle_Mississippian;_Tennessee,_USA)_4_(31997112335).jpg",
+    "width": 3158,
+    "height": 2155,
+    "local": "photos/r_chert_g1.jpg",
+    "thumb": "photos/t/t_r_chert_g1.jpg"
+   },
+   {
+    "file": "File:Dover Chert (St. Louis Limestone, Middle Mississippian; Tennessee, USA) 7 (31959586586).jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dover_Chert_(St._Louis_Limestone,_Middle_Mississippian;_Tennessee,_USA)_7_(31959586586).jpg",
+    "width": 3205,
+    "height": 2710,
+    "local": "photos/r_chert_g2.jpg",
+    "thumb": "photos/t/t_r_chert_g2.jpg"
+   }
+  ]
  },
  "chlorite": {
   "kind": "m",
@@ -597,6 +659,16 @@
     "height": 2016,
     "local": "photos/r_diorite_g1.jpg",
     "thumb": "photos/t/t_r_diorite_g1.jpg"
+   },
+   {
+    "file": "File:Diorite porphyry (GeoDIL number - 383).jpg",
+    "author": "Mike Davis",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Diorite_porphyry_(GeoDIL_number_-_383).jpg",
+    "width": 2308,
+    "height": 1723,
+    "local": "photos/r_diorite_g2.jpg",
+    "thumb": "photos/t/t_r_diorite_g2.jpg"
    }
   ]
  },
@@ -691,6 +763,26 @@
     "height": 2560,
     "local": "photos/r_gabbro_g1.jpg",
     "thumb": "photos/t/t_r_gabbro_g1.jpg"
+   },
+   {
+    "file": "File:Gabbro (GeoDIL number - 134).jpg",
+    "author": "Mike Davis",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gabbro_(GeoDIL_number_-_134).jpg",
+    "width": 2542,
+    "height": 1854,
+    "local": "photos/r_gabbro_g2.jpg",
+    "thumb": "photos/t/t_r_gabbro_g2.jpg"
+   },
+   {
+    "file": "File:Gabbro (GeoDIL number - 94).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gabbro_(GeoDIL_number_-_94).jpg",
+    "width": 2518,
+    "height": 1950,
+    "local": "photos/r_gabbro_g3.jpg",
+    "thumb": "photos/t/t_r_gabbro_g3.jpg"
    }
   ]
  },
@@ -964,7 +1056,29 @@
   "height": 1504,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Marble (cipolino) (GeoDIL number - 722).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marble_(cipolino)_(GeoDIL_number_-_722).jpg",
+    "width": 2650,
+    "height": 1896,
+    "local": "photos/r_marble_g1.jpg",
+    "thumb": "photos/t/t_r_marble_g1.jpg"
+   },
+   {
+    "file": "File:Marble (GeoDIL number - 506).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marble_(GeoDIL_number_-_506).jpg",
+    "width": 2452,
+    "height": 1812,
+    "local": "photos/r_marble_g2.jpg",
+    "thumb": "photos/t/t_r_marble_g2.jpg"
+   }
+  ]
  },
  "muscovite": {
   "kind": "m",
@@ -1198,7 +1312,19 @@
   "height": 2094,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
-  "changes": "resized to 900px long side; replaced the volcaniclastic photo that this entry shared with the volcaniclastics entry"
+  "changes": "resized to 900px long side; replaced the volcaniclastic photo that this entry shared with the volcaniclastics entry",
+  "more": [
+   {
+    "file": "File:Sandstone (GeoDIL number - 11).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandstone_(GeoDIL_number_-_11).jpg",
+    "width": 1854,
+    "height": 2002,
+    "local": "photos/r_sandstone_g1.jpg",
+    "thumb": "photos/t/t_r_sandstone_g1.jpg"
+   }
+  ]
  },
  "serpentine": {
   "kind": "m",
@@ -1316,7 +1442,29 @@
   "height": 941,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Gray slate (GeoDIL number - 15).jpg",
+    "author": "Dexter Perkins",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gray_slate_(GeoDIL_number_-_15).jpg",
+    "width": 1080,
+    "height": 828,
+    "local": "photos/r_slate_g1.jpg",
+    "thumb": "photos/t/t_r_slate_g1.jpg"
+   },
+   {
+    "file": "File:Green slate (GeoDIL number - 422).jpg",
+    "author": "Mike Davis",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_slate_(GeoDIL_number_-_422).jpg",
+    "width": 2566,
+    "height": 1830,
+    "local": "photos/r_slate_g2.jpg",
+    "thumb": "photos/t/t_r_slate_g2.jpg"
+   }
+  ]
  },
  "sulfur": {
   "kind": "m",
@@ -1351,6 +1499,26 @@
     "height": 3648,
     "local": "photos/r_syenite_g1.jpg",
     "thumb": "photos/t/t_r_syenite_g1.jpg"
+   },
+   {
+    "file": "File:Hedenbergite syenite (GeoDIL number - 377).jpg",
+    "author": "Twyla Baker",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hedenbergite_syenite_(GeoDIL_number_-_377).jpg",
+    "width": 3040,
+    "height": 2016,
+    "local": "photos/r_syenite_g2.jpg",
+    "thumb": "photos/t/t_r_syenite_g2.jpg"
+   },
+   {
+    "file": "File:Nepheline Syenite (GeoDIL number - 31).jpg",
+    "author": "Joseph H. Hartman",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nepheline_Syenite_(GeoDIL_number_-_31).jpg",
+    "width": 3040,
+    "height": 2016,
+    "local": "photos/r_syenite_g3.jpg",
+    "thumb": "photos/t/t_r_syenite_g3.jpg"
    }
   ]
  },
