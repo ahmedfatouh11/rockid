@@ -9,7 +9,29 @@
   "height": 1400,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Beryl-8881.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beryl-8881.jpg",
+    "width": 6615,
+    "height": 0,
+    "local": "photos/m_beryl_g1.jpg",
+    "thumb": "photos/t/t_m_beryl_g1.jpg"
+   },
+   {
+    "file": "File:Beryl. Brazil-8873.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beryl._Brazil-8873.jpg",
+    "width": 6524,
+    "height": 0,
+    "local": "photos/m_beryl_g2.jpg",
+    "thumb": "photos/t/t_m_beryl_g2.jpg"
+   }
+  ]
  },
  "copper": {
   "kind": "m",
@@ -436,7 +458,29 @@
   "height": 1003,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Apatite Sapo Mine Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apatite_Sapo_Mine_Min%C3%A9raux_SU.jpg",
+    "width": 5244,
+    "height": 0,
+    "local": "photos/m_apatite_g1.jpg",
+    "thumb": "photos/t/t_m_apatite_g1.jpg"
+   },
+   {
+    "file": "File:Muséum de Nantes - 607 - Apatite (Canada).jpg",
+    "author": "Koreller",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9um_de_Nantes_-_607_-_Apatite_(Canada).jpg",
+    "width": 4272,
+    "height": 0,
+    "local": "photos/m_apatite_g2.jpg",
+    "thumb": "photos/t/t_m_apatite_g2.jpg"
+   }
+  ]
  },
  "arsenopyrite": {
   "kind": "m",
@@ -482,7 +526,29 @@
   "height": 933,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Augite Rwanda.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Augite_Rwanda.jpg",
+    "width": 6048,
+    "height": 0,
+    "local": "photos/m_augite_g1.jpg",
+    "thumb": "photos/t/t_m_augite_g1.jpg"
+   },
+   {
+    "file": "File:Augite (GeoDIL number - 1604).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Augite_(GeoDIL_number_-_1604).jpg",
+    "width": 2608,
+    "height": 0,
+    "local": "photos/m_augite_g2.jpg",
+    "thumb": "photos/t/t_m_augite_g2.jpg"
+   }
+  ]
  },
  "azurite": {
   "kind": "m",
@@ -528,7 +594,29 @@
   "height": 933,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Barite - Cerro Warihuyn, Miraflores, Huamalies, Huanuco, Peru.jpg",
+    "author": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Barite_-_Cerro_Warihuyn,_Miraflores,_Huamalies,_Huanuco,_Peru.jpg",
+    "width": 4000,
+    "height": 0,
+    "local": "photos/m_barite_g1.jpg",
+    "thumb": "photos/t/t_m_barite_g1.jpg"
+   },
+   {
+    "file": "File:Baryte. iglesias, Sardinia, Italy-8963.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baryte._iglesias,_Sardinia,_Italy-8963.jpg",
+    "width": 3694,
+    "height": 0,
+    "local": "photos/m_barite_g2.jpg",
+    "thumb": "photos/t/t_m_barite_g2.jpg"
+   }
+  ]
  },
  "basalt": {
   "kind": "r",
@@ -584,7 +672,29 @@
   "height": 1280,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Biotite from Germany 01.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Biotite_from_Germany_01.jpg",
+    "width": 5153,
+    "height": 0,
+    "local": "photos/m_biotite_g1.jpg",
+    "thumb": "photos/t/t_m_biotite_g1.jpg"
+   },
+   {
+    "file": "File:Biotite from Germany 02.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Biotite_from_Germany_02.jpg",
+    "width": 4752,
+    "height": 0,
+    "local": "photos/m_biotite_g2.jpg",
+    "thumb": "photos/t/t_m_biotite_g2.jpg"
+   }
+  ]
  },
  "calcite": {
   "kind": "m",
@@ -630,7 +740,29 @@
   "height": 1358,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Cassiterite.jpg",
+    "author": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+    "licence": "GFDL 1.2",
+    "source": "https://commons.wikimedia.org/wiki/File:Cassiterite.jpg",
+    "width": 5616,
+    "height": 0,
+    "local": "photos/m_cassiterite_g1.jpg",
+    "thumb": "photos/t/t_m_cassiterite_g1.jpg"
+   },
+   {
+    "file": "File:Cassiterite (GeoDIL number - 37).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cassiterite_(GeoDIL_number_-_37).jpg",
+    "width": 3040,
+    "height": 0,
+    "local": "photos/m_cassiterite_g2.jpg",
+    "thumb": "photos/t/t_m_cassiterite_g2.jpg"
+   }
+  ]
  },
  "cerussite": {
   "kind": "m",
@@ -734,7 +866,29 @@
   "height": 1000,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Axinite, stilbite and chlorite 02.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Axinite,_stilbite_and_chlorite_02.jpg",
+    "width": 5472,
+    "height": 0,
+    "local": "photos/m_chlorite_g1.jpg",
+    "thumb": "photos/t/t_m_chlorite_g1.jpg"
+   },
+   {
+    "file": "File:Axinite, stilbite and chlorite 03.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Axinite,_stilbite_and_chlorite_03.jpg",
+    "width": 5472,
+    "height": 0,
+    "local": "photos/m_chlorite_g2.jpg",
+    "thumb": "photos/t/t_m_chlorite_g2.jpg"
+   }
+  ]
  },
  "chromite": {
   "kind": "m",
@@ -780,7 +934,29 @@
   "height": 1050,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Naturalis Biodiversity Center - Chrysocolla - mineral.jpg",
+    "author": "Naturalis Biodiversity Center",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_Chrysocolla_-_mineral.jpg",
+    "width": 4017,
+    "height": 0,
+    "local": "photos/m_chrysocolla_g1.jpg",
+    "thumb": "photos/t/t_m_chrysocolla_g1.jpg"
+   },
+   {
+    "file": "File:Chrysocolla.jpg",
+    "author": "Lloyd.james0615",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysocolla.jpg",
+    "width": 3456,
+    "height": 0,
+    "local": "photos/m_chrysocolla_g2.jpg",
+    "thumb": "photos/t/t_m_chrysocolla_g2.jpg"
+   }
+  ]
  },
  "conglomerate": {
   "kind": "r",
@@ -826,7 +1002,29 @@
   "height": 891,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Corundum (Pennsylvania, USA) 1.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Corundum_(Pennsylvania,_USA)_1.jpg",
+    "width": 2797,
+    "height": 0,
+    "local": "photos/m_corundum_g1.jpg",
+    "thumb": "photos/t/t_m_corundum_g1.jpg"
+   },
+   {
+    "file": "File:Corundum (India) 2.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Corundum_(India)_2.jpg",
+    "width": 2748,
+    "height": 0,
+    "local": "photos/m_corundum_g2.jpg",
+    "thumb": "photos/t/t_m_corundum_g2.jpg"
+   }
+  ]
  },
  "diorite": {
   "kind": "r",
@@ -940,7 +1138,29 @@
   "height": 941,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Epidote - Canta, Lima, Peru.jpg",
+    "author": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Epidote_-_Canta,_Lima,_Peru.jpg",
+    "width": 8000,
+    "height": 0,
+    "local": "photos/m_epidote_g1.jpg",
+    "thumb": "photos/t/t_m_epidote_g1.jpg"
+   },
+   {
+    "file": "File:Axinite - Quartz - Feldspar - Epidote 01.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Axinite_-_Quartz_-_Feldspar_-_Epidote_01.jpg",
+    "width": 5472,
+    "height": 0,
+    "local": "photos/m_epidote_g2.jpg",
+    "thumb": "photos/t/t_m_epidote_g2.jpg"
+   }
+  ]
  },
  "fluorite": {
   "kind": "m",
@@ -952,7 +1172,29 @@
   "height": 1229,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Fluorite. Weißeck, Lungau, Salzburg, Austria-8997.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fluorite._Wei%C3%9Feck,_Lungau,_Salzburg,_Austria-8997.jpg",
+    "width": 6677,
+    "height": 0,
+    "local": "photos/m_fluorite_g1.jpg",
+    "thumb": "photos/t/t_m_fluorite_g1.jpg"
+   },
+   {
+    "file": "File:Fluorine MHNT.MIN.2010.16.1.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fluorine_MHNT.MIN.2010.16.1.jpg",
+    "width": 6143,
+    "height": 0,
+    "local": "photos/m_fluorite_g2.jpg",
+    "thumb": "photos/t/t_m_fluorite_g2.jpg"
+   }
+  ]
  },
  "gabbro": {
   "kind": "r",
@@ -1032,7 +1274,29 @@
   "height": 933,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Grossular garnet (Mexico) 4.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grossular_garnet_(Mexico)_4.jpg",
+    "width": 2638,
+    "height": 0,
+    "local": "photos/m_garnet_g1.jpg",
+    "thumb": "photos/t/t_m_garnet_g1.jpg"
+   },
+   {
+    "file": "File:Grossular garnet (Mexico) 9.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grossular_garnet_(Mexico)_9.jpg",
+    "width": 2412,
+    "height": 0,
+    "local": "photos/m_garnet_g2.jpg",
+    "thumb": "photos/t/t_m_garnet_g2.jpg"
+   }
+  ]
  },
  "goethite": {
   "kind": "m",
@@ -1068,7 +1332,19 @@
   "height": 907,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Gold-crystals.jpg",
+    "author": "Alchemist-hp (talk) www.pse-mendelejew.de",
+    "licence": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Gold-crystals.jpg",
+    "width": 4788,
+    "height": 0,
+    "local": "photos/m_gold_g1.jpg",
+    "thumb": "photos/t/t_m_gold_g1.jpg"
+   }
+  ]
  },
  "granodiorite": {
   "kind": "r",
@@ -1114,7 +1390,39 @@
   "height": 1323,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Graphite found near Mautern.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Graphite_found_near_Mautern.jpg",
+    "width": 5472,
+    "height": 0,
+    "local": "photos/m_graphite_g1.jpg",
+    "thumb": "photos/t/t_m_graphite_g1.jpg"
+   },
+   {
+    "file": "File:Graphite (Ceylon) 36.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Graphite_(Ceylon)_36.jpg",
+    "width": 2156,
+    "height": 0,
+    "local": "photos/m_graphite_g2.jpg",
+    "thumb": "photos/t/t_m_graphite_g2.jpg"
+   },
+   {
+    "file": "File:Graphite mineral aggregate.jpg",
+    "author": "uploaded with permission from User Lanzi by Ra'ike on de.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Graphite_mineral_aggregate.jpg",
+    "width": 1299,
+    "height": 0,
+    "local": "photos/m_graphite_g3.jpg",
+    "thumb": "photos/t/t_m_graphite_g3.jpg"
+   }
+  ]
  },
  "gypsum": {
   "kind": "m",
@@ -1150,7 +1458,29 @@
   "height": 933,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Selpologne.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Selpologne.jpg",
+    "width": 3780,
+    "height": 0,
+    "local": "photos/m_halite_g1.jpg",
+    "thumb": "photos/t/t_m_halite_g1.jpg"
+   },
+   {
+    "file": "File:Halit-kolejny.JPG",
+    "author": "Lestat (Jan Mehlich)",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Halit-kolejny.JPG",
+    "width": 2576,
+    "height": 0,
+    "local": "photos/m_halite_g2.jpg",
+    "thumb": "photos/t/t_m_halite_g2.jpg"
+   }
+  ]
  },
  "hornblende": {
   "kind": "m",
@@ -1162,7 +1492,29 @@
   "height": 1050,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Estonian Museum of Natural History Specimen No 202376 photo (g27 g27-739 1 jpg).jpg",
+    "author": "Mai Seppel",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Estonian_Museum_of_Natural_History_Specimen_No_202376_photo_(g27_g27-739_1_jpg).jpg",
+    "width": 2894,
+    "height": 0,
+    "local": "photos/m_hornblende_g1.jpg",
+    "thumb": "photos/t/t_m_hornblende_g1.jpg"
+   },
+   {
+    "file": "File:Estonian Museum of Natural History Specimen No 178510 photo (g28 g28-148 1 jpg).jpg",
+    "author": "Mai Seppel",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Estonian_Museum_of_Natural_History_Specimen_No_178510_photo_(g28_g28-148_1_jpg).jpg",
+    "width": 2756,
+    "height": 0,
+    "local": "photos/m_hornblende_g2.jpg",
+    "thumb": "photos/t/t_m_hornblende_g2.jpg"
+   }
+  ]
  },
  "hornfels": {
   "kind": "r",
@@ -1242,7 +1594,29 @@
   "height": 944,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Kaolinite (GeoDIL number - 2356).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaolinite_(GeoDIL_number_-_2356).jpg",
+    "width": 2216,
+    "height": 0,
+    "local": "photos/m_kaolinite_g1.jpg",
+    "thumb": "photos/t/t_m_kaolinite_g1.jpg"
+   },
+   {
+    "file": "File:Kaolinite from Twiggs County in Georgia in USA.jpg",
+    "author": "James St. John   https://www.flickr.com/people/jsjgeology?rb=1",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaolinite_from_Twiggs_County_in_Georgia_in_USA.jpg",
+    "width": 1355,
+    "height": 0,
+    "local": "photos/m_kaolinite_g2.jpg",
+    "thumb": "photos/t/t_m_kaolinite_g2.jpg"
+   }
+  ]
  },
  "limestone": {
   "kind": "r",
@@ -1312,7 +1686,29 @@
   "height": 932,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:MagnesiteSaxe.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MagnesiteSaxe.jpg",
+    "width": 3886,
+    "height": 0,
+    "local": "photos/m_magnesite_g1.jpg",
+    "thumb": "photos/t/t_m_magnesite_g1.jpg"
+   },
+   {
+    "file": "File:Magnesite (GeoDIL number - 887).jpg",
+    "author": "Dexter Perkins",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnesite_(GeoDIL_number_-_887).jpg",
+    "width": 2051,
+    "height": 0,
+    "local": "photos/m_magnesite_g2.jpg",
+    "thumb": "photos/t/t_m_magnesite_g2.jpg"
+   }
+  ]
  },
  "magnetite": {
   "kind": "m",
@@ -1416,7 +1812,29 @@
   "height": 1050,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Muscovite Conselheiro Pena Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Muscovite_Conselheiro_Pena_Min%C3%A9raux_SU.jpg",
+    "width": 6712,
+    "height": 0,
+    "local": "photos/m_muscovite_g1.jpg",
+    "thumb": "photos/t/t_m_muscovite_g1.jpg"
+   },
+   {
+    "file": "File:Muscovite Ipe Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Muscovite_Ipe_Min%C3%A9raux_SU.jpg",
+    "width": 5101,
+    "height": 0,
+    "local": "photos/m_muscovite_g2.jpg",
+    "thumb": "photos/t/t_m_muscovite_g2.jpg"
+   }
+  ]
  },
  "olivine": {
   "kind": "m",
@@ -1428,7 +1846,29 @@
   "height": 1050,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Olivine nodule in basalt from Smrčí, Czech Republic.jpg",
+    "author": "Zbynek Burival",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olivine_nodule_in_basalt_from_Smr%C4%8D%C3%AD,_Czech_Republic.jpg",
+    "width": 5184,
+    "height": 0,
+    "local": "photos/m_olivine_g1.jpg",
+    "thumb": "photos/t/t_m_olivine_g1.jpg"
+   },
+   {
+    "file": "File:Olivine (GeoDIL number - 528).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olivine_(GeoDIL_number_-_528).jpg",
+    "width": 2074,
+    "height": 0,
+    "local": "photos/m_olivine_g2.jpg",
+    "thumb": "photos/t/t_m_olivine_g2.jpg"
+   }
+  ]
  },
  "orpiment": {
   "kind": "m",
@@ -1440,7 +1880,19 @@
   "height": 1470,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Orpiment Quiruvilca Mine Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orpiment_Quiruvilca_Mine_Min%C3%A9raux_SU.jpg",
+    "width": 5713,
+    "height": 0,
+    "local": "photos/m_orpiment_g1.jpg",
+    "thumb": "photos/t/t_m_orpiment_g1.jpg"
+   }
+  ]
  },
  "orthoclase": {
   "kind": "m",
@@ -1452,7 +1904,29 @@
   "height": 932,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Orthoclase Saint-Gotthard Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orthoclase_Saint-Gotthard_Min%C3%A9raux_SU.jpg",
+    "width": 5079,
+    "height": 0,
+    "local": "photos/m_orthoclase_g1.jpg",
+    "thumb": "photos/t/t_m_orthoclase_g1.jpg"
+   },
+   {
+    "file": "File:Orthoclase-Karlsbad.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orthoclase-Karlsbad.jpg",
+    "width": 4592,
+    "height": 0,
+    "local": "photos/m_orthoclase_g2.jpg",
+    "thumb": "photos/t/t_m_orthoclase_g2.jpg"
+   }
+  ]
  },
  "peridotite": {
   "kind": "r",
@@ -1532,7 +2006,19 @@
   "height": 1397,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Labradorescent plagioclase feldspar (Marcy Anorthosite, Mesoproterozoic, 1.16 Ga; Route 3 roadcut south of Bartlett Pond, New York State, USA) 2.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Labradorescent_plagioclase_feldspar_(Marcy_Anorthosite,_Mesoproterozoic,_1.16_Ga;_Route_3_roadcut_south_of_Bartlett_Pond,_New_York_State,_USA)_2.jpg",
+    "width": 4000,
+    "height": 0,
+    "local": "photos/m_plagioclase_g1.jpg",
+    "thumb": "photos/t/t_m_plagioclase_g1.jpg"
+   }
+  ]
  },
  "pyrite": {
   "kind": "m",
@@ -1568,7 +2054,29 @@
   "height": 1192,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Quartz Japan Twin Huaron Peru.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Quartz_Japan_Twin_Huaron_Peru.jpg",
+    "width": 6100,
+    "height": 0,
+    "local": "photos/m_quartz_g1.jpg",
+    "thumb": "photos/t/t_m_quartz_g1.jpg"
+   },
+   {
+    "file": "File:Self-collected Quartz from Brookdale Mine, Phoenixville, Pennsylvania.png",
+    "author": "Lunamothminerals",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Self-collected_Quartz_from_Brookdale_Mine,_Phoenixville,_Pennsylvania.png",
+    "width": 6000,
+    "height": 0,
+    "local": "photos/m_quartz_g2.jpg",
+    "thumb": "photos/t/t_m_quartz_g2.jpg"
+   }
+  ]
  },
  "quartzite": {
   "kind": "r",
@@ -1604,7 +2112,29 @@
   "height": 930,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Realgar and orpiment (GeoDIL number - 1223).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Realgar_and_orpiment_(GeoDIL_number_-_1223).jpg",
+    "width": 2434,
+    "height": 0,
+    "local": "photos/m_realgar_g1.jpg",
+    "thumb": "photos/t/t_m_realgar_g1.jpg"
+   },
+   {
+    "file": "File:Realgar (Shimen Mine, Hunan Province, China) 3.jpg",
+    "author": "James St. John",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Realgar_(Shimen_Mine,_Hunan_Province,_China)_3.jpg",
+    "width": 2179,
+    "height": 0,
+    "local": "photos/m_realgar_g2.jpg",
+    "thumb": "photos/t/t_m_realgar_g2.jpg"
+   }
+  ]
  },
  "rhyolite": {
   "kind": "r",
@@ -1674,7 +2204,29 @@
   "height": 1555,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Garniérite Camp Des Sapins.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garni%C3%A9rite_Camp_Des_Sapins.jpg",
+    "width": 5916,
+    "height": 0,
+    "local": "photos/m_serpentine_g1.jpg",
+    "thumb": "photos/t/t_m_serpentine_g1.jpg"
+   },
+   {
+    "file": "File:Löllingite and Serpentine 02.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:L%C3%B6llingite_and_Serpentine_02.jpg",
+    "width": 4282,
+    "height": 0,
+    "local": "photos/m_serpentine_g2.jpg",
+    "thumb": "photos/t/t_m_serpentine_g2.jpg"
+   }
+  ]
  },
  "serpentinite": {
   "kind": "r",
@@ -1904,7 +2456,29 @@
   "height": 1100,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Talc.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Talc.jpg",
+    "width": 5744,
+    "height": 0,
+    "local": "photos/m_talc_g1.jpg",
+    "thumb": "photos/t/t_m_talc_g1.jpg"
+   },
+   {
+    "file": "File:Talc (GeoDIL number - 2349).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Talc_(GeoDIL_number_-_2349).jpg",
+    "width": 2544,
+    "height": 0,
+    "local": "photos/m_talc_g2.jpg",
+    "thumb": "photos/t/t_m_talc_g2.jpg"
+   }
+  ]
  },
  "topaz": {
   "kind": "m",
@@ -1916,7 +2490,29 @@
   "height": 930,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Topaz 21.jpg",
+    "author": "Géry PARENT",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Topaz_21.jpg",
+    "width": 4288,
+    "height": 0,
+    "local": "photos/m_topaz_g1.jpg",
+    "thumb": "photos/t/t_m_topaz_g1.jpg"
+   },
+   {
+    "file": "File:Topaz, Virgem de Lapa, Minas Gerais, Brazil-8781.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Topaz,_Virgem_de_Lapa,_Minas_Gerais,_Brazil-8781.jpg",
+    "width": 3240,
+    "height": 0,
+    "local": "photos/m_topaz_g2.jpg",
+    "thumb": "photos/t/t_m_topaz_g2.jpg"
+   }
+  ]
  },
  "tourmaline": {
   "kind": "m",
@@ -1928,7 +2524,29 @@
   "height": 1928,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Tourmaline - schorl x dravite Pikarec Czech Republic.jpg",
+    "author": "AdamStejskal",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tourmaline_-_schorl_x_dravite_Pikarec_Czech_Republic.jpg",
+    "width": 6960,
+    "height": 0,
+    "local": "photos/m_tourmaline_g1.jpg",
+    "thumb": "photos/t/t_m_tourmaline_g1.jpg"
+   },
+   {
+    "file": "File:Tourmaline Pala Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tourmaline_Pala_Min%C3%A9raux_SU.jpg",
+    "width": 5245,
+    "height": 0,
+    "local": "photos/m_tourmaline_g2.jpg",
+    "thumb": "photos/t/t_m_tourmaline_g2.jpg"
+   }
+  ]
  },
  "turquoise": {
   "kind": "m",
@@ -1940,7 +2558,29 @@
   "height": 774,
   "status": "replaced",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Large raw turquoise from Arizona 2.jpg",
+    "author": "W.carter",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Large_raw_turquoise_from_Arizona_2.jpg",
+    "width": 4399,
+    "height": 0,
+    "local": "photos/m_turquoise_g1.jpg",
+    "thumb": "photos/t/t_m_turquoise_g1.jpg"
+   },
+   {
+    "file": "File:Raw turquoise from Arizona 2.jpg",
+    "author": "W.carter",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Raw_turquoise_from_Arizona_2.jpg",
+    "width": 3828,
+    "height": 0,
+    "local": "photos/m_turquoise_g2.jpg",
+    "thumb": "photos/t/t_m_turquoise_g2.jpg"
+   }
+  ]
  },
  "wolframite": {
   "kind": "m",
@@ -1952,7 +2592,29 @@
   "height": 1073,
   "status": "kept",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "unchanged image, credit from the manifest"
+  "changes": "unchanged image, credit from the manifest",
+  "more": [
+   {
+    "file": "File:Wolframite Cínovec.jpg",
+    "author": "Lubor Ferenc",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wolframite_C%C3%ADnovec.jpg",
+    "width": 3000,
+    "height": 0,
+    "local": "photos/m_wolframite_g1.jpg",
+    "thumb": "photos/t/t_m_wolframite_g1.jpg"
+   },
+   {
+    "file": "File:Wolframite (GeoDIL number - 193).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wolframite_(GeoDIL_number_-_193).jpg",
+    "width": 2832,
+    "height": 0,
+    "local": "photos/m_wolframite_g2.jpg",
+    "thumb": "photos/t/t_m_wolframite_g2.jpg"
+   }
+  ]
  },
  "gypsum_rock": {
   "kind": "r",
@@ -2012,7 +2674,19 @@
   "height": 1004,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Diamond-1128734.jpg",
+    "author": "Jerry Cone",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Diamond-1128734.jpg",
+    "width": 5292,
+    "height": 0,
+    "local": "photos/m_diamond_g1.jpg",
+    "thumb": "photos/t/t_m_diamond_g1.jpg"
+   }
+  ]
  },
  "opal": {
   "kind": "m",
@@ -2024,7 +2698,29 @@
   "height": 1209,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Opal Zimapán Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Opal_Zimap%C3%A1n_Min%C3%A9raux_SU.jpg",
+    "width": 6164,
+    "height": 0,
+    "local": "photos/m_opal_g1.jpg",
+    "thumb": "photos/t/t_m_opal_g1.jpg"
+   },
+   {
+    "file": "File:Opal from Yowah, Queensland, Australia 2-2.jpg",
+    "author": "JJ Harrison (jjharrison89@facebook.com)",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Opal_from_Yowah,_Queensland,_Australia_2-2.jpg",
+    "width": 2016,
+    "height": 0,
+    "local": "photos/m_opal_g2.jpg",
+    "thumb": "photos/t/t_m_opal_g2.jpg"
+   }
+  ]
  },
  "cinnabar": {
   "kind": "m",
@@ -2036,7 +2732,29 @@
   "height": 933,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Cinnabar (GeoDIL number - 1078).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinnabar_(GeoDIL_number_-_1078).jpg",
+    "width": 3040,
+    "height": 0,
+    "local": "photos/m_cinnabar_g1.jpg",
+    "thumb": "photos/t/t_m_cinnabar_g1.jpg"
+   },
+   {
+    "file": "File:Cinnabar (GeoDIL number - 1066).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinnabar_(GeoDIL_number_-_1066).jpg",
+    "width": 2512,
+    "height": 0,
+    "local": "photos/m_cinnabar_g2.jpg",
+    "thumb": "photos/t/t_m_cinnabar_g2.jpg"
+   }
+  ]
  },
  "zircon": {
   "kind": "m",
@@ -2048,7 +2766,29 @@
   "height": 707,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Zircon (GeoDIL number - 252).jpg",
+    "author": "Nessa Eull",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zircon_(GeoDIL_number_-_252).jpg",
+    "width": 2248,
+    "height": 0,
+    "local": "photos/m_zircon_g1.jpg",
+    "thumb": "photos/t/t_m_zircon_g1.jpg"
+   },
+   {
+    "file": "File:Zircon (GeoDIL number - 2385).jpg",
+    "author": "Darla Sondrol",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zircon_(GeoDIL_number_-_2385).jpg",
+    "width": 1616,
+    "height": 0,
+    "local": "photos/m_zircon_g2.jpg",
+    "thumb": "photos/t/t_m_zircon_g2.jpg"
+   }
+  ]
  },
  "aragonite": {
   "kind": "m",
@@ -2060,7 +2800,29 @@
   "height": 1094,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Aragonite Salsigne France.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aragonite_Salsigne_France.jpg",
+    "width": 6500,
+    "height": 0,
+    "local": "photos/m_aragonite_g1.jpg",
+    "thumb": "photos/t/t_m_aragonite_g1.jpg"
+   },
+   {
+    "file": "File:Aragonite - Pantoja, Toledo, Castile-La Mancha, Spain.jpg",
+    "author": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aragonite_-_Pantoja,_Toledo,_Castile-La_Mancha,_Spain.jpg",
+    "width": 4000,
+    "height": 0,
+    "local": "photos/m_aragonite_g2.jpg",
+    "thumb": "photos/t/t_m_aragonite_g2.jpg"
+   }
+  ]
  },
  "spinel": {
   "kind": "m",
@@ -2072,7 +2834,29 @@
   "height": 746,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Spinel. Betroka, Ft. Danphin, Madagascar-9009.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinel._Betroka,_Ft._Danphin,_Madagascar-9009.jpg",
+    "width": 5052,
+    "height": 0,
+    "local": "photos/m_spinel_g1.jpg",
+    "thumb": "photos/t/t_m_spinel_g1.jpg"
+   },
+   {
+    "file": "File:Spinel. Betroka, Ft. Danphin, Madagascar-9007.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinel._Betroka,_Ft._Danphin,_Madagascar-9007.jpg",
+    "width": 3789,
+    "height": 0,
+    "local": "photos/m_spinel_g2.jpg",
+    "thumb": "photos/t/t_m_spinel_g2.jpg"
+   }
+  ]
  },
  "andalusite": {
   "kind": "m",
@@ -2084,7 +2868,29 @@
   "height": 659,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Andalusite - Malacheta, Minas Gerais, Brazil.jpg",
+    "author": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Andalusite_-_Malacheta,_Minas_Gerais,_Brazil.jpg",
+    "width": 4000,
+    "height": 0,
+    "local": "photos/m_andalusite_g1.jpg",
+    "thumb": "photos/t/t_m_andalusite_g1.jpg"
+   },
+   {
+    "file": "File:Chiastolite 2581.jpg",
+    "author": "Vassil",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chiastolite_2581.jpg",
+    "width": 1701,
+    "height": 0,
+    "local": "photos/m_andalusite_g2.jpg",
+    "thumb": "photos/t/t_m_andalusite_g2.jpg"
+   }
+  ]
  },
  "uraninite": {
   "kind": "m",
@@ -2096,7 +2902,29 @@
   "height": 1167,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Autunitevenachat.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Autunitevenachat.jpg",
+    "width": 3178,
+    "height": 0,
+    "local": "photos/m_uraninite_g1.jpg",
+    "thumb": "photos/t/t_m_uraninite_g1.jpg"
+   },
+   {
+    "file": "File:Uraninite slab Naturkundemuseum Berlin.jpg",
+    "author": "Weirdmeister",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Uraninite_slab_Naturkundemuseum_Berlin.jpg",
+    "width": 1987,
+    "height": 0,
+    "local": "photos/m_uraninite_g2.jpg",
+    "thumb": "photos/t/t_m_uraninite_g2.jpg"
+   }
+  ]
  },
  "rutile": {
   "kind": "m",
@@ -2108,7 +2936,29 @@
   "height": 1050,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Stishovite. Nördlinger Ries, Germany-8906.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stishovite._N%C3%B6rdlinger_Ries,_Germany-8906.jpg",
+    "width": 5448,
+    "height": 0,
+    "local": "photos/m_rutile_g1.jpg",
+    "thumb": "photos/t/t_m_rutile_g1.jpg"
+   },
+   {
+    "file": "File:Rutile (OM1-663).JPG",
+    "author": "HolDu",
+    "licence": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Rutile_(OM1-663).JPG",
+    "width": 3000,
+    "height": 0,
+    "local": "photos/m_rutile_g2.jpg",
+    "thumb": "photos/t/t_m_rutile_g2.jpg"
+   }
+  ]
  },
  "stibnite": {
   "kind": "m",
@@ -2120,7 +2970,29 @@
   "height": 1050,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Stibnite, calcite, arsenopyrite 2 .jpg",
+    "author": "Géry PARENT",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Stibnite,_calcite,_arsenopyrite_2_.jpg",
+    "width": 4288,
+    "height": 0,
+    "local": "photos/m_stibnite_g1.jpg",
+    "thumb": "photos/t/t_m_stibnite_g1.jpg"
+   },
+   {
+    "file": "File:Stibnite - Herja mine, Maramures, Romania.jpg",
+    "author": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stibnite_-_Herja_mine,_Maramures,_Romania.jpg",
+    "width": 4000,
+    "height": 0,
+    "local": "photos/m_stibnite_g2.jpg",
+    "thumb": "photos/t/t_m_stibnite_g2.jpg"
+   }
+  ]
  },
  "albite": {
   "kind": "m",
@@ -2132,7 +3004,29 @@
   "height": 1197,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Axinite, Quartz, Apatite, Albite. Puiva, Polar Ural, Russia-9065.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Axinite,_Quartz,_Apatite,_Albite._Puiva,_Polar_Ural,_Russia-9065.jpg",
+    "width": 6375,
+    "height": 0,
+    "local": "photos/m_albite_g1.jpg",
+    "thumb": "photos/t/t_m_albite_g1.jpg"
+   },
+   {
+    "file": "File:Axinite, Quartz, Apatite, Albite. Puiva, Polar Ural, Russia-9063.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Axinite,_Quartz,_Apatite,_Albite._Puiva,_Polar_Ural,_Russia-9063.jpg",
+    "width": 6121,
+    "height": 0,
+    "local": "photos/m_albite_g2.jpg",
+    "thumb": "photos/t/t_m_albite_g2.jpg"
+   }
+  ]
  },
  "chrysoberyl": {
   "kind": "m",
@@ -2144,7 +3038,29 @@
   "height": 782,
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Chrysoberyl 1.jpg",
+    "author": "Géry PARENT",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysoberyl_1.jpg",
+    "width": 3864,
+    "height": 0,
+    "local": "photos/m_chrysoberyl_g1.jpg",
+    "thumb": "photos/t/t_m_chrysoberyl_g1.jpg"
+   },
+   {
+    "file": "File:Chrysoberyl, quartz, tourmaline.jpg",
+    "author": "Géry PARENT",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysoberyl,_quartz,_tourmaline.jpg",
+    "width": 3486,
+    "height": 0,
+    "local": "photos/m_chrysoberyl_g2.jpg",
+    "thumb": "photos/t/t_m_chrysoberyl_g2.jpg"
+   }
+  ]
  },
  "monzonite": {
   "kind": "r",
@@ -2469,7 +3385,29 @@
   "height": "1440",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Kyanite Minas Gerais Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyanite_Minas_Gerais_Min%C3%A9raux_SU.jpg",
+    "width": 6429,
+    "height": 0,
+    "local": "photos/m_kyanite_g1.jpg",
+    "thumb": "photos/t/t_m_kyanite_g1.jpg"
+   },
+   {
+    "file": "File:Kyanite, Tessin, Switzerland-8823.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyanite,_Tessin,_Switzerland-8823.jpg",
+    "width": 4136,
+    "height": 0,
+    "local": "photos/m_kyanite_g2.jpg",
+    "thumb": "photos/t/t_m_kyanite_g2.jpg"
+   }
+  ]
  },
  "actinolite": {
   "kind": "m",
@@ -2481,7 +3419,29 @@
   "height": "1745",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Byssolite France.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Byssolite_France.jpg",
+    "width": 3981,
+    "height": 0,
+    "local": "photos/m_actinolite_g1.jpg",
+    "thumb": "photos/t/t_m_actinolite_g1.jpg"
+   },
+   {
+    "file": "File:Actinolite Portugal.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Actinolite_Portugal.jpg",
+    "width": 3179,
+    "height": 0,
+    "local": "photos/m_actinolite_g2.jpg",
+    "thumb": "photos/t/t_m_actinolite_g2.jpg"
+   }
+  ]
  },
  "bornite": {
   "kind": "m",
@@ -2493,7 +3453,29 @@
   "height": "1290",
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Bornite Mineral Macro Digon3.jpg",
+    "author": "“Jonathan Zander (Digon3)\"",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bornite_Mineral_Macro_Digon3.jpg",
+    "width": 2976,
+    "height": 0,
+    "local": "photos/m_bornite_g1.jpg",
+    "thumb": "photos/t/t_m_bornite_g1.jpg"
+   },
+   {
+    "file": "File:Bornite with Chalcocite - Flambeau Mine, Ladysmith, Wisconsin.jpg",
+    "author": "Chris857",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bornite_with_Chalcocite_-_Flambeau_Mine,_Ladysmith,_Wisconsin.jpg",
+    "width": 2955,
+    "height": 0,
+    "local": "photos/m_bornite_g2.jpg",
+    "thumb": "photos/t/t_m_bornite_g2.jpg"
+   }
+  ]
  },
  "celestine": {
   "kind": "m",
@@ -2505,7 +3487,29 @@
   "height": "1422",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Celestine - Sakoany deposit, Katsepy, Mitsinjo, Boeny, Madagascar.jpg",
+    "author": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Celestine_-_Sakoany_deposit,_Katsepy,_Mitsinjo,_Boeny,_Madagascar.jpg",
+    "width": 5400,
+    "height": 0,
+    "local": "photos/m_celestine_g1.jpg",
+    "thumb": "photos/t/t_m_celestine_g1.jpg"
+   },
+   {
+    "file": "File:Celestine, Mahajanga, Madagascar-8817.jpg",
+    "author": "Raimond Spekking",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Celestine,_Mahajanga,_Madagascar-8817.jpg",
+    "width": 5092,
+    "height": 0,
+    "local": "photos/m_celestine_g2.jpg",
+    "thumb": "photos/t/t_m_celestine_g2.jpg"
+   }
+  ]
  },
  "cryolite": {
   "kind": "m",
@@ -2517,7 +3521,29 @@
   "height": "1605",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:816- Ivigtut - cryolite.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:816-_Ivigtut_-_cryolite.jpg",
+    "width": 4824,
+    "height": 0,
+    "local": "photos/m_cryolite_g1.jpg",
+    "thumb": "photos/t/t_m_cryolite_g1.jpg"
+   },
+   {
+    "file": "File:Cryolite, Thomsenolite-1181521.jpg",
+    "author": "Modris Baum",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cryolite,_Thomsenolite-1181521.jpg",
+    "width": 3334,
+    "height": 0,
+    "local": "photos/m_cryolite_g2.jpg",
+    "thumb": "photos/t/t_m_cryolite_g2.jpg"
+   }
+  ]
  },
  "cuprite": {
   "kind": "m",
@@ -2529,7 +3555,29 @@
   "height": "1278",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Cuprite found near Nizhny Tagil 01.jpg",
+    "author": "Kritzolina",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuprite_found_near_Nizhny_Tagil_01.jpg",
+    "width": 5472,
+    "height": 0,
+    "local": "photos/m_cuprite_g1.jpg",
+    "thumb": "photos/t/t_m_cuprite_g1.jpg"
+   },
+   {
+    "file": "File:Cuprite.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuprite.jpg",
+    "width": 4592,
+    "height": 0,
+    "local": "photos/m_cuprite_g2.jpg",
+    "thumb": "photos/t/t_m_cuprite_g2.jpg"
+   }
+  ]
  },
  "diopside": {
   "kind": "m",
@@ -2541,7 +3589,29 @@
   "height": "1279",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Diopside Merelani Minéraux SU.jpg",
+    "author": "Marie-Lan Taÿ Pamart",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Diopside_Merelani_Min%C3%A9raux_SU.jpg",
+    "width": 5633,
+    "height": 0,
+    "local": "photos/m_diopside_g1.jpg",
+    "thumb": "photos/t/t_m_diopside_g1.jpg"
+   },
+   {
+    "file": "File:Diopside Aoste.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Diopside_Aoste.jpg",
+    "width": 3372,
+    "height": 0,
+    "local": "photos/m_diopside_g2.jpg",
+    "thumb": "photos/t/t_m_diopside_g2.jpg"
+   }
+  ]
  },
  "marcasite": {
   "kind": "m",
@@ -2553,7 +3623,29 @@
   "height": "1278",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Marcasite - Reocín mine, Cantabria, Spain.jpg",
+    "author": "Ivar Leidus",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marcasite_-_Reoc%C3%ADn_mine,_Cantabria,_Spain.jpg",
+    "width": 5250,
+    "height": 0,
+    "local": "photos/m_marcasite_g1.jpg",
+    "thumb": "photos/t/t_m_marcasite_g1.jpg"
+   },
+   {
+    "file": "File:MarcassiteII.jpg",
+    "author": "Didier Descouens",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MarcassiteII.jpg",
+    "width": 4592,
+    "height": 0,
+    "local": "photos/m_marcasite_g2.jpg",
+    "thumb": "photos/t/t_m_marcasite_g2.jpg"
+   }
+  ]
  },
  "montmorillonite": {
   "kind": "m",
@@ -2565,7 +3657,19 @@
   "height": "1088",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Montmorillonite (GeoDIL number - 2341).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Montmorillonite_(GeoDIL_number_-_2341).jpg",
+    "width": 1268,
+    "height": 0,
+    "local": "photos/m_montmorillonite_g1.jpg",
+    "thumb": "photos/t/t_m_montmorillonite_g1.jpg"
+   }
+  ]
  },
  "pyrolusite": {
   "kind": "m",
@@ -2577,7 +3681,29 @@
   "height": "1273",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Pyrolusite (GeoDIL number - 36).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrolusite_(GeoDIL_number_-_36).jpg",
+    "width": 3040,
+    "height": 0,
+    "local": "photos/m_pyrolusite_g1.jpg",
+    "thumb": "photos/t/t_m_pyrolusite_g1.jpg"
+   },
+   {
+    "file": "File:Pyrolusite Mineral with Dendrite Macro Digon3.jpg",
+    "author": "“Jonathan Zander (Digon3)\"",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pyrolusite_Mineral_with_Dendrite_Macro_Digon3.jpg",
+    "width": 3000,
+    "height": 0,
+    "local": "photos/m_pyrolusite_g2.jpg",
+    "thumb": "photos/t/t_m_pyrolusite_g2.jpg"
+   }
+  ]
  },
  "rhodochrosite": {
   "kind": "m",
@@ -2589,7 +3715,29 @@
   "height": "1280",
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Rhodochrosite on Matrix - Peru.jpg",
+    "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhodochrosite_on_Matrix_-_Peru.jpg",
+    "width": 4466,
+    "height": 0,
+    "local": "photos/m_rhodochrosite_g1.jpg",
+    "thumb": "photos/t/t_m_rhodochrosite_g1.jpg"
+   },
+   {
+    "file": "File:Alabandite, Rhodochrosite, Quartz-376141.jpg",
+    "author": "Carles Millan",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alabandite,_Rhodochrosite,_Quartz-376141.jpg",
+    "width": 1024,
+    "height": 0,
+    "local": "photos/m_rhodochrosite_g2.jpg",
+    "thumb": "photos/t/t_m_rhodochrosite_g2.jpg"
+   }
+  ]
  },
  "anthracite": {
   "kind": "r",
@@ -2733,7 +3881,19 @@
   "height": "",
   "status": "new",
   "licence_checked": "2026-12-09",
-  "changes": "resized to 900px long side"
+  "changes": "resized to 900px long side",
+  "more": [
+   {
+    "file": "File:Anorthite (GeoDIL number - 2922).jpg",
+    "author": "Shannon Heinle",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anorthite_(GeoDIL_number_-_2922).jpg",
+    "width": 1480,
+    "height": 0,
+    "local": "photos/m_anorthite_g1.jpg",
+    "thumb": "photos/t/t_m_anorthite_g1.jpg"
+   }
+  ]
  },
  "oil_shale": {
   "kind": "r",
