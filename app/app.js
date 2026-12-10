@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-2f1b6805";
+const BUILD = "b-35c8bd00";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1775,6 +1775,9 @@ function viewRocks() {
   const exact = loose.filter(r => (!S.traits.grain || r.grain === S.traits.grain) &&
     (!S.traits.acid || r.acid === S.traits.acid) && (!S.traits.shade || r.shade === S.traits.shade));
   const fits = exact.length ? exact : loose;
+  /* the key browses the whole library, but the sentence below names the set the identifier ranks, so its
+     numerator counts only those types: a share can never exceed the set it is a share of */
+  const ranked = fits.filter(r => ROCKS.indexOf(r) >= 0).length;
   const spread = key => {
     const seen = {};
     for (const r of fits) { const v = r[key]; if (v && v !== "any") seen[v] = 1; }
@@ -1823,12 +1826,14 @@ function viewRocks() {
   const fitPhrase = n => n === 2 ? L("نوعان ينطبقان بالتساوي", "2 types fit equally")
     : (n >= 3 && n <= 10) ? L(n + " أنواع تنطبق بالتساوي", n + " types fit equally")
     : L(n + " نوعًا ينطبق بالتساوي", n + " types fit equally");
+  /* every number on this card counts the identifier's own ranked set (ROCKS), never the whole library */
+  const answered = !!(S.traits.structure || S.traits.grain || S.traits.acid || S.traits.shade);
   const single = fits.length === 1 && S.traits.structure;
   const extra = (S.traits.structure && exact.length) ? loose.filter(r => !exact.some(f => f.id === r.id)) : [];
   let verdict, badge;
   if (single) { badge = t("confident", { n: nm(fits[0]) }); verdict = nm(fits[0]); }
   else if (!res.any) { badge = t("notsure"); verdict = t("rocks_none"); }
-  else if (fits.length > 1) { badge = t("notsure"); verdict = fitPhrase(fits.length); }
+  else if (fits.length > 1) { badge = t("notsure"); verdict = fitPhrase(ranked); }
   else { badge = t("notsure"); verdict = lead ? nm(lead.r) : t("notsure"); }
   let sub = "";
   if (single) sub = L("هذا النوع الوحيد الذي ينطبق على كل ما اخترته.", "This is the only type that fits everything you picked.");
@@ -1844,8 +1849,11 @@ function viewRocks() {
     '<span class="res-badge">' + esc(badge) + '</span></div>' +
     '<p class="res-body">' + esc(verdict) + '</p>' +
     (sub ? '<p class="res-sub">' + esc(sub.trim()) + '</p>' : '') +
-    '<p class="res-sub">' + esc(L(fits.length + " من " + ROCKS.length + " نوعًا يرتّبها المُعرِّف تنطبق على ما اخترته",
-      fits.length + " of " + ROCKS.length + " types the identifier ranks fit what you picked")) + '</p>' +
+    '<p class="res-sub">' + esc(answered
+      ? L(ranked + " من " + ROCKS.length + " نوعًا يرتّبها المُعرِّف تنطبق على ما اخترته",
+          ranked + " of " + ROCKS.length + " types the identifier ranks fit what you picked")
+      : L(ranked + " من " + ROCKS.length + " نوعًا يرتّبها المُعرِّف",
+          ranked + " of " + ROCKS.length + " types the identifier ranks")) + '</p>' +
     '</section>';
 
   const r = ROCKS_ALL.find(z => z.id === S.rockId) || (res.best ? res.best.r : ROCKS[0]);
