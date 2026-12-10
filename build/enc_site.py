@@ -448,7 +448,10 @@ def mineral_article(e):
 def rock2_article(e):
     r = e['r2']; R = Refs()
     if r.get('qid'): R.add('w', 'ويكيداتا (التصنيف والاسم العربي)', 'https://www.wikidata.org/wiki/' + r['qid'])
-    if r.get('wp'): R.add('p', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية، مترجمة إلى العربية' % r['en'], r['wp'])
+    if r.get('wp') and r.get('srcLead') == 'ar' and r.get('wpAr'):
+        R.add('p', 'Wikipedia (العربية): %s، الفقرة الافتتاحية' % r['ar'], r['wpAr'])
+        R.add('e', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية' % r['en'], r['wp'])
+    elif r.get('wp'): R.add('p', 'Wikipedia (الإنجليزية): %s، الفقرة الافتتاحية، مترجمة إلى العربية' % r['en'], r['wp'])
     u = r.get('usgs') if isinstance(r.get('usgs'), dict) else None
     if u: R.add('u', u['label'], u['url'])
     rrefs = r.get('refs') or {}
@@ -468,6 +471,10 @@ def rock2_article(e):
     if r.get('note'): body += '<div class="box"><b>ملاحظة.</b> %s</div>' % E(r['note'])
     if r.get('check'): body += '<div class="box"><b>عن المصدر.</b> %s</div>' % E(r['check'])
     dl = '<div class="pr"><dt>الصنف</dt><dd>%s%s</dd></div>' % (E({'نارية': 'صخر ناري', 'رسوبية': 'صخر رسوبي', 'متحولة': 'صخر متحول', 'بركانية': 'صخر بركاني'}[r['cls']]), R.mark(['w']))
+    if r.get('sub'):
+        dl += '<div class="pr"><dt>الصنف الفرعي</dt><dd>%s%s</dd></div>' % (E(LAB.get('sub', {}).get(r['sub'], {}).get('ar', r['sub'])), R.mark(['w']))
+    if r.get('comp'):
+        dl += '<div class="pr"><dt>التركيب</dt><dd>%s%s</dd></div>' % (E('، '.join(r['comp'])), R.mark(['w']))
     body += '<section class="sec"><h2>الخصائص</h2><dl class="props">%s</dl></section>' % dl
     sc = r.get('secs') or {}; ps = r.get('psrc') or {}
     for k, a in SECS:
