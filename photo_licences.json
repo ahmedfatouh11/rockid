@@ -1162,14 +1162,14 @@
  },
  "stibnite": {
   "kind": "m",
-  "author": "Photo by and (c)2015 Derek Ramsey ( Ram-Man )",
+  "author": "Photo by and (c)2015 Derek Ramsey (Ram-Man)",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Stibnite_Specimen_2.JPG",
   "file": "File:Stibnite Specimen 2.JPG",
   "width": 1400,
   "height": 1050,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-08",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
   "changes": "resized to 900px long side"
  },
  "albite": {
@@ -1542,7 +1542,7 @@
   "width": "1920",
   "height": "1290",
   "status": "new",
-  "licence_checked": "2026-12-09",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
   "changes": "resized to 900px long side"
  },
  "celestine": {
@@ -1631,14 +1631,14 @@
  },
  "rhodochrosite": {
   "kind": "m",
-  "author": "JJ Harrison",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Rhodochrosite_on_Matrix_-_Peru.jpg",
   "file": "File:Rhodochrosite on Matrix - Peru.jpg",
   "width": "1920",
   "height": "1280",
   "status": "new",
-  "licence_checked": "2026-12-09",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
   "changes": "resized to 900px long side"
  },
  "anthracite": {
@@ -1812,14 +1812,14 @@
  },
  "bentonite": {
   "kind": "r",
-  "author": "James St. John",
+  "author": "James St. John (https://www.flickr.com/people/jsjgeology/)",
   "licence": "CC BY 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Volcanic_Tuff_of_Green_River_Formation_in_Wyoming.jpg",
   "file": "File:File:Volcanic_Tuff_of_Green_River_Formation_in_Wyoming.jpg",
   "width": 1920,
   "height": 757,
   "status": "new",
-  "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
   "changes": "resized to 900px long side from a 6381x2515 px original",
   "note": "Yellow ash-fall tuff slab, Green River Formation, labelled by the photographer as \"volcanic tuff (bentonite)\". Cut/sawn edges, not a raw clay lump; ID is the photographer's.",
   "author_note": "author field as the Commons file page states it"
@@ -1833,10 +1833,11 @@
   "width": 1920,
   "height": 1276,
   "status": "new",
-  "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
   "changes": "resized to 900px long side from a 2816x1872 px original",
   "note": "Close outcrop face of caliche mound beside a stock tank, central Texas. Outcrop not hand specimen, vegetation at top and bottom edges.",
-  "author_note": "author field as the Commons file page states it"
+  "author_note": "author field as the Commons file page states it",
+  "artist_field": "Loadmaster (David R. Tribble) This image was made by Loadmaster (David R. Tribble). Email the author: David R. Tribble Also see my personal gallery at Google Photos"
  },
  "cataclasite": {
   "kind": "r",
@@ -1879,14 +1880,14 @@
  },
  "ignimbrite": {
   "kind": "r",
-  "author": "Cataclasite (Wikimedia Commons user)",
+  "author": "Cataclasite",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Welded.ignimbrite.JPG",
   "file": "File:File:Welded.ignimbrite.JPG",
   "width": 1920,
   "height": 1440,
   "status": "new",
-  "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
   "changes": "resized to 900px long side from a 2592x1944 px original",
   "note": "Welded ignimbrite, Divisadero Tuff, Mexico, close face with flattened pumice holes. Fingers visible at left edge; outcrop face.",
   "author_note": "the file page names the author \"Cataclasite\", which is that contributor's Commons account; shown with the account clarified"
@@ -1900,10 +1901,11 @@
   "width": 1920,
   "height": 1280,
   "status": "new",
-  "licence_checked": "Commons file page read by the sourcing agent, 2026-12-09",
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
   "changes": "resized to 900px long side from a 5472x3648 px original",
   "note": "Pitted purple-red laterite rock surface, Cola bay, Goa. Top 28% cropped to remove vegetation; still a field boulder, not a hand specimen.",
-  "author_note": "author field as the Commons file page states it"
+  "author_note": "author field as the Commons file page states it",
+  "artist_field": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page, for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved.Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract."
  },
  "lignite": {
   "kind": "r",
@@ -2080,14 +2082,14 @@
  },
  "catlinite": {
   "kind": "r",
-  "author": "Heyn Photo, Omaha, Nebraska",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Left_Hand_Bear,_Oglala_Sioux_chief,_by_Heyn_Photo,_1899.jpg",
-  "file": "File:Left Hand Bear, Oglala Sioux chief, by Heyn Photo, 1899.jpg",
-  "width": 5102,
-  "height": 6330,
+  "author": "Twyla Baker",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_and_Black_Pipestone_(GeoDIL_number_-_2644).jpg",
+  "file": "File:Red_and_Black_Pipestone_(GeoDIL_number_-_2644).jpg",
+  "width": 2395,
+  "height": 1747,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "licence_checked": "Commons file page of the shipped image read through the MediaWiki API, 2026-12-10",
   "changes": "resized to 900px long side"
  },
  "stromatolite": {
@@ -2344,15 +2346,16 @@
  },
  "trachybasalt": {
   "kind": "r",
-  "author": "",
+  "author": "David.Monniaux",
   "licence": "CC BY 2.0 fr",
   "source": "https://commons.wikimedia.org/wiki/File:Reunion_geologie_hawaiite_Mare_a_Vieille_Place_dsc09326.jpg",
   "file": "File:Reunion geologie hawaiite Mare a Vieille Place dsc09326.jpg",
   "width": 1188,
   "height": 746,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
-  "changes": "resized to 900px long side"
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
+  "changes": "resized to 900px long side",
+  "note": "the Commons file page has no Artist field; the uploader is David.Monniaux, credited as the licensor"
  },
  "radiolarite": {
   "kind": "r",
@@ -2440,15 +2443,16 @@
  },
  "hawaiite": {
   "kind": "r",
-  "author": "",
+  "author": "David.Monniaux",
   "licence": "CC BY 2.0 fr",
   "source": "https://commons.wikimedia.org/wiki/File:Reunion_geologie_hawaiite_Mare_a_Vieille_Place_dsc09326.jpg",
   "file": "File:Reunion geologie hawaiite Mare a Vieille Place dsc09326.jpg",
   "width": 1188,
   "height": 746,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
-  "changes": "resized to 900px long side"
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
+  "changes": "resized to 900px long side",
+  "note": "the Commons file page has no Artist field; the uploader is David.Monniaux, credited as the licensor"
  },
  "greisen": {
   "kind": "r",
@@ -2512,14 +2516,14 @@
  },
  "diamictite": {
   "kind": "r",
-  "author": "Wilson44691",
+  "author": "Darla Sondrol",
   "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Boulder_Clay_Filey_Bay_pillbox.jpg",
-  "file": "File:Boulder Clay Filey Bay pillbox.jpg",
-  "width": 3872,
-  "height": 2592,
+  "source": "https://commons.wikimedia.org/wiki/File:Tillite_(GeoDIL_number_-_2255).jpg",
+  "file": "File:Tillite_(GeoDIL_number_-_2255).jpg",
+  "width": 2432,
+  "height": 1836,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "licence_checked": "Commons file page of the shipped image read through the MediaWiki API, 2026-12-10",
   "changes": "resized to 900px long side"
  },
  "shungite": {
@@ -2536,15 +2540,16 @@
  },
  "hyaloclastite": {
   "kind": "r",
-  "author": "",
+  "author": "Luc Viatour",
   "licence": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Geology_La_Palma.jpg",
   "file": "File:Geology La Palma.jpg",
   "width": 2272,
   "height": 1704,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
-  "changes": "resized to 900px long side"
+  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10 (author and licence re-checked)",
+  "changes": "resized to 900px long side",
+  "note": "the Artist field is empty; the page Attribution field says \"I, Luc Viatour\", and the uploader is Lviatour"
  },
  "leucogranite": {
   "kind": "r",
@@ -2860,14 +2865,14 @@
  },
  "volcaniclastics": {
   "kind": "r",
-  "author": "Patrick Alexander from Las Cruces, NM",
+  "author": "Nessa Eull",
   "licence": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tuffaceous_lithic_sandstone_-_Flickr_-_aspidoscelis_(3).jpg",
-  "file": "File:Tuffaceous lithic sandstone - Flickr - aspidoscelis (3).jpg",
-  "width": 3600,
-  "height": 2400,
+  "source": "https://commons.wikimedia.org/wiki/File:Volcaniclastic_sandstone_(GeoDIL_number_-_475).jpg",
+  "file": "File:Volcaniclastic_sandstone_(GeoDIL_number_-_475).jpg",
+  "width": 2566,
+  "height": 1776,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "licence_checked": "Commons file page of the shipped image read through the MediaWiki API, 2026-12-10",
   "changes": "resized to 900px long side"
  },
  "ankaramite": {
@@ -2920,15 +2925,16 @@
  },
  "coral_rag": {
   "kind": "r",
-  "author": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but please mention me as the author.  I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page, for my information.  Please contact me before commercial use.\n\n\n\nPlease do not upload an edited image here without consulting me.  I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved.Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract.",
+  "author": "Timothy A. Gonsalves",
   "licence": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Coral_Ragstone_Formation_Fumba_Oct26_A7CR_15002.jpg",
-  "file": "File:Coral Ragstone Formation Fumba Oct26 A7CR 15002.jpg",
-  "width": 7611,
-  "height": 5074,
+  "source": "https://commons.wikimedia.org/wiki/File:Detail_Coral_Rag_Stone_Stone_Town_Oct26_A7CR_14670.jpg",
+  "file": "File:Detail_Coral_Rag_Stone_Stone_Town_Oct26_A7CR_14670.jpg",
+  "width": 5211,
+  "height": 3908,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
-  "changes": "resized to 900px long side"
+  "licence_checked": "Commons file page of the shipped image read through the MediaWiki API, 2026-12-10",
+  "changes": "resized to 900px long side",
+  "artist_field": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page, for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved.Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract."
  },
  "grainstone": {
   "kind": "r",
@@ -3232,14 +3238,14 @@
  },
  "till": {
   "kind": "r",
-  "author": "Austin Post",
-  "licence": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Columbia_Glacier,_Rock_Glacier_Terminus,_August_7,_1961_(GLACIERS_1010).jpg",
-  "file": "File:Columbia Glacier, Rock Glacier Terminus, August 7, 1961 (GLACIERS 1010).jpg",
-  "width": 3829,
-  "height": 3988,
+  "author": "Óðinn",
+  "licence": "CC BY-SA 2.5 ca",
+  "source": "https://commons.wikimedia.org/wiki/File:Clarington,_Ontario_Till_2.jpg",
+  "file": "File:Clarington,_Ontario_Till_2.jpg",
+  "width": 3072,
+  "height": 2304,
   "status": "new",
-  "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
+  "licence_checked": "Commons file page of the shipped image read through the MediaWiki API, 2026-12-10",
   "changes": "resized to 900px long side"
  },
  "evaporite": {
@@ -3421,5 +3427,18 @@
   "status": "new",
   "licence_checked": "Commons file page read through the MediaWiki API, 2026-12-10",
   "changes": "resized to 900px long side"
+ },
+ "granofels": {
+  "kind": "r",
+  "author": "Clara Brill-Carlat",
+  "licence": "CC BY-NC-SA 4.0",
+  "source": "https://www.science.smith.edu/~jbrady/petrology/rock-library/met-rocks/HblAugGrtGranofels/HblAugGrtGranofels-ts.php",
+  "file": null,
+  "width": null,
+  "height": null,
+  "status": "hotlink",
+  "embedded": false,
+  "licence_checked": "read from the Smith College Petrology page earlier on 2026-12-10; the page now returns a CAPTCHA to automated reads, so it has not been reconfirmed since that read",
+  "changes": "not copied to this site: the encyclopedia shows the image hotlinked from the Smith page with the credit and licence link; the app embeds nothing and links to the source page"
  }
 }

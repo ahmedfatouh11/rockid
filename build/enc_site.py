@@ -235,9 +235,12 @@ CC_URL = {'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'Public d
 def licence_url(name):
     n = (name or '').strip()
     if n in CC_URL: return CC_URL[n]
-    m = re.match(r'CC BY(-[A-Z]{2})?(-SA)? ([0-9.]+)', n)
+    m = re.match(r'CC BY(-[A-Z]{2})?(-SA)? ([0-9.]+)(?: ([a-z]{2}))?', n)
     if m:
         parts = ['by'] + ([m.group(1).lstrip('-').lower()] if m.group(1) else []) + (['sa'] if m.group(2) else [])
+        # a ported licence keeps its jurisdiction code in the URL: by-sa/2.5/ca, by/2.0/fr, by-sa/3.0/de
+        if m.group(4):
+            return 'https://creativecommons.org/licenses/%s/%s/%s/' % ('-'.join(parts), m.group(3), m.group(4))
         return 'https://creativecommons.org/licenses/%s/%s/' % ('-'.join(parts), m.group(3))
     return None
 
