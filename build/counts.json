@@ -2,5 +2,8 @@
  "minerals": 76,
  "rocks": 195,
  "entries": 271,
- "species": 6328
+ "species": 6328,
+ "rocks_identified": 30,
+ "rocks_with_photo": 194,
+ "minerals_with_photo": 76
 }

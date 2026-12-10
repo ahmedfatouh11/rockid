@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Writes d['counts'] into app/data.json: the single source every screen reads for numbers.
-Run before the page generators: python3 build/counts.py && python3 build/enc_from_data.py && python3 build/stamp.py"""
+"""The one count writer. Writes d['counts'] into app/data.json (the source every screen reads)
+and mirrors the same numbers into build/counts.json for the landing build.
+Run before the page generators: python3 build/counts.py && python3 build/enc_from_data.py && python3 build/stamp.py
+Do not add a second script that computes counts: every number here is derived from app/data.json."""
 import json, os
 d = json.load(open('app/data.json'))
 idx = json.load(open('app/mineral_index.json'))['items']
@@ -19,4 +21,9 @@ d['counts'] = {
     'minerals_with_photo': sum(1 for m in d['minerals'] + d.get('tier2', []) if os.path.exists('app/photos/m_%s.jpg' % m['id']) or os.path.exists('app/photos/s_%s.jpg' % m['id'])),
 }
 json.dump(d, open('app/data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-print('counts', d['counts'])
+c = d['counts']
+json.dump({'minerals': c['minerals'], 'rocks': c['rocks_encyclopedia'], 'entries': c['entries'], 'species': c['species'],
+           'rocks_identified': c['rocks_identified'], 'rocks_with_photo': c['rocks_with_photo'],
+           'minerals_with_photo': c['minerals_with_photo']},
+          open('build/counts.json', 'w'), ensure_ascii=False, indent=1)
+print('counts', c)
