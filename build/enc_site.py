@@ -11,7 +11,11 @@ import json, re, html, os, shutil
 d = json.load(open('app/data.json'))
 E = lambda x: html.escape(str(x), quote=True)
 AR = str.maketrans('0123456789', '0123456789')   # the user's rule: western digits in Arabic body copy too
-def an(t): return re.sub(r'\d+(?:\.\d+)?', lambda m: m.group(0), str(t))
+def an(t):
+    def one(m):
+        g = m.group(0)
+        return g if '.' in g else ('{:,}'.format(int(g)) if len(g) > 3 else g)
+    return re.sub(r'\d+(?:\.\d+)?', one, str(t))
 
 # formulas are written the same way everywhere: every digit that follows an element or a bracket
 # becomes a real subscript, so SiO2 on an article page reads like NaAlSi₃O₈ in the index row.
