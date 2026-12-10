@@ -207,7 +207,8 @@ a=a.replace(/[\s\-–—·,]+(?:from|by|on)\s*$/i,"");
 return a.replace(/[\s\-–—·,]+$/,"").replace(/\s{2,}/g," ").trim()}
 function credOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";var lu=licUrl(p.licence);
 var who=cleanAuthor(p.author)||p.author;
-return '<span class="en lat cr"><a class="au" href="'+esc(p.source)+'" target="_blank" rel="noopener">'+esc(who)+"</a><span class='sep'> · </span>"+(lu?'<a class="lic" href="'+esc(lu)+'" target="_blank" rel="noopener" class="lat">'+esc(p.licence)+"</a>":'<span class="lic">'+esc(p.licence)+"</span>")+"</span>"}
+var full=esc(who)+" · "+esc(p.licence);
+return '<span class="en lat cr" title="'+full+'"><a class="au" href="'+esc(p.source)+'" target="_blank" rel="noopener" title="'+esc(who)+'">'+esc(who)+"</a><span class='sep'> · </span>"+(lu?'<a class="lic" href="'+esc(lu)+'" target="_blank" rel="noopener" class="lat">'+esc(p.licence)+"</a>":'<span class="lic">'+esc(p.licence)+"</span>")+"</span>"}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[2]?'<img src="../../../app/'+L[2]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
