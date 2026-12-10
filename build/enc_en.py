@@ -626,8 +626,16 @@ return "https://creativecommons.org/licenses/"+parts.join("-")+"/"+m[3]+"/"+(m[4
 function thumbOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";
 var u=/^(https?:|\/)/.test(p.thumb)?p.thumb:"%APPDIR%"+p.thumb;
 return '<span class="th" title="'+esc(p.author+" — "+p.licence)+'"><img src="'+esc(u)+'" alt="" width="56" height="56" loading="lazy" decoding="async"></span>'}
+function cleanAuthor(a){a=String(a||"");
+/* a bare domain in a name is the site, not the person: drop the domain and the word it leaves behind */
+a=a.replace(/(^|[\s\-–—·,(])(?:https?:\/\/)?(?:www\.)?[\w.-]+\.(?:com|org|net|de|edu|gov|uk|fr|it|nl|es|ca|au|info|io|co|ru|cz|at|ch|se|no|dk|fi|pl|be|jp|cn|in|br|mx)[^\s),;]*/gi,"$1");
+a=a.replace(/\(\s*upload(?:ed)?\s+on\s+/i,"(");
+a=a.replace(/\(\s*\)/g,"");
+a=a.replace(/[\s\-–—·,]+(?:from|by|on)\s*$/i,"");
+return a.replace(/[\s\-–—·,]+$/,"").replace(/\s{2,}/g," ").trim()}
 function credOf(q){var p=SP[q];if(!p||!p.thumb||!p.author||!p.licence||!p.source)return "";var lu=licUrl(p.licence);
-return '<span class="en lat cr"><a href="'+esc(p.source)+'" target="_blank" rel="noopener">'+esc(p.author)+"</a> · "+(lu?'<a href="'+esc(lu)+'" target="_blank" rel="noopener" class="lat">'+esc(p.licence)+"</a>":esc(p.licence))+"</span>"}
+var who=cleanAuthor(p.author)||p.author;
+return '<span class="en lat cr"><a class="au" href="'+esc(p.source)+'" target="_blank" rel="noopener">'+esc(who)+"</a><span class=\'sep\'> · </span>"+(lu?'<a class="lic" href="'+esc(lu)+'" target="_blank" rel="noopener" class="lat">'+esc(p.licence)+"</a>":'<span class="lic">'+esc(p.licence)+"</span>")+"</span>"}
 function draw(reset){if(reset){list.innerHTML="";shown=0}
 var end=Math.min(view.length,shown+STEP),h="";
 for(var i=shown;i<end;i++){var x=view[i],L=LIB[x.q],im=L&&L[2]?'<img src="%APPDIR%'+L[2]+'" alt="" width="56" height="56" loading="lazy" decoding="async">':"";
@@ -655,7 +663,7 @@ def species_en():
             lib[m['qid']] = [m['id'], m['en'], d['thumbs'].get(m['id'], ''), m['ar']]
     n = len(json.load(open('app/mineral_index.json'))['items'])
     body = bar(3, [('../../', 'Encyclopedia'), ('../minerals/', 'Minerals'), (None, 'Species index')], 'species/index.html')
-    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card2);display:block}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .nm{display:block;text-decoration:none;color:inherit}.row .cr{display:block;margin-top:2px;font-size:11px;line-height:1.4;opacity:.8}.row .cr a{color:inherit;text-decoration:underline}</style>'
+    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card2);display:block}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .nm{display:block;text-decoration:none;color:inherit}.row .cr{display:flex;align-items:baseline;margin-top:1px;font-size:10.5px;line-height:1.35;opacity:.8;white-space:nowrap;overflow:hidden;min-width:0}.row .cr .au{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .cr .sep,.row .cr .lic{flex:none}.row .cr a{color:inherit;text-decoration:underline}</style>'
     body += '<div class="hero"><h1>Mineral species index</h1><p>%s species: names, formulas, crystal systems and approval status, not articles. Minerals that have an article in the encyclopedia come first and open it.</p></div>' % format(n, ',')
     body += '<div class="note">Arabic names are shown only for minerals in the encyclopedia, because we do not show an Arabic name unless a second source agrees on it.</div>'
     body += ('<p class="sm mut">The status beside each name is the status of the name itself in the International Mineralogical '
