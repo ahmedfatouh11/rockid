@@ -14,7 +14,8 @@ i = t.index('<div class="dlabel"><span data-ar="الموسوعة"'); j = t.index
 k = t.index('<div class="dhalf">', i)
 t = t[:k] + '<div class="dhalf">' + drow('enc/minerals/', 'المعادن', 'Minerals', nm) + drow('enc/rocks/', 'الصخور', 'Rocks', nr) + drow('enc/species/', 'فهرس الأنواع المعدنية', 'Mineral species index', nidx) + '</div>' + t[j:]
 tot = nm + nr
-t = re.sub(r'(<a class="arrowrow" href="enc/">.*?<span class="arrsub" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</span>)', lambda x: x.group(1) + AR(tot) + ' مادة، لكل منها مقال بمصادره' + x.group(2) + '%d entries, each with its sources' % tot + x.group(3) + AR(tot) + ' مادة، لكل منها مقال بمصادره' + x.group(4), t, count=1, flags=re.S)
+t = re.sub(r'<span class="arrsub" data-ar="[^"]*مادة، لكل منها[^"]*" data-en="[^"]*">[^<]*</span>', '<span class="arrsub" data-ar="%s مادة، لكل منها مقال بمصادره" data-en="%d entries, each with its sources">%s مادة، لكل منها مقال بمصادره</span>' % (AR(tot), tot, AR(tot)), t, count=1)
+assert ('%d entries, each with its sources' % tot) in t, 'landing entry count did not take'
 t = re.sub(r'(<a class="arrowrow" href="enc/species/">.*?<span class="arrsub" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</span>)', lambda x: x.group(1) + AR(nidx) + ' نوعاً: أسماء وصيغ فقط، وليست مقالات' + x.group(2) + '%d species: names and formulas only, not articles' % nidx + x.group(3) + AR(nidx) + ' نوعاً: أسماء وصيغ فقط، وليست مقالات' + x.group(4), t, count=1, flags=re.S)
 open('index.html', 'w', encoding='utf-8').write(t)
 w = open('sw.js').read()
