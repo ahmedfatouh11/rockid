@@ -231,6 +231,16 @@ LBG_JS = ('<script>(function(){var l=document.getElementById("lbg");if(!l)return
           'document.addEventListener("visibilitychange",function(){l.classList.toggle("paused",document.hidden)});'
           '})();</script>')
 
+CC_URL = {'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'Public domain': 'https://creativecommons.org/publicdomain/mark/1.0/'}
+def licence_url(name):
+    n = (name or '').strip()
+    if n in CC_URL: return CC_URL[n]
+    m = re.match(r'CC BY(-[A-Z]{2})?(-SA)? ([0-9.]+)', n)
+    if m:
+        parts = ['by'] + ([m.group(1).lstrip('-').lower()] if m.group(1) else []) + (['sa'] if m.group(2) else [])
+        return 'https://creativecommons.org/licenses/%s/%s/' % ('-'.join(parts), m.group(3))
+    return None
+
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
     return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + LBG_CSS + '</style>' + extra_head + '</head><body>' + LBG_HTML + '<div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + LBG_JS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
@@ -556,12 +566,20 @@ def rock_article(e):
         w_, h_ = dims(ph); fig = '<figure class="ph"><img src="../../%s" alt="%s" width="%d" height="%d" style="aspect-ratio:%d/%d" decoding="async">%s</figure>' % (ph, E(e['en']), w_, h_, w_, h_, capt)
     elif (d.get('photoHot') or {}).get(e['id']):
         hot = d['photoHot'][e['id']]
-        fig = ('<figure class="ph"><img src="%s" alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
-               'onerror="this.style.display=\'none\';document.getElementById(\'hotfb-%s\').style.display=\'block\'">'
-               '<figcaption><span class="badge">%s</span> صورة من <a href="%s" rel="noopener">%s</a> · الترخيص: <span class="lat">%s</span>%s</figcaption>'
-               '<p class="sm mut" id="hotfb-%s" style="display:none">الصورة مستضافة عند مصدرها ولم تُنسخ إلى هذا الموقع. <a href="%s" rel="noopener">عرض الصورة في المصدر</a></p></figure>'
-               ) % (E(hot['url']), E(e['en']), E(e['id']), E(hot['label']), E(hot['page']), E(hot['author']), E(hot['licence']),
-                    (' · ' + E(hot['note'])) if hot.get('note') else '', E(e['id']), E(hot['page']))
+        lu = licence_url(hot.get('licence'))
+        if hot.get('licence'):
+            lic = ('<a href="%s" rel="noopener" class="lat">%s</a>' % (E(lu), E(hot['licence']))) if lu else ('<span class="lat">%s</span>' % E(hot['licence']))
+            fig = ('<figure class="ph"><img src="%s" alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+                   'onerror="this.style.display=\'none\';document.getElementById(\'hotfb-%s\').style.display=\'block\'">'
+                   '<figcaption>صورة: <a href="%s" rel="noopener">%s</a> · الترخيص: %s%s</figcaption>'
+                   '<p class="sm mut" id="hotfb-%s" style="display:none">الصورة مستضافة عند مصدرها ولم تُنسخ إلى هذا الموقع. <a href="%s" rel="noopener">عرض الصورة في المصدر</a></p></figure>'
+                   ) % (E(hot['url']), E(e['en']), E(e['id']), E(hot['page']), E(hot['author']), lic,
+                        (' · ' + E(hot['note'])) if hot.get('note') else '', E(e['id']), E(hot['page']))
+        else:
+            fig = ('<div class="box"><b>صورة عند المصدر.</b> <span class="badge">%s</span> '
+                   '<a href="%s" rel="noopener">%s</a>%s</div>'
+                   ) % (E(hot.get('label') or 'حقوق الصورة غير مؤكدة / Rights not confirmed'), E(hot['page']), E(hot['author']),
+                        (' · ' + E(hot['note'])) if hot.get('note') else '')
     elif e['kind'] == 'r': fig = '<p class="sm mut">لا توجد صورة لهذا الصخر بعد.</p>'
     rlead = e['lead']
     if cit and eg_removed(cit): rlead = drop_s(rlead, EGP)
