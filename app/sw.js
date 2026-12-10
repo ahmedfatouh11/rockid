@@ -1,9 +1,9 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
 <<<<<<< HEAD
-var CACHE = 'rockid-058de1b7';
+var CACHE = 'rockid-3c16fe5d';
 =======
-var CACHE = 'rockid-058de1b7';
+var CACHE = 'rockid-3c16fe5d';
 >>>>>>> d78e622f (living backgrounds: a quartz cluster, a cut gem and strata behind the app and the landing)
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
