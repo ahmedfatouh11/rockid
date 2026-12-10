@@ -34,7 +34,7 @@ def with_switch(t, href, label):
 
 ar = open(SRC, encoding='utf-8').read()
 # the Arabic page gets the switch to its twin and the redirect, nothing else
-if 'rockid.web.v1' not in ar.split('</head>')[0]:
+if '/guide/en/' not in ar.split('</head>')[0]:
     ar = ar.replace('<head>', '<head>\n' + redirect('ar'), 1)
 ar = with_switch(ar, 'en/?lang=en', 'English')
 open(SRC, 'w', encoding='utf-8').write(ar)
