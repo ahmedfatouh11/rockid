@@ -77,11 +77,11 @@
     var r = resultSummary(), cv = document.createElement('canvas');
     cv.width = 1080; cv.height = 1350;
     var g = cv.getContext('2d');
-    g.fillStyle = '#0E0B18'; g.fillRect(0, 0, 1080, 1350);
-    g.fillStyle = '#A78BFA'; g.font = '700 44px system-ui'; g.fillText('Lithos', 64, 96);
-    g.fillStyle = '#F2F2F5'; g.font = '800 84px system-ui';
+    g.fillStyle = '#F7F1E5'; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = '#0E5A52'; g.font = '700 44px system-ui'; g.fillText('Lithos', 64, 96);
+    g.fillStyle = '#1E2A26'; g.font = '800 84px system-ui';
     g.fillText(r.name.slice(0, 26), 64, 300);
-    g.font = '400 40px system-ui'; g.fillStyle = '#C9C9D4';
+    g.font = '400 40px system-ui'; g.fillStyle = '#4E5D52';
     g.fillText(L('أقرب الاحتمالات: ', 'Closest candidates: ') + r.alts.join(' · '), 64, 400);
     g.fillText(r.date, 64, 480);
     g.font = '400 34px system-ui';
@@ -594,7 +594,7 @@
     h += '<section class="howto dest"><div class="row" style="gap:8px;flex-wrap:wrap">' +
       '<button class="chip' + (!detailPro()?' on':'') + '" aria-pressed="' + !detailPro() + '" onclick="App.detailSet(\'simple\')">' + esc(L('بسيط','Simple')) + '</button>' +
       '<button class="chip' + (detailPro()?' on':'') + '" aria-pressed="' + detailPro() + '" onclick="App.detailSet(\'pro\')">' + esc(L('احترافي','Professional')) + '</button>' +
-      '<button class="chip' + (p.field?' on':'') + '" aria-pressed="' + !!p.field + '" onclick="App.prefToggle(\'field\')">' + esc(L('وضع الشمس والميدان','Sunlight / field mode')) + '</button>' +
+      '<button class="chip' + (p.field?' on':'') + '" aria-pressed="' + !!p.field + '" onclick="App.prefToggle(\'field\')">' + esc(L('وضع الميدان الداكن','Dark field mode')) + '</button>' +
       '</div><p class="small">' + esc(detailPro()
         ? L('الاحترافي: الخصائص والمصادر وعدم اليقين أولًا. كل الميزات متاحة دائمًا.','Professional: properties, sources and uncertainty first. Every feature stays open.')
         : L('البسيط: شرح بلغة سهلة أولًا، والتفاصيل العلمية بعدها. كل الميزات متاحة دائمًا.','Simple: plain language first, scientific detail after. Every feature stays open.')) + '</p></section>';
@@ -1651,7 +1651,9 @@
     },
     regionSet: function (r) { var p = load(LS.prefs, {}); p.region = r; save(LS.prefs, p); },
     prefToggle: function (k) {
-      var p = load(LS.prefs, {}); p[k] = !p[k]; save(LS.prefs, p); applyPrefs(); render();
+      var p = load(LS.prefs, {}); p[k] = !p[k]; save(LS.prefs, p); applyPrefs();
+      if (k === 'field' && App.setTheme) { App.setTheme(p.field ? 'dark' : 'light'); return; }
+      render();
     },
     backupExport: function () {
       var data = {};

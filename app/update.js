@@ -30,7 +30,7 @@
     var b = document.createElement('button');
     b.textContent = ar ? 'تحديث' : 'Update';
     b.style.cssText = 'border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;' +
-      'background:#7C3AED;color:#fff;cursor:pointer';
+      'background:#0E5A52;color:#fff;cursor:pointer';
     b.onclick = function () {
       accepted = true;
       b.disabled = true;

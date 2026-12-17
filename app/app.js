@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-eng-20261218";
+const BUILD = "b-redesign-20261218";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -81,7 +81,7 @@ function detectLang() { return browserLang(); }
 /* the app lives on its dark violet ground. The device's colour scheme does not change that: a phone set
    to light must not hand him a white app he has never seen, so only an explicit choice in Settings is
    allowed to switch it, and there is no default path to light. */
-function curTheme() { return S.theme === "light" ? "light" : "dark"; }
+function curTheme() { return S.theme === "dark" ? "dark" : "light"; } /* A museum default; dark = B field mode */
 
 /* ---------- per-account local partitioning (sync-ready, no backend yet) ----------
    Specimens, kit and tombstones live in partitions keyed by account id ("guest" when
@@ -1505,7 +1505,7 @@ function chatDay(ms) {
 function viewChat() {
   const c = S.chat;
   let h = '<div class="chatwrap">';
-  h += '<div class="chatbar"><span class="small">' + esc(L("مساعد Lithos", "Lithos assistant")) + '</span>' +
+  h += '<div class="chatbar"><h1 class="chattitle">' + esc(L("مساعد Lithos", "Lithos assistant")) + '</h1>' +
     (c.msgs.length ? '<button class="btn ghost sm" onclick="App.chatClear()">' +
       esc(L("محادثة جديدة", "New chat")) + '</button>' : '') + '</div>';
   if (c.ctx) {
@@ -1565,34 +1565,38 @@ function viewChat() {
   return h;
 }
 
-const HERO_CUBE = '<svg width="96" height="96" viewBox="0 0 48 48" fill="none"><path d="M24 4 L41 14 L41 34 L24 44 L7 34 L7 14 Z" fill="#A98BF2"/><path d="M24 4 L41 14 L24 24 L7 14 Z" fill="#fff" opacity="0.22"/><path d="M24 24 L41 14 L41 34 L24 44 Z" fill="#000" opacity="0.18"/></svg>';
 function viewHome() {
-  let h = '<div class="hero herocard"><span class="herocube" aria-hidden="true">' + HERO_CUBE + '</span>';
+  let h = '<div class="hero herocard">';
+  h += '<div class="herophoto"><img src="photos/m_azurite.jpg" alt="' +
+    esc(L("عينة أزوريت زرقاء", "Blue azurite specimen")) + '" loading="eager" decoding="async">' +
+    '<span class="herotag">' + esc(L("أزوريت · Azurite", "Azurite · أزوريت")) + '</span></div>';
+  h += '<div class="herotx">';
   h += '<h1>' + esc(t("home_capture")) + '</h1>';
-  h += '<div class="leadbox">';
   h += '<p>' + esc(t("home_lead_short")) + '</p>';
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
   if (S.flash) h += '<p class="small" role="alert" style="color:var(--bad)">' + esc(S.flash) + '</p>';
-  h += '</div>';
   h += '<div class="btns">';
   h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>';
+  h += '<div class="sub">';
   h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>';
   h += '<button class="btn ghost big" onclick="App.describe()"><span class="grp"><span class="bi">' + ICO.spark + '</span><span class="btxt">' + esc(t("ask_lithos")) + '</span></span></button>';
-  h += '</div>';
+  h += '</div></div>';
   h += '<ol class="homesteps" aria-label="' + esc(t("how_title")) + '">' +
     '<li><b>1</b><span><strong>' + esc(t("how_1b")) + '</strong> ' + esc(t("how_1")) + '</span></li>' +
     '<li><b>2</b><span><strong>' + esc(t("how_2b")) + '</strong> ' + esc(t("how_2")) + '</span></li>' +
     '<li><b>3</b><span><strong>' + esc(t("how_3b")) + '</strong> ' + esc(t("how_3")) + '</span></li></ol>';
   h += '<p class="small homenote">' + esc(t("home_note_short")) + '</p>';
-  h += '</div>';
-  const dr = (route, col, title, sub) => '<button class="drow" onclick="App.' + (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' +
-    '<span class="tico" aria-hidden="true">' + treeCube(col) + '</span><span class="tmain"><b>' + esc(title) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
-    '<span class="chev">' + ICO.chev + '</span></button>';
+  h += '</div></div>';
   const ent = CNT().entries;
-  h += '<section class="howto dest">' +
-    dr("enc", "x", L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا", ent + " entries")) +
-    dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length }) + (signedIn() ? "" : L(" · يحتاج حسابًا", " · account needed"))) +
-    dr("map", "m", L("الخريطة الجيولوجية", "Geological map"), L("تكوينات مصر", "Egypt formations")) + '</section>';
+  const dc = (route, icon, title, sub) => '<button class="destcard" onclick="App.' +
+    (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' + icon +
+    '<b>' + esc(title) + '</b><span>' + esc(sub) + '</span></button>';
+  h += '<section class="destgrid" aria-label="' + esc(L("وجهات رئيسية", "Main destinations")) + '">' +
+    dc("enc", ICO.book, L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا موثقًا", ent + " sourced entries")) +
+    dc("learn", ICO.spark, L("تعلّم واكتشف", "Learn & discover"), L("تحدي اليوم ومسارات قصيرة", "Daily challenge and short paths")) +
+    dc("workspace", ICO.users, L("مساحة النقاش", "Discussion workspace"), L("طلاب ودكاترة ومعيدون", "Students, professors and TAs")) +
+    dc("mylib", ICO.box, L("عيناتي", "My samples"), t("nb_count", { n: S.specimens.length })) +
+    '</section>';
   if (window.LithosFeatures && LithosFeatures.homeExtras) h += LithosFeatures.homeExtras();
   return h;
 }
@@ -2353,8 +2357,8 @@ function viewSettings() {
     '<p class="small">' + esc(t("settings_lang_note")) + '</p>' +
     '<h3>' + esc(t("settings_theme")) + '</h3>' +
     '<div class="row" role="group" aria-label="' + esc(t("settings_theme")) + '">' +
-      '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button>' +
       '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
+      '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button>' +
     '</div>' +
     '<p class="small">' + esc(t("settings_theme_note")) + '</p></section>';
   /* the key card names the model it is for, and Save stays off until a key is typed */
@@ -2699,6 +2703,10 @@ const ICO = {
   more: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4"></rect><circle cx="8.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="15.5" cy="12" r="1"></circle></svg>',
   gal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4.5 17l4.6-4.4 3.4 3.2 2.6-2.4 4.4 4"></path></svg>',
   pal: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 100 17c1.4 0 2-.9 2-1.9 0-1.5-1.4-1.8-1.4-3 0-1 .8-1.7 1.9-1.7h1.7c2.3 0 3.8-1.5 3.8-3.6C20 6.1 16.4 3.5 12 3.5z"></path><circle cx="8.4" cy="9.6" r="1"></circle><circle cx="12" cy="7.8" r="1"></circle><circle cx="15.6" cy="9.4" r="1"></circle></svg>',
+  home: '<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5h4v5"></path></svg>',
+  book: '<svg viewBox="0 0 24 24"><path d="M5 4h13v16H5z"></path><path d="M5 4v16M9 8h6M9 12h6"></path></svg>',
+  users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19c.7-3 2.8-4.6 5.5-4.6s4.8 1.6 5.5 4.6"></path><circle cx="17" cy="9.5" r="2.6"></circle><path d="M16.5 14.6c2 .3 3.4 1.7 4 4.4"></path></svg>',
+  box: '<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>',
   rot: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.6 5.9"></path><path d="M20 5.5V12h-6.3"></path></svg>'
 };
 const TITLES = { result: "result_title", capture: "home_capture", enc: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
@@ -2728,39 +2736,34 @@ function screenTitle() {
   return t("app");
 }
 function tabbarHTML() {
-  const items = [["capture", "cam", L("تصوير", "Capture")], ["enc", "grid", L("الموسوعة", "Encyclopedia")], ["more", "more", L("المزيد", "More")]];
-  /* the auth screens are reached from Profile: the tab the user came from stays marked, never a tab they are not in */
+  const items = [["home", "home", L("الرئيسية", "Home")], ["enc", "book", L("الموسوعة", "Encyclopedia")],
+    ["capture", "cam", L("عرّف", "Identify")], ["workspace", "users", L("المساحة", "Workspace")],
+    ["mylib", "box", L("عيناتي", "My samples")]];
   const cur = activeTab();
-  let h = '<nav class="tabs">';
+  let h = '<nav class="tabs" aria-label="' + esc(L("التنقل الرئيسي", "Main navigation")) + '">';
   for (const it of items) {
-    h += '<button data-route="' + it[0] + '"' + (cur === it[0] ? ' aria-current="page"' : '') + ' onclick="App.tab(\'' + it[0] + '\')">' +
-         ICO[it[1]] + '<span>' + esc(it[2]) + '</span></button>';
-  }
-  h += '<button class="avatar" data-route="profile"' + (cur === "profile" ? ' aria-current="page"' : '') + ' aria-label="' + esc(L("ملفي الشخصي", "Profile")) + '" onclick="App.go(\'profile\')">' + ICO.user + '<span>' + esc(L("ملفي", "Profile")) + '</span></button>';
-  return h + '</nav>';
-}
-function topNavHTML() {
-  const items = [["capture", L("تصوير", "Capture")], ["enc", L("الموسوعة", "Encyclopedia")], ["more", L("المزيد", "More")]];
-  let h = '<nav class="topnav">';
-  for (const it of items) {
-    h += '<button data-route="' + it[0] + '"' + (S.route === it[0] ? ' aria-current="page"' : '') + ' onclick="App.tab(\'' + it[0] + '\')">' +
-         '<span>' + esc(it[1]) + '</span></button>';
+    const fab = it[0] === "capture";
+    h += '<button data-route="' + it[0] + '"' + (fab ? ' class="fabwrap"' : '') +
+      (cur === it[0] ? ' aria-current="page"' : '') + ' onclick="App.tab(\'' + it[0] + '\')">' +
+      (fab ? '<span class="fab">' + ICO[it[1]] + '</span>' : ICO[it[1]]) +
+      '<span>' + esc(it[2]) + '</span></button>';
   }
   return h + '</nav>';
 }
+function topNavHTML() { return ""; } /* one navigation: the five-item bar serves phone and desktop */
 function shell() {
   return '<header class="top">' +
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<img class="hdmark" src="icon-192.png" alt="" width="30" height="30">' +
-    '<p class="title"><a id="brand" class="brandlink" href="../index.html">' + esc(screenTitle()) + '</a></p>' + topNavHTML() + '<span class="spacer"></span>' +
+    '<p class="title"><button id="brand" class="brandlink" onclick="App.go(\'home\')">' + esc(screenTitle()) + '</button></p><span class="spacer"></span>' +
+    '<button id="searchbtn" class="iconbtn" onclick="App.go(\'search\')" aria-label="' + esc(L("بحث شامل", "Universal search")) + '">' + ICO.search + '</button>' +
     '<button id="langbtn" class="iconbtn" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '"><span>' + (ar() ? "EN" : "AR") + '</span></button>' +
-    '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(L("المساعد الذكي", "AI assistant")) + '">' +
-      '<svg viewBox="0 0 24 24"><defs><linearGradient id="chatgrad" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0" stop-color="#A231FD"></stop><stop offset="1" stop-color="#5563EE"></stop></linearGradient></defs>' +
+      '<svg viewBox="0 0 24 24">' +
         '<path class="bub" d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path>' +
         '</svg><span class="ailbl">' + esc(L("المساعد الذكي", "AI assistant")) + '</span>' +
     '</button>' +
+    '<button id="morebtn" class="iconbtn" onclick="App.menu(true)" aria-label="' + esc(L("المزيد", "More")) + '">' + ICO.more + '</button>' +
     '<button id="accbtn" class="iconbtn accbtn" data-on="' + (window.RockAuth && window.RockAuth.user() ? "1" : "0") + '" onclick="App.go(window.RockAuth && window.RockAuth.user() ? \'profile\' : \'signin\')" aria-label="' + esc(window.RockAuth && window.RockAuth.user() ? L("الحساب", "Account") : L("تسجيل الدخول", "Sign in")) + '">' +
       ICO.user + '</button>' +
 
@@ -2770,25 +2773,22 @@ function shell() {
     '<div class="shell"><main id="app"></main></div>' +
     '<button id="totop" onclick="App.top()" aria-label="' + esc(L("لأول الصفحة", "Back to top")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>' +
-    '<button class="capsule" onclick="App.describe()"><span class="ledring" aria-hidden="true"></span><span class="chipicon">' + ICO.spark + '</span>' +
-    '<span class="lbl">' + esc(t("capsule_lbl")) + '</span>' +
-    '<span class="chev">' + ICO.chev + '</span></button>' + tabbarHTML();
+    tabbarHTML();
 }
 
 function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
-  h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
-  h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(L("الرئيسية", "Home")) + '</button>';
+  h += '<div class="drawerhead"><button class="drawerbrand" onclick="App.go(\'home\')"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</button><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
   /* the account first: it is what the notebook and the saved samples hang on */
   const du = (window.RockAuth && RockAuth.user()) || null;
   h += '<button class="draweritem" onclick="App.go(\'' + (du ? 'profile' : 'signin') + '\')">' +
     esc(du ? L("حسابي", "My account") : L("تسجيل الدخول", "Sign in")) +
     (du && du.email ? '<span class="small" style="display:block;opacity:.72;font-weight:500">' + esc(du.email) + '</span>' : '') + '</button>';
   const GROUPS = [
-    [L("أدوات", "Tools"), [["search", null], ["smartcapture", null], ["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["labels", null], ["modes", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
-    [L("تعلّم ونقاش", "Learn & discuss"), [["learn", null], ["classroom", null], ["workspace", null]]],
-    [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["privacy", null], ["help", null], ["about", "about_title"]]],
-    [L("حسابي", "My account"), [["profile", "nav_profile"], ["notebook", "nav_notebook"], ["mylib", "nav_mylib"]]]
+    [L("تعلّم واكتشف", "Learn & discover"), [["learn", null], ["classroom", null], ["guided", "home_guided"], ["tree", "nav_tree"], ["map", "nav_map"]]],
+    [L("أدوات واختبارات", "Tools & tests"), [["smartcapture", null], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["tools", null], ["kit", "home_kit"], ["labels", null], ["modes", null], ["rocks", "nav_rocks"]]],
+    [L("حسابي وبياناتي", "Account & data"), [["notebook", "nav_notebook"], ["privacy", null]]],
+    [L("إعدادات ومساعدة", "Settings & help"), [["settings", "nav_settings"], ["help", null], ["about", "about_title"]]]
   ];
   for (const g of GROUPS) {
     h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';
@@ -2808,8 +2808,16 @@ function menuHTML() {
 
 /* the tab the page belongs to: the auth screens are reached from Profile, so Profile stays marked there and no
    tab is ever marked for a page the user is not on */
-function activeTab() { return (S.route === "signin" || S.route === "signup") ? "profile" : S.route; }
-const TAB_LABELS = { capture: ["تصوير", "Capture"], enc: ["الموسوعة", "Encyclopedia"], rocks: ["تصنيف الصخور", "Rock class"], more: ["المزيد", "More"] };
+function activeTab() {
+  const r = S.route;
+  if (["capture","regions","result","rock","smartcapture","describe","identify","correct"].includes(r)) return "capture";
+  if (["enc","library","rocks","tree","map"].includes(r)) return "enc";
+  if (["workspace","classroom"].includes(r)) return "workspace";
+  if (["mylib","notebook","save","labels"].includes(r)) return "mylib";
+  if (r === "home" || r === "start") return "home";
+  return r;
+}
+const TAB_LABELS = { home: ["الرئيسية", "Home"], capture: ["عرّف", "Identify"], enc: ["الموسوعة", "Encyclopedia"], workspace: ["المساحة", "Workspace"], mylib: ["عيناتي", "My samples"] };
 /* the bar's real height, measured: a list's last row must clear it on every device, not only the one it was
    tuned on, and a phone with a tall gesture area makes the guess wrong */
 function measureChrome() {
@@ -2852,11 +2860,6 @@ function syncChrome() {
     if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
     if (b.dataset.route === activeTab()) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
-  /* the floating capsule carries the button's own name; the top-bar pill keeps its own label */
-  const cap = document.querySelector(".capsule .lbl");
-  if (cap) cap.textContent = t("ask_lithos");
-  const dcap = document.querySelector("#askdesk .lbl");
-  if (dcap) dcap.textContent = t("capsule_lbl");
   /* the top-bar assistant carries a visible label on phones: it has to follow a language switch like the rest */
   const ail = document.querySelector("#askbtn .ailbl");
   if (ail) ail.textContent = L("\u0627\u0644\u0645\u0633\u0627\u0639\u062f \u0627\u0644\u0630\u0643\u064a", "AI assistant");
@@ -2866,8 +2869,6 @@ function syncChrome() {
   if (acb) acb.setAttribute("aria-label", (window.RockAuth && window.RockAuth.user()) ? L("\u0627\u0644\u062d\u0633\u0627\u0628", "Account") : L("\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644", "Sign in"));
   const lb = document.getElementById("langbtn");
   if (lb) { const sp = lb.querySelector("span"); if (sp) sp.textContent = ar() ? "EN" : "AR"; lb.setAttribute("aria-label", L("\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629", "Switch language to Arabic")); }
-  const av = document.querySelector("nav.tabs .avatar");
-  if (av) { const sp = av.querySelector("span"); if (sp) sp.textContent = L("\u0645\u0644\u0641\u064a", "Profile"); av.setAttribute("aria-label", L("\u0645\u0644\u0641\u064a \u0627\u0644\u0634\u062e\u0635\u064a", "Profile")); }
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
   if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
@@ -2877,6 +2878,18 @@ function syncChrome() {
   });
 }
 
+/* every screen: exactly one h1, no skipped levels, whatever the view emitted */
+function normalizeHeadings(html) {
+  let prev = 0, seen = false;
+  return String(html).replace(/<h([1-6])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g, function (m, lvl, attrs, inner) {
+    let n = Number(lvl);
+    if (!seen) { n = 1; seen = true; }
+    else if (n === 1) n = 2;
+    if (n > prev + 1) n = prev + 1;
+    prev = n;
+    return "<h" + n + (attrs || "") + ">" + inner + "</h" + n + ">";
+  });
+}
 let lastRoute = null;
 function render(top) {
   const act = document.activeElement;
@@ -2892,7 +2905,7 @@ function render(top) {
   const __cs = document.getElementById("chatscroll");
   if (__cs) { window.__chatPos = __cs.scrollTop;
     window.__chatStick = __cs.scrollHeight - __cs.scrollTop - __cs.clientHeight < 160; }
-  document.getElementById("app").innerHTML = view();
+  document.getElementById("app").innerHTML = normalizeHeadings(view());
   document.body.dataset.route = S.route;
   if (window.__navReset) window.__navReset();
   document.body.dataset.menu = S.menu ? "1" : "0";
@@ -3452,7 +3465,12 @@ const App = {
     btn.setAttribute("aria-label", on ? L("إخفاء كلمة المرور", "Hide the password") : L("إظهار كلمة المرور", "Show the password"));
   },
   toggleEmail() { S.emailFull = S.emailFull !== true; render(); },
-  setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
+  setTheme(v) { S.theme = (v === "dark") ? "dark" : "light";
+    try { const p = JSON.parse(localStorage.getItem("lithos.prefs.v1") || "{}");
+      p.field = S.theme === "dark"; localStorage.setItem("lithos.prefs.v1", JSON.stringify(p));
+      document.documentElement.classList.toggle("fieldmode", !!p.field);
+      document.documentElement.style.fontSize = (p.bigText || p.field) ? "118%" : ""; } catch (e) {}
+    persist(); render(); },
   set(attr, v) {
     const x = S.tests;
     const cur = recorded(x, attr);

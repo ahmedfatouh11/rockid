@@ -13,30 +13,51 @@
    5. A control that cannot act looks inert and says why.
    The implementation of this rule is the last block in this file.
    ============================================================ */
-:root{
-  --bg:#0E0B18; --panel:#1A1430; --panel2:#211938; --line:#6A5E9E; --ink:#F3F1FB; --muted:#ADA7C6;
-  --accent:#A231FD; --accent2:#B18CFF; --ok:#34C759; --warn:#FF9F0A; --bad:#FF453A; --radius:16px; --r-card:16px; --r-tile:12px; --r-ctl:10px; --r-pill:999px; --pad-card:14px; --pill2:#2C2C2E;
-  --bg88:rgba(10,10,11,.88); --bg82:rgba(10,10,11,.82); --bg90:rgba(10,10,11,.90);
-  --cap58:rgba(10,10,11,.58); --ink28:rgba(244,244,245,.28); --ink35:rgba(244,244,245,.35);
-  --warn12:rgba(255,159,10,.12);
-  --acc22:rgba(124,58,237,.22); --acc38:rgba(124,58,237,.38); --acc55:rgba(124,58,237,.55);
+/* ============================================================
+   LITHOS DESIGN SYSTEM — A museum base + B field mode + C learn
+   A (default, data-theme="light"): ivory/sand/stone, deep teal,
+   copper. B (data-theme="dark"): graphite/slate + amber field
+   instrument. C: mineral colours in learn/discovery only.
+   One token set per theme; components never hard-code palette.
+   ============================================================ */
+:root,[data-theme="light"]{
+  --page:#EFE7D8; --bg:#F7F1E5; --panel:#FFFDF7; --panel2:#FBF6EC; --surface:#FFFDF7; --bar:#FBF6EC;
+  --ink:#1E2A26; --muted:#4E5D52; --line:#D8C8A8; --hair:#E3D6BC;
+  --accent:#0E5A52; --accent2:#8A4718; --primary:#0E5A52; --on-primary:#FFFFFF; --on-accent:#FFFFFF;
+  --copper:#9A521F; --tint:#EAF0E6; --track:#E7DCC6; --focus:#B4652A;
+  --ok:#1D7A34; --warn:#8A4B00; --bad:#B0121F;
+  --radius:16px; --r-card:18px; --r-tile:13px; --r-ctl:11px; --r-pill:999px; --pad-card:16px; --pill2:#EFE6D2;
+  --bg88:rgba(247,241,229,.94); --bg82:rgba(247,241,229,.92); --bg90:rgba(247,241,229,.96);
+  --cap58:rgba(255,253,247,.82); --ink28:rgba(30,42,38,.55); --ink35:rgba(30,42,38,.62);
+  --warn12:rgba(176,100,0,.12);
+  --acc22:rgba(14,90,82,.14); --acc38:rgba(14,90,82,.24); --acc55:rgba(14,90,82,.38);
+  --card:#FFFDF7; --card2:#FBF6EC; --card-bg:#FFFDF7; --card-bg-2:#FBF6EC; --card-pad:16px;
+  --chip-bg:#FFFDF7; --chip-line:#D8C8A8; --gutter:16px; --measure:68ch; --stack:14px;
+  --shadow:0 18px 40px rgba(62,48,25,.16); --shadow-sm:0 4px 14px rgba(62,48,25,.12);
+  --c1:#0E5A52; --c2:#B4652A; --c3:#7A4E9E; --c4:#1D6FA5; --c5:#B23A48; --c6:#3E7C3A;
 }
-[data-theme="light"]{
-  --bg:#FFFFFF; --panel:#FFFFFF; --panel2:#FFFFFF; --line:#8A8A93; --ink:#0F0F12; --muted:#5A5A63;
-  --accent:#A231FD; --accent2:#6D28D9; --ok:#1D7A34; --warn:#8A4B00; --bad:#B0121F; --pill2:#EFEFF2;
-  --bg88:rgba(255,255,255,.88); --bg82:rgba(255,255,255,.82); --bg90:rgba(255,255,255,.90);
-  --cap58:rgba(255,255,255,.75); --ink28:rgba(15,15,18,.55); --ink35:rgba(15,15,18,.62);
-  --warn12:rgba(178,80,0,.12);
+[data-theme="dark"]{
+  --page:#101315; --bg:#171B1E; --panel:#20262B; --panel2:#262E34; --surface:#20262B; --bar:#1C2226;
+  --ink:#F2EDE3; --muted:#B9C0B8; --line:#3D474E; --hair:#323C42;
+  --accent:#E8A33D; --accent2:#F0B95E; --primary:#E8A33D; --on-primary:#1C1408; --on-accent:#1C1408;
+  --copper:#E8A33D; --tint:#24302A; --track:#2E383E; --focus:#F0B95E;
+  --ok:#5FD68B; --warn:#FFB84D; --bad:#FF7A6B;
+  --pill2:#2A3339;
+  --bg88:rgba(23,27,30,.94); --bg82:rgba(23,27,30,.92); --bg90:rgba(23,27,30,.96);
+  --cap58:rgba(23,27,30,.72); --ink28:rgba(242,237,227,.55); --ink35:rgba(242,237,227,.62);
+  --warn12:rgba(255,159,10,.14);
+  --acc22:rgba(232,163,61,.16); --acc38:rgba(232,163,61,.28); --acc55:rgba(232,163,61,.42);
+  --card:#20262B; --card2:#262E34; --card-bg:#20262B; --card-bg-2:#262E34;
+  --chip-bg:#262E34; --chip-line:#3D474E;
+  --shadow:0 18px 40px rgba(0,0,0,.45); --shadow-sm:0 4px 14px rgba(0,0,0,.35);
+  --c1:#3FB3A4; --c2:#E8A33D; --c3:#B79BE0; --c4:#5FB3E0; --c5:#E07A86; --c6:#7BC47A;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
 html{scrollbar-gutter:stable}
-body{font:15px/1.6 "Montserrat","PlexArabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{font:16px/1.65 "Montserrat","Almarai",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 @font-face{font-family:"Montserrat";src:url(fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Fraunces";src:url(fonts/Fraunces-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"PlexArabic";src:url(fonts/Plex-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"PlexArabic";src:url(fonts/Plex-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"PlexArabic";src:url(fonts/Plex-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 a{color:var(--accent2)}
 h1,h2,h3{margin:0 0 6px;line-height:1.25}
 h1{font-size:21px}h2{font-size:17px}h3{font-size:15px}
@@ -153,7 +174,7 @@ img.shot{width:100%;height:auto;border-radius:var(--r-tile);border:1px solid var
 
 /* ===== approved design layer ===== */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:10px 16px;
-  background:var(--bg82);backdrop-filter:blur(14px);border-bottom:0}
+  background:var(--bg82);backdrop-filter:none;border-bottom:0}
 .top .title{font-size:19px;font-weight:700;margin:0;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .top .spacer{flex:1}
 html[lang="en"] .top .title{font-size:17px;letter-spacing:-.1px}
@@ -180,7 +201,7 @@ main{padding:6px 16px var(--clear,84px)}
 h1{font-size:22px;font-weight:700}
 .hero h1{font-size:30px}
 nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
-  background:var(--bg90);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  background:var(--bg90);backdrop-filter:none;border-top:1px solid var(--line);
   padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 nav.tabs button{background:transparent;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;
   justify-items:center;padding:4px 2px;border-radius:var(--r-tile)}
@@ -333,7 +354,7 @@ body[data-route="chat"] main{padding:0}
 .chatwrap{display:flex;flex-direction:column;height:calc(var(--vh,1vh) * 100 - 58px);height:calc(100dvh - 58px)}
 .chatscroll{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px}
 .bub{max-width:78%;text-align:start;padding:11px 14px;border-radius:var(--r-card);font-size:15px;line-height:1.65;white-space:normal;word-break:break-word}
-.bub.me{align-self:flex-end;background:rgba(124,58,237,.18);color:var(--ink);border:1px solid rgba(124,58,237,.38);border-end-end-radius:6px}
+.bub.me{align-self:flex-end;background:rgba(14,90,82,.18);color:var(--ink);border:1px solid rgba(14,90,82,.38);border-end-end-radius:6px}
 .bub.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-end-start-radius:6px}
 .bub.err{align-self:flex-start;background:transparent;border:1px solid var(--bad);color:var(--bad);font-size:14px}
 .ctxchip{display:flex;align-items:center;gap:8px;margin:12px 16px 0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted)}
@@ -384,7 +405,7 @@ details.tests .testbody ul{margin:10px 0 0;padding-inline-start:18px}
 .top #askbtn{color:var(--accent2);background:var(--acc22);border:1px solid var(--acc38);border-radius:var(--r-ctl)}
 .top #askbtn svg{stroke-width:2}
 @media (hover:hover) and (pointer:fine){.top #askbtn:hover{background:var(--acc38);border-color:var(--acc55)}}
-[data-theme="light"] .top #askbtn{color:#6D28D9;background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.30)}
+[data-theme="light"] .top #askbtn{color:var(--accent);background:rgba(14,90,82,.10);border-color:rgba(14,90,82,.30)}
 .top #askbtn svg{width:20px;height:20px;display:block}
 .top .title{line-height:1.2;margin:0;display:flex;align-items:center;min-height:36px}
 
@@ -513,21 +534,17 @@ nav.tabs button:active,.topnav button:active,.iconbtn:active,#askdesk:active,#to
 
 
 /* ============================================================
-   TYPEFACES (agreed): Limelight for display headings, El Messiri for
-   Arabic headings, Almarai for Arabic body, Montserrat for Latin body,
-   Alegreya Sans SC only on short labels. A formula never takes Alegreya.
+   TYPEFACES: El Messiri Arabic display, Almarai Arabic body,
+   Fraunces Latin display, Montserrat Latin body. Two per language.
    ============================================================ */
-@font-face{font-family:"Limelight";src:url(fonts/Limelight-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(fonts/AlegreyaSansSC-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(fonts/AlegreyaSansSC-700-latin.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"PlexArabic";src:url(fonts/ElMessiri-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"PlexArabic";src:url(fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"PlexArabic";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"PlexArabic";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
-body{font-family:"Montserrat","PlexArabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
-h1{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.02em}
-h2,h3{font-family:"Fraunces","PlexArabic",sans-serif}
-.badge,.howto h2,.libhead h2{font-family:"Fraunces","PlexArabic",sans-serif;letter-spacing:.04em}
+@font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Almarai";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Almarai";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
+body{font-family:"Montserrat","Almarai",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+h1{font-family:"Fraunces","ElMessiri",Georgia,serif;font-weight:600;letter-spacing:-.02em}
+h2,h3{font-family:"Fraunces","ElMessiri",serif}
+.badge,.howto h2,.libhead h2{font-family:"Fraunces","Almarai",sans-serif;letter-spacing:.04em}
 .kv dd,.item .small,.drank .dtx b{font-family:inherit}
 
 /* ===== capture screen: one line of title, two equal buttons, one box of words ===== */
@@ -609,23 +626,23 @@ nav.tabs button.avatar svg{width:22px;height:22px}
 
 /* ---- light: a pure white page. Separation comes from the line and the ink, not from a
    grey fill, and colour stays where it was: the accent, the badges, the tints. ---- */
-[data-theme="light"] body{background:#FFFFFF}
-[data-theme="light"] .top{background:#FFFFFF;border-bottom:1px solid var(--line)}
-[data-theme="light"] nav.tabs{background:#FFFFFF;border-top:1px solid var(--line)}
+[data-theme="light"] body{background:var(--panel)}
+[data-theme="light"] .top{background:var(--panel);border-bottom:1px solid var(--line)}
+[data-theme="light"] nav.tabs{background:var(--panel);border-top:1px solid var(--line)}
 [data-theme="light"] .item{border-bottom:1px solid var(--line);border-radius:0}
 [data-theme="light"] .pbody .item:last-child{border-bottom:0}
 [data-theme="light"] .pgroup{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;padding-inline:12px;margin:0 0 10px}
 [data-theme="light"] .pgroup>.item{border-bottom:0}
 [data-theme="light"] .pbody{padding:2px 0 8px}
-[data-theme="light"] .chip{background:#FFFFFF;border:1px solid var(--line)}
-[data-theme="light"] .chip[aria-pressed="true"],[data-theme="light"] .chip.on{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+[data-theme="light"] .chip{background:var(--panel);border:1px solid var(--line)}
+[data-theme="light"] .chip[aria-pressed="true"],[data-theme="light"] .chip.on{background:var(--accent);border-color:var(--accent);color:var(--panel)}
 [data-theme="light"] .thumb{border:1px solid var(--line)}
-[data-theme="light"] .btn.ghost{background:#FFFFFF;border:1px solid var(--line);color:var(--ink)}
+[data-theme="light"] .btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
 [data-theme="light"] .panel{border:1px solid var(--line)}
-[data-theme="light"] .howto,[data-theme="light"] .leadbox{background:#FFFFFF;border:1px solid var(--line)}
+[data-theme="light"] .howto,[data-theme="light"] .leadbox{background:var(--panel);border:1px solid var(--line)}
 /* the one tinted surface in the light theme: the assistant bar, the only thing that floats above the page */
-[data-theme="light"] .capsule{background:#F4EFFF;border:1px solid #B79BFF;box-shadow:0 10px 24px rgba(15,15,18,.12)}
-[data-theme="light"] .drawerpanel{background:#FFFFFF;border-inline-start:1px solid var(--line)}
+[data-theme="light"] .capsule{background:var(--tint);border:1px solid var(--line);box-shadow:0 10px 24px rgba(15,15,18,.12)}
+[data-theme="light"] .drawerpanel{background:var(--panel);border-inline-start:1px solid var(--line)}
 [data-theme="light"] .draweritem{border-bottom:1px solid var(--line);border-radius:0}
 
 /* one focus ring, the app accent: no leftover palette colour anywhere, and no default ring */
@@ -644,25 +661,25 @@ body[data-route="chat"] main{--clear:0px;padding:0}
 body[data-route="describe"] main{--clear:calc(10px + env(safe-area-inset-bottom))}
 
 /* ---- the assistant reads as a chat: WhatsApp's structure in our palette ---- */
-[data-theme="dark"] .chatwrap{background:#0B141A}
-[data-theme="light"] .chatwrap{background:#EFEAE2}
+[data-theme="dark"] .chatwrap{background:var(--bg)}
+
 .chatwrap .chatscroll{padding:8px 10px 2px}
 .bub{max-width:78%;padding:7px 9px 6px;font-size:15px;line-height:1.45;border-radius:var(--r-ctl);border:0;box-shadow:0 1px 1px rgba(0,0,0,.14)}
 .bub + .bub{margin-top:2px}
 [data-theme="dark"] .bub.ai{background:#202C33;color:#F1F3F4;border-start-start-radius:0}
 [data-theme="dark"] .bub.me{background:#4B2A85;color:#FFFFFF;border-start-end-radius:0}
-[data-theme="light"] .bub.ai{background:#FFFFFF;color:#111B21;border-start-start-radius:0}
+[data-theme="light"] .bub.ai{background:var(--panel);color:var(--panel);border-start-start-radius:0}
 [data-theme="light"] .bub.me{background:#E7DDFF;color:#1A1030;border-start-end-radius:0}
 .bub time{display:block;text-align:end;font-size:11px;margin-top:3px;color:#8696A0}
 [data-theme="dark"] .bub.me time{color:rgba(255,255,255,.62)}
 [data-theme="light"] .bub.me time{color:#5B4A86}
 .ticks{letter-spacing:-2px}
 .daydiv{align-self:center;margin:8px 0;padding:5px 12px;border-radius:8px;font-size:12px;background:#182229;color:#8696A0}
-[data-theme="light"] .daydiv{background:#FFFFFF;color:#54656F}
+[data-theme="light"] .daydiv{background:var(--panel);color:#54656F}
 .composer{background:#1F2C34;border-top:1px solid #2A3942;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
 [data-theme="light"] .composer{background:#F0F2F5;border-top:1px solid #D9DDE1}
 .composer textarea{background:#2A3942;border:1px solid transparent;border-radius:999px;padding:10px 14px;color:#E9EDEF}
-[data-theme="light"] .composer textarea{background:#FFFFFF;color:#111B21;border-color:#D9DDE1}
+[data-theme="light"] .composer textarea{background:var(--panel);color:var(--panel);border-color:#D9DDE1}
 .composer textarea::placeholder{color:#8696A0}
 .composer .send,.composer .send[data-empty="1"]{width:44px;height:44px;border:0;background:var(--accent);color:#FFFFFF}
 .composer .send svg.mic{display:none}
@@ -725,13 +742,13 @@ body[data-route="home"] .btns .btn,body[data-route="capture"] .btns .btn{
 .capsule{height:56px;border-radius:var(--r-card);padding:0 14px;gap:12px;
   border:1px solid transparent;
   background:linear-gradient(var(--panel2),var(--panel2)) padding-box,
-             linear-gradient(90deg,#7C3AED,#3B82F6) border-box;
+             linear-gradient(90deg,var(--accent),var(--accent)) border-box;
   box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .capsule .chipicon{flex:none;width:32px;height:32px;border-radius:999px;background:var(--accent);color:#FFFFFF;display:grid;place-items:center}
 .capsule .chipicon svg{width:17px;height:17px}
 .capsule .lbl{font-weight:600;font-size:15px;text-align:start;color:var(--ink)}
 .capsule .chev{color:var(--muted);opacity:.9}
-[data-theme="light"] .capsule{background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(90deg,#7C3AED,#3B82F6) border-box;box-shadow:0 10px 24px rgba(15,15,18,.10)}
+[data-theme="light"] .capsule{background:linear-gradient(var(--panel),#FFFFFF) padding-box,linear-gradient(90deg,var(--accent),var(--accent)) border-box;box-shadow:0 10px 24px rgba(15,15,18,.10)}
 
 /* the two actions sit at the bottom of the content area, above the assistant bar */
 body[data-route="home"] main,body[data-route="capture"] main{min-height:calc(100dvh - 58px)}
@@ -763,8 +780,8 @@ html[lang="en"] .howto li{direction:ltr}
 html[lang="en"] .howto li>span{text-align:start}
 /* the assistant reads as a raised bar over the page, not a row inside it */
 .capsule{box-shadow:0 16px 36px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.07) inset;
-  border-color:rgba(124,58,237,.32)}
-[data-theme="light"] .capsule{background:#fff;box-shadow:0 14px 30px rgba(16,16,20,.16);border-color:rgba(124,58,237,.22)}
+  border-color:rgba(14,90,82,.32)}
+[data-theme="light"] .capsule{background:var(--panel);box-shadow:0 14px 30px rgba(16,16,20,.16);border-color:rgba(14,90,82,.22)}
 
 /* ---- capture at 392: heading, description, two matched buttons, instructions under them,
    one gap above and below every block ---- */
@@ -802,7 +819,7 @@ p,.caplead,.leadbox p,.caps li>span,.howto li>span,.small,.chatfoot{unicode-bidi
 .hdmark{width:30px;height:30px;border-radius:8px}
 @media (max-width:899px){
   body[data-route="capture"] main{padding-top:40px}
-  body[data-route="capture"] .panel.cap h1{background:linear-gradient(90deg,#8B5CF6,#3B82F6);
+  body[data-route="capture"] .panel.cap h1{background:var(--accent);
     -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   body[data-route="capture"] .panel.cap .btns{max-width:none}
   body[data-route="capture"] .panel.cap .btns .btn{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
@@ -811,13 +828,13 @@ p,.caplead,.leadbox p,.caps li>span,.howto li>span,.small,.chatfoot{unicode-bidi
   body[data-route="capture"] .caps li{text-align:center;justify-items:center;grid-template-columns:1fr;gap:6px}
   body[data-route="capture"] .caps li::before{margin:0 auto}
   .capsule{inset-inline:44px;height:50px;border-radius:999px;border:1.5px solid transparent;
-    background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,#8B5CF6,#3B82F6) border-box;
-    box-shadow:0 20px 40px rgba(0,0,0,.6),0 6px 14px rgba(124,58,237,.35)}
-  [data-theme="light"] .capsule{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#8B5CF6,#3B82F6) border-box;
-    box-shadow:0 18px 36px rgba(16,16,20,.2),0 6px 14px rgba(124,58,237,.25)}
+    background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(90deg,var(--accent),var(--accent)) border-box;
+    box-shadow:0 20px 40px rgba(0,0,0,.6),0 6px 14px rgba(14,90,82,.35)}
+  [data-theme="light"] .capsule{background:linear-gradient(var(--panel),#fff) padding-box,linear-gradient(90deg,var(--accent),var(--accent)) border-box;
+    box-shadow:0 18px 36px rgba(16,16,20,.2),0 6px 14px rgba(14,90,82,.25)}
 }
 body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){color:#fff}
-body[data-route="capture"] .panel.cap h1{font-family:"Montserrat","PlexArabic",system-ui,sans-serif;font-weight:800}
+body[data-route="capture"] .panel.cap h1{font-family:"Montserrat","Almarai",system-ui,sans-serif;font-weight:800}
 /* the floating assistant pill never covers content: reserve its height (74 offset + 50 pill + 24 air) */
 body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 
@@ -855,12 +872,12 @@ body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc
     padding:0 18px;gap:0;box-shadow:0 20px 38px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
   .capsule::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--panel);z-index:1}
   .capsule::after{content:"";position:absolute;inset:1.5px -1.5px -1.5px -1.5px;border-radius:inherit;border:1.5px solid transparent;
-    background:linear-gradient(90deg,#8B5CF6,#3B82F6) border-box;
+    background:linear-gradient(90deg,var(--accent),var(--accent)) border-box;
     -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;z-index:0}
   .capsule .ledring{display:block;position:absolute;inset:-1px;border-radius:inherit;z-index:2;
     pointer-events:none;padding:1.5px;
-    background:conic-gradient(from var(--led),rgba(139,92,246,0) 0deg 310deg,#7C3AED 336deg,#E9D5FF 352deg,rgba(139,92,246,0) 360deg);
+    background:conic-gradient(from var(--led),rgba(14,90,82,0) 0deg 310deg,var(--accent) 336deg,var(--tint) 352deg,rgba(14,90,82,0) 360deg);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;
     animation:ledspin 6s linear infinite}
@@ -869,7 +886,7 @@ body[data-route="capture"] main,body[data-route="home"] main{padding-bottom:calc
   .capsule .chev{position:absolute;inset-inline-end:16px;top:50%;margin-top:-9px;z-index:3;opacity:.45;
     transform:scale(.8)}
   [data-theme="light"] .capsule{background:none;box-shadow:0 16px 30px rgba(16,16,20,.18)}
-  [data-theme="light"] .capsule::before{background:#fff}
+  [data-theme="light"] .capsule::before{background:var(--panel)}
 }
 /* coming back to the app inside the same visit: the same beats, no waiting */
 #boot.quick .bword span,#boot.quick .brule,#boot.quick .btag,#boot.quick .bmark{
@@ -913,7 +930,7 @@ body[data-nav="0"] .capsule{bottom:calc(16px + env(safe-area-inset-bottom))}
 .top #askbtn{color:var(--muted);background:transparent;border:1px solid transparent}
 body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22);border-color:var(--acc38)}
 [data-theme="light"] .top #askbtn{color:var(--muted);background:transparent;border-color:transparent}
-[data-theme="light"] body[data-route="chat"] .top #askbtn{color:#6D28D9;background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.30)}
+[data-theme="light"] body[data-route="chat"] .top #askbtn{color:var(--accent);background:rgba(14,90,82,.10);border-color:rgba(14,90,82,.30)}
 
 /* ---- home (the screen headed "Photograph a specimen"): one column width, one centred group,
    centred section label, and no separate band behind the assistant pill ---- */
@@ -932,11 +949,11 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
 
 /* ---- capture uses the same components as home, which is the version he approved ---- */
 @media (max-width:899px){
-  body[data-route="capture"] .panel.cap h1{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:400;
+  body[data-route="capture"] .panel.cap h1{font-family:"Fraunces","ElMessiri",Georgia,serif;font-size:24px;font-weight:400;
     line-height:1.25;letter-spacing:-.2px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
     text-align:center}
   body[data-route="capture"] .caps{padding:16px;text-align:start}
-  body[data-route="capture"] .caps h2{font-family:"Fraunces","PlexArabic",sans-serif;font-size:12px;
+  body[data-route="capture"] .caps h2{font-family:"Fraunces","Almarai",sans-serif;font-size:12px;
     letter-spacing:.48px;font-weight:600;color:var(--muted);margin:0 0 12px;text-align:center}
   body[data-route="capture"] .caps ol{gap:8px}
   body[data-route="capture"] .caps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;
@@ -987,20 +1004,20 @@ body[data-route="enc"] .minphoto p.small{padding-inline:2px 10px;margin-inline-e
 
 /* ---- one accent, and one gradient that marks the single action on a screen ---- */
 body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){
-  background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff;border:0}
+  background:var(--accent);color:#fff;border:0}
 [data-theme="light"] body[data-route="home"] .btns .btn:not(.ghost),
-[data-theme="light"] body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff}
+[data-theme="light"] body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){background:var(--accent);color:var(--panel)}
 
 /* ---- the opening: the wordmark arrives, colour sweeps it, the rule and tagline settle, the mark
    grows. Timed to be over well inside a second and a half, because the app is the point. ---- */
-#boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
+#boot{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;
   align-items:center;justify-content:center;padding:24px}
 #boot.out{opacity:0;transition:opacity .2s ease;pointer-events:none}
 .bword{display:flex;direction:ltr;font-family:"Fraunces",Georgia,serif;font-size:44px;line-height:1;letter-spacing:.01em}
 .bword span{opacity:0;transform:translateY(5px);
   animation:bin .26s cubic-bezier(.2,.8,.2,1) forwards, bfill .30s ease forwards;
-  background-image:linear-gradient(90deg,#A231FD,#5563EE),linear-gradient(#F3F1FB,#F3F1FB);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  color:var(--ink);
+  -webkit-background-clip:text;background-clip:text;
   background-size:0% 100%,100% 100%;background-repeat:no-repeat,no-repeat}
 .bword span:nth-child(1){animation-delay:.03s,.12s}
 .bword span:nth-child(2){animation-delay:.06s,.15s}
@@ -1010,16 +1027,16 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
 .bword span:nth-child(6){animation-delay:.18s,.27s}
 @keyframes bin{to{opacity:1;transform:none}}
 @keyframes bfill{to{background-size:100% 100%,100% 100%}}
-.brule{width:0;height:1px;background:rgba(243,241,251,.35);margin:14px 0 12px;
+.brule{width:0;height:1px;background:var(--line);margin:14px 0 12px;
   animation:brule .22s cubic-bezier(.2,.8,.2,1) .34s forwards}
 @keyframes brule{to{width:132px}}
-.btag{margin:0;font-size:13px;letter-spacing:.2px;color:rgba(243,241,251,.62);opacity:0;transform:translateY(4px);
+.btag{margin:0;font-size:13px;letter-spacing:.2px;color:var(--muted);opacity:0;transform:translateY(4px);
   animation:bin .22s cubic-bezier(.2,.8,.2,1) .38s forwards}
 .bmark{margin-top:26px;opacity:0;transform:scale(.6);animation:bmark .24s cubic-bezier(.2,.9,.2,1) .42s forwards}
-.bmark img{width:56px;height:56px;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(162,49,253,.35)}
+.bmark img{width:56px;height:56px;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(180,101,42,.35)}
 @keyframes bmark{to{opacity:1;transform:scale(1)}}
 #boot.slow .bmark::after{content:"";display:block;width:56px;height:2px;margin-top:14px;border-radius:2px;
-  background:linear-gradient(90deg,transparent,rgba(162,49,253,.75),transparent);animation:bslow 1.1s linear infinite}
+  background:linear-gradient(90deg,transparent,rgba(180,101,42,.75),transparent);animation:bslow 1.1s linear infinite}
 @keyframes bslow{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
 /* coming back to the app inside the same visit: the same beats, no waiting */
 #boot.quick .bword span,#boot.quick .brule,#boot.quick .btag,#boot.quick .bmark{
@@ -1063,7 +1080,7 @@ body[data-nav="0"] .capsule{bottom:calc(16px + env(safe-area-inset-bottom))}
 .top #askbtn{color:var(--muted);background:transparent;border:1px solid transparent}
 body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22);border-color:var(--acc38)}
 [data-theme="light"] .top #askbtn{color:var(--muted);background:transparent;border-color:transparent}
-[data-theme="light"] body[data-route="chat"] .top #askbtn{color:#6D28D9;background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.30)}
+[data-theme="light"] body[data-route="chat"] .top #askbtn{color:var(--accent);background:rgba(14,90,82,.10);border-color:rgba(14,90,82,.30)}
 
 /* ---- home (the screen headed "Photograph a specimen"): one column width, one centred group,
    centred section label, and no separate band behind the assistant pill ---- */
@@ -1082,11 +1099,11 @@ body[data-route="chat"] .top #askbtn{color:var(--accent2);background:var(--acc22
 
 /* ---- capture uses the same components as home, which is the version he approved ---- */
 @media (max-width:899px){
-  body[data-route="capture"] .panel.cap h1{font-family:"Fraunces",Georgia,serif;font-size:24px;font-weight:400;
+  body[data-route="capture"] .panel.cap h1{font-family:"Fraunces","ElMessiri",Georgia,serif;font-size:24px;font-weight:400;
     line-height:1.25;letter-spacing:-.2px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor;
     text-align:center}
   body[data-route="capture"] .caps{padding:16px;text-align:start}
-  body[data-route="capture"] .caps h2{font-family:"Fraunces","PlexArabic",sans-serif;font-size:12px;
+  body[data-route="capture"] .caps h2{font-family:"Fraunces","Almarai",sans-serif;font-size:12px;
     letter-spacing:.48px;font-weight:600;color:var(--muted);margin:0 0 12px;text-align:center}
   body[data-route="capture"] .caps ol{gap:8px}
   body[data-route="capture"] .caps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;
@@ -1134,47 +1151,6 @@ html[lang="en"] body[data-route="enc"] #app .item{direction:ltr}
    and the photo credit gets a margin so it does not run to the edge */
 html[lang="en"] body[data-route="enc"] #totop{inset-inline-start:18px;inset-inline-end:auto}
 body[data-route="enc"] .minphoto p.small{padding-inline:2px 10px;margin-inline-end:2px}
-
-/* ---- one accent, and one gradient that marks the single action on a screen ---- */
-body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){
-  background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff;border:0}
-[data-theme="light"] body[data-route="home"] .btns .btn:not(.ghost),
-[data-theme="light"] body[data-route="capture"] .panel.cap .btns .btn:not(.ghost){background:linear-gradient(90deg,#A231FD,#5563EE);color:#fff}
-
-/* ---- the opening: the wordmark types on, colour fills it, the rule and tagline settle, the mark grows ---- */
-#boot{position:fixed;inset:0;z-index:9999;background:#0E0B18;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;padding:24px}
-#boot.out{opacity:0;transition:opacity .4s ease;pointer-events:none}
-.bword{display:flex;direction:ltr;font-family:"Fraunces",Georgia,serif;font-size:44px;line-height:1;letter-spacing:.01em}
-.bword span{opacity:0;transform:translateY(6px);
-  animation:bin .42s cubic-bezier(.2,.8,.2,1) forwards, bfill .55s ease forwards;
-  background-image:linear-gradient(90deg,#A231FD,#5563EE),linear-gradient(#F3F1FB,#F3F1FB);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-size:0% 100%,100% 100%;background-repeat:no-repeat,no-repeat}
-.bword span:nth-child(1){animation-delay:.04s,.30s}
-.bword span:nth-child(2){animation-delay:.10s,.34s}
-.bword span:nth-child(3){animation-delay:.16s,.38s}
-.bword span:nth-child(4){animation-delay:.22s,.42s}
-.bword span:nth-child(5){animation-delay:.28s,.46s}
-.bword span:nth-child(6){animation-delay:.34s,.50s}
-@keyframes bin{to{opacity:1;transform:none}}
-@keyframes bfill{to{background-size:100% 100%,100% 100%}}
-.brule{width:0;height:1px;background:rgba(243,241,251,.35);margin:14px 0 12px;
-  animation:brule .5s cubic-bezier(.2,.8,.2,1) .66s forwards}
-@keyframes brule{to{width:132px}}
-.btag{margin:0;font-size:13px;letter-spacing:.2px;color:rgba(243,241,251,.62);opacity:0;transform:translateY(4px);
-  animation:bin .45s cubic-bezier(.2,.8,.2,1) .76s forwards}
-.bmark{margin-top:26px;opacity:0;transform:scale(.55);animation:bmark .5s cubic-bezier(.2,.9,.2,1) 1s forwards}
-.bmark img{width:56px;height:56px;border-radius:14px;display:block;box-shadow:0 12px 30px rgba(162,49,253,.35)}
-@keyframes bmark{to{opacity:1;transform:scale(1)}}
-#boot.slow .bmark::after{content:"";display:block;width:56px;height:2px;margin-top:14px;border-radius:2px;
-  background:linear-gradient(90deg,transparent,rgba(162,49,253,.75),transparent);animation:bslow 1.1s linear infinite}
-@keyframes bslow{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
-@media (prefers-reduced-motion: reduce){
-  .bword span,.brule,.btag,.bmark{animation:none;opacity:1;transform:none;background-size:100% 100%}
-  .brule{width:132px}
-  #boot.out{transition:none}
-}
 
 /* ---- the article's property rows use the whole panel: label against the reading edge, value against the
    far edge, one baseline per row, and a hairline between them ---- */
@@ -1189,34 +1165,12 @@ body[data-route="home"] .btns .btn:not(.ghost),body[data-route="capture"] .panel
    would sit on top of a value wherever it lands: it steps aside while an article is open */
 body:has(#minpanel) #totop{display:none}
 
-/* ---- the Capture screen sits on the same crystal ground as the landing page, blurred and darkened so it
-   reads as depth behind the cards rather than as a picture. The scrim keeps the body text and the
-   how-it-works rows at the contrast they already had. ---- */
-/* the ground sits above the page colour and below the content: the body goes transparent on these two
-   screens and the colour moves to the root, so a fixed layer can live underneath everything else */
-html{background:#0E0B18}
-body[data-route="home"],body[data-route="capture"],body[data-route="signin"],body[data-route="signup"]{background:transparent}
-#cground{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:none}
-body[data-route="capture"] #cground,body[data-route="home"] #cground,
-body[data-route="signin"] #cground,body[data-route="signup"] #cground{display:block}
-#cground svg{width:100%;height:100%;display:block;transform:scale(1.1);filter:blur(10px) saturate(1.1) brightness(1.5)}
-/* a third lighter, so the app reads at the encyclopedia's weight
-   desktop: the same facets stay crisp instead of blurring into a smear, matching the encyclopedia */
-@media (min-width:900px){#cground svg{filter:saturate(1.1) brightness(1.5)}}
-/* the landing's facets are hairlines at 13% opacity, which a blur erases: give the same geometry enough
-   weight to survive the blur and read as planes of light behind the cards */
-#cground svg path{stroke:rgba(167,139,250,.37);stroke-width:2.4;fill:rgba(139,92,246,.09);fill-opacity:1}
-#cground svg line{stroke:rgba(140,150,255,.28);stroke-width:2.2}
-#cground::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 80% at 50% 0%,rgba(14,11,24,.26),rgba(14,11,24,.40) 60%,rgba(14,11,24,.54) 100%)}
-@media (prefers-reduced-motion:no-preference){#cground svg{animation:cgIn .5s ease-out both}}
-@keyframes cgIn{from{opacity:0}to{opacity:1}}
 
 /* the chat bubble is the themed one next to the profile: the accent fills the bubble itself and its own
    outline follows the same shape, so it does not read as a twin of the plain profile icon */
-.top #askbtn svg .bub{fill:url(#chatgrad);stroke:rgba(214,196,255,.92);stroke-width:1.1}
+.top #askbtn svg .bub{fill:var(--accent);stroke:var(--accent);stroke-width:1.1}
 .top #askbtn svg .dot{fill:none;stroke:#fff;stroke-width:1.7}
-.top #askbtn{color:#fff;background:var(--acc22);border-color:rgba(162,49,253,.45)}
+.top #askbtn{color:#fff;background:var(--acc22);border-color:rgba(180,101,42,.45)}
 
 /* ---- the two actions on the Capture screen are raised controls; everything below them is information ---- */
 body[data-route="home"] .panel.cap .btns .btn,
@@ -1225,7 +1179,7 @@ body[data-route="capture"] .panel.cap .btns .btn{
   transform:translateY(-1px)}
 body[data-route="home"] .panel.cap .btns .btn.ghost,
 body[data-route="capture"] .panel.cap .btns .btn.ghost{
-  background:linear-gradient(180deg,rgba(86,64,140,.55),rgba(52,38,92,.55));
+  background:linear-gradient(180deg,rgba(14,90,82,.55),rgba(14,90,82,.55));
   border:1px solid rgba(178,150,255,.34);
   box-shadow:0 12px 26px rgba(0,0,0,.46),0 1px 0 rgba(255,255,255,.16) inset}
 body[data-route="home"] .panel.cap .howto,
@@ -1234,7 +1188,7 @@ body[data-route="capture"] .panel.cap .howto{
 
 /* ---- the nav floats over the page instead of docking to the bottom, and it is on every screen ---- */
 nav.tabs{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;
-  background:rgba(22,16,38,.62);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);
+  background:rgba(32,38,43,.62);backdrop-filter:none saturate(1.25);-webkit-backdrop-filter:none saturate(1.25);
   border:1px solid rgba(255,255,255,.10);box-shadow:0 14px 34px rgba(0,0,0,.42);border-top:1px solid rgba(255,255,255,.10)}
 body[data-nav="0"] nav.tabs{transform:none}
 
@@ -1271,8 +1225,8 @@ body:not([data-route="home"]):not([data-route="capture"]):not([data-route="ident
 /* ---- the nav carries no surface at all: the blur is what separates it from the page, a step heavier
    than anything else, and it darkens what passes under it so the icons stay legible over a photograph ---- */
 nav.tabs{background:transparent;border:0;box-shadow:none;border-radius:0;
-  backdrop-filter:blur(30px) saturate(1.35) brightness(.78);
-  -webkit-backdrop-filter:blur(30px) saturate(1.35) brightness(.78);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
   /* the blur fades in at the top edge so it never reads as a strip with a border */
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 12px,#000 34px);
   mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.55) 12px,#000 34px)}
@@ -1284,14 +1238,14 @@ nav.tabs button[data-route="more"]{color:#B98CFF}
 nav.tabs button.avatar{color:#A6C4FF}
 /* with no panel doing the work, the current destination is full colour, full weight, and lit */
 nav.tabs button[aria-current="true"]{opacity:1;color:var(--accent2);font-weight:800}
-nav.tabs button[aria-current="true"] svg{filter:drop-shadow(0 0 9px rgba(162,49,253,.9))}
+nav.tabs button[aria-current="true"] svg{filter:drop-shadow(0 0 9px rgba(180,101,42,.9))}
 nav.tabs button svg{width:23px;height:23px}
 
 /* the box is back: a rounded panel whose shape is where the blur sits, with no fill and no border */
 nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:22px;
   border:0;background:transparent;box-shadow:none;
-  backdrop-filter:blur(34px) saturate(1.4) brightness(.8);
-  -webkit-backdrop-filter:blur(34px) saturate(1.4) brightness(.8);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 10px,#000 28px);
   mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 10px,#000 28px)}
 
@@ -1300,32 +1254,16 @@ html[lang="en"] .inwrap .in{padding-left:14px;padding-right:64px}
 html[lang="en"] .authcard .inwrap .in{padding-left:14px;padding-right:52px}
 html[lang="en"] .inwrap .eye{inset-inline-end:auto;right:6px}
 
-  /* the ground is alive: cells drift on their own clock, the layer underneath drifts slower for depth */
-  @keyframes cgdrift{0%{transform:translate3d(-2.4%,-1.6%,0) scale(1.05)}50%{transform:translate3d(1.9%,1.3%,0) scale(1.08)}100%{transform:translate3d(-2.4%,-1.6%,0) scale(1.05)}}
-  @keyframes cgcell{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(5px,-6.5px,0)}100%{transform:translate3d(0,0,0)}}
-  #cground > svg{animation:cgdrift 34s ease-in-out infinite;transform-origin:50% 45%}
-  #cground > svg > path{animation:cgcell 17s ease-in-out infinite}
-  #cground > svg > path:nth-of-type(2){animation-duration:19s;animation-delay:-9s}
-  #cground > svg > path:nth-of-type(3){animation-duration:15s;animation-delay:-21s}
-  #cground > svg > path:nth-of-type(4){animation-duration:22s;animation-delay:-33s}
-  #cground > svg > path:nth-of-type(5){animation-duration:16s;animation-delay:-15s}
-  #cground > svg > path:nth-of-type(6){animation-duration:18s;animation-delay:-27s}
-  #cground > svg > path:nth-of-type(7){animation-duration:14s;animation-delay:-6s}
-  #cground > svg > path:nth-of-type(8){animation-duration:21s;animation-delay:-38s}
-  #cground > svg > path:nth-of-type(9){animation-duration:15.5s;animation-delay:-18s}
-  #cground > svg > path:nth-of-type(10){animation-duration:19.5s;animation-delay:-30s}
-  #cground > svg > path:nth-of-type(11){animation-duration:17.5s;animation-delay:-12s}
-  @media (prefers-reduced-motion:reduce){#cground > svg,#cground > svg > path{animation:none}}
 
 /* Sign in: one centred block, a coloured wordmark, and typed text in the palette */
 .authcard h1,.authcard .authsub,.authcard .authlink{text-align:center}
 .authcard .authlink{display:flex;justify-content:center;margin-top:14px}
-#brand{color:#CDB2FF}
-#brand:hover{color:#DCC8FF}
-.in,input,textarea{color:#EADFFF}
+#brand{color:var(--ink)}
+#brand:hover{color:var(--accent)}
+.in,input,textarea{color:var(--tint)}
 body .authcard h1,body .authcard .authsub{text-align:center}
 body .authcard .authlink{text-align:center;justify-content:center}
-.in,input[type=password],input[type=email],input[type=text],textarea{color:#EADFFF}
+.in,input[type=password],input[type=email],input[type=text],textarea{color:var(--tint)}
 
 /* bidi, as a rule rather than a patch: every content container takes its paragraph direction from its own
    first strong character, so English strings keep their punctuation on the right inside the RTL structure */
@@ -1371,9 +1309,9 @@ body .authcard .authlink{text-align:center;justify-content:center}
 
 /* the drawer is a sheet: opaque, its own header, the page dimmed behind it and its nav out of the way */
 .drawer{background:rgba(5,3,12,.92)}
-.drawerpanel{background:#150F28;border-inline-end:1px solid rgba(255,255,255,.07);width:min(304px,84vw);
+.drawerpanel{background:var(--panel);border-inline-end:1px solid rgba(255,255,255,.07);width:min(304px,84vw);
   padding:0 12px calc(16px + env(safe-area-inset-bottom));gap:2px}
-[data-theme="light"] .drawerpanel{background:#FBFAFE}
+[data-theme="light"] .drawerpanel{background:var(--panel)}
 body[data-menu="1"] nav.tabs,body[data-menu="1"] .capsule{display:none}
 .drawerhead{display:flex;align-items:center;gap:10px;padding:12px 2px 10px;margin-bottom:4px;
   border-bottom:1px solid rgba(255,255,255,.07)}
@@ -1391,18 +1329,18 @@ body[data-menu="1"] nav.tabs,body[data-menu="1"] .capsule{display:none}
    reading through as a wash. Only the large surfaces get it, because a blur per list row is what stutters. */
 .grid>.panel,.authcard,.chatwrap .bub,.composer .crow,.capsule{
   background:rgba(30,23,52,.62);
-  -webkit-backdrop-filter:blur(22px) saturate(1.35);
-  backdrop-filter:blur(22px) saturate(1.35);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
   border:1px solid rgba(255,255,255,.10);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.28)}
 /* the drawer is a surface, not a pane: nothing behind it may read through. Frosted glass fails on phones
    without backdrop-filter and the page text came through legible, so the panel is opaque and keeps no blur */
-.drawerpanel{background:#150F28;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;
+.drawerpanel{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;
   border-inline-end:1px solid rgba(255,255,255,.07);box-shadow:0 0 40px rgba(0,0,0,.5);
   box-sizing:border-box;max-width:100vw;overflow-x:hidden;overflow-y:auto;
   padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .drawerpanel>*{min-width:0;max-width:100%}
-[data-theme="light"] .drawerpanel{background:#FBFAFE}
+[data-theme="light"] .drawerpanel{background:var(--panel)}
 .composer .crow{background:rgba(30,23,52,.70)}
 [data-theme="light"] .drawerpanel,[data-theme="light"] .grid>.panel,[data-theme="light"] .authcard,
 [data-theme="light"] .chatwrap .bub,[data-theme="light"] .composer .crow,[data-theme="light"] .capsule{
@@ -1422,13 +1360,13 @@ body[data-menu="1"] nav.tabs,body[data-menu="1"] .capsule{display:none}
 :root{
   --gutter:16px; --card-pad:16px; --stack:14px;
   --hair:1px solid rgba(243,241,251,.10);
-  --card-bg:#1A1430; --card-bg-2:#211938;
-  --chip-bg:rgba(162,49,253,.13); --chip-line:rgba(162,49,253,.40);
+  --card-bg:var(--panel); --card-bg-2:var(--panel2);
+  --chip-bg:rgba(180,101,42,.13); --chip-line:rgba(180,101,42,.40);
 }
 [data-theme="light"]{
   --hair:1px solid rgba(15,15,18,.10);
-  --card-bg:#FFFFFF; --card-bg-2:#F5F3FA;
-  --chip-bg:rgba(162,49,253,.08); --chip-line:rgba(162,49,253,.32);
+  --card-bg:var(--panel); --card-bg-2:var(--panel2);
+  --chip-bg:rgba(180,101,42,.08); --chip-line:rgba(180,101,42,.32);
 }
 main{padding:var(--gutter) var(--gutter) var(--clear,84px)}
 .grid{gap:var(--stack)}
@@ -1446,7 +1384,6 @@ main{padding:var(--gutter) var(--gutter) var(--clear,84px)}
 .chip[aria-pressed="true"],.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .btn{border-radius:var(--r-ctl)}
 /* one background layer: the live ground, behind every route */
-#cground{position:fixed;inset:0;z-index:-1}
 body{background:var(--bg)}
 /* the describe field: the mic sits inside the field, never over it */
 .fieldwrap{position:relative}
@@ -1468,12 +1405,12 @@ html.kbopen .chatwrap{height:calc(var(--vvh, 100dvh) - 56px)}
 /* the chat screen does not scroll as a page: the column owns the height and the list scrolls inside it */
 body[data-route="chat"]{overflow:hidden}
 body[data-route="chat"] main{padding:0;height:calc(var(--vvh, 100dvh) - 58px);overflow:hidden}
-body[data-route="chat"] .chatwrap{height:100%}
+body[data-route="chat"] .chatwrap{background:var(--bg)}
 /* the chat column is pinned between the top bar and the bottom of the visible area, so the
    composer sits on the home indicator and, with the keyboard open, on the keyboard */
 body[data-route="chat"] main{position:fixed;top:58px;left:0;right:0;padding:0;overflow:hidden;
   height:calc(var(--vvh, 100dvh) - 58px);display:flex;flex-direction:column}
-body[data-route="chat"] .chatwrap{flex:1 1 auto;height:auto;min-height:0;display:flex;flex-direction:column}
+body[data-route="chat"] .chatwrap{background:var(--bg)}
 body[data-route="chat"] .chatwrap .chatscroll{flex:1 1 auto;min-height:0;overflow-y:auto}
 body[data-route="chat"] .chatwrap .composer{flex:0 0 auto;margin-top:auto}
 /* the tab bar is hidden on the chat route, so its reserved padding must not survive: without this
@@ -1510,7 +1447,7 @@ html.kbopen body[data-route="describe"] .panel .small{display:none}
 .treehead.treebtn .chev{flex:0 0 auto;transition:transform .16s ease}
 
 /* light theme too: the drawer stays a solid surface in both themes */
-[data-theme="light"] .drawerpanel{background:#FBFAFE;backdrop-filter:none;-webkit-backdrop-filter:none}
+[data-theme="light"] .drawerpanel{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}
 
 /* drawer group labels and rows both start at the reading edge, in either direction */
 .drawerpanel .dgroup,.drawerpanel .draweritem{text-align:start}
@@ -1673,11 +1610,11 @@ body[data-route="profile"] main{padding-bottom:170px}
 
 /* one button system: 46px tall, pill, the same purple gradient as the landing, a press you can see */
 .btn{min-height:46px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
-  padding:12px 20px;font-weight:700;background:linear-gradient(135deg,#8B5CF6 0%,#6D28D9 55%,#4F46E5 100%);
-  color:#fff;border:0;box-shadow:0 8px 22px rgba(124,58,237,.28);
+  padding:12px 20px;font-weight:700;background:var(--accent);
+  color:#fff;border:0;box-shadow:0 8px 22px rgba(14,90,82,.28);
   transition:transform .12s ease-out,box-shadow .12s ease-out,filter .12s ease-out}
 .btn:hover{filter:brightness(1.05)}
-.btn:active{transform:scale(.98);box-shadow:0 4px 14px rgba(124,58,237,.26)}
+.btn:active{transform:scale(.98);box-shadow:0 4px 14px rgba(14,90,82,.26)}
 .btn.ghost{background:var(--panel2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
 .btn.ghost:active{transform:scale(.98)}
 .btn.sm{min-height:40px;padding:8px 15px;font-size:14px}
@@ -1689,29 +1626,13 @@ nav.tabs button{min-height:44px}
 
 /* the chat wears the mineral theme: a violet glow at the top, a faint facet weave, a cooler glow at the foot.
    Painted as layered gradients so there is no image to load and nothing to composite on every frame. */
-.chatwrap{position:relative;background-color:#0B141A;
-  background-image:
-    radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.30),rgba(139,92,246,0) 62%),
-    radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.16),rgba(34,211,238,0) 66%),
-    repeating-linear-gradient(118deg,rgba(255,255,255,.022) 0 1px,rgba(255,255,255,0) 1px 22px),
-    linear-gradient(180deg,rgba(124,58,237,.10) 0%,rgba(124,58,237,0) 42%)}
-[data-theme="light"] .chatwrap{background-color:#F7F4EF;
-  background-image:
-    radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.16),rgba(139,92,246,0) 62%),
-    radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.12),rgba(34,211,238,0) 66%),
-    repeating-linear-gradient(118deg,rgba(20,20,30,.025) 0 1px,rgba(20,20,30,0) 1px 22px)}
+.chatwrap{position:relative;background:var(--bg)}
+
 .chatwrap .bub{box-shadow:0 2px 10px rgba(0,0,0,.18)}
 
 /* the chat theme, forced above any later rule: violet glow at the top, facet weave, cooler glow at the foot */
-body[data-route="chat"] .chatwrap{position:relative;background-color:#0B141A;background-image:
-  radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.30),rgba(139,92,246,0) 62%),
-  radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.16),rgba(34,211,238,0) 66%),
-  repeating-linear-gradient(118deg,rgba(255,255,255,.022) 0 1px,rgba(255,255,255,0) 1px 22px),
-  linear-gradient(180deg,rgba(124,58,237,.10) 0%,rgba(124,58,237,0) 42%)}
-[data-theme="light"] body[data-route="chat"] .chatwrap{background-color:#F7F4EF;background-image:
-  radial-gradient(120% 55% at 88% -6%,rgba(139,92,246,.16),rgba(139,92,246,0) 62%),
-  radial-gradient(95% 45% at 6% 104%,rgba(34,211,238,.12),rgba(34,211,238,0) 66%),
-  repeating-linear-gradient(118deg,rgba(20,20,30,.025) 0 1px,rgba(20,20,30,0) 1px 22px)}
+body[data-route="chat"] .chatwrap{background:var(--bg)}
+
 
 /* press: no grey tap flash, no square outline, a short scale with the gradient's own glow */
 html{-webkit-tap-highlight-color:transparent}
@@ -1719,13 +1640,13 @@ html{-webkit-tap-highlight-color:transparent}
   -webkit-tap-highlight-color:transparent;transition:transform .11s ease-out,box-shadow .11s ease-out,filter .11s ease-out,background-color .11s ease-out}
 .btn:focus{outline:none}
 .btn:focus-visible,.chip:focus-visible,.iconbtn:focus-visible,.draweritem:focus-visible,nav.tabs button:focus-visible{
-  outline:2px solid #A78BFA;outline-offset:2px;border-radius:inherit}
+  outline:2px solid var(--accent2);outline-offset:2px;border-radius:inherit}
 .btn:active,.btn.is-pressed{transform:scale(.97);filter:brightness(1.04);
-  box-shadow:0 4px 14px rgba(124,58,237,.45),0 0 0 3px rgba(139,92,246,.22)}
+  box-shadow:0 4px 14px rgba(14,90,82,.45),0 0 0 3px rgba(14,90,82,.22)}
 .btn.ghost:active,.btn.ghost.is-pressed{transform:scale(.97);background:var(--line);box-shadow:none;filter:none}
 .chip:active,.chip.is-pressed{transform:scale(.96);filter:brightness(1.12)}
-.draweritem:active,.draweritem.is-pressed{transform:scale(.99);background:rgba(139,92,246,.26)}
-.iconbtn:active,.iconbtn.is-pressed{transform:scale(.94);background:rgba(139,92,246,.28)}
+.draweritem:active,.draweritem.is-pressed{transform:scale(.99);background:rgba(14,90,82,.26)}
+.iconbtn:active,.iconbtn.is-pressed{transform:scale(.94);background:rgba(14,90,82,.28)}
 @media (prefers-reduced-motion:reduce){.btn,.chip,.iconbtn,.draweritem{transition:none}
   .btn:active,.btn.is-pressed,.chip:active,.chip.is-pressed,.iconbtn:active,.iconbtn.is-pressed,.draweritem:active{transform:none}}
 
@@ -1761,12 +1682,8 @@ nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;transform:none}
 body[data-route="home"][data-nav="0"] nav.tabs,body[data-route="capture"][data-nav="0"] nav.tabs{transform:none}
 
 /* ---- global-readiness pass: focus, targets, contrast, home steps, chat toolbar ---- */
-label.btn:focus-within{outline:2px solid #A78BFA;outline-offset:2px}
-.btn{background:linear-gradient(135deg,#7C3AED 0%,#6D28D9 55%,#4F46E5 100%)}
-.chip{min-height:44px}
-.btn.sm{min-height:44px}
-.seg .segb{min-height:44px}
-.srowdel{width:44px;height:44px}
+label.btn:focus-within{outline:2px solid var(--accent2);outline-offset:2px}
+.btn{background:var(--accent);height:44px}
 #langbtn{width:auto;min-width:44px;height:44px;padding:0 10px;font-size:13px;font-weight:800;letter-spacing:.4px}
 .homesteps{list-style:none;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0 0;padding:0}
 .homesteps li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
@@ -1780,9 +1697,87 @@ label.btn:focus-within{outline:2px solid #A78BFA;outline-offset:2px}
 .chattable td{border:1px solid var(--line);padding:5px 8px;text-align:start}
 @media (prefers-reduced-motion:reduce){.drawer,.drawerpanel{transition:none!important;animation:none!important}}
 html.cvd{--accent:#0072B2;--accent2:#56B4E9;--ok:#009E73;--warn:#E69F00;--bad:#D55E00}
-html.cvd .btn{background:linear-gradient(135deg,#0072B2,#005A8C)}
-
-/* sunlight/field mode: one-tap larger targets and stronger contrast */
-html.fieldmode{--ink:#FFFFFF;--muted:#E8E8F0}
+html.cvd .btn{background:var(--accent);--muted:#E8E8F0}
 html.fieldmode .btn,html.fieldmode .chip,html.fieldmode .item,html.fieldmode .drow{min-height:56px;font-size:1.05em}
 html.fieldmode .small{font-size:.95em}
+
+/* ============================================================
+   A+B+C components: museum base, field mode, learning accents
+   ============================================================ */
+body{background:var(--page)}
+.top{background:var(--bar);border-bottom:1px solid var(--line);gap:8px;padding:8px 12px}
+.top .hdmark{border-radius:9px}
+.top .title{font-family:"Fraunces","ElMessiri",serif;font-size:19px;font-weight:700;margin:0}
+.top .iconbtn{background:var(--panel);border:1px solid var(--line);color:var(--ink);min-width:44px;min-height:44px}
+.top #askbtn{color:var(--accent2);background:var(--tint);border-color:var(--line)}
+.top #askbtn svg .bub{fill:var(--accent);stroke:var(--accent)}
+.top #searchbtn{color:var(--accent)}
+nav.tabs{grid-template-columns:repeat(5,1fr);background:var(--bar);border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{min-height:52px;font-size:11.5px;font-weight:700;color:var(--muted);border-radius:12px;gap:3px}
+nav.tabs button svg{width:23px;height:23px}
+nav.tabs button[aria-current="page"]{color:var(--accent)}
+nav.tabs button.fabwrap{color:var(--accent)}
+nav.tabs .fab{width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--on-accent);
+  display:grid;place-items:center;margin-top:-24px;border:4px solid var(--bg);box-shadow:var(--shadow-sm)}
+nav.tabs .fab svg{width:25px;height:25px}
+@media (min-width:900px){
+  nav.tabs{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;gap:6px;
+    inset-inline:0;bottom:auto;top:61px;border-top:0;border-bottom:1px solid var(--line);padding:6px 12px}
+  nav.tabs button{grid-auto-flow:column;min-height:44px;font-size:14px;padding:8px 14px}
+  nav.tabs button[aria-current="page"]{background:var(--tint);color:var(--accent)}
+  nav.tabs .fab{width:auto;height:auto;border:0;border-radius:999px;margin:0;padding:8px 16px;box-shadow:none}
+  nav.tabs .fab svg{width:20px;height:20px}
+  main{padding-top:76px}
+}
+.panel,.howto,.leadbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:none}
+.btn{background:var(--accent);color:var(--on-accent);border-radius:14px;box-shadow:var(--shadow-sm)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--ink);min-height:44px}
+.chip.on,.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card)}
+.drow{background:var(--panel)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* home hero: a real specimen, museum label, one primary action */
+.hero.herocard{max-width:640px;margin:0 auto;text-align:start;background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;padding:0;gap:0}
+.hero .herophoto{position:relative}
+.hero .herophoto img{display:block;width:100%;height:210px;object-fit:cover}
+.hero .herotag{position:absolute;top:12px;inset-inline-start:12px;background:var(--accent);color:var(--on-accent);
+  border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+.hero .herotx{padding:16px;display:grid;gap:10px}
+.hero h1{font-size:clamp(26px,6vw,36px);margin:0}
+.hero .btns{display:grid;gap:10px}
+.hero .btns .sub{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.homesteps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.homesteps li{display:flex;gap:10px;align-items:flex-start}
+.homesteps b{background:var(--tint);color:var(--accent);border-radius:50%;width:26px;height:26px;
+  display:grid;place-items:center;flex:0 0 auto;font-size:13px}
+.destgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:14px auto 0}
+.destcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:14px;text-align:start;color:var(--ink);font:inherit;min-height:96px;cursor:pointer}
+.destcard b{display:block;margin:6px 0 2px}
+.destcard span{font-size:13px;color:var(--muted)}
+.destcard .dic{width:26px;height:26px;color:var(--accent)}
+.destcard:nth-child(2) .dic{color:var(--c2)} .destcard:nth-child(3) .dic{color:var(--c4)}
+.destcard:nth-child(4) .dic{color:var(--c5)}
+.howto.dest{max-width:640px;margin:14px auto 0}
+/* C: learning & discovery mineral colours, rounded and credible */
+body[data-route="learn"] .panel,body[data-route="start"] .panel{border-radius:22px}
+body[data-route="learn"] .chip.on{background:var(--c2);border-color:var(--c2);color:#fff}
+[data-theme="dark"] body[data-route="learn"] .chip.on{color:#1C1408}
+body[data-route="learn"] .bar>i{background:var(--c2)}
+body[data-route="learn"] h1,body[data-route="learn"] h2{color:var(--accent)}
+/* B field mode: bigger targets, stronger separation (with sunlight pref) */
+html.fieldmode{font-size:118%}
+html.fieldmode .btn,html.fieldmode .chip,html.fieldmode .draweritem,html.fieldmode .item{min-height:56px}
+html.fieldmode nav.tabs button{min-height:60px;font-size:13px}
+[data-theme="dark"] .panel,[data-theme="dark"] .item,[data-theme="dark"] .howto{border-color:var(--line)}
+[data-theme="dark"] .btn{box-shadow:none}
+.drawerpanel{background:var(--panel);border-inline-start:1px solid var(--line)}
+.draweritem{border-bottom:1px solid var(--hair);border-radius:0;min-height:48px}
+.draweritem.on{color:var(--accent);font-weight:700}
+.composer{background:var(--bar);border-top:1px solid var(--line)}
+.chatwrap .bub{border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.chattitle{font-size:17px;margin:0}

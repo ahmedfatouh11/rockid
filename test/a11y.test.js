@@ -18,9 +18,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 /* routes whose first heading is not h1, or that skip a level (baseline d206f5b).
    chat renders no heading at all. Design replacement should clear this list. */
-const KNOWN_HEADING_DEBT = new Set(['enc','rocks','identify','guided','kit','map','notebook',
-  'about','describe','chat','tree','mylib','save',           // no h1 (start at h2 / none)
-  'settings','compare','tools','start','help','search','fieldtests']);    // h1 -> h3 skip
+const KNOWN_HEADING_DEBT = new Set([]); /* cleared by the A+B+C redesign: normalizeHeadings + chat h1 */    // h1 -> h3 skip
 
 function scanRoute(h) {
   const ids = [...h.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
@@ -106,14 +104,15 @@ function scanRoute(h) {
   await ok('contrast: theme tokens meet WCAG AA (text 4.5:1, accent 3:1) in dark + light', () => {
     const css = read('app/app.css');
     const tokens = sel => {
-      const m = css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\{([^}]*)\\}'));
-      assert.ok(m, 'token block not found: ' + sel);
+      const at = css.indexOf(sel + '{');
+      assert.ok(at >= 0, 'token block not found: ' + sel);
+      const m = [null, css.slice(at + sel.length + 1, css.indexOf('}', at))];
       const o = {};
       for (const d of m[1].split(';')) { const [k, v] = d.split(':').map(s => s && s.trim()); if (k && k.startsWith('--')) o[k] = v; }
       return o;
     };
-    const dark = tokens(':root');
-    const light = Object.assign({}, dark, tokens('[data-theme="light"]'));
+    const light = tokens(':root,[data-theme="light"]');
+    const dark = Object.assign({}, light, tokens('[data-theme="dark"]'));
     const lum = hex => {
       assert.ok(/^#[0-9a-f]{6}$/i.test(hex), 'token is not a hex colour: ' + hex);
       const f = i => { const v = parseInt(hex.substr(i, 2), 16) / 255;
