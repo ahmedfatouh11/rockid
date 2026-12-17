@@ -482,6 +482,13 @@ def rock_article_en(e):
     R = Refs()
     if cit:
         R, cc = cit_refs(cit)
+        # paragraph-level sources must survive alongside the citation audit,
+        # or psrc marks point at refs that are never listed (granofels/BGS)
+        for k, v in (lg.get('refs') or {}).items():
+            t = v[0] if v else ''
+            u = v[1] if len(v) > 1 else None
+            lbl = t if t and not ARABIC.search(t) else src_label(t, u)
+            R.add(k, E(lbl) + (' · ' + E(u) if u else ''), u, raw=True)
     elif r2:
         srcs = [(x.get('label'), x.get('url')) for x in [r2.get('usgs')] if isinstance(r2.get('usgs'), dict)]
         if r2.get('wp'):
