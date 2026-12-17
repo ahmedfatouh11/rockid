@@ -16,7 +16,7 @@ const goTargets = h => new Set([...h.matchAll(/App\.(?:go|tab)\('([a-z]+)'\)/g)]
 /* routes reached only with context/state, by design (not orphans) */
 const CONTEXTUAL = new Set(['result', 'rock', 'regions', 'save', 'library', 'more', 'mylib', 'reset']); // reset: only via recovery email link; mylib: via save/profile
 /* deep-link gaps at baseline: real routes the #hash allowlist does not open */
-const KNOWN_DEEP_LINK_GAPS = new Set(['mylib', 'save', 'rock', 'more', 'notebook']); // notebook deep link is account-guarded -> signin with returnTo
+const KNOWN_DEEP_LINK_GAPS = new Set(['save', 'rock', 'more']); // transient/overlay by design; mylib+notebook deep-link directly (device-local)
 
 function routerRoutes() {
   const app = read('app/app.js');

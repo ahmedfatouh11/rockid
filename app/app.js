@@ -47,6 +47,7 @@ function blankTests() {
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
 const BUILD = "b-redesign-20261218";
+let ULIB = { entries: [] }; // declared early: cold deep link to mylib renders before the library section loads
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2988,7 +2989,7 @@ const ROUTES = ["home", "capture", "identify", "enc", "rocks", "tree", "guided",
   "save", "describe", "chat", "search", "compare", "learn", "workspace", "privacy", "tools",
   "fieldtests", "correct", "start", "help", "smartcapture", "labels", "classroom", "modes"];
 const NAV_TRANSIENT = { result: 1, rock: 1, regions: 1, save: 1 };
-const NAV_GUARDED = { mylib: 1, notebook: 1 };
+const NAV_GUARDED = {}; // samples/notebook are device-local: no sign-in wall (account stays optional)
 const NAV_KEY = "lithos.nav.v1";
 let navStack = [], navIndex = -1, navSuppress = false;
 
@@ -4105,7 +4106,6 @@ onScrollTop();
    Matching uses the photo features only; the fields make it a full record.
    ===================================================================== */
 const ULIB_KEY = "rockid.userlib.1";
-let ULIB = { entries: [] };
 try {
   const raw = localStorage.getItem(ULIB_KEY);
   if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.entries)) ULIB = o; }

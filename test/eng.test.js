@@ -196,9 +196,8 @@ async function main() {
     assert.strictEqual(a.run('S.rockId'), 'granite');
     a.history.back();
     assert.strictEqual(a.run('S.route'), 'home', 'back from deep link stays in app');
-    const b = loadApp({ url: 'http://localhost/app/#notebook' });   // legacy + guarded
-    assert.strictEqual(b.run('S.route'), 'signin');
-    assert.strictEqual(b.run('S.returnTo'), 'notebook');
+    const b = loadApp({ url: 'http://localhost/app/#notebook' });   // legacy; samples are device-local, no sign-in wall
+    assert.strictEqual(b.run('S.route'), 'notebook');
     const c = loadApp({ url: 'http://localhost/app/#/result' });     // transient
     assert.strictEqual(c.run('S.route'), 'capture');
     assert.ok(c.run('S.flash').length > 0);
