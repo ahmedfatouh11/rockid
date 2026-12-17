@@ -72,16 +72,15 @@ ok('main photos: only granofels may lack one, and it is honestly hot-linked', ()
   assert.strictEqual(Object.keys(D.credits).length, 76);
 });
 
-ok('species index: count, QIDs unique, duplicates are the documented four', () => {
-  assert.strictEqual(species.items.length, 6328);
-  assert.strictEqual(new Set(species.items.map(s => s.q)).size, 6328);
+ok('species index: count, QIDs unique, verified duplicates removed', () => {
+  assert.strictEqual(species.items.length, 6324);
+  assert.strictEqual(new Set(species.items.map(s => s.q)).size, 6324);
   const byName = {};
   for (const s of species.items) (byName[s.en.toLowerCase()] = byName[s.en.toLowerCase()] || []).push(s.q);
   const dups = Object.entries(byName).filter(([, v]) => v.length > 1).map(([k]) => k).sort();
-  // Duplicate Wikidata items; merging changes the advertised count, so this
-  // list may only shrink together with every 6,328 string. See
-  // docs/encyclopedia-data-audit.md.
-  assert.deepStrictEqual(dups, ['greenwoodite', 'nixonite', 'wakefieldite-']);
+  // Four duplicate Wikidata items were verified and removed in the integrated
+  // pass; the honest advertised count is 6,324 everywhere.
+  assert.deepStrictEqual(dups, []);
   assert.ok(/not verified/.test(species.note), 'Arabic labels must stay flagged unverified');
 });
 

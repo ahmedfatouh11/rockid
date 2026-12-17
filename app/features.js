@@ -385,7 +385,7 @@
   function helpView() {
     var items = [
       [L('التعرّف من صورة', 'Identify from a photo'), L('من الرئيسية: صوّر أو اختر من المعرض، ثم أجب عن الأسئلة. النتيجة تقدير مع بدائل، والاختبار الميداني يؤكد.', 'From Home: photograph or pick from gallery, then answer the questions. The result is an estimate with alternatives; the field test confirms.')],
-      [L('الموسوعة والفهرس', 'Encyclopedia and index'), L('٢٧٧ مادة بمصادرها، وفهرس ٦٣٢٨ نوعًا معدنيًا بالأسماء والصيغ. ابحث بالعربي أو الإنجليزي.', '277 sourced entries and a 6,328-species index of names and formulas. Search in Arabic or English.')],
+      [L('الموسوعة والفهرس', 'Encyclopedia and index'), L('٢٧٧ مادة بمصادرها، وفهرس ٦٣٢٤ نوعًا معدنيًا بالأسماء والصيغ. ابحث بالعربي أو الإنجليزي.', '277 sourced entries and a 6,324-species index of names and formulas. Search in Arabic or English.')],
       [L('المقارنة والاختبارات', 'Compare and tests'), L('قارن نوعين لترى الفرق الحاسم، واتبع الاختبارات الموجّهة بأمان.', 'Compare two types for the decisive difference, and follow the guided tests safely.')],
       [L('مساحة النقاش', 'Discussion workspace'), L('للطالب والدكتور والمعيد وأي مجموعة: منشورات وأسئلة وإجابة أفضل. تعمل على جهازك الآن؛ المزامنة تحتاج تفعيل الخادم.', 'For students, professors, TAs and any group: posts, questions, best answers. Works on your device now; sync needs backend activation.')],
       [L('تصوير ذكي وملصقات QR', 'Smart capture and QR labels'), L('إرشاد زاوية ثانية ومقياس قبل التعرّف، وملصقات QR للعينات تُولَّد وتُمسح دون اتصال.', 'Second-angle and scale guidance before identifying, plus QR specimen labels generated and scanned offline.')],

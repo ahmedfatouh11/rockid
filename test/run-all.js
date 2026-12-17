@@ -4,7 +4,8 @@
 const { spawnSync } = require('child_process');
 const path = require('path');
 const SUITES = ['identify.test.js', 'qa.test.js', 'perf.test.js', 'i18n.test.js',
-  'a11y.test.js', 'links.test.js', 'flows.test.js', 'integration.test.js'];
+  'a11y.test.js', 'links.test.js', 'flows.test.js', 'integration.test.js',
+  'features.test.js', 'eng.test.js', 'data.test.js'];
 let failed = 0;
 for (const s of SUITES) {
   console.log('\n=== test/' + s + ' ===');

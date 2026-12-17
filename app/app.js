@@ -2788,7 +2788,7 @@ function menuHTML() {
     [L("أدوات", "Tools"), [["search", null], ["smartcapture", null], ["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["labels", null], ["modes", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
     [L("تعلّم ونقاش", "Learn & discuss"), [["learn", null], ["classroom", null], ["workspace", null]]],
     [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["privacy", null], ["help", null], ["about", "about_title"]]],
-    [L("حسابي", "My account"), [["profile", "nav_profile"]]]
+    [L("حسابي", "My account"), [["profile", "nav_profile"], ["notebook", "nav_notebook"], ["mylib", "nav_mylib"]]]
   ];
   for (const g of GROUPS) {
     h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';

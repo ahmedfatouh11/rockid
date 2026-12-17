@@ -14,7 +14,7 @@ const { ROOT, runner } = require('./harness');
 const { ok, finish } = runner('links');
 const REPORT = process.argv.includes('--report');
 const SKIP_DIRS = new Set(['.git', 'build', 'test', 'source', 'provenance', 'supabase', 'node_modules']);
-const DEV_HARNESS = new Set(['app/render.html']); // stale render tool: not linked, not precached (asserted below)
+const DEV_HARNESS = new Set(); // stale app/render.html was deleted in the integrated pass
 
 function walk(dir, ext, out) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -68,7 +68,8 @@ function crawl() {
     assert.ok(refs >= 9000, 'crawl shrank: ' + refs + ' refs');
     assert.deepStrictEqual(broken.slice(0, 20), [], broken.length + ' broken refs');
   });
-  await ok('dev harness app/render.html stays unlinked and unprecached', () => {
+  await ok('stale dev harness app/render.html is gone and unreferenced', () => {
+    assert.ok(!fs.existsSync(path.join(ROOT, 'app/render.html')), 'app/render.html should be deleted');
     for (const f of ['index.html', 'app/index.html', 'sw.js', 'app/sw.js'])
       assert.ok(!fs.readFileSync(path.join(ROOT, f), 'utf8').includes('render.html'), f + ' references render.html');
   });

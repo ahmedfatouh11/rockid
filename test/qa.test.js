@@ -13,10 +13,10 @@ function ok(name, fn) { const r = fn(); if (r && r.then) return r.then(() => { p
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/data.json'), 'utf8'));
 const species = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/mineral_index.json'), 'utf8')).items;
 const mins = D.minerals.concat(D.tier2), rocks = D.rocks.concat(D.rocks2), all = mins.concat(rocks);
-ok('counts 277 and 6328 match data', () => {
+ok('counts 277 and 6324 match data', () => {
   assert.strictEqual(mins.length, 76); assert.strictEqual(rocks.length, 201);
-  assert.strictEqual(all.length, 277); assert.strictEqual(species.length, 6328);
-  assert.strictEqual(D.counts.entries, 277); assert.strictEqual(D.counts.species, 6328);
+  assert.strictEqual(all.length, 277); assert.strictEqual(species.length, 6324);
+  assert.strictEqual(D.counts.entries, 277); assert.strictEqual(D.counts.species, 6324);
 });
 ok('no duplicate entry ids or species QIDs, no inverted ranges', () => {
   assert.strictEqual(new Set(all.map(e => e.id)).size, all.length);
