@@ -86,8 +86,9 @@ function curTheme() { return S.theme === "light" ? "light" : "dark"; }
 function persist() {
   try {
     localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
-    if (window.RockDB) RockDB.syncState({ specimens: S.specimens, kit: S.kit });
-  } catch (e) { /* private mode: keep working, just do not persist */ }
+    if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }); if (r && r.catch) r.catch(function () {}); }
+    return true;
+  } catch (e) { return false; }
 }
 function restore() {
   try {
@@ -97,7 +98,8 @@ function restore() {
     S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
     S.langChosen = r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
-    if (Array.isArray(r.specimens)) S.specimens = r.specimens;
+    if (Array.isArray(r.specimens)) S.specimens = r.specimens.filter(x => x && typeof x === "object").map(x => Object.assign({}, x,
+      { id: String(x.id != null ? x.id : Date.now() + Math.random()), tests: Object.assign({}, x.tests || {}) }));
     if (r.kit && typeof r.kit === "object") S.kit = r.kit;
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
@@ -1601,7 +1603,10 @@ function qhit(q,hay){return qscore(q,hay)>0}
 var HAY = new Map();
 function hayOf(x, parts) {
   var h = HAY.get(x);
-  if (h === undefined) { h = nzs((parts || []).join(" ")); HAY.set(x, h); }
+  if (h === undefined) {
+    h = nzs((parts || []).concat([x.alias || "", x.ar || "", x.en || "", x.id || ""]).join(" "));
+    HAY.set(x, h);
+  }
   return h;
 }
 function rankHits(list, partsOf) {
@@ -2018,8 +2023,8 @@ function attrDistinct(a, ranked) {
     const m = c.m || {}, v = a === "streak" ? String(m.streak || "").split(",").sort().join(",")
       : a === "lustre" ? (m.lustre || []).slice().sort().join(",")
       : a === "acid" ? String(m.acid)
-      : a === "magnet" ? String(!!m.magnetic)
-      : a === "heft" ? String(m.heft)
+      : a === "magnet" ? String(m.mag >= 1)
+      : a === "heft" ? heftOf(m)
       : a === "fracture" ? String(m.fracture || "") : "";
     set[v] = 1;
   }
@@ -2241,9 +2246,9 @@ function viewSettings() {
     '<input id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
-    '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=!this.value.trim()">' +
+    '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=false">' +
     '<div class="row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">' +
-    '<button class="btn" id="rockid-save"' + (keyOn ? '' : ' disabled') + ' onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
+    '<button class="btn" id="rockid-save" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     '<a class="btn ghost sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">' + esc(t("settings_key_get")) + '</a>' +
     (S.flash ? '<span class="small" style="color:var(--ok)">' + esc(S.flash) + '</span>' : '') + '</div>' +
     '<p class="small">' + esc(t("settings_free")) + '</p>' +
@@ -2337,7 +2342,7 @@ function viewSignUp() {
   const s = A.state(), e = S.suErr || {};
   let h = '<div class="grid"><section class="panel"><h1>' + esc(L("إنشاء حساب", "Create an account")) + '</h1>' +
     '<p class="small">' + esc(L("الحساب لعيّناتك ودفترك على هذا الجهاز، ويتزامن مع هذا الحساب فقط. التصوير والتعريف يعملان بلا حساب.",
-      "The account is for your samples and notebook on this device, and syncs to this account only. Capture and identification work without an account.")) + '</p>' +
+      "The account is for your samples and notebook on this device, and they stay on this device for now. Capture and identification work without an account.")) + '</p>' +
     authField("suFirst", L("الاسم الأول", "First name"), "text", S.su.first, e.first, "given-name") +
     authField("suLast", L("الاسم الأخير", "Last name"), "text", S.su.last, e.last, "family-name") +
     authField("suEmail", L("البريد الإلكتروني", "Email"), "email", S.su.email, e.email, "email") +
@@ -2715,7 +2720,7 @@ function render(top) {
   document.body.dataset.route = S.route;
   if (window.__navReset) window.__navReset();
   document.body.dataset.menu = S.menu ? "1" : "0";
-  markNames();
+  try { markNames(); } catch (e) { /* older engines without lookbehind: names stay plain text */ }
   syncChrome();
   if (focusId) {
     const n = document.getElementById(focusId);
@@ -2964,7 +2969,8 @@ const App = {
     const d = S.desc;
     const i = d.off.indexOf(k);
     if (i >= 0) d.off.splice(i, 1); else d.off.push(k);
-    const attrs = d.ans.attrs.filter(a => d.off.indexOf(a.key) < 0);
+    if (!d.ans.allAttrs) d.ans.allAttrs = d.ans.attrs.slice();
+    const attrs = d.ans.allAttrs.filter(a => d.off.indexOf(a.key) < 0);
     const ranked = [];
     const all = MIN.map(o => ["m", o]).concat(ROCKS.map(o => ["r", o]));
     for (const pair of all) {
@@ -3004,7 +3010,7 @@ const App = {
     S.inEmail = e; S.rec = "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { S.inErr = { email: "f_email" }; render(); return; }
     S.inErr = {};
-    A.recover(e).then(function (st) { S.rec = authMsg(st && st.notice === "offline" ? "offline" : "rec_sent"); render(); });
+    A.recover(e).then(function (st) { S.rec = authMsg(st && st.err ? st.err : "rec_sent"); render(); });
   },
   authResend() { const e = (((document.getElementById("inEmail") || {}).value || "") || S.inEmail || "").trim(); if (window.RockAuth) RockAuth.resend(e).then(render); },
   authOut() { if (window.RockAuth) RockAuth.signOut(); },
@@ -3050,6 +3056,7 @@ const App = {
   libMore() { S.libLimit = (S.libLimit || 60) + 60; render(); },
   openMineral(id) {
     /* the article opens inside the encyclopedia screen, so the shell, the language and the bar stay */
+    if (S.search && !mineralFiltered().some(z => z.id === id)) S.search = "";
     S.mineralId = id; S.route = "enc"; S.menu = false; render(true);
     scrollToPanel("minpanel");
   },
@@ -3204,9 +3211,18 @@ function loadPhoto(input) {
 
 function setPhoto(url) {
   const img = new Image();
+  const selTok = ++S.req;
   img.onload = async function () {
+    if (selTok !== S.req) return;
+    try { await setPhotoLoaded(img); }
+    catch (e) { S.flash = t("capture_badfile"); S.busy = false; render(); }
+  };
+  img.onerror = function () { if (selTok === S.req) { S.flash = t("capture_badfile"); render(); } };
+  img.src = url;
+}
+async function setPhotoLoaded(img) {
     if (!img.naturalWidth || !img.naturalHeight) { S.flash = t("capture_badfile"); render(); return; }
-    const tok = ++S.req;                 // a newer photo or a retake cancels everything below
+    const tok = S.req;                   // token assigned at selection time in setPhoto
     // one smaller JPEG for the screen and for the model: quicker to send, and always a real JPEG
     const sm = reduceTo(img, 1280), cv = document.createElement("canvas");
     cv.width = sm.w; cv.height = sm.h;
@@ -3246,9 +3262,6 @@ function setPhoto(url) {
     S.busy = !!S.key;
     render();
     if (S.key) askGemini(tok);
-  };
-  img.onerror = function () { S.flash = t("capture_badfile"); render(); };
-  img.src = url;
 }
 
 /* ---------- the photo answer ---------- */
@@ -3371,7 +3384,8 @@ async function askGemini(tok) {
 }
 
 function segment(img) {
-  const w = AW, h = Math.max(1, Math.round(img.height * AW / img.width));
+  const scale = Math.min(AW / img.width, 512 / Math.max(1, img.height));
+  const w = Math.max(2, Math.round(img.width * scale)), h = Math.max(2, Math.round(img.height * scale));
   const cv = document.createElement("canvas");
   cv.width = w; cv.height = h;
   const cx = cv.getContext("2d");

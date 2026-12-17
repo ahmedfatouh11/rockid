@@ -30,14 +30,14 @@ def rngen(a, b):
     if a is None or b is None: return None
     return '%g' % a if a == b else '%g–%g' % (a, b)
 LAB = d['labels']; L = d['long']; T2 = d.get('tier2', [])
-FRAC = {'conchoidal': ('محاري', 'conchoidal'), 'uneven': ('غير مستوٍ', 'uneven'), 'splintery': ('شظوي', 'splintery'), 'hackly': ('مسنّن', 'hackly'), 'earthy': ('ترابي', 'earthy')}
+FRAC = {'conchoidal': ('محاري', 'conchoidal'), 'uneven': ('غير مستوٍ', 'uneven'), 'splintery': ('شظوي', 'splintery'), 'hackly': ('مسنّن', 'hackly'), 'earthy': ('ترابي', 'earthy'), 'elastic': ('مرن', 'elastic'), 'flaky': ('رقائقي', 'flaky'), 'micaceous': ('رقائقي (ميكائي)', 'micaceous'), 'muscoviteceous': ('رقائقي (ميكائي)', 'micaceous'), 'uneven,earthy': ('غير مستوٍ، ترابي', 'uneven, earthy')}
 def lab(kind, k): return LAB.get(kind, {}).get(k, {'ar': k, 'en': k})
 CLASSES = [('silicates', 'السيليكات', 'Silicates', ['سيليكات']), ('carbonates', 'الكربونات', 'Carbonates', ['كربونات']),
            ('oxides', 'الأكاسيد والهيدروكسيدات', 'Oxides and hydroxides', ['أكسيد', 'هيدروكسيد', 'سيليكا مائية (شبه معدن)']),
            ('sulfides', 'الكبريتيدات', 'Sulfides', ['كبريتيد']), ('sulfates', 'الكبريتات', 'Sulfates', ['كبريتات']),
            ('halides', 'الهاليدات', 'Halides', ['هاليد']), ('phosphates', 'الفوسفات', 'Phosphates', ['فوسفات']),
            ('tungstates', 'التنجستات', 'Tungstates', ['تنجستات']), ('native', 'العناصر الحرة', 'Native elements', ['عنصر حر'])]
-RCLS = [('نارية', 'الصخور النارية', 'Igneous rocks'), ('رسوبية', 'الصخور الرسوبية', 'Sedimentary rocks'), ('متحولة', 'الصخور المتحولة', 'Metamorphic rocks')]
+RCLS = [('نارية', 'الصخور النارية', 'Igneous rocks'), ('رسوبية', 'الصخور الرسوبية', 'Sedimentary rocks'), ('متحولة', 'الصخور المتحولة', 'Metamorphic rocks'), ('بركانية', 'الصخور البركانية', 'Volcanic rocks')]
 # ---------------------------------------------------------------- normalised entries
 def mineral_lib(m):
     st = [lab('streak', k) for k in m['streak']]; lu = [lab('lustre', k) for k in m['lustre']]
@@ -272,7 +272,8 @@ def gallery(e, lang='ar'):
     for m in more:
         fname = (m.get('local') or '').split('/')[-1]
         if not fname: continue
-        items += ('<figure><img src="../../%s" alt="%s" loading="lazy" decoding="async">'
+        prefix = '../../' if lang == 'ar' else '../../../'
+        items += ('<figure><img src="' + prefix + '%s" alt="%s" loading="lazy" decoding="async">'
                   '<figcaption>%s <a href="%s" rel="noopener">%s</a> · %s %s</figcaption></figure>') % (
             E(fname), E(e['en']), E('صورة:' if lang == 'ar' else 'Photo:'), E(m.get('source') or ''),
             E(m.get('author') or ''), E('الترخيص:' if lang == 'ar' else 'Licence:'), lic_html(m.get('licence') or ''))

@@ -5,7 +5,7 @@
   var BASE = "https://csqanjeqmhfmxhqzypqk.supabase.co", KEY = "sb_publishable_dTznaBnEeYfPzMQF5xMb2g_iR6ylHAp";
   var LS = "rockid.auth.v1";
   var st = { user: null, busy: false, err: "", notice: "", wait: 0, need: false };
-  var tick = null;
+  var tick = null, gen = 0;
 
   function read() { try { return JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { return null; } }
   function write(v) { try { v ? localStorage.setItem(LS, JSON.stringify(v)) : localStorage.removeItem(LS); } catch (e) {} }
@@ -61,8 +61,9 @@
     },
     refresh: function () {
       var s = st.user; if (!s || !s.refresh) return Promise.resolve(null);
+      var myGen = gen;
       return call("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh })
-        .then(function (r) { if (r.ok) { adopt(r.j); if (window.App && App.refreshAuth) App.refreshAuth(); return st.user; } st.user = null; write(null); return null; });
+        .then(function (r) { if (myGen !== gen) return null; if (r.ok) { adopt(r.j); if (window.App && App.refreshAuth) App.refreshAuth(); return st.user; } st.user = null; write(null); return null; });
     },
     signUp: function (email, password, first, last) {
       st.busy = true; st.err = ""; st.notice = "";
@@ -102,6 +103,7 @@
       }).catch(function () { st.err = "offline"; return st; });
     },
     signOut: function () {
+      gen++;
       var s = st.user;
       st.user = null; write(null); st.err = ""; st.notice = "signed_out";
       if (s && s.access) call("/auth/v1/logout", {}, s.access).catch(function () {});

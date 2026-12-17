@@ -79,9 +79,13 @@ def mentry(m):
     return dict(kind='m', id=m['id'], ar=m['ar'], en=m['en'], formula=m.get('formula'), qid=m.get('qid'), t2=m if m['id'] in T2IDS else None)
 
 
+CORE_ROCK_IDS = {r['id'] for r in d['rocks']}
+
+
 def rentry(r):
-    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], alias=r.get('alias'), raw=r if r.get('keyMinerals') else None,
-                r2=None if r.get('keyMinerals') else r)
+    core = r['id'] in CORE_ROCK_IDS
+    return dict(kind='r', id=r['id'], ar=r['ar'], en=r['en'], cls=r['cls'], alias=r.get('alias'),
+                raw=r if core else None, r2=None if core else r)
 
 
 MINS = [mentry(m) for m in d['minerals']] + [mentry(m) for m in d.get('tier2', [])]
@@ -479,8 +483,10 @@ def rock_article_en(e):
     if cit:
         R, cc = cit_refs(cit)
     elif r2:
-        for n, u in ([(x.get('label'), x.get('url')) for x in [r2.get('usgs')] if isinstance(r2.get('usgs'), dict)] +
-                     [(None, r2.get('wp'))] if r2.get('wp') else []):
+        srcs = [(x.get('label'), x.get('url')) for x in [r2.get('usgs')] if isinstance(r2.get('usgs'), dict)]
+        if r2.get('wp'):
+            srcs.append((None, r2.get('wp')))
+        for n, u in srcs:
             if u:
                 R.add(u, src_label(n, u) + ' · ' + E(u), u, raw=True)
         for k, v in (r2.get('refs') or {}).items():

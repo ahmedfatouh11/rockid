@@ -50,7 +50,7 @@ const UI = {
     nb_count: "{n} عينة محفوظة على الجهاز", nb_tests: "الاختبارات المسجلة", nb_rock: "الصخر", nb_unit: "التكوين",
     about_title: "عن البرنامج", about_body: "Lithos: تعريف الصخور — نسخة الويب. نفس قاعدة بيانات تطبيق الأندرويد: {m} معدن و{r} نوع صخر و{f} تكوين مصري، وكلها دون اتصال. المُعرِّف يرتّب {mi} معدنًا و{ri} نوع صخر منها.",
     about_limits: "الخريطة طبقة مبسّطة للاسترشاد فقط. ونتائج التعريف احتمالات مبنية على ما سجّلته، وليست تحليلًا مخبريًا.",
-    about_privacy: "التعرّف والموسوعة يعملان على جهازك دون اتصال. الشبكة تُستخدم فقط عند: تنزيل نموذج التعرّف أول مرة (نحو ٢٥ ميغابايت)، أو سؤال Gemini بمفتاحك الخاص (تُرسل الصورة أو السؤال إلى جوجل)، أو تسجيل الدخول لمزامنة عيناتك ودفترك، أو فتح رابط صورة أصلية. بلا حساب وبلا مفتاح، لا يغادر شيء جهازك.",
+    about_privacy: "التعرّف والموسوعة يعملان على جهازك دون اتصال. الشبكة تُستخدم فقط عند: تنزيل نموذج التعرّف أول مرة (نحو ٢٥ ميغابايت)، أو سؤال Gemini بمفتاحك الخاص (تُرسل الصورة أو السؤال إلى جوجل)، أو تسجيل الدخول بحسابك (عيناتك ودفترك يبقيان على هذا الجهاز حاليًا)، أو فتح رابط صورة أصلية. بلا حساب وبلا مفتاح، لا يغادر شيء جهازك.",
     no_result: "بدون نتيجة", yes: "نعم", no: "لا", none: "لا يوجد", variable: "متغيّر",
     unknown: "غير محدد", clear_all: "امسح الكل"
   },
@@ -103,7 +103,7 @@ const UI = {
     nb_count: "{n} specimens saved on this device", nb_tests: "Recorded tests", nb_rock: "Rock", nb_unit: "Unit",
     about_title: "About", about_body: "Lithos: Rock Identifier — web edition. The same database as the Android app: {m} minerals, {r} rock types and {f} Egyptian units, all offline. The identifier ranks {mi} minerals and {ri} rock types of them.",
     about_limits: "The map is a simplified layer for guidance only. Identification results are probabilities based on what you recorded, not laboratory analysis.",
-    about_privacy: "Identification and the encyclopedia run on your device, offline. The network is used only for: the one-time model download (about 25 MB), asking Gemini with your own key (the photo or question goes to Google), signing in to sync your samples and notebook, or opening an original-photo link. With no account and no key, nothing leaves your device.",
+    about_privacy: "Identification and the encyclopedia run on your device, offline. The network is used only for: the one-time model download (about 25 MB), asking Gemini with your own key (the photo or question goes to Google), signing in (your samples and notebook stay on this device for now), or opening an original-photo link. With no account and no key, nothing leaves your device.",
     no_result: "No result", yes: "Yes", no: "No", none: "None", variable: "Variable",
     unknown: "not set", clear_all: "Clear all"
   }
@@ -185,7 +185,7 @@ Object.assign(UI.ar, {
   match_close: "النتائج متقاربة: لا يوجد نوع متقدّم بوضوح، والصورة وحدها لا تحسم. الاختبارات هي التي تفصل بينها.",
   model_title: "تقدير من النموذج",
   field_tests: "الاختبارات الميدانية",
-  settings_privacy: "افتراضيًا كل شيء على جهازك: التعرّف والموسوعة دون اتصال. اختياريًا: مفتاح Gemini يرسل الصورة أو السؤال إلى جوجل بمفتاحك، والحساب يزامن عيناتك ودفترك فقط. وكود التطبيق منشور للعموم، فلا تضع فيه شيئًا خاصًا.",
+  settings_privacy: "افتراضيًا كل شيء على جهازك: التعرّف والموسوعة دون اتصال. اختياريًا: مفتاح Gemini يرسل الصورة أو السؤال إلى جوجل بمفتاحك، والحساب لا يرفع عيناتك أو دفترك حاليًا؛ يبقيان على هذا الجهاز. وكود التطبيق منشور للعموم، فلا تضع فيه شيئًا خاصًا.",
   model_note: "تقدير من صورة واحدة، وليس تحليلًا مخبريًا. انظر إلى المطابقة على الجهاز أسفل منه وقارن.",
   local_title: "مطابقة على الجهاز",
   local_note: "تعمل دون اتصال ودون مفتاح: مقارنة بصرية مع صور المكتبة المحفوظة على الجهاز.",
@@ -231,7 +231,7 @@ Object.assign(UI.en, {
   match_close: "The results are close: no type leads clearly, and one photo cannot settle it. The tests are what separate them.",
   model_title: "Estimate from the model",
   field_tests: "Field tests",
-  settings_privacy: "By default everything stays on your device: identification and the encyclopedia work offline. Optionally, a Gemini key sends the photo or question to Google with your own key, and an account syncs only your samples and notebook. The app code is public, so never put anything private into it.",
+  settings_privacy: "By default everything stays on your device: identification and the encyclopedia work offline. Optionally, a Gemini key sends the photo or question to Google with your own key, and an account does not upload your samples or notebook yet; they stay on this device. The app code is public, so never put anything private into it.",
   model_note: "An estimate from one photo, not a lab result. Look at the on-device match below it and compare.",
   local_title: "On-device match",
   local_note: "Works with no internet and no key: a visual comparison against the library photos stored on the device.",

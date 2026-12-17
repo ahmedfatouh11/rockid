@@ -102,6 +102,38 @@ sources, and field/lab confirmation remain visible in the UX.
 - Max-logit crop aggregation and family scoring were left as measured
   (frozen candidate); robust aggregation is roadmap, gated on labelled data.
 
+### Review findings incorporated after independent read-only reviews
+Three independent reviews (design/UX, functional, accuracy) plus an
+encyclopedia audit were run against the baseline; confirmed findings fixed
+in this pass include, beyond the list above: service-worker precache now
+includes every boot script (`identify.js`, `rock.js`, `auth.js`, `bg.js`,
+`ui.js`, `mineral_index.json`); Identify magnet/heft questions were always
+hidden (`m.magnetic`/`m.heft` vs real `m.mag`/`heftOf`) — fixed; search
+haystack now always includes aliases; opening a filtered-out mineral clears
+the search; description ignore-chips can be re-enabled; Gemini key can now
+be cleared from Settings; password-recovery errors no longer report success;
+auth refresh cannot resurrect a signed-out session; corrupt/legacy specimen
+records are normalised on restore; photo selection token assigned at pick
+time with error handling and capped segmentation; `markNames` guarded for
+engines without regex lookbehind; account-sync copy corrected — samples and
+notebook are device-local today and the UI now says so.
+Encyclopedia generator fixes (source in `build/enc_site.py`/`enc_en.py`,
+pages regenerated locally, 120 files with small diffs): 190 broken English
+gallery images fixed (path depth), `ignimbrite`/`volcanic_ash` restored to
+the rocks list (volcanic class), English `coal` article restored (was
+misclassified, losing sources/sections), 5 English pages regained their
+USGS sources, fracture labels restored for 5 minerals. Broken internal
+encyclopedia links after regeneration: **0**.
+Known remaining issues (documented, not hidden): history/back is not a true
+route stack; account sync/partitioning not implemented; password-reset
+return-token handling missing; update flow has competing mechanisms;
+IndexedDB seeding is largely unused by search; notebook records don't store
+type id; Gemini `enough`/`note` not surfaced; confirmation question is
+weakly discriminating (often magnet=no); granite/granodiorite/pegmatite are
+indistinguishable on asked properties; benchmark harnesses
+(`nine_check.py` etc.) are stale and measure the colour matcher, not the
+rock loop. These are prioritised in Phase 2/3.
+
 ### Design / UX / menus & lists / global readiness
 - Home: 3-step guidance (Photograph → Compare → Confirm) and the on-device
   privacy/estimate line now render (strings existed unused); notebook row
