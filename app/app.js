@@ -1799,7 +1799,7 @@ function viewLibrary() {
     }
     h += '</div>';
   }
-  h += '</div></section>';
+  h += '</div>' + (window.LithosFeatures && LithosFeatures.nextActions ? LithosFeatures.nextActions(m.id) : '') + '</section>';
   h += longHTML(m.id);
   return h + '</div>';
 }
@@ -2043,7 +2043,7 @@ function viewRocks() {
     '<h3>' + esc(t("rocks_keyminerals")) + '</h3><div class="chips">' +
     (r.keyMinerals || []).map(id => { const m = MIN.find(z => z.id === id); return m
       ? '<a class="chip" href="#" onclick="App.openMineral(\'' + id + '\');return false">' + esc(nm(m)) + '</a>' : ''; }).join("") +
-    '</div></section>';
+    '</div>' + (window.LithosFeatures && LithosFeatures.nextActions ? LithosFeatures.nextActions(r.id) : '') + '</section>';
   h += longHTML(r.id);
   const sp = SPEC.filter(z => z.rock === r.id);
   if (sp.length) {
@@ -2215,7 +2215,13 @@ function viewNotebook() {
         '<span class="srowmain"><b>' + esc(sp.result || t("no_result")) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
         (day ? '<span class="srowdate">' + esc(day) + '</span>' : '') + '</button>' +
         '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(\'' + esc(String(sp.id)) + '\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
-        '</div>';
+        '</div>' +
+        '<div class="row" style="gap:8px;flex-wrap:wrap;margin:4px 0 10px">' +
+        '<button class="btn ghost sm" onclick="App.labelForSpecimen(\'' + esc(String(sp.id)) + '\')">' + esc(L("ملصق QR", "QR label")) + '</button>' +
+        (rock ? '<button class="btn ghost sm" onclick="App.discussType(\'' + rock.id + '\')">' + esc(L("ناقش في المساحة", "Discuss in workspace")) + '</button>' +
+          '<button class="btn ghost sm" onclick="App.chat({kind:\'r\',id:\'' + rock.id + '\'})">' + esc(L("اسأل الذكاء", "Ask AI")) + '</button>' +
+          '<button class="btn ghost sm" onclick="App.cmpSet(\'A\',\'' + rock.id + '\');App.go(\'compare\')">' + esc(L("قارن", "Compare")) + '</button>' : '') +
+        '<button class="btn ghost sm" onclick="App.pdfReport()">' + esc(L("تقرير للطباعة", "Printable report")) + '</button></div>';
     }
     h += '</section>';
     /* the two exports sit in their own card above the tab bar */
@@ -2309,6 +2315,11 @@ function viewResult() {
   if (S.rock) h += rockCard();
   if (S.match && (S.answer || S.error)) h += matchCard();
   if (S.match && S.shot && S.route === "result") h += saveCard();
+  if (window.LithosFeatures && LithosFeatures.nextActions) {
+    const topId = (S.modelRank && S.modelRank[0] && S.modelRank[0].id) ||
+      (S.match && S.match.rocks && S.match.rocks[0] && S.match.rocks[0].id) || null;
+    h += '<section class="panel">' + LithosFeatures.nextActions(topId) + '</section>';
+  }
   h += '</div>';
   return h;
 }
@@ -2582,6 +2593,7 @@ function routeView() {
     case "profile": return viewProfile();
     case "search": case "compare": case "learn": case "workspace": case "privacy":
     case "tools": case "fieldtests": case "correct": case "start": case "help":
+    case "smartcapture": case "labels": case "classroom": case "modes":
       return window.LithosFeatures ? LithosFeatures.view(S.route) : viewHome();
     case "signin": return viewSignIn();
     case "signup": return viewSignUp();
@@ -2701,7 +2713,9 @@ const ROUTE_LABELS = {
   fieldtests: ["اختبارات ميدانية", "Field tests"], correct: ["تصحيح النتيجة", "Correct a result"],
   start: ["جولة تعريفية", "Getting started"], help: ["مساعدة", "Help"],
   signin: ["تسجيل الدخول", "Sign in"], signup: ["إنشاء حساب", "Create account"],
-  reset: ["تعيين كلمة مرور جديدة", "Set a new password"], save: ["حفظ عينة", "Save sample"]
+  reset: ["تعيين كلمة مرور جديدة", "Set a new password"], save: ["حفظ عينة", "Save sample"],
+  smartcapture: ["تصوير ذكي موجّه", "Guided smart capture"], labels: ["ملصقات QR للعينات", "QR specimen labels"],
+  classroom: ["الفصل الدراسي والمهام", "Classroom and assignments"], modes: ["أوضاع متخصصة وحزم مناطق", "Specialist modes and region packs"]
 };
 function routeTitle() {
   if (S.route === "home") return L("Lithos: تعريف الصخور والمعادن", "Lithos: Rock Identifier");
@@ -2771,8 +2785,8 @@ function menuHTML() {
     esc(du ? L("حسابي", "My account") : L("تسجيل الدخول", "Sign in")) +
     (du && du.email ? '<span class="small" style="display:block;opacity:.72;font-weight:500">' + esc(du.email) + '</span>' : '') + '</button>';
   const GROUPS = [
-    [L("أدوات", "Tools"), [["search", null], ["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
-    [L("تعلّم ونقاش", "Learn & discuss"), [["learn", null], ["workspace", null]]],
+    [L("أدوات", "Tools"), [["search", null], ["smartcapture", null], ["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["labels", null], ["modes", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
+    [L("تعلّم ونقاش", "Learn & discuss"), [["learn", null], ["classroom", null], ["workspace", null]]],
     [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["privacy", null], ["help", null], ["about", "about_title"]]],
     [L("حسابي", "My account"), [["profile", "nav_profile"]]]
   ];
@@ -2781,6 +2795,9 @@ function menuHTML() {
     const FEAT_LABELS = { compare: ["مقارنة نوعين", "Compare two types"], fieldtests: ["اختبارات ميدانية", "Field tests"],
       tools: ["أدوات الحقل", "Field tools"], learn: ["تعلّم واختبر نفسك", "Learn & quiz"],
       search: ["بحث شامل", "Universal search"], workspace: ["مساحة النقاش", "Discussion workspace"], privacy: ["الخصوصية وبياناتي", "Privacy & my data"],
+      smartcapture: ["تصوير ذكي موجّه", "Guided smart capture"], labels: ["ملصقات QR للعينات", "QR specimen labels"],
+      classroom: ["الفصل الدراسي والمهام", "Classroom & assignments"],
+      modes: ["أحافير وأحجار كريمة وشرائح", "Fossils, gems & thin sections"],
       help: ["مساعدة وجولة تعريفية", "Help & tour"] };
     for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' +
       esc(n[1] ? t(n[1]) : L(FEAT_LABELS[n[0]][0], FEAT_LABELS[n[0]][1])) + '</button>';
@@ -2956,7 +2973,7 @@ function authDo(which) {
 const ROUTES = ["home", "capture", "identify", "enc", "rocks", "tree", "guided", "kit", "regions", "map",
   "mylib", "notebook", "settings", "about", "profile", "signin", "signup", "reset", "result", "rock",
   "save", "describe", "chat", "search", "compare", "learn", "workspace", "privacy", "tools",
-  "fieldtests", "correct", "start", "help"];
+  "fieldtests", "correct", "start", "help", "smartcapture", "labels", "classroom", "modes"];
 const NAV_TRANSIENT = { result: 1, rock: 1, regions: 1, save: 1 };
 const NAV_GUARDED = { mylib: 1, notebook: 1 };
 const NAV_KEY = "lithos.nav.v1";
@@ -2967,6 +2984,7 @@ function navParams(route) {
   if (route === "rocks") return { id: S.rockId || "" };
   if (route === "search") return { q: S.uq || "" };
   if (route === "chat" && S.chat && S.chat.ctx) return { ctx: S.chat.ctx.kind + ":" + S.chat.ctx.id };
+  if (route === "labels" && S.labelSel && S.labelSel.kind === "specimen") return { specimen: String(S.labelSel.id) };
   return {};
 }
 function navHash(entry) {
@@ -2976,12 +2994,17 @@ function navHash(entry) {
   const qs = [];
   if (p.q) qs.push("q=" + encodeURIComponent(p.q));
   if (p.ctx) qs.push("ctx=" + encodeURIComponent(p.ctx));
+  if (p.specimen) qs.push("specimen=" + encodeURIComponent(p.specimen));
   if (qs.length) h += "?" + qs.join("&");
   return h;
 }
 function navParse(hash) {
   let h = String(hash || "").replace(/^#\/?/, "");
   if (!h) return null;
+  let qm;
+  if ((qm = /^specimen:(.+)$/.exec(h))) return { route: "labels", params: { specimen: decodeURIComponent(qm[1]) } };
+  if ((qm = /^entry:([mr]):(.+)$/.exec(h))) return qm[1] === "r" ? { route: "rocks", params: { id: decodeURIComponent(qm[2]) } } : { route: "enc", params: { id: decodeURIComponent(qm[2]) } };
+  if (/^workspace:.+$/.test(h)) return { route: "workspace", params: {} };
   const qi = h.indexOf("?");
   const query = qi >= 0 ? h.slice(qi + 1) : "";
   if (qi >= 0) h = h.slice(0, qi);
@@ -2996,7 +3019,7 @@ function navParse(hash) {
   query.split("&").forEach(kv => {
     const i = kv.indexOf("="); if (i < 0) return;
     const k = kv.slice(0, i);
-    if (k === "q" || k === "ctx") { try { params[k] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
+    if (k === "q" || k === "ctx" || k === "specimen") { try { params[k] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
   });
   return { route: route, params: params };
 }
@@ -3009,6 +3032,8 @@ function navApplyParams(entry) {
     if (p.id && ROCKS_ALL.some(z => z.id === p.id)) S.rockId = p.id;
   } else if (entry.route === "search") {
     if (p.q != null) S.uq = p.q;
+  } else if (entry.route === "labels" && p.specimen) {
+    S.labelSel = { kind: "specimen", id: p.specimen };
   } else if (entry.route === "chat" && p.ctx) {
     const bits = String(p.ctx).split(":");
     if (bits.length === 2) S.chat.ctx = { kind: bits[0] === "r" ? "r" : "m", id: bits[1] };
@@ -3952,6 +3977,8 @@ function viewCapture() {
     '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>' +
     '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>' +
     '</div>';
+  h += '<div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="App.go(\'smartcapture\')">' +
+    esc(L("تصوير ذكي موجّه: زاوية ثانية ومقياس", "Guided smart capture: second angle and scale")) + '</button></div>';
   if (S.shot) h += '<button class="btn ghost sm" onclick="App.go(\'regions\')">' + esc(t("capture_last")) + '</button>';
   if (S.flash) h += '<p class="small" role="alert" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</section></div>';
@@ -3993,6 +4020,7 @@ function viewRegions() {
 }
 
 restore();
+window.addEventListener('lithos:features', function () { render(); });
 navInit();   /* deep link / continue / guarded / transient handling, seeds the stack */
 if (window.RockAuth && RockAuth.onChange) RockAuth.onChange(ownerChanged);
 /* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can

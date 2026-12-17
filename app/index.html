@@ -82,9 +82,15 @@ setTimeout(function(){ var b = document.getElementById('boot'); if (b) b.classLi
     window.__DATA__ = d;
     /* fetched together, run in the order they are listed: async=false keeps the sequence these modules
        were written for, and takes the serial network wait out of the boot */
-    return Promise.all(['ui.js','identify.js','rock.js','db.js','auth.js','app.js','features.js'].map(function(f){
+    return Promise.all(['ui.js','identify.js','rock.js','db.js','auth.js','app.js'].map(function(f){
       return load(f + '?v=eng20261218');
-    }));
+    })).then(function(){
+      /* feature layer (workspace/learn/tools/QR/classroom) loads after first paint:
+         home and capture stay light on low-end phones; it re-renders when ready */
+      return load('features.js?v=eng20261218').then(function(){
+        try { window.dispatchEvent(new Event('lithos:features')); } catch (e) {}
+      }).catch(function(){ /* core app remains fully usable without the feature layer */ });
+    });
   }).catch(function(e){
     var ar = document.documentElement.lang === 'ar';
     document.body.innerHTML = '<main style="max-width:420px;margin:18vh auto;padding:24px;text-align:center;' +

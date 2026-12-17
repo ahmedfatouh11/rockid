@@ -14,9 +14,9 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const goTargets = h => new Set([...h.matchAll(/App\.(?:go|tab)\('([a-z]+)'\)/g)].map(m => m[1]));
 
 /* routes reached only with context/state, by design (not orphans) */
-const CONTEXTUAL = new Set(['result', 'rock', 'regions', 'save', 'library', 'more', 'mylib']); // mylib: only via save/cancelSave today (gap, docs/QA.md)
+const CONTEXTUAL = new Set(['result', 'rock', 'regions', 'save', 'library', 'more', 'mylib', 'reset']); // reset: only via recovery email link; mylib: via save/profile
 /* deep-link gaps at baseline: real routes the #hash allowlist does not open */
-const KNOWN_DEEP_LINK_GAPS = new Set(['mylib', 'save', 'rock', 'more']);
+const KNOWN_DEEP_LINK_GAPS = new Set(['mylib', 'save', 'rock', 'more', 'notebook']); // notebook deep link is account-guarded -> signin with returnTo
 
 function routerRoutes() {
   const app = read('app/app.js');
@@ -68,7 +68,7 @@ function routerRoutes() {
   await ok('contextual cross-links: compare/result next actions, search, chat name hits, continue', async () => {
     const a = loadApp({ fetch: async () => ({ ok: true, json: async () => ({ items: [] }) }) });
     a.run("S.lang='en';S.route='compare';render()");
-    for (const s of ['App.chat(', "App.go('fieldtests')", 'App.shareCard()', "App.go('workspace')"])
+    for (const s of ['App.chat(', "App.go('fieldtests')", 'App.shareCard()', 'App.discussType('])
       assert.ok(a.html().includes(s), 'compare next-action missing ' + s);
     a.run("S.route='search';render();App.uSearch('granite')");
     await new Promise(r => setTimeout(r, 30));
@@ -130,13 +130,15 @@ function routerRoutes() {
   });
   await ok('offline / update / error states are wired (SW, update offer, load failure, noscript)', () => {
     const shell = read('app/index.html');
-    assert.ok(/serviceWorker\.register\('sw\.js'/.test(shell), 'app SW registration');
-    assert.ok(/updatefound/.test(shell) && /new version is ready/i.test(shell), 'update-available offer');
+    assert.ok(/update\.js/.test(shell) && /data-sw="sw\.js"/.test(shell), 'app SW registration via shared update.js');
+    const upd = read('app/update.js');
+    assert.ok(/serviceWorker\.register/.test(upd) && /updatefound/.test(upd), 'shared update mechanism registers + watches');
+    assert.ok(/new version|version.*ready|تحديث/i.test(upd + shell), 'update-available offer');
     assert.ok(/did not finish loading/.test(shell) && /Try again/.test(shell), 'bilingual load-failure state');
     assert.ok(/<noscript>/.test(shell) && /<noscript>/.test(read('index.html')), 'noscript states');
     for (const f of ['sw.js', 'app/sw.js'])
       assert.ok(/offlinePage/.test(read(f)), f + ' offline fallback page');
-    assert.ok(/serviceWorker\.register\("sw\.js"/.test(read('index.html')), 'landing SW registration');
+    assert.ok(/app\/update\.js/.test(read('index.html')), 'landing SW registration via shared update.js');
   });
   finish();
 })();

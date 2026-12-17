@@ -18,14 +18,14 @@ const BUDGETS = {
   'index.html':            [78005,  96 * KB],   // landing
   'app/index.html':        [16722,  24 * KB],   // app shell
   'app/app.js':            [270075, 310 * KB],
-  'app/features.js':       [58706,  70 * KB],
+  'app/features.js':       [150745, 170 * KB], // lazy-loaded after first paint (see BOOT_JS)
   'app/ui.js':             [36277,  45 * KB],
   'app/app.css':           [125713, 145 * KB],
   'app/data.json':         [645544, 750 * KB],
   'app/mineral_index.json':[992203, 1150 * KB], // lazy-loaded by search only
   'app/species_photos.json':[553286, 650 * KB],
 };
-const BOOT_JS = ['app/app.js', 'app/features.js', 'app/ui.js', 'app/identify.js',
+const BOOT_JS = ['app/app.js', 'app/ui.js', 'app/identify.js', // features.js is lazy after first paint
   'app/rock.js', 'app/auth.js', 'app/db.js', 'app/bg.js'];
 
 (async () => {
@@ -49,6 +49,7 @@ const BOOT_JS = ['app/app.js', 'app/features.js', 'app/ui.js', 'app/identify.js'
   await ok('mineral_index (992KB) is lazy: not in the boot script list, fetched by search', () => {
     const shell = fs.readFileSync(path.join(ROOT, 'app/index.html'), 'utf8');
     assert.ok(!shell.includes('mineral_index'), 'shell must not preload mineral_index');
+    assert.ok(!/'app\.js','features\.js'/.test(shell) && shell.includes('lithos:features'), 'features.js must lazy-load after boot, not block first paint');
     const feat = fs.readFileSync(path.join(ROOT, 'app/features.js'), 'utf8');
     assert.ok(/fetch\('mineral_index\.json'\)/.test(feat), 'search lazy-fetch missing');
   });
