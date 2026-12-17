@@ -20,7 +20,16 @@ The project enforces six characters. The create-account screen checks that itsel
 sent, and puts each failure under the field it belongs to: first name, last name, email shape,
 password length, and the two passwords matching.
 
-## Forgot password: what is real and what is not
+## Forgot password: return handling (implemented) and delivery (unverified)
+
+The reset link now lands back in the app: `recover()` sends `redirect_to` for the
+app URL, and at boot `RockAuth.handleReturn()` parses the return hash before
+routing — recovery tokens are scrubbed from the URL/history immediately, held in
+memory only (never localStorage), and open the set-new-password screen
+(`#/reset`). Expired/invalid/unknown-type links get honest errors and are never
+adopted as a session. **Activation need:** the Supabase project must allowlist
+the app URL in Auth → URL Configuration, otherwise the mailer falls back to the
+configured site URL and the link will not reach `#/reset`.
 
 The reset call is `POST /auth/v1/recover`. It answers `200` with an empty body, and it answers the
 same way for an address that has no account, so the screen cannot and does not say whether the
