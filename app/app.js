@@ -3838,7 +3838,7 @@ function viewSave() {
     for (const id of cands) h += '<button class="chip' + (sp.target === id ? " on" : "") + '" onclick="App.saveTarget(\'' + id + '\')">' +
       esc(rankName(kind, id)) + '</button>';
     h += '</div>';
-    h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("ابحث عن نوع آخر", "Search another type")) +
+    h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" aria-label="' + esc(L("ابحث عن نوع آخر", "Search another type")) + '" placeholder="' + esc(L("ابحث عن نوع آخر", "Search another type")) +
       '" value="' + esc(sp.q || "") + '" oninput="App.saveSearch(this.value)" style="margin-top:10px">';
     const q = nzs(sp.q || "");
     const hits = list.map(o => [q ? qscore(q, hayOf(o, [o.ar, o.en, o.id, o.alias || ""])) : 0, o]).filter(p => !q || p[0] > 0)
