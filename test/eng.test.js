@@ -306,6 +306,47 @@ async function main() {
     assert.ok(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('app/update.js'));
   });
 
+
+  /* ---------- notebook type id + Gemini honesty ---------- */
+  await ok('notebook: legacy records migrate to type id, row opens type, delete works', () => {
+    const legacy = { specimens: [
+      { id: 111, date: '2026-12-01 10:00', result: 'Quartz', resultEn: 'Quartz', tests: {} },
+      { id: 222, date: '2026-12-02 10:00', result: 'Granite', resultEn: 'Granite', tests: {} },
+      { id: 333, date: '2026-12-03 10:00', result: 'Mystery', resultEn: 'Mystery', tests: {} } ] };
+    const a = loadApp({ storage: { 'rockid.web.v1': JSON.stringify(legacy),
+      'rockid.auth.v1': JSON.stringify({ access: 't', id: 'u1', email: 'a@b.co' }) } });
+    const specs = JSON.parse(a.run('JSON.stringify(S.specimens)'));
+    assert.strictEqual(specs[0].typeId, 'quartz'); assert.strictEqual(specs[0].typeKind, 'm');
+    assert.strictEqual(specs[1].typeId, 'granite'); assert.strictEqual(specs[1].typeKind, 'r');
+    assert.strictEqual(specs[2].typeId, null, 'unmatched stays null, never guessed');
+    a.run("App.go('notebook')");
+    assert.ok(a.html().includes("App.openMineral('quartz')"), a.html().slice(0, 600));
+    assert.ok(a.html().includes("App.openRock('granite')"));
+    a.run("App.delSpecimen('111')");
+    assert.strictEqual(a.run('S.specimens.length'), 2, 'string id delete after restore');
+  });
+
+  await ok('gemini: enough/note/checks surface with ranked card; describe note surfaces', () => {
+    const a = loadApp();
+    a.run(`S.lang='en'; S.route='result'; S.busy=false; S.error=''; S.match=null; S.shot=null; S.rock=null;
+      S.answer={ranked:[{name:'Granite',confidence:55,reason:'coarse'}],minerals:['quartz'],
+        checks:['scratch glass'],enough:false,note:'grain size is not visible'};
+      S.modelRank=[{id:'granite',kind:'r',pct:55,reason:'coarse'}]; render()`);
+    const h = a.html();
+    assert.ok(h.includes('not enough for a firm identification'), h.slice(0, 800));
+    assert.ok(h.includes('What the photo cannot tell:') && h.includes('grain size is not visible'));
+    assert.ok(h.includes('scratch glass'));
+    assert.ok(!h.includes('ai_empty'));
+    a.run(`S.desc={text:'pink coarse',ans:{attrs:[],ranked:[]},off:[],busy:false,err:'',
+      gem:{enough:false,candidates:[{name:'Granite',reason:'pink feldspar'}],missing:['crystal size'],note:'no scale in the words'},
+      weak:true,confident:false}; S.route='describe'; render()`);
+    const h2 = a.html();
+    assert.ok(h2.includes('crystal size'), h2.slice(0, 800));
+    assert.ok(h2.includes('What the description cannot tell:') && h2.includes('no scale in the words'));
+    assert.ok(a.run("descPrompt('x',[])").includes('"note"'), 'describe prompt asks for note');
+    assert.ok(a.run("chatPrompt('what is this?')").includes('what is missing'), 'chat prompt requires explicit uncertainty');
+  });
+
   console.log(passed + ' eng tests passed');
 }
 main().catch(e => { console.error(e); process.exit(1); });

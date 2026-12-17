@@ -98,8 +98,20 @@ function restore() {
     S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
     S.langChosen = r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
-    if (Array.isArray(r.specimens)) S.specimens = r.specimens.filter(x => x && typeof x === "object").map(x => Object.assign({}, x,
-      { id: String(x.id != null ? x.id : Date.now() + Math.random()), tests: Object.assign({}, x.tests || {}) }));
+    if (Array.isArray(r.specimens)) S.specimens = r.specimens.filter(x => x && typeof x === "object").map(x => {
+      const sp = Object.assign({}, x,
+        { id: String(x.id != null ? x.id : Date.now() + Math.random()), tests: Object.assign({}, x.tests || {}) });
+      /* legacy records stored only display names; recover the type id by exact name
+         match so the notebook row can open the type. No match stays null, never guessed. */
+      if (!sp.typeId) {
+        const hitM = MIN.concat(D.tier2 || []).find(z => z.en === sp.resultEn || z.ar === sp.result);
+        const hitR = !hitM && ROCKS_ALL.find(z => z.en === (sp.resultEn || sp.result) || z.ar === sp.result);
+        if (hitM) { sp.typeId = hitM.id; sp.typeKind = "m"; }
+        else if (hitR) { sp.typeId = hitR.id; sp.typeKind = "r"; }
+        else { sp.typeId = null; sp.typeKind = null; }
+      }
+      return sp;
+    });
     if (r.kit && typeof r.kit === "object") S.kit = r.kit;
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
@@ -1043,6 +1055,9 @@ function viewDescAnswer() {
       });
       const miss = g.missing || [];
       if (miss.length) h += '<p class="small">' + esc(t("desc_gem_missing")) + ': ' + esc(miss.join(" · ")) + '</p>';
+      else if (g.enough === false) h += '<p class="small">' + esc(L("الوصف وحده لا يكفي للفصل بين الاحتمالات؛ اختبار ميداني أو صورة أوضح قد يحسم.",
+        "The description alone cannot separate the candidates; a field test or a clearer photo may settle it.")) + '</p>';
+      if (g.note) h += '<p class="small"><b>' + esc(L("ما لا يقوله الوصف:", "What the description cannot tell:")) + '</b> ' + esc(g.note) + '</p>';
     }
     h += '<p class="small">' + esc(t("desc_via_gemini")) + '</p>';
   } else if (d.weak && !S.key) {
@@ -1065,8 +1080,8 @@ function descPrompt(text, ranked) {
     "Their description: \"" + text + "\"\n" +
     "A local matcher over a fixed library of Egyptian minerals and rocks ranked these, with a crude fit percentage: " + cands + ".\n" +
     "Answer in " + lang + ".\n" +
-    "Reply with JSON only, no markdown: {\"enough\":true,\"candidates\":[{\"name\":\"type from the library if it fits\",\"reason\":\"one short line\"}],\"missing\":[\"a field test or observation that would separate them\"]}\n" +
-    "At most three candidates, best first. If the description cannot separate them, set enough to false and name what is missing. " +
+    "Reply with JSON only, no markdown: {\"enough\":true,\"candidates\":[{\"name\":\"type from the library if it fits\",\"reason\":\"one short line\"}],\"missing\":[\"a field test or observation that would separate them\"],\"note\":\"what the description cannot tell\"}\n" +
+    "At most three candidates, best first. If the description cannot separate them, set enough to false, name what is missing, and say plainly in note what the words cannot settle. " +
     "Never invent a certainty you do not have: this is a match from words, not a lab result.";
 }
 
@@ -1217,7 +1232,8 @@ function chatPrompt(askText) {
     "and the app prints the library photographs of any type you name directly under your reply. So never say you cannot send, show or display images, " +
     "never call yourself text-only, and never open with a disclaimer about what you are or what you lack. If he asks what you can do, say that plainly " +
     "and then answer the question.\n" +
-    "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
+    "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result. " +
+    "When an identification is uncertain, end with one plain line naming what is missing and the test or observation that would settle it, in the answer's language.\n" +
     "GROUNDING: when a library entry below covers the type, prefer its values and say they come from the Lithos encyclopedia entry for that type. Never invent a citation, a source, a page or a measurement. If you are unsure, say what is uncertain and name the field test (hardness, streak, magnet, acid only where safe) or lab test that would settle it, rather than naming a type definitively from a photo alone.\n" +
     "Answer fully from your own knowledge; the library entries below are extra reference for the types they cover, and for those types their hardness, streak, lustre, formula and gravity are authoritative. " +
     "Never refuse a question because the library lacks it, and never claim a type is in the library when it is not. Where the library does cover a type, do not contradict it: if you believe it is wrong, say so as a fault to check rather than smoothing it over.\n" +
@@ -2101,17 +2117,18 @@ function viewNotebook() {
     /* one record per saved specimen: the rock, its class and how many tests back it, with the date */
     h += '<section class="panel" style="grid-column:1/-1">';
     for (const sp of S.specimens) {
-      const rock = ROCKS_ALL.find(z => z.id === sp.rock) || ROCKS_ALL.find(z => nm(z) === sp.result);
+      const rock = sp.typeKind === "r" ? ROCKS_ALL.find(z => z.id === sp.typeId) : null;
+      const mineral = sp.typeKind === "m" ? MIN.concat(D.tier2 || []).find(z => z.id === sp.typeId) : null;
       const tests = ATTRS.filter(a => recorded(sp.tests, a) != null).length + (sp.tests && sp.tests.sg != null ? 1 : 0);
       const when = sp.date ? new Date(String(sp.date).replace(" ", "T")) : null;
       const day = when && !isNaN(when) ? when.toLocaleDateString(ar() ? "ar-EG" : "en-GB", { day: "numeric", month: "short" }) : "";
-      const sub = (rock ? lab("cls", rock.cls) : t("nb_rock")) + " · " +
+      const sub = (rock ? lab("cls", rock.cls) : mineral ? (mineral.group || t("nb_rock")) : t("nb_rock")) + " · " +
         L(tests + " اختبارات مسجّلة", tests + (tests === 1 ? " test recorded" : " tests recorded"));
       h += '<div class="srow">' +
-        '<button class="srowbtn" onclick="' + (rock ? 'App.openRock(\'' + rock.id + '\')' : 'App.go(\'notebook\')') + '">' +
+        '<button class="srowbtn" onclick="' + (rock ? 'App.openRock(\'' + rock.id + '\')' : mineral ? 'App.openMineral(\'' + mineral.id + '\')' : 'App.go(\'notebook\')') + '">' +
         '<span class="srowmain"><b>' + esc(sp.result || t("no_result")) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
         (day ? '<span class="srowdate">' + esc(day) + '</span>' : '') + '</button>' +
-        '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(' + sp.id + ')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
+        '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(\'' + esc(String(sp.id)) + '\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
         '</div>';
     }
     h += '</section>';
@@ -2173,12 +2190,14 @@ function viewResult() {
       '<button class="btn ghost" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button></div>';
   } else if (a.raw && !/^\s*[{\[]/.test(a.raw)) {
     h += '<p style="white-space:pre-wrap">' + esc(a.raw) + '</p>';
-  } else if (a.rock) {
-    // when the model's ranking is drawn as its own card, this panel keeps only what it alone carries: the checks
+  } else if (a.rock || a.ranked || a.candidates || a.enough !== undefined || a.note || a.checks) {
+    /* the prompted schema is {ranked, minerals, checks, enough, note} — there is no
+       a.rock field, so gating on it hid enough/note/checks behind "empty answer".
+       When the ranking is drawn as its own card, this panel keeps what it alone carries. */
+    if (a.enough === false) h += '<p class="small" role="status" style="color:var(--warn)">' + esc(t("ai_notenough")) + '</p>';
     if (!ranked) {
-    h += '<h2>' + esc(a.rock) + '</h2>';
-    if (a.enough === false) h += '<p class="small" style="color:var(--warn)">' + esc(t("ai_notenough")) + '</p>';
-    const cands = a.candidates || [];
+    h += '<h2>' + esc(a.rock || (a.ranked && a.ranked[0] && a.ranked[0].name) || "") + '</h2>';
+    const cands = a.candidates || a.ranked || [];
     if (cands.length) {
       h += '<h3>' + esc(t("ai_candidates")) + '</h3>';
       cands.slice(0, 3).forEach((c, i) => {
@@ -2194,7 +2213,7 @@ function viewResult() {
       if (!ranked) h += '<h3>' + esc(t("ai_checks")) + '</h3>';   // the panel already carries that heading
       h += '<ul class="small">' + checks.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>';
     }
-    if (a.note) h += '<p class="small">' + esc(a.note) + '</p>';
+    if (a.note) h += '<p class="small"><b>' + esc(L("ما لا تُظهره الصورة:", "What the photo cannot tell:")) + '</b> ' + esc(a.note) + '</p>';
   } else {
     h += '<p class="small">' + esc(t("ai_empty")) + '</p>';
   }
@@ -3406,6 +3425,7 @@ const App = {
       id: Date.now(), date: new Date().toISOString().slice(0, 16).replace("T", " "),
       tests: JSON.parse(JSON.stringify(S.tests)),
       result: r.best ? nm(r.best.m) : "", resultEn: r.best ? r.best.m.en : "",
+      typeId: r.best ? r.best.m.id : null, typeKind: r.best ? "m" : null,
       confident: r.confident, unit: f ? nm(f) : "",
       composition: (S.composition || []).slice(),
       lat: S.lat, lon: S.lon
@@ -3416,7 +3436,7 @@ const App = {
   },
   delSpecimen(id) {
     if (!confirm(t("nb_confirm"))) return;
-    S.specimens = S.specimens.filter(s => s.id !== id);
+    S.specimens = S.specimens.filter(s => String(s.id) !== String(id));
     persist(); render();
   },
   menu(v) {
@@ -3457,14 +3477,14 @@ const App = {
   clearComposition() { S.composition = []; render(); },
   retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.quality = null; S.rock = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; navTo("capture", { replace: S.route === "rock" || S.route === "result" }); },
   exportCSV() {
-    const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition"];
+    const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition", "type_id", "type_kind"];
     const rows = [head].concat(S.specimens.map(s => {
       const x = s.tests;
       return [s.id, s.date, s.result, s.resultEn, s.confident ? "yes" : "no",
         recorded(x, "hardness") || "", x.streak || "", x.lustre || "", x.acid || "",
         x.magnet == null ? "" : (x.magnet ? "yes" : "no"), x.heft || "", x.fracture || "", x.grain || "",
         x.sg == null ? "" : x.sg, s.unit || "", s.lat == null ? "" : s.lat, s.lon == null ? "" : s.lon,
-        (s.composition || []).map(c => c.id + " " + c.pct + "%").join("; ")];
+        (s.composition || []).map(c => c.id + " " + c.pct + "%").join("; "), s.typeId || "", s.typeKind || ""];
     }));
     download("rockid-samples.csv", "\ufeff" + toCSV(rows), "text/csv;charset=utf-8");
   },
