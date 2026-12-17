@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-53011d73";
+const BUILD = "b-muse-20261218";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -66,21 +66,17 @@ S.shot = null;          // {url, w, h} of the photo being analysed, in memory on
 S.regions = null;       // colour regions of that photo
 S.composition = [];     // [{id, pct}] he confirmed from the regions
 
-// Arabic-first: a phone's browser reports its own UI language, which is often English even
-// when the reader is Arabic, so the app opens in Arabic and the AR / EN switch sits in the
-// top bar. A saved choice wins.
+/* First run follows the reader, not one fixed language: a saved choice wins; otherwise Arabic
+   anywhere in the browser's language list opens Arabic (an Arabic reader's phone often reports
+   English first, with Arabic second), and everyone else opens English instead of being stranded
+   in Arabic. The AR / EN switch sits in the top bar on every screen. */
 function browserLang() {
   let list = [];
   try { list = (navigator.languages && navigator.languages.length) ? navigator.languages.slice() : [navigator.language || ""]; } catch (e) { list = []; }
   for (const l of list) if (/^ar\b/i.test(String(l))) return "ar";
-  return "other";
+  return "en";
 }
-function detectLang() {
-  // Arabic-first for everyone, whatever the phone's own language is: a phone set to English was
-  // handing an Arabic reader an English interface on every screen, and the switch is the only way
-  // to English. A saved explicit choice still wins, in restore().
-  return "ar";
-}
+function detectLang() { return browserLang(); }
 
 /* the app lives on its dark violet ground. The device's colour scheme does not change that: a phone set
    to light must not hand him a white app he has never seen, so only an explicit choice in Settings is
@@ -97,7 +93,7 @@ function restore() {
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     /* an explicit choice wins over the device language, on every load and every route */
-    S.lang = (r.langChosen === true && r.lang === "en") ? "en" : "ar";
+    S.lang = (r.langChosen === true && (r.lang === "en" || r.lang === "ar")) ? r.lang : detectLang();
     S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
     S.langChosen = r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
@@ -106,7 +102,7 @@ function restore() {
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
   } catch (e) {
-    S.lang = "ar";
+    S.lang = detectLang();
   }
 }
 
@@ -1124,7 +1120,8 @@ const SESSION_KEY = "rockid.session.v1";
    is allowed to keep a thread, and until accounts exist that thread is kept on this device and
    is labelled as such - nothing is claimed to be on a server. */
 function signedIn() {
-  try { const o = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); return !!(o && o.name); }
+  if (window.RockAuth && RockAuth.user()) return true;
+  try { const o = JSON.parse(localStorage.getItem("rockid.auth.v1") || "null"); return !!(o && o.access); }
   catch (e) { return false; }
 }
 function chatLoad() {
@@ -1219,6 +1216,7 @@ function chatPrompt(askText) {
     "never call yourself text-only, and never open with a disclaimer about what you are or what you lack. If he asks what you can do, say that plainly " +
     "and then answer the question.\n" +
     "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
+    "GROUNDING: when a library entry below covers the type, prefer its values and say they come from the Lithos encyclopedia entry for that type. Never invent a citation, a source, a page or a measurement. If you are unsure, say what is uncertain and name the field test (hardness, streak, magnet, acid only where safe) or lab test that would settle it, rather than naming a type definitively from a photo alone.\n" +
     "Answer fully from your own knowledge; the library entries below are extra reference for the types they cover, and for those types their hardness, streak, lustre, formula and gravity are authoritative. " +
     "Never refuse a question because the library lacks it, and never claim a type is in the library when it is not. Where the library does cover a type, do not contradict it: if you believe it is wrong, say so as a fault to check rather than smoothing it over.\n" +
     chatLibraryContext((S.chat.msgs.filter(m => m.role === "me").slice(-1)[0] || {}).text || "") +
@@ -1280,16 +1278,23 @@ async function chatAskGemini(tok) {
       const sys = chatPrompt(lastUser) + (forced
         ? "\nSTOP. The previous reply came back in the wrong language. Write the answer again, now, entirely in Arabic as written in Egypt. Not one English sentence, not one English heading."
         : "");
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
-        ":generateContent?key=" + encodeURIComponent(S.key), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sys }] },
-          contents: hist,
-          generationConfig: { maxOutputTokens: 600 }   // a short answer by default, not an essay
-        })
-      });
+      const ctl = window.AbortController ? new AbortController() : null;
+      S.chatAbort = ctl;
+      const timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 60000) : null;
+      let r;
+      try {
+        r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+          ":generateContent?key=" + encodeURIComponent(S.key), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: ctl ? ctl.signal : undefined,
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sys }] },
+            contents: hist,
+            generationConfig: { maxOutputTokens: 600 }   // a short answer by default, not an essay
+          })
+        });
+      } finally { if (timer) clearTimeout(timer); }
       let j = null;
       try { j = await r.json(); } catch (e) { j = null; }
       if (tok !== S.req) return;
@@ -1311,7 +1316,21 @@ async function chatAskGemini(tok) {
       return;
     } catch (e) {
       if (tok !== S.req) return;
+      if (e && e.name === "AbortError") {
+        c.busy = false;
+        c.err = S.chatStopped
+          ? L("أوقفتَ الرد. سؤالك محفوظ، ويمكنك إعادة المحاولة.", "You stopped the reply. Your question is kept; you can retry.")
+          : L("طال الانتظار دون رد (٦٠ ثانية). تحقق من الاتصال وأعد المحاولة؛ سؤالك محفوظ.",
+              "No answer within 60 seconds. Check the connection and retry; your question is kept.");
+        S.chatStopped = false; render(); return;
+      }
       last = String(e && e.message ? e.message : e); unknown = false;
+      if (navigator && navigator.onLine === false) {
+        c.busy = false;
+        c.err = L("لا اتصال بالإنترنت الآن. سؤالك محفوظ هنا؛ أعد المحاولة عند عودة الاتصال، أو أكمل بالموسوعة والاختبارات دون اتصال.",
+                  "No internet connection right now. Your question is kept here; retry when you are back online, or carry on with the encyclopedia and tests offline.");
+        render(); return;
+      }
     }
   }
   c.busy = false;
@@ -1319,23 +1338,31 @@ async function chatAskGemini(tok) {
   render();
 }
 
-function chatScroll() {
+function chatScroll(force) {
   const el = document.getElementById("chatscroll");
-  if (el) el.scrollTop = el.scrollHeight;
+  if (!el) return;
+  const near = el.scrollHeight - el.scrollTop - el.clientHeight < 160;
+  if (force || near || el.scrollTop === 0) el.scrollTop = el.scrollHeight;
 }
 
 const CHAT_IDEA_GROUPS = [
   { id: "specimen", items: [
+    ["اشرح لي نتيجة التعرّف هذه، وما الاختبار الذي يحسمها؟", "Explain this identification result, and which test would settle it?"],
     ["ما الفرق بين الجرانيت والريوليت؟", "What is the difference between granite and rhyolite?"],
-    ["كيف أفرّق بين الكالسيت والكوارتز بالعين؟", "How do I tell calcite from quartz by eye?"]
+    ["كيف أفرّق بين الكالسيت والكوارتز بالعين؟", "How do I tell calcite from quartz by eye?"],
+    ["قارن بين الجابرو والدوليريت في النسيج والمعادن", "Compare gabbro and dolerite: texture and minerals"]
   ] },
   { id: "tests", items: [
-    ["كيف أختبر القساوة في الحقل؟", "How do I test hardness in the field?"],
-    ["ما معنى الانفصال البلوري؟", "What does cleavage mean?"]
+    ["كيف أختبر الصلابة في الحقل بأمان؟", "How do I test hardness in the field, safely?"],
+    ["ما معنى الانفصال البلوري؟", "What does cleavage mean?"],
+    ["متى أستخدم اختبار الحمض، وما احتياطات السلامة؟", "When do I use the acid test, and what are the safety precautions?"],
+    ["كيف أفرّق بين المخدش ولون المعدن نفسه؟", "How is streak different from the mineral's own colour?"]
   ] },
   { id: "library", items: [
     ["كيف يتكوّن الملاكيت؟", "How does malachite form?"],
-    ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
+    ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"],
+    ["اشرح الفرق بين الصخور النارية الجوفية والسطحية بمثالين", "Explain intrusive vs extrusive igneous rocks with two examples"],
+    ["ما أهم معادن صخور القاعدة في مصر؟", "What are the key basement-rock minerals in Egypt?"]
   ] }
 ];
 
@@ -1351,6 +1378,13 @@ function chatFormat(t) {
        .replace(/\\_/g, "_");
   s = s.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/__([^_\n]+)__/g, "<b>$1</b>");
   s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  s = s.replace(/^#{1,4}\s+(.+)$/gm, "<b>$1</b>");
+  s = s.replace(/(^|\n)((?:\|[^\n]*\|\n?)+)/g, function (m, pre, block) {
+    const rows = block.trim().split("\n").filter(r => !/^\|[\s:|-]+\|$/.test(r.trim()));
+    if (rows.length < 2) return m;
+    const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => "<td>" + c.trim() + "</td>").join("");
+    return pre + '<table class="chattable">' + rows.map(r => "<tr>" + cells(r) + "</tr>").join("") + "</table>";
+  });
   s = s.replace(/^\s*[-*•]\s+/gm, "• ").replace(/^\s*\d+[.)]\s+/gm, "• ");
   return s.replace(/\n{3,}/g, "\n\n").replace(/\n/g, "<br>");
 }
@@ -1367,6 +1401,9 @@ function chatDay(ms) {
 function viewChat() {
   const c = S.chat;
   let h = '<div class="chatwrap">';
+  h += '<div class="chatbar"><span class="small">' + esc(L("مساعد Lithos", "Lithos assistant")) + '</span>' +
+    (c.msgs.length ? '<button class="btn ghost sm" onclick="App.chatClear()">' +
+      esc(L("محادثة جديدة", "New chat")) + '</button>' : '') + '</div>';
   if (c.ctx) {
     const o = (c.ctx.kind === "r" ? ROCKS : MIN).filter(z => z.id === c.ctx.id)[0];
     if (o) h += '<div class="ctxchip"><span>' + esc(t("chat_ctx", { n: nm(o) })) + '</span>' +
@@ -1376,11 +1413,11 @@ function viewChat() {
   if (!c.msgs.length) {
     h += '<p class="small">' + esc(t("chat_empty")) + '</p><div class="chips ideas">';
     const g = S.chat.ctx ? CHAT_IDEA_GROUPS[0] : (S.backRoute === "identify" ? CHAT_IDEA_GROUPS[1] : CHAT_IDEA_GROUPS[2]);
-    for (const q of g.items) h += '<button class="chip idea" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
+    for (const q of g.items) h += '<button class="chip idea" onclick="App.chatChip(\'' + esc(L(q[0], q[1])).replace(/'/g, "&#39;") + '\')">' + esc(L(q[0], q[1])) + '</button>';
     h += '</div>';
   }
-  let lastDay = null;
-  for (const m of c.msgs) {
+  let lastDay = null, mi = -1;
+  for (const m of c.msgs) { mi++;
     const ms = (m && m.ts) || Date.now();
     const dk = new Date(ms).toDateString();
     if (dk !== lastDay) { lastDay = dk; h += '<div class="daydiv">' + esc(chatDay(ms)) + '</div>'; }
@@ -1397,18 +1434,30 @@ function viewChat() {
         h += '</div>';
       }
     }
+    if (m.role !== "me") h += '<div class="bubacts"><button class="btn ghost sm" onclick="App.chatCopy(' + mi + ')">' +
+      esc(L("نسخ", "Copy")) + '</button>' +
+      (mi === c.msgs.length - 1 && !c.busy ? '<button class="btn ghost sm" onclick="App.chatRegen()">' +
+        esc(L("إعادة توليد", "Regenerate")) + '</button>' : '') + '</div>';
     h += '<time>' + chatHM(m) + (m.role === "me" ? ' <span class="ticks">✓✓</span>' : '') + '</time></div>';
   }
-  if (c.busy) h += '<div class="bub ai"><span class="small">' + esc(t("chat_thinking")) + '</span></div>';
-  if (c.err) h += '<div class="bub ai err">' + esc(c.err) + '</div>';
+  if (c.busy) h += '<div class="bub ai" role="status" aria-live="polite"><span class="small">' + esc(t("chat_thinking")) + '</span>' +
+    ' <button class="btn ghost sm" onclick="App.chatStop()">' + esc(L("إيقاف", "Stop")) + '</button></div>';
+  if (c.err) h += '<div class="bub ai err" role="alert">' + esc(c.err) +
+    '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">' +
+    (c.msgs.some(m => m.role === "me") ? '<button class="btn ghost sm" onclick="App.chatRetry()">' + esc(t("ai_retry")) + '</button>' : '') +
+    '<button class="btn ghost sm" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button></div></div>';
   h += '</div>';
   h += '<div class="composer"><div class="crow">' +
-    '<textarea id="rockid-chat-in" dir="' + (ar() ? "rtl" : "ltr") + '" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
+    '<textarea id="rockid-chat-in" dir="' + (ar() ? "rtl" : "ltr") + '" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" aria-label="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)" onkeydown="App.chatKey(event)"></textarea>' +
     '<button class="send" data-empty="1" aria-pressed="false" onclick="App.chatAct()" aria-label="' + esc(t("chat_send")) + '">' +
     '<svg class="arw" viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
     '<svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' +
     '</div>' +
-    '<p class="chatfoot">' + esc(L("المحادثة مؤقتة ولا تُحفظ.", "The conversation is temporary and is not saved.")) + '</p></div></div>';
+    '<p class="chatfoot">' + esc(signedIn()
+      ? L("المحادثة محفوظة على هذا الجهاز فقط. الردود إرشاد ميداني، لا نتيجة مخبرية.",
+          "This chat is kept on this device only. Answers are field guidance, not a lab result.")
+      : L("المحادثة مؤقتة ولا تُحفظ. الردود إرشاد ميداني، لا نتيجة مخبرية.",
+          "The conversation is temporary and is not saved. Answers are field guidance, not a lab result.")) + '</p></div></div>';
   return h;
 }
 
@@ -1419,13 +1468,18 @@ function viewHome() {
   h += '<div class="leadbox">';
   h += '<p>' + esc(t("home_lead_short")) + '</p>';
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
-  if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
+  if (S.flash) h += '<p class="small" role="alert" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</div>';
   h += '<div class="btns">';
   h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>';
   h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>';
   h += '<button class="btn ghost big" onclick="App.describe()"><span class="grp"><span class="bi">' + ICO.spark + '</span><span class="btxt">' + esc(t("ask_lithos")) + '</span></span></button>';
   h += '</div>';
+  h += '<ol class="homesteps" aria-label="' + esc(t("how_title")) + '">' +
+    '<li><b>1</b><span><strong>' + esc(t("how_1b")) + '</strong> ' + esc(t("how_1")) + '</span></li>' +
+    '<li><b>2</b><span><strong>' + esc(t("how_2b")) + '</strong> ' + esc(t("how_2")) + '</span></li>' +
+    '<li><b>3</b><span><strong>' + esc(t("how_3b")) + '</strong> ' + esc(t("how_3")) + '</span></li></ol>';
+  h += '<p class="small homenote">' + esc(t("home_note_short")) + '</p>';
   h += '</div>';
   const dr = (route, col, title, sub) => '<button class="drow" onclick="App.' + (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' +
     '<span class="tico" aria-hidden="true">' + treeCube(col) + '</span><span class="tmain"><b>' + esc(title) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
@@ -1433,7 +1487,7 @@ function viewHome() {
   const ent = CNT().entries;
   h += '<section class="howto dest">' +
     dr("enc", "x", L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا", ent + " entries")) +
-    dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length })) +
+    dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length }) + (signedIn() ? "" : L(" · يحتاج حسابًا", " · account needed"))) +
     dr("map", "m", L("الخريطة الجيولوجية", "Geological map"), L("تكوينات مصر", "Egypt formations")) + '</section>';
   return h;
 }
@@ -1566,7 +1620,9 @@ function rockFiltered() {
 }
 function mineralListHTML(list) {
   let h = "";
-  for (const m of list) {
+  const limit = S.libLimit || 60;
+  const shown = list.slice(0, limit);
+  for (const m of shown) {
     h += '<button class="item" onclick="App.openMineral(\'' + m.id + '\')">' + thumb(m.id, "thumb") +
       '<span><b>' + esc(nm(m)) + '</b><br><span class="small">' + esc(ar() ? m.en : m.ar) + ' \u00b7 ' + esc(m.formula) + '</span></span></button>';
   }
@@ -1574,7 +1630,11 @@ function mineralListHTML(list) {
     h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
       '<span><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span></button>';
   }
-  if (!h) h += '<p class="small">\u2014</p>';
+  if (!h) h += '<p class="small" role="status">' + esc(L("لا نتائج لـ«" + String(S.search || "") + "». تحقق من الإملاء أو امسح البحث.",
+      "No results for \u201c" + String(S.search || "") + "\u201d. Check the spelling or clear the search.")) + '</p>' +
+    '<button class="btn ghost sm" onclick="App.search(\'\')">' + esc(L("امسح البحث", "Clear search")) + '</button>';
+  if (list.length > shown.length) h += '<button class="btn ghost" onclick="App.libMore()">' +
+    esc(L("عرض المزيد (" + shown.length + " من " + list.length + ")", "Show more (" + shown.length + " of " + list.length + ")")) + '</button>';
   return h;
 }
 
@@ -1582,7 +1642,9 @@ function viewLibrary() {
   const list = mineralFiltered();
   let h = '<div class="grid wide">';
   h += '<section class="panel"><div class="libhead">' +
-       '<input id="rockid-lib-q" name="rockid-lib-q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)"></div>' +
+       '<input id="rockid-lib-q" name="rockid-lib-q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" aria-label="' + esc(t("library_search")) + '" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)">' +
+       (S.search ? '<button class="iconbtn" onclick="App.search(\'\')" aria-label="' + esc(L("امسح البحث", "Clear search")) + '">✕</button>' : '') + '</div>' +
+       '<p class="small" role="status" aria-live="polite">' + esc(L(list.length + " نتيجة", list.length + (list.length === 1 ? " result" : " results"))) + '</p>' +
        '<div class="list" id="minlist" style="margin-top:10px">' + mineralListHTML(list) + '</div></section>';
 
   /* the article must belong to what is on screen now: an empty result set means no article,
@@ -1638,12 +1700,15 @@ function longHTML(id) {
   const lg = LONG[id];
   if (!lg) {                                  /* rocks2 entries keep their sections on the entry, not in long */
     const r2 = (D.rocks2 || []).find(x => x.id === id);
-    if (!r2 || !r2.secs || !ar()) return "";
+    if (!r2 || !r2.secs) return "";
+    if (!ar()) return '<section class="panel"><p class="small">' +
+      esc(L("", "Long-form notes for this entry are in Arabic for now; the facts above are complete in English.")) + '</p></section>';
     const sc = r2.secs;
     return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["where", "long_where"], ["use", "long_use"]]
       .filter(x => (sc[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + (sc[x[0]] || []).map(y => '<p>' + esc(y) + '</p>').join("")).join("") + '</section>';
   }
-  if (!ar()) return "";
+  if (!ar()) return '<section class="panel"><p class="small">' +
+    esc(L("", "Long-form notes for this entry are in Arabic for now; the facts above are complete in English.")) + '</p></section>';
   const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
   return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["alabaster", "long_alabaster"], ["where", "long_where"], ["use", "long_use"]]
     .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
@@ -2024,7 +2089,8 @@ function viewNotebook() {
   h += '<section class="panel" style="grid-column:1/-1"><h2>' + esc(t("nb_title")) + '</h2>' +
     '<p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p></section>';
   if (!S.specimens.length) {
-    h += '<section class="panel"><p class="small">' + esc(t("nb_empty")) + '</p></section>';
+    h += '<section class="panel"><p class="small">' + esc(t("nb_empty")) + '</p>' +
+      '<button class="btn" onclick="App.go(\'capture\')">' + esc(t("capture_cam")) + '</button></section>';
   } else {
     /* one record per saved specimen: the rock, its class and how many tests back it, with the date */
     h += '<section class="panel" style="grid-column:1/-1">';
@@ -2078,7 +2144,8 @@ function viewAbout() {
 function viewResult() {
   const a = S.answer || {};
   let h = '<div class="grid wide"><section class="panel">';
-  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="">';
+  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="' + esc(L("صورة العينة التي التقطتها", "Your specimen photo")) + '">';
+  h += qualityNote();
   h += '<div class="row" style="margin-top:10px"><button class="btn" onclick="App.toTests()">' + esc(t("confirm_tests")) + '</button>' +
     '<button class="btn ghost" onclick="App.go(\'regions\')"><span class="bi">' + ICO.pal + '</span>' + esc(t("region_title")) + '</button></div>' +
     '<div class="row" style="margin-top:8px;justify-content:flex-start"><button class="btn ghost sm" onclick="App.go(\'home\')"><span class="bi">' + ICO.rot + '</span>' + esc(t("retake")) + '</button></div></section>';
@@ -2092,10 +2159,10 @@ function viewResult() {
     : '<section class="panel"><h1>' + esc(t("result_title")) + '</h1>';
   if (S.busy) {
     const st = S.stage || 0;
-    h += '<div class="bar" style="margin-bottom:8px"><i style="width:' + (20 + st * 26) + '%"></i></div>' +
-      '<p>' + esc(ms(["stage1", "stage1", "stage2", "stage3", "stage4"][Math.min(4, st)])) + '</p>';
+    h += '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (20 + st * 26) + '" style="margin-bottom:8px"><i style="width:' + (20 + st * 26) + '%"></i></div>' +
+      '<p role="status" aria-live="polite">' + esc(ms(["stage1", "stage1", "stage2", "stage3", "stage4"][Math.min(4, st)])) + '</p>';
   } else if (S.error) {
-    h += '<p style="color:var(--bad)">' + esc(S.error) + '</p><p class="small">' + esc(t("ai_error_hint")) + '</p>' +
+    h += '<p role="alert" style="color:var(--bad)">' + esc(S.error) + '</p><p class="small">' + esc(t("ai_error_hint")) + '</p>' +
       '<div class="row"><button class="btn ghost" onclick="App.askAgain()">' + esc(t("ai_retry")) + '</button>' +
       '<button class="btn ghost" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button></div>';
   } else if (a.raw && !/^\s*[{\[]/.test(a.raw)) {
@@ -2125,7 +2192,7 @@ function viewResult() {
   } else {
     h += '<p class="small">' + esc(t("ai_empty")) + '</p>';
   }
-  h += (S.key ? '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' : "") + (ranked ? '</div></details>' : '</section>');
+  h += '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' + (ranked ? '</div></details>' : '</section>');
   }
   if (S.modelRank && S.modelRank.length) h += modelCard();
   if (S.rock) h += rockCard();
@@ -2366,6 +2433,9 @@ function routeView() {
     case "save": return viewSave();
     case "mylib": return viewMyLib();
     case "profile": return viewProfile();
+    case "compare": case "learn": case "workspace": case "privacy":
+    case "tools": case "fieldtests": case "correct":
+      return window.LithosFeatures ? LithosFeatures.view(S.route) : viewHome();
     case "signin": return viewSignIn();
     case "signup": return viewSignUp();
     default: return viewHome();
@@ -2484,17 +2554,17 @@ function tabbarHTML() {
   const cur = activeTab();
   let h = '<nav class="tabs">';
   for (const it of items) {
-    h += '<button data-route="' + it[0] + '" aria-current="' + (cur === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
+    h += '<button data-route="' + it[0] + '"' + (cur === it[0] ? ' aria-current="page"' : '') + ' onclick="App.tab(\'' + it[0] + '\')">' +
          ICO[it[1]] + '<span>' + esc(it[2]) + '</span></button>';
   }
-  h += '<button class="avatar" data-route="profile" aria-current="' + (cur === "profile") + '" aria-label="' + esc(L("ملفي الشخصي", "Profile")) + '" onclick="App.go(\'profile\')">' + ICO.user + '<span>' + esc(L("ملفي", "Profile")) + '</span></button>';
+  h += '<button class="avatar" data-route="profile"' + (cur === "profile" ? ' aria-current="page"' : '') + ' aria-label="' + esc(L("ملفي الشخصي", "Profile")) + '" onclick="App.go(\'profile\')">' + ICO.user + '<span>' + esc(L("ملفي", "Profile")) + '</span></button>';
   return h + '</nav>';
 }
 function topNavHTML() {
   const items = [["capture", L("تصوير", "Capture")], ["enc", L("الموسوعة", "Encyclopedia")], ["more", L("المزيد", "More")]];
   let h = '<nav class="topnav">';
   for (const it of items) {
-    h += '<button data-route="' + it[0] + '" aria-current="' + (S.route === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
+    h += '<button data-route="' + it[0] + '"' + (S.route === it[0] ? ' aria-current="page"' : '') + ' onclick="App.tab(\'' + it[0] + '\')">' +
          '<span>' + esc(it[1]) + '</span></button>';
   }
   return h + '</nav>';
@@ -2503,7 +2573,8 @@ function shell() {
   return '<header class="top">' +
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<img class="hdmark" src="icon-192.png" alt="" width="30" height="30">' +
-    '<h1 class="title"><a id="brand" class="brandlink" href="../index.html">' + esc(screenTitle()) + '</a></h1>' + topNavHTML() + '<span class="spacer"></span>' +
+    '<p class="title"><a id="brand" class="brandlink" href="../index.html">' + esc(screenTitle()) + '</a></p>' + topNavHTML() + '<span class="spacer"></span>' +
+    '<button id="langbtn" class="iconbtn" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '"><span>' + (ar() ? "EN" : "AR") + '</span></button>' +
     '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(L("المساعد الذكي", "AI assistant")) + '">' +
       '<svg viewBox="0 0 24 24"><defs><linearGradient id="chatgrad" x1="0" y1="0" x2="1" y2="1">' +
@@ -2535,13 +2606,18 @@ function menuHTML() {
     esc(du ? L("حسابي", "My account") : L("تسجيل الدخول", "Sign in")) +
     (du && du.email ? '<span class="small" style="display:block;opacity:.72;font-weight:500">' + esc(du.email) + '</span>' : '') + '</button>';
   const GROUPS = [
-    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
-    [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["about", "about_title"]]],
+    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
+    [L("تعلّم ونقاش", "Learn & discuss"), [["learn", null], ["workspace", null]]],
+    [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["privacy", null], ["about", "about_title"]]],
     [L("حسابي", "My account"), [["profile", "nav_profile"]]]
   ];
   for (const g of GROUPS) {
     h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';
-    for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' + esc(t(n[1])) + '</button>';
+    const FEAT_LABELS = { compare: ["مقارنة نوعين", "Compare two types"], fieldtests: ["اختبارات ميدانية", "Field tests"],
+      tools: ["أدوات الحقل", "Field tools"], learn: ["تعلّم واختبر نفسك", "Learn & quiz"],
+      workspace: ["مساحة النقاش", "Discussion workspace"], privacy: ["الخصوصية وبياناتي", "Privacy & my data"] };
+    for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' +
+      esc(n[1] ? t(n[1]) : L(FEAT_LABELS[n[0]][0], FEAT_LABELS[n[0]][1])) + '</button>';
   }
   h += '</nav></div>';
   return h;
@@ -2580,7 +2656,10 @@ function syncChrome() {
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
   const cs = document.getElementById("chatscroll");
-  if (cs) requestAnimationFrame(function(){ cs.scrollTop = cs.scrollHeight; });
+  if (cs) requestAnimationFrame(function(){
+    if (window.__chatStick) cs.scrollTop = cs.scrollHeight;
+    else if (window.__chatPos != null) cs.scrollTop = window.__chatPos;
+  });
   requestAnimationFrame(fitHomeScreen);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHomeScreen);
   const acc = document.getElementById("accbtn");
@@ -2588,7 +2667,7 @@ function syncChrome() {
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
     const l = TAB_LABELS[b.dataset.route];
     if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
-    b.setAttribute("aria-current", String(b.dataset.route === activeTab()));
+    if (b.dataset.route === activeTab()) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   /* the floating capsule carries the button's own name; the top-bar pill keeps its own label */
   const cap = document.querySelector(".capsule .lbl");
@@ -2611,7 +2690,7 @@ function syncChrome() {
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(b => {
     if (b.dataset.key) { const s = b.querySelector("span"); if (s) s.textContent = t(b.dataset.key); }
-    b.setAttribute("aria-current", String(b.dataset.route === activeTab()));
+    if (b.dataset.route === activeTab()) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
 }
 
@@ -2627,6 +2706,9 @@ function render(top) {
      the chevrons and drawers follow the same edge as the words */
   document.documentElement.dir = ar() ? "rtl" : "ltr";
   document.documentElement.setAttribute("data-theme", curTheme());
+  const __cs = document.getElementById("chatscroll");
+  if (__cs) { window.__chatPos = __cs.scrollTop;
+    window.__chatStick = __cs.scrollHeight - __cs.scrollTop - __cs.clientHeight < 160; }
   document.getElementById("app").innerHTML = view();
   document.body.dataset.route = S.route;
   if (window.__navReset) window.__navReset();
@@ -2731,7 +2813,38 @@ const App = {
   chatChip(q) { this.chatText(q); this.chatSend(); },
   chatText(v) { const el = document.getElementById("rockid-chat-in"); if (el) el.value = v; },
   chatGrow(el) { el.style.height = "auto"; el.style.height = Math.min(120, el.scrollHeight) + "px"; el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden"; var b = document.querySelector(".composer .send"); if (b) b.setAttribute("data-empty", el.value.trim() ? "0" : "1"); },
-  chatClear() { S.chat = { msgs: [], ctx: S.chat.ctx, busy: false, err: "" }; chatSave(); render(); },
+  chatClear() { S.chat = { msgs: [], ctx: S.chat.ctx, busy: false, err: "" }; chatSave(); render();
+    const el = document.getElementById("rockid-chat-in"); if (el) el.focus(); },
+  chatKey(ev) {
+    // Enter sends on a fine pointer (desktop); Shift+Enter is a newline; phones keep Enter as newline
+    const fine = window.matchMedia && matchMedia("(pointer:fine)").matches;
+    if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing && fine) { ev.preventDefault(); this.chatAct(); }
+  },
+  chatStop() { S.chatStopped = true; if (S.chatAbort) { try { S.chatAbort.abort(); } catch (e) {} } },
+  chatRetry() {
+    const c = S.chat;
+    if (c.busy || !c.msgs.some(m => m.role === "me")) return;
+    if (!S.key) { c.err = t("chat_nokey"); render(); return; }
+    c.err = ""; c.busy = true; render(); chatScroll(true);
+    chatAskGemini(++S.req);
+  },
+  chatRegen() {
+    const c = S.chat;
+    if (c.busy) return;
+    if (c.msgs.length && c.msgs[c.msgs.length - 1].role !== "me") c.msgs.pop();
+    chatSave(); this.chatRetry();
+  },
+  chatCopy(i) {
+    const m = S.chat.msgs[i]; if (!m) return;
+    const done = () => { S.flash = L("نُسخ الرد", "Answer copied"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m.text).then(done, done);
+    else {
+      const ta = document.createElement("textarea");
+      ta.value = m.text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done();
+    }
+  },
   /* the round button in the composer sends when there is text and dictates when there is not */
   chatAct() {
     const el = document.getElementById("rockid-chat-in");
@@ -2926,17 +3039,20 @@ const App = {
   },
   toggleExpert() { S.tests.expert = !S.tests.expert; render(); },
   reset() { S.tests = blankTests(); S.flash = ""; render(); },
-  search(v) {                        // only the list changes, so the keyboard and the cursor are left alone
-    S.search = v;
-    const el = document.getElementById("minlist");
-    if (el) el.innerHTML = mineralListHTML(mineralFiltered()); else render();
+  mySearch(v) { S.myQ = v; render(); },
+  myTags(id, v) { const e = entryById(id); if (e) { e.tags = v.split(",").map(x => x.trim()).filter(Boolean); ulibStore(); } },
+  search(v) {                        // re-render list AND article together; render() preserves focus/caret
+    S.search = v; S.libLimit = 60;
+    render();
   },
+  libMore() { S.libLimit = (S.libLimit || 60) + 60; render(); },
   openMineral(id) {
     /* the article opens inside the encyclopedia screen, so the shell, the language and the bar stay */
     S.mineralId = id; S.route = "enc"; S.menu = false; render(true);
     scrollToPanel("minpanel");
   },
-  top() { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
+  top() { const rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
   openRock(id) {
     S.rockId = id; S.route = "rocks"; S.menu = false; render(true);
     scrollToPanel("rockpanel");
@@ -3032,7 +3148,7 @@ const App = {
     render();
   },
   clearComposition() { S.composition = []; render(); },
-  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; S.route = "capture"; render(); },
+  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.quality = null; S.rock = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; S.route = "capture"; render(); },
   exportCSV() {
     const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition"];
     const rows = [head].concat(S.specimens.map(s => {
@@ -3050,6 +3166,21 @@ const App = {
   }
 };
 
+
+/* Advisory photo-quality note: never blocks, tells him when a retake beats another question. */
+function qualityNote() {
+  const q = S.quality;
+  if (!q || !q.flags || !q.flags.length) return "";
+  const msg = {
+    dark: ["الصورة داكنة؛ قد تقلّ الدقة. جرّب ضوء نهار غير مباشر إن أمكن.",
+           "This photo is dark, which can lower accuracy. Indirect daylight would help."],
+    bright: ["الصورة شديدة السطوع أو مغسولة؛ قد تقلّ الدقة. تجنّب الشمس المباشرة والفلاش.",
+             "This photo looks blown out, which can lower accuracy. Avoid direct sun and flash."],
+    soft: ["الصورة بلا تفاصيل حادة (اهتزاز أو عينة صغيرة في الإطار)؛ صورة أقرب وأثبت قد تحسم أكثر.",
+           "This photo has little sharp detail (blur, or the specimen is small in frame). A closer, steadier photo may settle more."]
+  };
+  return q.flags.map(f => '<p class="small" role="status" style="color:var(--warn)">' + esc(L(msg[f][0], msg[f][1])) + '</p>').join("");
+}
 
 /* ---------- photo capture and colour-region analysis ----------
    Same method as the Android app: downscale, k-means in RGB (k=5, 12 passes),
@@ -3081,6 +3212,13 @@ function setPhoto(url) {
     const jpg = cv.toDataURL("image/jpeg", 0.88);
     S.photo = jpg;
     S.shot = { url: jpg, w: sm.w, h: sm.h };
+    try {
+      const qc = document.createElement("canvas");
+      const qs = Math.min(1, 320 / Math.max(sm.w, sm.h));
+      qc.width = Math.max(2, Math.round(sm.w * qs)); qc.height = Math.max(2, Math.round(sm.h * qs));
+      const qg = qc.getContext("2d"); qg.drawImage(cv, 0, 0, qc.width, qc.height);
+      S.quality = window.RockIDIdentify ? RockIDIdentify.imageQuality(qg.getImageData(0, 0, qc.width, qc.height).data, qc.width, qc.height) : null;
+    } catch (e) { S.quality = null; }
     S.regions = segment(cv);
     thumbOf(jpg, function (t) { if (S.shot) S.shot.thumb = t; });
     S.composition = [];
@@ -3381,15 +3519,18 @@ function viewCapture() {
   let h = '<div class="grid"><section class="panel cap">';
   h += '<h1>' + esc(t("capture_title")) + '</h1>';
   h += '<p class="caplead">' + esc(t("capture_lead")) + '</p>';
+  h += '<div class="caps"><h2>' + esc(L("لصورة جيدة", "For a good photo")) + '</h2><ol>';
+  for (const s of steps) h += '<li><span>' + esc(t(s)) + '</span></li>';
+  h += '</ol></div>';
+  h += '<p class="small">' + esc(t("capture_note")) + ' ' +
+    esc(L("أول تعرّف ينزّل نموذجًا بنحو ٢٥ ميغابايت مرة واحدة، ثم يعمل دون اتصال.",
+          "The first identification downloads a model of about 25 MB once, then works offline.")) + '</p>';
   h += '<div class="btns">' +
     '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>' +
     '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>' +
     '</div>';
-  h += '<div class="caps"><h2>' + esc(t("how_title")) + '</h2><ol>';
-  for (const s of steps) h += '<li><span>' + esc(t(s)) + '</span></li>';
-  h += '</ol></div>';
   if (S.shot) h += '<button class="btn ghost sm" onclick="App.go(\'regions\')">' + esc(t("capture_last")) + '</button>';
-  if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
+  if (S.flash) h += '<p class="small" role="alert" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</section></div>';
   return h;
 }
@@ -3412,7 +3553,7 @@ function viewRegions() {
     list += '<div class="regrow"><span class="swatch" style="background:rgb(' + r.color.join(",") + ')"></span>' +
       '<b>#' + (r.i + 1) + '</b>' +
       '<span class="small">' + esc(fmt(Math.round(r.fraction * 100)) + "%") + '</span>' +
-      '<select aria-label="' + esc(t("region_pick")) + '" onchange="App.assignRegion(' + r.i + ', this.value)"' + (r.ignored ? " disabled" : "") + '>' +
+      '<select aria-label="' + esc(t("region_pick")) + ' ' + (r.i + 1) + '" onchange="App.assignRegion(' + r.i + ', this.value)"' + (r.ignored ? " disabled" : "") + '>' +
       mineralOptions(r.label) + '</select>' +
       '<button class="chip' + (r.ignored ? " on" : "") + '" onclick="App.ignoreRegion(' + r.i + ')">' +
       esc(t(r.ignored ? "region_unignore" : "region_ignore")) + '</button></div>';
@@ -3434,7 +3575,8 @@ restore();
   try {
     const h = String(location.hash || "").replace(/^#/, "");
     const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
-      "regions","settings","about","profile","signin","signup","describe","chat","result","tree"];
+      "regions","settings","about","profile","signin","signup","describe","chat","result","tree",
+      "compare","learn","workspace","privacy","tools","fieldtests","correct"];
     if (h && ok.indexOf(h) >= 0) S.route = h;
   } catch (e) { /* no hash: the default route stands */ }
 })();
@@ -3728,12 +3870,20 @@ function viewMyLib() {
   let h = '<div class="grid"><section class="panel"><h2>' + esc(L("مكتبتي", "My library")) + '</h2>';
   if (!ULIB.entries.length) {
     h += '<p class="small">' + esc(L("لا توجد عينات بعد. صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير.",
-      "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p></section></div>';
+      "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p>' +
+      '<button class="btn" onclick="App.go(\'capture\')">' + esc(t("capture_cam")) + '</button></section></div>';
     return h;
   }
   h += '<p class="small">' + esc(L("كل صورة تضيفها تُحتسب مرجعًا في المطابقة. والعينات تُحفظ على الجهاز فقط.",
     "Every photo you add counts as a reference in the match. Samples are stored on this device only.")) + '</p>';
-  for (const e of ULIB.entries) {
+  h += '<input type="search" aria-label="' + esc(L("ابحث في عيناتي", "Search my samples")) + '" placeholder="' +
+    esc(L("ابحث بالاسم أو الوسم…", "Search by name or tag…")) + '" value="' + esc(S.myQ || "") +
+    '" oninput="App.mySearch(this.value)" style="width:100%;margin-bottom:10px">';
+  const myQ = String(S.myQ || "").toLowerCase();
+  const myEntries = ULIB.entries.filter(e => !myQ ||
+    (ulibName(e) + " " + (e.tags || []).join(" ")).toLowerCase().indexOf(myQ) >= 0);
+  if (!myEntries.length) h += '<p class="small" role="status">' + esc(L("لا عينات مطابقة.", "No matching samples.")) + '</p>';
+  for (const e of myEntries) {
     h += '<div class="rank" style="align-items:center">' +
       (e.thumb ? '<img src="' + esc(e.thumb) + '" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:8px">' : '') +
       '<div style="flex:1;margin-left:10px"><div><b>' + esc(ulibName(e)) + '</b> <span class="small">' +
@@ -3743,6 +3893,9 @@ function viewMyLib() {
           e.fields.sgMin || e.fields.sgMax ? "SG " + (e.fields.sgMin || "?") + "–" + (e.fields.sgMax || "?") : "",
           e.fields.streak ? L("مخدش ", "streak ") + e.fields.streak : "", e.fields.lustre || ""].filter(Boolean).join(" · ")) + '</div>' : "") +
       '</div>' +
+      '<input aria-label="' + esc(L("وسوم", "Tags")) + '" placeholder="' + esc(L("وسوم", "tags")) + '" value="' +
+        esc((e.tags || []).join(", ")) + '" onchange="App.myTags(\'' + e.id + '\',this.value)" style="width:110px">' +
+      '<button class="btn ghost sm" onclick="App.labelPrint(\'' + e.id + '\')">' + esc(L("ملصق", "Label")) + '</button>' +
       '<button class="btn ghost sm" onclick="App.editEntry(\'' + e.id + '\')">' + esc(L("تعديل", "Edit")) + '</button>' +
       '<button class="btn ghost sm" onclick="App.delEntry(\'' + e.id + '\')">' + esc(L("حذف", "Delete")) + '</button></div>';
   }
@@ -3920,7 +4073,7 @@ function rkName(t) { return window.RockModel ? RockModel.nameOf(t, ar() ? "ar" :
 
 function startRock(tok, img, w, h) {
   if (!window.RockModel || !window.RockIDIdentify) return;
-  S.rock = { loading: true, pct: 0, failed: false, pool: null, asked: [], q: null, conf: null, outcome: null, top3: null };
+  S.rock = { loading: true, pct: 0, failed: false, pool: null, asked: [], q: null, conf: null, outcome: null, top3: null, hist: [] };
   S.route = "rock";
   RockModel.load(function (p) { if (tok === S.req && S.rock) { S.rock.pct = p; render(); } })
     .then(function (ok) {
@@ -3954,8 +4107,26 @@ function rockStep() {
   R.q = prop;
 }
 
+function rockSnapshot(R) {
+  R.hist = R.hist || [];
+  R.hist.push(JSON.stringify({ pool: R.pool, asked: R.asked, q: R.q, conf: R.conf, outcome: R.outcome,
+    outside: !!R.outside, confAsked: !!R.confAsked, confSkipped: !!R.confSkipped }));
+}
+function rockUndo() {
+  const R = S.rock; if (!R || !R.hist || !R.hist.length) return;
+  const prev = JSON.parse(R.hist.pop());
+  Object.assign(R, prev); render();
+}
+function rockRetry() {
+  if (!S.photo) { App.go("capture"); return; }
+  const img = new Image();
+  img.onload = function () { startRock(++S.req, img, img.naturalWidth, img.naturalHeight); render(); };
+  img.onerror = function () { S.flash = t("capture_badfile"); render(); };
+  img.src = S.photo;
+}
 function rockAnswer(prop, val) {
   const R = S.rock; if (!R || R.q !== prop) return;
+  rockSnapshot(R);
   if (R.conf && R.conf.prop === prop) {
     R.outcome = (val === R.conf.expected) ? "answer" : "decline";
     R.outside = (R.outcome === "decline");
@@ -3969,13 +4140,19 @@ function rockAnswer(prop, val) {
   render();
 }
 function rockSkip() {
-  const R = S.rock; if (!R) return;
-  if (R.conf && R.conf.prop === R.q) { R.conf = null; R.outcome = "answer"; R.q = null; render(); return; }
+  const R = S.rock; if (!R || !R.q) return;
+  rockSnapshot(R);
+  /* "I don't know" is information about the question, not a verdict: move to the next
+     question that can still split the pool, and only decline when none is left. */
+  if (R.conf && R.conf.prop === R.q) {
+    R.conf = null; R.confSkipped = true; R.outcome = "answer"; R.q = null; render(); return;
+  }
   R.asked.push(R.q);
-  R.q = null; R.outcome = R.pool && R.pool.length > 1 ? "decline" : (R.pool && R.pool.length === 1 ? "answer" : "decline");
+  R.q = null;
+  rockStep();
   render();
 }
-Object.assign(App, { rockAnswer: rockAnswer, rockSkip: rockSkip });
+Object.assign(App, { rockAnswer: rockAnswer, rockSkip: rockSkip, rockUndo: rockUndo, rockRetry: rockRetry });
 
 function rockCard() {
   const R = S.rock;
@@ -4053,35 +4230,56 @@ function rockFamily(t) {
 function viewRock() {
   const R = S.rock || {};
   let h = '<div class="grid"><section class="panel" spellcheck="false" style="padding-bottom:96px">';
-  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="">';
+  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="' + esc(rk("صورة العينة التي التقطتها", "Your specimen photo")) + '">';
+  h += qualityNote();
   if (R.failed) {
-    h += '<p class="small">' + esc(rk("لم يكتمل تحميل نموذج التعرّف. يمكنك المحاولة مرة أخرى.", "The identification model did not load. You can try again.")) + '</p>';
+    h += '<p class="small" role="alert">' + esc(rk("لم يكتمل تحميل نموذج التعرّف (قد يكون الاتصال ضعيفًا). صورتك محفوظة هنا، ويمكنك إعادة المحاولة أو التصوير من جديد.", "The identification model did not load (the connection may be weak). Your photo is kept here; retry, or take another photo.")) + '</p>' +
+      '<div class="row" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn" onclick="App.rockRetry()">' + esc(rk("إعادة المحاولة", "Try again")) + '</button>' +
+      '<button class="btn ghost" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
   } else if (R.loading) {
     const pct = Math.round((R.pct || 0) * 100);
     h += '<h3>' + esc(pct >= 100 ? rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…") : rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p>';
+      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div><p class="small" role="status" aria-live="polite">' + pct + '%</p>';
   } else if (R.outcome === "answer" && R.pool && R.pool[0]) {
     const t0 = R.pool[0].type, fam = rockFamily(t0);
     h += '<h1 style="font-size:40px;line-height:1.15;margin:16px 0 2px;font-weight:800">' + esc(rkName(t0)) + '</h1>';
     if (fam) h += '<p style="margin:0 0 8px;font-size:15px;opacity:.75">' + esc(fam) + '</p>';
     const nq = (R.asked || []).length + (R.confAsked ? 1 : 0), start = R.startPool || nq + 1;
-    const how = nq >= 3
+    const how = R.confSkipped
+      ? rk("رشّحتها الصورة والأسئلة، لكن سؤال التأكيد تُرك دون إجابة، فالنتيجة غير مؤكدة بعد.",
+           "The photo and questions proposed it, but the confirmation question was skipped, so this is not confirmed yet.")
+      : nq === 0
+      ? rk("رشّحتها الصورة وحدها؛ لم تُسأل أسئلة تأكيد.", "The photo alone proposed it; no confirmation questions were asked.")
+      : nq >= 3
       ? rk("ضيّقت الصورة الاحتمال إلى " + start + " أنواع، وحسمتها إجاباتك عن " + nq + " أسئلة.",
            "The photo narrowed it to " + start + " types, and your answers to " + nq + " questions settled it.")
       : rk("رشّحتها الصورة، وأكّدها " + (nq === 1 ? "سؤال واحد" : nq + " سؤالين") + ".",
            "The photo proposed it, and " + (nq === 1 ? "one question" : nq + " questions") + " confirmed it.");
+    const alts = (R.top3 || []).filter(function (x) { return x !== t0; }).slice(0, 2);
     h += '<p class="small">' + esc(how) + '</p>' +
+      (alts.length ? '<p class="small">' + esc(rk("احتمالات قريبة أخرى: ", "Other close candidates: ")) +
+        alts.map(function (x) { return '<button class="chip" onclick="App.openRock(\'' + x + '\')">' + esc(rkName(x)) + '</button>'; }).join(" ") + '</p>' : "") +
+      '<p class="small">' + esc(t("result_honest")) + '</p>' +
       '<div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
       '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button>' +
-      '<button class="btn ghost" onclick="App.openRock(\'' + t0 + '\')">' + esc(rk("صفحة النوع", "Type page")) + '</button></div>';
+      '<button class="btn ghost" onclick="App.openRock(\'' + t0 + '\')">' + esc(rk("صفحة النوع", "Type page")) + '</button>' +
+      '<button class="btn ghost" onclick="App.shareCard()">' + esc(rk("بطاقة مشاركة", "Share card")) + '</button>' +
+      '<button class="btn ghost" onclick="App.pdfReport()">' + esc(rk("تقرير PDF", "PDF report")) + '</button>' +
+      '<button class="btn ghost" onclick="App.go(\'compare\')">' + esc(rk("قارن", "Compare")) + '</button>' +
+      '<button class="btn ghost" onclick="App.go(\'correct\')">' + esc(rk("تصحيح", "Correct")) + '</button></div>';
   } else if (R.outcome === "decline") {
     const cands = (R.pool && R.pool.length ? R.pool : (R.top3 || []).map(function (t) { return { type: t }; })).slice(0, 3);
     h += '<h3 style="margin:14px 0 6px">' + esc(rk("لم تحسمه الصورة ولا الأسئلة", "The photo and the questions did not settle it")) + '</h3>' +
       '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة لم تفصل بينها إجاباتك، وقد تحسمها صورة أوضح في ضوء النهار.", "The photo narrowed it to a few types and your answers could not separate them. A clearer photo in daylight may settle it.")) + '</p>' +
       (R.outside ? '<p class="small">' + esc(rk("هذا النوع قد لا يكون ضمن المكتبة.", "This type may not be in the library.")) + '</p>' : "") +
       '<p style="margin:10px 0 2px">' + esc(rk("أقرب الاحتمالات", "Closest candidates")) + '</p>' +
-      '<p style="font-size:19px;line-height:1.5;margin:4px 0 0">' + cands.map(function (c) { return esc(rkName(c.type)); }).join(" · ") + '</p>' +
-      '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
+      '<div class="chips" style="margin:6px 0 0">' + cands.map(function (c) {
+        return '<button class="chip" onclick="App.openRock(\'' + c.type + '\')">' + esc(rkName(c.type)) + '</button>'; }).join("") + '</div>' +
+      '<p class="small">' + esc(t("result_honest")) + '</p>' +
+      '<div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn" onclick="App.toTests()">' + esc(t("confirm_tests")) + '</button>' +
+      '<button class="btn ghost" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
   } else if (R.q) {
     const Q = rkQ(R.q), QS = (window.RockModel && RockModel.questions()) || {};
     if (!Q.q) {
@@ -4091,6 +4289,10 @@ function viewRock() {
       return h;
     }
     const vals = R.conf ? [R.conf.expected, "__other"] : ((QS[R.q] || {}).vals || ["yes", "no"]);
+    const qn = (R.asked || []).length + 1, left = R.pool ? R.pool.length : 0;
+    h += '<p class="small" role="status">' + esc(R.conf
+      ? rk("سؤال تأكيد أخير", "One last confirmation question")
+      : rk("سؤال " + qn + " · تبقّى " + left + " احتمالات", "Question " + qn + " · " + left + " candidates left")) + '</p>';
     h += '<h3 style="margin:14px 0 6px">' + esc(Q.q) + '</h3>' + (Q.why ? '<p class="small">' + esc(Q.why) + '</p>' : "");
     for (const v of vals) {
       // the second button must name the answer it actually is, not repeat the first button's word
@@ -4099,8 +4301,12 @@ function viewRock() {
       h += '<button class="btn" style="margin-top:8px" onclick="App.rockAnswer(\'' + R.q + '\',\'' + v + '\')">' + esc(label) + '</button>';
     }
     h += '<button class="btn ghost" style="margin-top:8px" onclick="App.rockSkip()">' + esc(rk("لا أعرف", "I don't know")) + '</button>';
+    if (R.hist && R.hist.length) h += '<button class="btn ghost" style="margin-top:8px" onclick="App.rockUndo()">' +
+      esc(rk("رجوع للسؤال السابق", "Back to the previous question")) + '</button>';
   }
-  h += '</section></div>';
+  h += '</section>';
+  if ((R.outcome === "answer" || R.outcome === "decline") && S.match && S.shot) h += saveCard();
+  h += '</div>';
   return h;
 }
 

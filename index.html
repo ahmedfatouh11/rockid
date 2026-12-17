@@ -7,7 +7,14 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="الصخور والمعادن — موسوعة مصوّرة للمعادن والصخور، وتطبيق يعرّف العينة من صورة على جهازك">
+<meta name="description" content="Lithos: identify rocks and minerals from a photo, on your device, with a sourced encyclopedia. تعريف الصخور والمعادن من صورة على جهازك، مع موسوعة بمصادرها.">
+<link rel="canonical" href="https://ahmedfatouh11.github.io/rockid/">
+<link rel="alternate" hreflang="ar" href="https://ahmedfatouh11.github.io/rockid/">
+<link rel="alternate" hreflang="en" href="https://ahmedfatouh11.github.io/rockid/">
+<link rel="alternate" hreflang="x-default" href="https://ahmedfatouh11.github.io/rockid/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="preload" as="image" href="enc/hero-amethyst-900.webp" fetchpriority="high">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
@@ -19,6 +26,10 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta property="og:image" content="https://ahmedfatouh11.github.io/rockid/enc/hero-amethyst-1600.jpg">
 <meta property="og:url" content="https://ahmedfatouh11.github.io/rockid/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lithos: Rock Identifier">
+<meta name="twitter:description" content="Rock and mineral identification from a photo, on your device, with a sourced encyclopedia.">
+<meta name="twitter:image" content="https://ahmedfatouh11.github.io/rockid/enc/hero-amethyst-1600.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lithos: Rock Identifier","url":"https://ahmedfatouh11.github.io/rockid/","applicationCategory":"EducationApplication","operatingSystem":"Web","inLanguage":["ar","en"],"description":"Rock and mineral identification from a photo, on your device, with a sourced encyclopedia of 277 entries and a 6,328-species mineral index.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <title>Lithos: Rock Identifier</title>
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -748,8 +759,10 @@ html{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}
 body>.lp,body>.top{position:relative;z-index:1}
 body>.glow{z-index:0}
-</style></head>
+</style><style>.langtoggle{min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.25);background:transparent;color:inherit;border-radius:999px;font:700 13px system-ui,sans-serif;cursor:pointer;padding:0 12px}.toplinks a,.learnmore,.arrowrow,.drow,summary{min-height:44px}.toplinks a:focus-visible,.learnmore:focus-visible,.arrowrow:focus-visible,.langtoggle:focus-visible,summary:focus-visible{outline:2px solid #A78BFA;outline-offset:2px}a.arrowrow{text-decoration:none;color:inherit}@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none!important}}</style>
+</head>
 <body data-build="r2-1216c">
+<noscript><p style="padding:24px;text-align:center">Lithos: Rock Identifier — encyclopedia and on-device identification. Enable JavaScript for the app, or browse the <a href="enc/">encyclopedia</a>.</p></noscript>
 <div class="lbg" id="lbg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
     <defs>
     <linearGradient id="lbgG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".8"/><stop offset="1" stop-color="#22D3EE" stop-opacity=".22"/></linearGradient>
@@ -791,6 +804,7 @@ body>.glow{z-index:0}
         <a href="guide/" data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</a>
       </nav>
       <div class="topacts">
+        <button class="langtoggle" id="langtoggle" type="button" aria-label="Switch language / تغيير اللغة">EN</button>
         <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
           <span></span><span></span><span></span>
         </button>
@@ -800,28 +814,27 @@ body>.glow{z-index:0}
       <a class="wordmark" href="#top" aria-label="Lithos: back to the top"><span>Lithos</span></a>
       <div class="wordrule" aria-hidden="true"></div>
       <h1 data-ar="حدّد نوع الصخر من صورة واحدة" data-en="Identify a rock from a photo">حدّد نوع الصخر من صورة واحدة</h1>
-      <p data-ar="صوّره في ضوء النهار، والمطابقة تجري على جهازك." data-en="Photograph it in daylight. Matching runs on your device.">صوّر العينة في ضوء النهار، فيقارنها التطبيق بصور المكتبة على جهازك، ويعطيك أقرب الاحتمالات وما يجب اختباره في الحقل.</p>
+      <p data-ar="صوّره في ضوء النهار، والمطابقة تجري على جهازك؛ وGemini والحساب اختياريان ولا يعملان إلا باختيارك." data-en="Photograph it in daylight. Matching runs on your device; optional Gemini and account features are off unless you turn them on.">صوّر العينة في ضوء النهار، فيقارنها التطبيق بصور المكتبة على جهازك، ويعطيك أقرب الاحتمالات وما يجب اختباره في الحقل.</p>
       <div class="cta"><a href="app/?open=1" data-ar="افتح التطبيق" data-en="Open the app">افتح التطبيق</a></div>
       <a class="learnmore" href="#rows"><span data-ar="اعرف أكتر" data-en="Learn more">اعرف أكتر</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
     </div>
   </section>
 
-  <div class="arrowrow" id="rows">
+  <a class="arrowrow" id="rows" href="enc/">
     <span class="arrtxt">
       <b data-ar="موسوعة الصخور والمعادن" data-en="Rocks And Minerals">موسوعة الصخور والمعادن</b>
       <span class="arrsub" data-ar="277 مادة، لكل منها مقال بمصادره" data-en="277 entries, each with its sources">277 مادة، لكل منها مقال بمصادره</span>
     </span>
-    <a class="arrchev" href="enc/" aria-label="Rocks and minerals encyclopedia"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a>
-  </div>
-  <div class="arrowrow">
+    <span class="arrchev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></span>
+  </a>
+  <a class="arrowrow" href="enc/species/">
     <span class="arrtxt">
       <b data-ar="فهرس الأنواع المعدنية" data-en="Mineral Species Index">فهرس الأنواع المعدنية</b>
       <span class="arrsub" data-ar="6,328 نوعاً: أسماء وصيغ فقط، وليست مقالات" data-en="6,328 species: names and formulas only, not articles">6,328 نوعاً: أسماء وصيغ فقط، وليست مقالات</span>
     </span>
-    <a class="arrchev" href="enc/species/" aria-label="Mineral species index"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></a>
-  </div>
-  
+    <span class="arrchev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></span>
+  </a>
 </div>
 <button id="gotop" type="button" aria-label="لأول الصفحة"><svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>
 <aside id="drawer" class="drawer" aria-hidden="true"><div class="dhead"><b><span data-ar="الصخور والمعادن" data-en="Rocks &amp; Minerals">الصخور والمعادن</span></b><button class="x" id="dclose" type="button" aria-label="إغلاق">✕</button></div><div class="dhalf"><a class="drow" id="auth" href="app/#signin" rel="nofollow"><span id="authlabel" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span class="hint" id="authhint"></span></a><a class="drow" href="guide/"><span data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</span><span class="hint"><span data-ar="خطوة بخطوة" data-en="step by step">خطوة بخطوة</span></span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="الموسوعة" data-en="ENCYCLOPEDIA">الموسوعة</span></div><div class="dhalf"><a class="drow big" href="enc/minerals/"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar="76" data-en="76">76</span></a><a class="drow big" href="enc/rocks/"><span data-ar="الصخور" data-en="Rocks">الصخور</span><span class="hint" data-ar="201" data-en="201">201</span></a><a class="drow big" href="enc/species/"><span data-ar="فهرس الأنواع المعدنية" data-en="Mineral species index">فهرس الأنواع المعدنية</span><span class="hint" data-ar="6,328" data-en="6,328">6,328</span></a></div></aside>
@@ -833,10 +846,15 @@ body>.glow{z-index:0}
   /* the landing follows the same stored setting the app uses; nothing is decided from the
      browser language once the person has chosen one in the app */
   var st = {}; try { st = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}"); } catch (e) {}
-  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.language || "ar").slice(0,2) !== "en");
+  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.languages || [navigator.language || ""]).some(function(l){ return /^ar\b/i.test(l); }));
   document.documentElement.lang = ar ? "ar" : "en";
   document.documentElement.dir = ar ? "rtl" : "ltr";
-  document.title = ar ? "الصخور والمعادن" : "Rocks & Minerals";
+  document.title = ar ? "Lithos: تعريف الصخور والمعادن" : "Lithos: Rock Identifier";
+  var lt = document.getElementById("langtoggle");
+  if (lt) { lt.textContent = ar ? "EN" : "عربي"; lt.addEventListener("click", function(){
+    try { var o = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}"); o.lang = ar ? "en" : "ar"; o.langChosen = true;
+      localStorage.setItem("rockid.web.v1", JSON.stringify(o)); } catch (e) {}
+    location.reload(); }); }
   var els = document.querySelectorAll("[data-ar]");
   /* the sign-in row opens the app's own account screens, and names the account when this device has one */
   (function paintAuth(){
@@ -861,10 +879,16 @@ body>.glow{z-index:0}
   var drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim"),
       burger = document.getElementById("burger"), x = document.getElementById("dclose"),
       sheet = document.getElementById("sheet"), sheetClose = document.getElementById("sclose");
+  if (drawer) drawer.inert = true;
   function openDrawer(){ if(!drawer) return; drawer.classList.add("on"); scrim.classList.add("on");
-    drawer.setAttribute("aria-hidden","false"); if(burger) burger.setAttribute("aria-expanded","true"); }
-  function closeDrawer(){ if(!drawer) return; drawer.classList.remove("on"); scrim.classList.remove("on");
-    drawer.setAttribute("aria-hidden","true"); if(burger) burger.setAttribute("aria-expanded","false"); }
+    drawer.inert = false; drawer.setAttribute("aria-hidden","false");
+    if(burger) burger.setAttribute("aria-expanded","true");
+    var f = drawer.querySelector("a,button"); if (f) f.focus(); }
+  function closeDrawer(){ if(!drawer) return; var was = drawer.classList.contains("on");
+    drawer.classList.remove("on"); scrim.classList.remove("on");
+    drawer.inert = true; drawer.setAttribute("aria-hidden","true");
+    if(burger) burger.setAttribute("aria-expanded","false");
+    if (was && burger) burger.focus(); }
   function openSheet(){ if(!sheet) return; sheet.classList.add("on"); scrim.classList.add("on"); }
   function closeSheet(){ if(!sheet) return; sheet.classList.remove("on"); scrim.classList.remove("on"); }
   if (burger) burger.addEventListener("click", function(){ drawer.classList.contains("on") ? closeDrawer() : openDrawer(); });
@@ -879,7 +903,7 @@ body>.glow{z-index:0}
       gotop.classList.toggle("on", window.pageYOffset > 520);
       if (bar) bar.classList.toggle("scrolled", window.pageYOffset > 8);
     }, {passive:true});
-    gotop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+    gotop.addEventListener("click", function(){ var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; window.scrollTo({top:0, behavior: rm ? "auto" : "smooth"}); });
   }
   var canAnim = "IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (canAnim) document.documentElement.classList.add("anim");

@@ -4,15 +4,21 @@
   'use strict';
   var MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
 
-  // nine crops: full, 0.8 and 0.6 centred, plus the four 0.6 corners
+  /* The nine crops the shipped head was measured with (FROZEN.md, 2026-12-08), in order:
+     full frame, 0.8 centre + its four corners, 0.6 centre, 0.6 top-left and top-right.
+     This set is asymmetric (the two lower 0.6 corners are absent) because the old plan
+     generated eleven crops and the runtime sliced the first nine. It is kept byte-for-byte
+     as measured: changing the crop set changes the model input and must be re-benchmarked
+     on the nine labelled photos before it ships, not assumed better because it is tidier. */
   function cropPlan(w, h) {
     var out = [];
-    [1.0, 0.8, 0.6].forEach(function (f) {
+    function add(f, fx, fy) {
       var cw = Math.round(w * f), ch = Math.round(h * f);
-      var cx = Math.round((w - cw) / 2), cy = Math.round((h - ch) / 2);
-      out.push([cx, cy, cw, ch]);
-      if (f < 1) out.push([0, 0, cw, ch], [w - cw, 0, cw, ch], [0, h - ch, cw, ch], [w - cw, h - ch, cw, ch]);
-    });
+      out.push([Math.round((w - cw) * fx), Math.round((h - ch) * fy), cw, ch]);
+    }
+    add(1.0, 0.5, 0.5);
+    add(0.8, 0.5, 0.5); add(0.8, 0, 0); add(0.8, 1, 0); add(0.8, 0, 1); add(0.8, 1, 1);
+    add(0.6, 0.5, 0.5); add(0.6, 0, 0); add(0.6, 1, 0);
     return out;
   }
 
@@ -119,22 +125,87 @@
 
   // narrowing: pick the property that best splits the candidates, drop what the answer rules out
   var ORDER = ['kind', 'class', 'fizz', 'magnet', 'hardness2', 'banding', 'grainvis', 'crystal', 'feel', 'streak', 'heft', 'hardness', 'grain', 'quartz', 'olivine', 'hornblende', 'mica', 'calcite', 'feldspar', 'structure', 'acid', 'lustre', 'shade'];
-  function nextQuestion(cands, props) {
+  /* Choose the question with the smallest expected number of candidates left after the answer.
+     Candidate weights are softmax(logits): logits can be negative, so raw scores are not masses
+     (the old lowest-entropy rule also preferred the most lopsided split, i.e. the question whose
+     answer was most predictable, which is the opposite of narrowing). Candidates whose value is
+     missing/'any' survive every answer, so they are counted in every branch. The answer
+     distribution is estimated from the candidates with a known value, renormalised.
+     Ties keep ORDER, so field-cheap tests (fizz, magnet) still come before mineralogy.
+     Simulation on props.json (test/identify.test.js): fewer questions and more correct
+     settlements under answer noise than the old rule; see CHANGES.md. */
+  function nextQuestion(cands, props, asked) {
+    if (!cands || cands.length < 2) return null;
+    var done = asked || [];
+    var mx = -Infinity;
+    cands.forEach(function (c) { if (c.score > mx) mx = c.score; });
+    var w = cands.map(function (c) { return Math.exp((c.score || 0) - mx); });
+    var wsum = w.reduce(function (a, b) { return a + b; }, 0) || 1;
+    w = w.map(function (x) { return x / wsum; });
     var best = null;
     for (var i = 0; i < ORDER.length; i++) {
-      var p = ORDER[i], groups = {}, n = 0;
+      var p = ORDER[i];
+      if (done.indexOf(p) >= 0) continue;
+      var vals = [], seen = {};
       cands.forEach(function (c) {
         var v = props[c.type] && props[c.type][p];
-        if (v === undefined || v === null || v === 'any') return;
-        groups[v] = (groups[v] || 0) + c.score; n += c.score;
+        if (v === undefined || v === null || v === 'any' || seen[v]) return;
+        seen[v] = 1; vals.push(v);
       });
-      var keys = Object.keys(groups);
-      if (keys.length < 2) continue;
-      var ent = 0;
-      keys.forEach(function (k) { var q = groups[k] / n; ent -= q * Math.log(q); });
-      if (!best || ent < best.ent) best = { prop: p, ent: ent };
+      if (vals.length < 2) continue;
+      var known = 0;
+      cands.forEach(function (c, j) {
+        var v = props[c.type] && props[c.type][p];
+        if (v !== undefined && v !== null && v !== 'any') known += w[j];
+      });
+      if (!known) continue;
+      var expected = 0;
+      vals.forEach(function (v) {
+        var pa = 0, kept = 0;
+        cands.forEach(function (c, j) {
+          var cv = props[c.type] && props[c.type][p];
+          if (cv === v) pa += w[j];
+          if (cv === undefined || cv === null || cv === 'any' || cv === v) kept++;
+        });
+        expected += (pa / known) * kept;
+      });
+      if (!best || expected < best.expected - 1e-9) best = { prop: p, expected: expected };
     }
     return best ? best.prop : null;
+  }
+
+  /* Photo quality, measured on the downscaled copy the app already makes. Advisory only:
+     it never blocks identification, it tells the user when a retake would help more than
+     another question. Thresholds are deliberately conservative (only clearly dark, clearly
+     blown-out, or very flat/blurred frames are flagged) because they are not calibrated on
+     a labelled set. data is RGBA pixels, as from canvas getImageData. */
+  function imageQuality(data, w, h) {
+    var n = w * h, sum = 0, clipped = 0, dark = 0;
+    var gray = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2];
+      var y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      gray[i] = y; sum += y;
+      if (y > 248) clipped++;
+      if (y < 12) dark++;
+    }
+    var mean = n ? sum / n : 0;
+    // Laplacian variance: sharp texture scores high, a blurred or featureless frame near zero
+    var lapSum = 0, lapSq = 0, lapN = 0;
+    for (var yy = 1; yy < h - 1; yy++) {
+      for (var xx = 1; xx < w - 1; xx++) {
+        var k = yy * w + xx;
+        var lap = 4 * gray[k] - gray[k - 1] - gray[k + 1] - gray[k - w] - gray[k + w];
+        lapSum += lap; lapSq += lap * lap; lapN++;
+      }
+    }
+    var lapMean = lapN ? lapSum / lapN : 0;
+    var blur = lapN ? Math.max(0, lapSq / lapN - lapMean * lapMean) : 0;
+    var flags = [];
+    if (mean < 38) flags.push('dark');
+    if (mean > 232 || clipped / Math.max(1, n) > 0.45) flags.push('bright');
+    if (blur < 18 && mean >= 38 && mean <= 232) flags.push('soft');
+    return { mean: mean, blur: blur, clipped: clipped / Math.max(1, n), darkShare: dark / Math.max(1, n), flags: flags };
   }
 
   // one confirmation question: a property the survivor predicts that has not been asked.
@@ -167,6 +238,7 @@
   var API = {
     cropPlan: cropPlan, preprocess: preprocess, prepCanvas: prepCanvas, l2norm: l2norm, logits: logits, centre: centre,
     rankPerType: rankPerType, nextQuestion: nextQuestion, applyAnswer: applyAnswer, confirmQuestion: confirmQuestion,
+    imageQuality: imageQuality,
     familyOf: familyOf, familyScores: familyScores, FAMILY_AR: FAMILY_AR
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

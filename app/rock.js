@@ -70,7 +70,7 @@
       })
       .then(function (buf) { return root.ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); })
       .then(function (sess) { S.session = sess; return true; })
-      .catch(function (e) { try { console.error('RockID model load failed:', e); } catch (_) {} return false; });
+      .catch(function (e) { try { console.error('RockID model load failed:', e); } catch (_) {} S.ready = null; return false; });  // a failed load must not poison retry
     return S.ready;
   }
 
@@ -84,7 +84,7 @@
      rock types only: the library claims rocks here, and a mineral was never the cause of a miss. */
   function identify(img, w, h) {
     if (!S.session) return Promise.reject(new Error('no session'));
-    var plan = I.cropPlan(w, h).slice(0, 9);   // the nine crops the head was measured with
+    var plan = I.cropPlan(w, h);   // exactly the nine crops the head was measured with
     var input = S.session.inputNames[0];
     var best = null, scores = null;
     var chain = Promise.resolve();

@@ -1,10 +1,6 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-<<<<<<< HEAD
-var CACHE = 'rockid-53011d73';
-=======
-var CACHE = 'rockid-53011d73';
->>>>>>> d78e622f (living backgrounds: a quartz cluster, a cut gem and strata behind the app and the landing)
+var CACHE = 'rockid-muse20261218';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
@@ -12,7 +8,7 @@ function offlinePage(){
     '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#0A0A0B;color:#E9EDEF;' +
     'font:600 17px/1.5 system-ui,sans-serif;text-align:center;padding:24px">' +
     '<div><p style="margin:0 0 6px">Lithos</p>' +
-    '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#8a8f98">The page could not load. Check the connection, then try again.</p>' +
+    '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#8a8f98">The page could not load. Check the connection, then try again. · لم تُحمَّل الصفحة. تحقق من الاتصال ثم حاول مرة أخرى.</p>' +
     '<a href="." style="color:#A78BFA;font-size:14px">Try again</a></div></body>';
   return new Response(html, {headers:{"Content-Type":"text/html; charset=utf-8"}});
 }
@@ -23,6 +19,7 @@ var PRECACHE = [
  "app.css",
  "ui.js",
  "app.js",
+ "features.js",
  "data.json",
  "photos/s_gabbro.jpg",
  "photos/s_gneiss_garnet.jpg",
