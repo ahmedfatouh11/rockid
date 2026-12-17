@@ -977,7 +977,7 @@ function viewDescribe() {
   let h = '<div class="grid wide"><section class="panel">';
   h += '<h2>' + esc(t("desc_title")) + '</h2><p class="small">' + esc(t("desc_lead")) + '</p>';
   const micOK = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-  h += '<div class="fieldwrap"><textarea id="rockid-desc" name="rockid-desc" class="bigfield" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
+  h += '<div class="fieldwrap"><textarea aria-label="' + esc(t("desc_title")) + '" id="rockid-desc" name="rockid-desc" class="bigfield" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
        esc(t("desc_ph")) + '">' + esc(d.text) + '</textarea>' +
        (micOK ? '<button class="fmic" type="button" aria-label="' + esc(L("تكلّم بالوصف", "Speak the description")) + '" onclick="App.descMic()">' +
          '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' : '') +
@@ -1107,7 +1107,7 @@ async function descAskGemini(tok) {
     }
   }
   d.busy = false;
-  d.err = unknown ? t("ai_nomodel") : t("ai_busy");
+  d.err = unknown ? t("ai_nomodel") : (last === "429" ? t("ai_quota") : t("ai_busy"));
   render();
 }
 
@@ -1336,7 +1336,7 @@ async function chatAskGemini(tok) {
     }
   }
   c.busy = false;
-  c.err = unknown ? t("ai_nomodel") : t("ai_busy");
+  c.err = unknown ? t("ai_nomodel") : (last === "429" ? t("ai_quota") : t("ai_busy"));
   render();
 }
 
@@ -1718,7 +1718,7 @@ function longHTML(id) {
   const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
   return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["alabaster", "long_alabaster"], ["where", "long_where"], ["use", "long_use"]]
     .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
-    ((lg.src || []).filter(x => !/^Wikidata /.test(x)).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.filter(x => !/^Wikidata /.test(x)).join("؛ ")) + '</p>' : '') +
+    ((lg.src || []).filter(x => !/^Wikidata /.test(x)).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.filter(x => !/^Wikidata /.test(x)).join(ar() ? "؛ " : "; ")) + '</p>' : '') +
     (((MIN.find(z => z.id === id) || {}).qid) ? '<p class="small">' + esc(t("long_wd")) + ': <a href="https://www.wikidata.org/wiki/' + MIN.find(z => z.id === id).qid + '" target="_blank" rel="noopener">Wikidata</a></p>' : '') +
     (lg.appnote ? '<p class="small appnote"><b>' + esc(t("long_appnote")) + ":</b> " + esc(lg.appnote) + '</p>' : '') + '</section>';
 }
@@ -1986,8 +1986,8 @@ function viewMap() {
   for (const u of UNITS) h += '<button class="item" onclick="App.pickUnit(null,\'' + u.id + '\')"><span>' + esc(nm(u)) + '<br><span class="small">' + esc(ar() ? u.eraAr : u.eraEn) + '</span></span></button>';
   h += '</div></section>';
   h += '<section class="panel"><h3>' + esc(t("map_lat")) + ' / ' + esc(t("map_lon")) + '</h3>' +
-    '<input type="number" step="0.0001" id="lat" placeholder="27.18" value="' + (S.lat == null ? "" : S.lat) + '">' +
-    '<input type="number" step="0.0001" id="lon" placeholder="31.18" style="margin-top:8px" value="' + (S.lon == null ? "" : S.lon) + '">' +
+    '<input aria-label="' + esc(t("map_lat")) + '" type="number" step="0.0001" id="lat" placeholder="27.18" value="' + (S.lat == null ? "" : S.lat) + '">' +
+    '<input aria-label="' + esc(t("map_lon")) + '" type="number" step="0.0001" id="lon" placeholder="31.18" style="margin-top:8px" value="' + (S.lon == null ? "" : S.lon) + '">' +
     '<div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.findUnit()">' + esc(t("map_find")) + '</button></div></section>';
   h += '<section class="panel"><h3>' + esc(f ? nm(f) : t("map_outside")) + '</h3>';
   if (f) {
@@ -2243,10 +2243,10 @@ function viewSettings() {
     '<p class="small">' + esc(t("settings_theme_note")) + '</p></section>';
   /* the key card names the model it is for, and Save stays off until a key is typed */
   h += '<section class="panel"><h3>' + esc(t("settings_model")) + '</h3>' +
-    '<input id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
+    '<input aria-label="' + esc(t("settings_model")) + '" id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
-    '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=false">' +
+    '<input aria-label="' + esc(t("settings_key")) + '" id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=false">' +
     '<div class="row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">' +
     '<button class="btn" id="rockid-save" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     '<a class="btn ghost sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">' + esc(t("settings_key_get")) + '</a>' +
@@ -2439,7 +2439,7 @@ function routeView() {
     case "save": return viewSave();
     case "mylib": return viewMyLib();
     case "profile": return viewProfile();
-    case "compare": case "learn": case "workspace": case "privacy":
+    case "search": case "compare": case "learn": case "workspace": case "privacy":
     case "tools": case "fieldtests": case "correct": case "start": case "help":
       return window.LithosFeatures ? LithosFeatures.view(S.route) : viewHome();
     case "signin": return viewSignIn();
@@ -2612,7 +2612,7 @@ function menuHTML() {
     esc(du ? L("حسابي", "My account") : L("تسجيل الدخول", "Sign in")) +
     (du && du.email ? '<span class="small" style="display:block;opacity:.72;font-weight:500">' + esc(du.email) + '</span>' : '') + '</button>';
   const GROUPS = [
-    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
+    [L("أدوات", "Tools"), [["search", null], ["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
     [L("تعلّم ونقاش", "Learn & discuss"), [["learn", null], ["workspace", null]]],
     [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["privacy", null], ["help", null], ["about", "about_title"]]],
     [L("حسابي", "My account"), [["profile", "nav_profile"]]]
@@ -2621,7 +2621,7 @@ function menuHTML() {
     h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';
     const FEAT_LABELS = { compare: ["مقارنة نوعين", "Compare two types"], fieldtests: ["اختبارات ميدانية", "Field tests"],
       tools: ["أدوات الحقل", "Field tools"], learn: ["تعلّم واختبر نفسك", "Learn & quiz"],
-      workspace: ["مساحة النقاش", "Discussion workspace"], privacy: ["الخصوصية وبياناتي", "Privacy & my data"],
+      search: ["بحث شامل", "Universal search"], workspace: ["مساحة النقاش", "Discussion workspace"], privacy: ["الخصوصية وبياناتي", "Privacy & my data"],
       help: ["مساعدة وجولة تعريفية", "Help & tour"] };
     for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' +
       esc(n[1] ? t(n[1]) : L(FEAT_LABELS[n[0]][0], FEAT_LABELS[n[0]][1])) + '</button>';
@@ -3379,7 +3379,7 @@ async function askGemini(tok) {
     }
   }
   S.busy = false;
-  S.error = unknown ? t("ai_nomodel") : t("ai_busy");
+  S.error = unknown ? t("ai_nomodel") : (last === "429" ? t("ai_quota") : t("ai_busy"));
   render();
 }
 
@@ -3592,7 +3592,7 @@ restore();
     const h = String(location.hash || "").replace(/^#/, "");
     const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
       "regions","settings","about","profile","signin","signup","describe","chat","result","tree",
-      "compare","learn","workspace","privacy","tools","fieldtests","correct","start","help"];
+      "compare","learn","workspace","privacy","tools","fieldtests","correct","start","help","search"];
     if (h && ok.indexOf(h) >= 0) S.route = h;
   } catch (e) { /* no hash: the default route stands */ }
 })();

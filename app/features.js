@@ -4,7 +4,7 @@
    schema in docs/workspace-schema.sql is approved and deployed by Ahmed. */
 (function () {
   'use strict';
-  var LS = { ws: 'lithos.workspace.v1', learn: 'lithos.learn.v1', corr: 'lithos.corrections.v1', prefs: 'lithos.prefs.v1' };
+  var LS = { ws: 'lithos.workspace.v1', learn: 'lithos.learn.v1', corr: 'lithos.corrections.v1', prefs: 'lithos.prefs.v1', drafts: 'lithos.drafts.v1', recent: 'lithos.recent.v1' };
   function load(k, d) { try { var o = JSON.parse(localStorage.getItem(k) || 'null'); return o == null ? d : o; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function allTypes() { return MIN.map(function (o) { return { kind: 'm', o: o }; })
@@ -44,8 +44,8 @@
       : L('لا فرق حاسم في البيانات المسجلة؛ يلزم اختبار ميداني أو مخبري.', 'No decisive difference in the recorded data; a field or lab test is needed.');
     var h = '<div class="grid"><section class="panel"><h1>' + esc(L('مقارنة جنبًا إلى جنب', 'Side-by-side comparison')) + '</h1>' +
       '<p class="small">' + esc(L('اختر نوعين لترى الفروق الحاسمة والاختبار الذي يفصل بينهما.', 'Pick two types to see the decisive differences and the test that separates them.')) + '</p>' +
-      '<label class="f">' + esc(L('النوع الأول', 'First type')) + '</label><select onchange="App.cmpSet(\'A\',this.value)">' + typeOptions(S.cmpA) + '</select>' +
-      '<label class="f">' + esc(L('النوع الثاني', 'Second type')) + '</label><select onchange="App.cmpSet(\'B\',this.value)">' + typeOptions(S.cmpB) + '</select>' +
+      '<label class="f" for="cmp-a">' + esc(L('النوع الأول', 'First type')) + '</label><select id="cmp-a" onchange="App.cmpSet(\'A\',this.value)">' + typeOptions(S.cmpA) + '</select>' +
+      '<label class="f" for="cmp-b">' + esc(L('النوع الثاني', 'Second type')) + '</label><select id="cmp-b" onchange="App.cmpSet(\'B\',this.value)">' + typeOptions(S.cmpB) + '</select>' +
       '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">' +
       '<button class="btn ghost sm" onclick="App.speakName(\'' + esc(a.o.id) + '\')">🔊 ' + esc(nm(a.o)) + '</button>' +
       '<button class="btn ghost sm" onclick="App.speakName(\'' + esc(b.o.id) + '\')">🔊 ' + esc(nm(b.o)) + '</button></div>' +
@@ -56,7 +56,7 @@
           esc(r[1] || '—') + '</td><td>' + esc(r[2] || '—') + '</td></tr>';
       }).join('') + '</table>' +
       '<p><b>' + esc(test) + '</b></p>' +
-      '<p class="small">' + esc(t('result_honest')) + '</p></section></div>';
+      '<p class="small">' + esc(t('result_honest')) + '</p>' + nextActions(a.o.id) + glossaryHTML() + '</section></div>';
     return h;
   }
 
@@ -111,7 +111,7 @@
     w.document.write('<!doctype html><meta charset="utf-8"><title>Lithos report</title>' +
       '<body style="font:16px/1.7 system-ui;max-width:720px;margin:40px auto;padding:0 20px" dir="' + (ar() ? 'rtl' : 'ltr') + '">' +
       '<h1>Lithos: ' + esc(r.name) + '</h1><p>' + esc(r.date) + '</p>' +
-      (S.photo ? '<img src="' + S.photo + '" style="max-width:100%;border-radius:12px">' : '') +
+      (S.photo ? '<img src="' + esc(S.photo) + '" style="max-width:100%;border-radius:12px">' : '') +
       '<p><b>' + esc(L('أقرب الاحتمالات', 'Closest candidates')) + ':</b> ' + esc(r.alts.join(' · ')) + '</p>' +
       '<p>' + esc(t('result_honest')) + '</p>' +
       '<p>' + esc(L('الاختبارات المقترحة للتأكيد: الصلابة، المخدش، المغناطيس، والحمض فقط عند الأمان والحاجة.',
@@ -126,9 +126,9 @@
     return '<div class="grid"><section class="panel"><h1>' + esc(L('تصحيح النتيجة', 'Correct this result')) + '</h1>' +
       '<p class="small">' + esc(L('اختياري تمامًا. يُحفظ التصحيح على جهازك في قائمة انتظار، ولا يُرسل إلى أي مكان حتى يتوفر خادم وتوافق على الإرسال. لا تُرفع صورتك.',
         'Fully optional. The correction is queued on your device and sent nowhere until a server exists and you agree to send it. Your photo is not uploaded.')) + '</p>' +
-      '<label class="f">' + esc(L('النوع الصحيح', 'Correct type')) + '</label><select id="corr-type">' + typeOptions('') + '</select>' +
-      '<label class="f">' + esc(L('ملاحظة (اختياري)', 'Note (optional)')) + '</label>' +
-      '<textarea id="corr-note" rows="3" style="width:100%"></textarea>' +
+      '<label class="f" for="corr-type">' + esc(L('النوع الصحيح', 'Correct type')) + '</label><select id="corr-type">' + typeOptions('') + '</select>' +
+      '<label class="f" for="corr-note">' + esc(L('ملاحظة (اختياري)', 'Note (optional)')) + '</label>' +
+      '<textarea id="corr-note" rows="3" oninput="App.wsDraft(\'corrNote\',this.value)" style="width:100%">' + esc(load(LS.drafts,{}).corrNote||'') + '</textarea>' +
       '<label class="small"><input type="checkbox" id="corr-consent"> ' +
       esc(L('أوافق على حفظ هذا التصحيح لتحسين النموذج لاحقًا', 'I agree to keep this correction to improve the model later')) + '</label>' +
       '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' +
@@ -208,13 +208,13 @@
       '<h3>' + esc(L('مقياس وحجم الحبيبات', 'Scale and grain size')) + '</h3>' +
       '<p class="small">' + esc(L('ضع بطاقة بنكية (عرضها ٨٥٫٦ مم) بجانب العينة في الصورة كمقياس. أدخل حجم أكبر حبيبة بالمليمتر:',
         'Put a bank card (85.6 mm wide) beside the specimen as scale. Enter the largest grain size in mm:')) + '</p>' +
-      '<input id="grain-mm" type="number" step="0.1" min="0" inputmode="decimal" style="width:140px"> ' +
+      '<input aria-label="' + esc(L('حجم أكبر حبيبة بالمليمتر','Largest grain size in mm')) + '" id="grain-mm" type="number" step="0.1" min="0" inputmode="decimal" style="width:140px"> ' +
       '<button class="btn ghost sm" onclick="App.grainClass()">' + esc(L('صنّف', 'Classify')) + '</button>' +
       '<p id="grain-out" role="status"></p>' +
       '<h3>' + esc(L('السياق الجيولوجي (اختياري)', 'Geological context (optional)')) + '</h3>' +
       '<p class="small">' + esc(L('اختيار المنطقة تلميح فقط ولا يغيّر النتيجة تلقائيًا؛ الاحتمالات تظل كما هي حتى يتوفر نموذج مُعاير بالمنطقة.',
         'Region is a hint only and does not change results automatically, until a region-calibrated model exists.')) + '</p>' +
-      '<select onchange="App.regionSet(this.value)">' +
+      '<select aria-label="' + esc(L('المنطقة','Region')) + '" onchange="App.regionSet(this.value)">' +
       ['', 'Egypt', 'Arabian Peninsula', 'North Africa', 'Europe', 'Other'].map(function (r) {
         return '<option value="' + r + '"' + (p.region === r ? ' selected' : '') + '>' + esc(r || L('بدون منطقة', 'No region')) + '</option>';
       }).join('') + '</select>' +
@@ -263,15 +263,15 @@
       '<p class="small">' + esc(L('للطلاب والدكاترة والمعيدين — ولأي مجموعة تتعلم معًا. هذه النسخة تعمل على جهازك الآن؛ المزامنة بين الأجهزة تحتاج تفعيل الخادم (انظر CHANGES.md).',
         'For students, professors and TAs — and any group learning together. This version works on your device now; cross-device sync needs the backend activated (see CHANGES.md).')) + '</p>';
     if (!active) {
-      h += '<label class="f">' + esc(L('اسم المساحة / المقرر', 'Workspace / course name')) + '</label>' +
+      h += '<label class="f" for="ws-name">' + esc(L('اسم المساحة / المقرر', 'Workspace / course name')) + '</label>' +
         '<input id="ws-name" style="width:100%" placeholder="' + esc(L('مثال: صخور نارية — الفرقة الثانية', 'e.g. Igneous rocks — year 2')) + '">' +
-        '<label class="f">' + esc(L('دورك', 'Your role')) + '</label><select id="ws-role">' +
+        '<label class="f" for="ws-role">' + esc(L('دورك', 'Your role')) + '</label><select id="ws-role">' +
         '<option value="professor">' + esc(L('دكتور', 'Professor')) + '</option>' +
         '<option value="ta">' + esc(L('معيد', 'Teaching assistant')) + '</option>' +
         '<option value="student">' + esc(L('طالب', 'Student')) + '</option></select>' +
         '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' +
         '<button class="btn" onclick="App.wsCreate()">' + esc(L('إنشاء مساحة', 'Create workspace')) + '</button></div>' +
-        '<label class="f">' + esc(L('أو انضم بكود دعوة', 'Or join with an invite code')) + '</label>' +
+        '<label class="f" for="ws-code">' + esc(L('أو انضم بكود دعوة', 'Or join with an invite code')) + '</label>' +
         '<input id="ws-code" style="width:180px" autocomplete="off"> ' +
         '<button class="btn ghost sm" onclick="App.wsJoin()">' + esc(L('انضم', 'Join')) + '</button>';
       if (st.spaces.length) h += '<h3>' + esc(L('مساحاتك', 'Your workspaces')) + '</h3><div class="chips">' +
@@ -293,10 +293,10 @@
       esc(L('ابحث بموضوع أو نوع صخر…', 'Search by topic or rock type…')) + '" value="' + esc(S.wsQ || '') +
       '" oninput="App.wsSearch(this.value)" style="width:100%;margin-top:12px">' +
       '<label class="f">' + esc(L('منشور جديد', 'New post')) + '</label>' +
-      '<input id="ws-title" style="width:100%" placeholder="' + esc(L('العنوان', 'Title')) + '">' +
-      '<textarea id="ws-body" rows="3" style="width:100%" placeholder="' +
-      esc(L('سؤال أو ملاحظة… يمكنك ذكر نوع الصخر أو إرفاق نتيجة تعرّف من شاشة النتيجة لاحقًا', 'A question or note…')) + '"></textarea>' +
-      '<input id="ws-tags" style="width:100%" placeholder="' + esc(L('وسوم مفصولة بفواصل', 'Tags, comma separated')) + '">' +
+      '<input id="ws-title" value="' + esc(load(LS.drafts,{}).wsTitle||'') + '" oninput="App.wsDraft(\'wsTitle\',this.value)" style="width:100%" placeholder="' + esc(L('العنوان', 'Title')) + '">' +
+      '<textarea id="ws-body" rows="3" oninput="App.wsDraft(\'wsBody\',this.value)" style="width:100%" placeholder="' +
+      esc(L('سؤال أو ملاحظة… يمكنك ذكر نوع الصخر أو إرفاق نتيجة تعرّف من شاشة النتيجة لاحقًا', 'A question or note…')) + '">' + esc(load(LS.drafts,{}).wsBody||'') + '</textarea>' +
+      '<input id="ws-tags" value="' + esc(load(LS.drafts,{}).wsTags||'') + '" oninput="App.wsDraft(\'wsTags\',this.value)" style="width:100%" placeholder="' + esc(L('وسوم مفصولة بفواصل', 'Tags, comma separated')) + '">' +
       '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">' +
       '<button class="btn" onclick="App.wsPost(false)">' + esc(L('نشر', 'Post')) + '</button>' +
       ((active.role === 'professor' || active.role === 'ta')
@@ -315,7 +315,7 @@
                 esc(L('أفضل إجابة', 'Best answer')) + '</button>' : '') + '</p>';
         }).join('') +
         '<div class="row" style="gap:8px;flex-wrap:wrap">' +
-        '<input id="ws-c-' + p.id + '" style="flex:1;min-width:160px" placeholder="' + esc(L('رد…', 'Reply…')) + '">' +
+        '<input id="ws-c-' + p.id + '" value="' + esc(load(LS.drafts,{})['c_'+p.id]||'') + '" oninput="App.wsDraft(\'c_' + p.id + '\',this.value)" style="flex:1;min-width:160px" placeholder="' + esc(L('رد…', 'Reply…')) + '">' +
         '<button class="btn ghost sm" onclick="App.wsComment(\'' + p.id + '\')">' + esc(L('رد', 'Reply')) + '</button>' +
         '<button class="btn ghost sm" onclick="App.wsReport(\'' + p.id + '\')">' + esc(L('إبلاغ', 'Report')) + '</button>' +
         (active.role !== 'student' ? '<button class="btn ghost sm" onclick="App.wsHide(\'' + p.id + '\')">' +
@@ -374,9 +374,135 @@
     ];
     return '<div class="grid"><section class="panel"><h1>' + esc(L('مساعدة', 'Help')) + '</h1>' +
       items.map(function (x) { return '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p>'; }).join('') +
+      glossaryHTML() + '<h3>' + esc(L('تثبيت اختصارات في الرئيسية','Pin shortcuts on Home')) + '</h3><div class="chips">' +
+      TOOLS.map(function(x){ var on=(prefs().pins||[]).indexOf(x[0])>=0;
+        return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="App.pinToggle(\''+x[0]+'\')">'+(on?'📌 ':'')+esc(L(x[1],x[2]))+'</button>'; }).join('') + '</div>' +
       '<button class="btn" onclick="App.go(\'start\')">' + esc(L('إعادة الجولة واختيار الهدف', 'Replay tour and goal choice')) + '</button>' +
       '</section></div>';
   }
+
+  /* ---------- UX: universal search, continue, glossary, detail, pins ---------- */
+  var TOOLS = [
+    ['capture','تصوير وتعرّف','Photograph & identify'],['enc','الموسوعة','Encyclopedia'],
+    ['compare','مقارنة نوعين','Compare two types'],['fieldtests','اختبارات ميدانية','Field tests'],
+    ['tools','أدوات الحقل','Field tools'],['learn','تعلّم وكويز','Learn & quiz'],
+    ['workspace','مساحة النقاش','Discussion workspace'],['notebook','عيناتي والدفتر','My samples & notebook'],
+    ['identify','تعريف بالخصائص','Identify by properties'],['help','مساعدة ومصطلحات','Help & glossary'],
+    ['privacy','الخصوصية وبياناتي','Privacy & my data'],['start','الجولة واختيار الهدف','Tour & goal choice']
+  ];
+  var GLOSSARY = [
+    ['الصلابة','Hardness','مقاومة الخدش على مقياس موس من ١ إلى ١٠.','Resistance to scratching, Mohs scale 1–10.'],
+    ['المخدش','Streak','لون مسحوق المعدن على لوح خزف غير مصقول.','Colour of the mineral powder on unglazed porcelain.'],
+    ['الانفصام','Cleavage','انكسار المعدن على مستويات بلورية منتظمة.','Breaking along regular crystal planes.'],
+    ['اللمعان','Lustre','كيف يعكس السطح الضوء: معدني أو زجاجي أو باهت مثلًا.','How the surface reflects light: metallic, vitreous, dull…'],
+    ['الوزن النوعي','Specific gravity','كثافة العينة مقارنة بالماء.','Density compared with water.'],
+    ['حجم الحبيبات','Grain size','حجم البلورات أو الحبيبات الظاهرة في الصخر.','Size of visible crystals or grains in the rock.'],
+    ['درجة الثقة','Confidence','قوة ترجيح النتيجة، لا ضمانًا أنها صحيحة.','Strength of the ranking, not a guarantee of correctness.']
+  ];
+  function prefs() { return load(LS.prefs, {}); }
+  function detailPro() { return prefs().detail === 'pro'; }
+  function glossaryHTML() {
+    return '<h3>' + esc(L('مصطلحات بلمسة','Tap-a-term glossary')) + '</h3><div class="chips">' +
+      GLOSSARY.map(function (g,i) {
+        return '<button class="chip" aria-pressed="' + (S.term === i) + '" onclick="App.term(' + i + ')">' + esc(L(g[0],g[1])) + '</button>';
+      }).join('') + '</div>' +
+      (S.term != null && GLOSSARY[S.term] ? '<p role="status"><b>' + esc(L(GLOSSARY[S.term][0],GLOSSARY[S.term][1])) +
+        ':</b> ' + esc(L(GLOSSARY[S.term][2],GLOSSARY[S.term][3])) + '</p>' : '');
+  }
+  function nextActions(id) {
+    var x = id ? findType(id) : null;
+    return '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">' +
+      (x ? '<button class="btn ghost sm" onclick="App.chat({kind:\'' + x.kind + '\',id:\'' + x.o.id + '\'})">' +
+        esc(L('اسأل الذكاء عن هذه العينة','Ask AI about this specimen')) + '</button>' +
+        '<button class="btn ghost sm" onclick="App.cmpSet(\'A\',\'' + x.o.id + '\');App.go(\'compare\')">' +
+        esc(L('قارن','Compare')) + '</button>' : '') +
+      '<button class="btn ghost sm" onclick="App.go(\'fieldtests\')">' + esc(L('اختبار ميداني','Field test')) + '</button>' +
+      '<button class="btn ghost sm" onclick="App.shareCard()">' + esc(L('مشاركة النتيجة','Share result')) + '</button>' +
+      '<button class="btn ghost sm" onclick="App.go(\'workspace\')">' + esc(L('ناقش في المساحة','Discuss in workspace')) + '</button></div>';
+  }
+  function recordRecent(kind,id) {
+    var r = load(LS.recent, []).filter(function (x) { return !(x.kind===kind && x.id===id); });
+    r.unshift({kind:kind,id:id,ts:Date.now()}); save(LS.recent, r.slice(0,8));
+  }
+  ['openMineral','openRock'].forEach(function (fn) {
+    var orig = App[fn];
+    if (typeof orig === 'function') App[fn] = function (id) { recordRecent(fn==='openRock'?'r':'m', id); return orig.call(App,id); };
+  });
+  function searchView() {
+    var q = (S.uq || '').trim().toLowerCase();
+    var p = prefs(), rec = p.recentSearches || [];
+    var h = '<div class="grid"><section class="panel"><h1>' + esc(L('بحث شامل','Universal search')) + '</h1>' +
+      '<p class="small">' + esc(L('الموسوعة وفهرس الأنواع وعيناتك والأدوات والمساعدة والمساحة، من مكان واحد.',
+        'Encyclopedia, species index, your samples, tools, help and workspace, in one place.')) + '</p>' +
+      '<input type="search" id="uq" aria-label="' + esc(L('ابحث في كل Lithos','Search all of Lithos')) +
+      '" placeholder="' + esc(L('جرانيت، كوارتز، صلابة، مساحة…','granite, quartz, hardness, workspace…')) +
+      '" value="' + esc(S.uq || '') + '" oninput="App.uSearch(this.value)" style="width:100%">';
+    if (!q && rec.length) h += '<h3>' + esc(L('عمليات بحث أخيرة','Recent searches')) + '</h3><div class="chips">' +
+      rec.map(function (r) { return '<button class="chip" onclick="App.uSearch(\'' + esc(r).replace(/'/g,'') + '\')">' + esc(r) + '</button>'; }).join('') + '</div>';
+    if (!q) {
+      h += '<h3>' + esc(L('اقتراحات','Suggestions')) + '</h3><div class="chips">' +
+        TOOLS.map(function (x) { return '<button class="chip" onclick="App.go(\'' + x[0] + '\')">' + esc(L(x[1],x[2])) + '</button>'; }).join('') + '</div>' +
+        glossaryHTML();
+      return h + '</section></div>';
+    }
+    var types = allTypes().filter(function (x) {
+      return (x.o.ar+' '+x.o.en+' '+(x.o.formula||'')+' '+x.o.id).toLowerCase().indexOf(q) >= 0;
+    }).slice(0,12);
+    if (types.length) h += '<h3>' + esc(L('الموسوعة','Encyclopedia')) + '</h3>' + types.map(function (x) {
+      return '<button class="item" onclick="App.' + (x.kind==='r'?'openRock':'openMineral') + '(\'' + x.o.id + '\')"><span><b>' +
+        esc(nm(x.o)) + '</b> <span class="small">' + esc(ar()?x.o.en:x.o.ar) + ' ' + esc(x.o.formula||'') + '</span></span></button>';
+    }).join('');
+    if (!S.speciesIdx && !S.speciesLoading && typeof fetch === 'function') {
+      S.speciesLoading = true;
+      fetch('mineral_index.json').then(function(r){return r.json()}).then(function(j){
+        S.speciesIdx = j.items || []; S.speciesLoading = false; if (S.route==='search') render();
+      }).catch(function(){ S.speciesLoading=false; });
+    }
+    var species = (S.speciesIdx || []).filter(function (s) {
+      return (s.en+' '+(s.ar||'')+' '+((s.f||[]).join(' '))).toLowerCase().indexOf(q) >= 0;
+    }).slice(0,8);
+    if (species.length) h += '<h3>' + esc(L('فهرس الأنواع المعدنية','Mineral species index')) + '</h3>' +
+      species.map(function(s){ return '<p><b dir="ltr">' + esc(s.en) + '</b> <span class="small">' + esc((s.f||[]).join(' · ')) + '</span></p>'; }).join('') +
+      '<p><a href="../enc/' + (ar()?'':'en/') + 'species/">' + esc(L('افتح الفهرس الكامل','Open the full index')) + '</a></p>';
+    var samples = (S.specimens || []).filter(function (s) {
+      return JSON.stringify(s).toLowerCase().indexOf(q) >= 0;
+    }).slice(0,6);
+    if (samples.length) h += '<h3>' + esc(L('عيناتي','My samples')) + '</h3>' +
+      '<button class="item" onclick="App.go(\'notebook\')"><span>' + samples.length + ' ' + esc(L('عينة مطابقة','matching samples')) + '</span></button>';
+    var tools = TOOLS.filter(function (x) { return (x[1]+' '+x[2]+' '+x[0]).toLowerCase().indexOf(q) >= 0; });
+    if (tools.length) h += '<h3>' + esc(L('أدوات ومساعدة','Tools & help')) + '</h3><div class="chips">' +
+      tools.map(function (x) { return '<button class="chip" onclick="App.go(\'' + x[0] + '\')">' + esc(L(x[1],x[2])) + '</button>'; }).join('') + '</div>';
+    var ws = wsState(), posts = [];
+    ws.spaces.forEach(function (sp) { (sp.posts||[]).forEach(function (po) {
+      if ((po.title+' '+po.body).toLowerCase().indexOf(q) >= 0) posts.push(po.title);
+    }); });
+    if (posts.length) h += '<h3>' + esc(L('مساحة النقاش','Discussion workspace')) + '</h3>' +
+      posts.slice(0,6).map(function (x) { return '<button class="item" onclick="App.go(\'workspace\')"><span>' + esc(x) + '</span></button>'; }).join('');
+    if (!types.length && !species.length && !samples.length && !tools.length && !posts.length)
+      h += '<p role="status">' + esc(L('لا نتائج بعد. جرّب الاسم بالإنجليزية أو الصيغة أو مصطلحًا أبسط.',
+        'No results yet. Try the English name, a formula, or a simpler term.')) + '</p>';
+    return h + glossaryHTML() + '</section></div>';
+  }
+  function continueHTML() {
+    var rows = [], rec = load(LS.recent, []);
+    if (S.rock && S.rock.pool && S.rock.outcome !== 'answer')
+      rows.push(['rock', L('أكمل التعرف غير المنتهي','Continue unfinished identification')]);
+    var drafts = load(LS.drafts, {});
+    if (drafts.wsTitle || drafts.wsBody) rows.push(['workspace', L('مسودة منشور في المساحة','Workspace post draft')]);
+    if (S.specimens && S.specimens.length) rows.push(['notebook', L('آخر عينة محفوظة','Latest saved sample')]);
+    rec.slice(0,3).forEach(function (r) {
+      var x = findType(r.id); if (x) rows.push([r.kind+':'+r.id, L('أكمل: ','Continue: ') + nm(x.o)]);
+    });
+    if (!rows.length) return '';
+    return '<section class="howto dest"><h3 style="margin:8px 4px">' + esc(L('أكمل من حيث وقفت','Continue where you left off')) + '</h3>' +
+      rows.map(function (r) {
+        var act = r[0].indexOf(':') > 0
+          ? 'App.' + (r[0][0]==='r'?'openRock':'openMineral') + '(\'' + r[0].slice(2) + '\')'
+          : 'App.go(\'' + r[0] + '\')';
+        return '<button class="drow" onclick="' + act + '"><span class="tmain"><b>' + esc(r[1]) + '</b></span><span class="chev">›</span></button>';
+      }).join('') + '</section>';
+  }
+
   function homeExtras() {
     var p = load(LS.prefs, {});
     var h = '';
@@ -384,6 +510,21 @@
       '<span class="tmain"><b>' + esc(L('ابدأ من هنا: جولة قصيرة واختيار هدف', 'Start here: short tour and goal choice')) + '</b>' +
       '<span class="tsub">' + esc(L('دقيقة واحدة، ويمكن تخطيها', 'One minute, skippable')) + '</span></span>' +
       '<span class="chev">›</span></button></section>';
+    h += '<section class="howto dest"><button class="drow" onclick="App.go(\'search\')">' +
+      '<span class="tmain"><b>' + esc(L('بحث شامل في كل Lithos','Search all of Lithos')) + '</b>' +
+      '<span class="tsub">' + esc(L('موسوعة وفهرس وعينات وأدوات ومساحة','Encyclopedia, index, samples, tools, workspace')) + '</span></span>' +
+      '<span class="chev">›</span></button></section>' + continueHTML();
+    var pins = p.pins || [];
+    if (pins.length) h += '<section class="howto dest"><h3 style="margin:8px 4px">' + esc(L('اختصاراتك المثبتة','Your pinned shortcuts')) + '</h3><div class="chips">' +
+      pins.map(function (r) { var x = TOOLS.filter(function(z){return z[0]===r})[0];
+        return x ? '<button class="chip" onclick="App.go(\'' + r + '\')">' + esc(L(x[1],x[2])) + '</button>' : ''; }).join('') + '</div></section>';
+    h += '<section class="howto dest"><div class="row" style="gap:8px;flex-wrap:wrap">' +
+      '<button class="chip' + (!detailPro()?' on':'') + '" aria-pressed="' + !detailPro() + '" onclick="App.detailSet(\'simple\')">' + esc(L('بسيط','Simple')) + '</button>' +
+      '<button class="chip' + (detailPro()?' on':'') + '" aria-pressed="' + detailPro() + '" onclick="App.detailSet(\'pro\')">' + esc(L('احترافي','Professional')) + '</button>' +
+      '<button class="chip' + (p.field?' on':'') + '" aria-pressed="' + !!p.field + '" onclick="App.prefToggle(\'field\')">' + esc(L('وضع الشمس والميدان','Sunlight / field mode')) + '</button>' +
+      '</div><p class="small">' + esc(detailPro()
+        ? L('الاحترافي: الخصائص والمصادر وعدم اليقين أولًا. كل الميزات متاحة دائمًا.','Professional: properties, sources and uncertainty first. Every feature stays open.')
+        : L('البسيط: شرح بلغة سهلة أولًا، والتفاصيل العلمية بعدها. كل الميزات متاحة دائمًا.','Simple: plain language first, scientific detail after. Every feature stays open.')) + '</p></section>';
     var g = GOALS.filter(function (x) { return x[0] === p.goal; })[0];
     var day = Math.floor(Date.now() / 86400000);
     var disc = MIN[day % MIN.length];
@@ -414,7 +555,7 @@
       q.push({ ts: Date.now(), correctType: document.getElementById('corr-type').value,
                note: document.getElementById('corr-note').value.slice(0, 500),
                proposed: resultSummary().name, candidates: resultSummary().alts });
-      save(LS.corr, q);
+      save(LS.corr, q); var d=load(LS.drafts,{}); delete d.corrNote; save(LS.drafts,d);
       S.flash = L('حُفظ التصحيح على جهازك. شكرًا.', 'Correction saved on your device. Thank you.');
       render();
     },
@@ -451,8 +592,10 @@
       fr.onload = function () {
         try {
           var o = JSON.parse(String(fr.result));
-          Object.keys(o.data || {}).forEach(function (k) {
-            if (/rockid|lithos/.test(k) && !/auth|key/i.test(k)) localStorage.setItem(k, o.data[k]);
+          if (!o || o.app !== 'Lithos' || !o.data || typeof o.data !== 'object' || Array.isArray(o.data)) throw new Error('bad backup');
+          Object.keys(o.data).forEach(function (k) {
+            if (/^(rockid|lithos)\./.test(k) && !/auth|key|session|token/i.test(k) && typeof o.data[k] === 'string')
+              localStorage.setItem(k, o.data[k]);
           });
           S.flash = L('استُعيدت النسخة. أعد فتح التطبيق.', 'Backup restored. Reopen the app.');
         } catch (e) { S.flash = L('ملف نسخة غير صالح.', 'Invalid backup file.'); }
@@ -462,7 +605,7 @@
     },
     deleteLocal: function () {
       if (!confirm(L('حذف كل بيانات Lithos على هذا الجهاز؟ لا يمكن التراجع.', 'Delete all Lithos data on this device? This cannot be undone.'))) return;
-      try { Object.keys(localStorage).forEach(function (k) { if (/rockid|lithos/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+      try { var ks = []; for (var i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i)); ks.forEach(function (k) { if (k && /^(rockid|lithos)\./.test(k)) localStorage.removeItem(k); }); } catch (e) {}
       S.flash = L('حُذفت بيانات الجهاز.', 'Device data deleted.'); render();
     },
     wsCreate: function () {
@@ -500,33 +643,41 @@
       var title = document.getElementById('ws-title').value.trim();
       var body = document.getElementById('ws-body').value.trim();
       if (!sp || !title || !body) return;
-      sp.posts.push({ id: 'p' + Date.now(), title: title, body: body, pinned: !!pinned, mine: true,
+      sp.posts.push({ id: 'p' + Date.now(), title: title, body: body, pinned: !!pinned && (sp.role === 'professor' || sp.role === 'ta'), mine: true,
         tags: document.getElementById('ws-tags').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean),
         comments: [], accepted: -1, hidden: false, reports: 0, ts: Date.now() });
-      wsSave(st); render();
+      wsSave(st); var d=load(LS.drafts,{}); delete d.wsTitle; delete d.wsBody; delete d.wsTags; save(LS.drafts,d); render();
     },
     wsComment: function (pid) {
       var st = wsState(), sp = st.spaces.filter(function (x) { return x.id === st.active; })[0];
       var el = document.getElementById('ws-c-' + pid);
       if (!sp || !el || !el.value.trim()) return;
       var p = sp.posts.filter(function (x) { return x.id === pid; })[0];
+      if (!p) return;
+      p.comments = p.comments || [];
       p.comments.push({ body: el.value.trim(), ts: Date.now() });
-      wsSave(st); render();
+      wsSave(st); var d=load(LS.drafts,{}); delete d['c_'+pid]; save(LS.drafts,d); render();
     },
     wsAccept: function (pid, ci) {
       var st = wsState(), sp = st.spaces.filter(function (x) { return x.id === st.active; })[0];
+      if (!sp) return;
       var p = sp.posts.filter(function (x) { return x.id === pid; })[0];
+      if (!p || !(sp.role !== 'student' || p.mine) || !(p.comments || [])[ci]) return;
       p.accepted = ci; wsSave(st); render();
     },
     wsReport: function (pid) {
       var st = wsState(), sp = st.spaces.filter(function (x) { return x.id === st.active; })[0];
+      if (!sp) return;
       var p = sp.posts.filter(function (x) { return x.id === pid; })[0];
+      if (!p) return;
       p.reports = (p.reports || 0) + 1; wsSave(st);
       S.flash = L('سُجّل البلاغ للمشرف.', 'Report recorded for the moderator.'); render();
     },
     wsHide: function (pid) {
       var st = wsState(), sp = st.spaces.filter(function (x) { return x.id === st.active; })[0];
+      if (!sp) return;
       var p = sp.posts.filter(function (x) { return x.id === pid; })[0];
+      if (!p || sp.role === 'student') return;
       p.hidden = true; wsSave(st); render();
     },
     goalSet: function (goal) { var p = load(LS.prefs, {}); p.goal = goal; save(LS.prefs, p); render(); },
@@ -534,6 +685,20 @@
       var p = load(LS.prefs, {}); p.onboarded = true; save(LS.prefs, p);
       if (route === 'enc') App.tab('enc'); else App.go(route);
     },
+
+    uSearch: function (v) {
+      S.uq = v;
+      var q = String(v||'').trim();
+      if (q.length > 2) { var p = prefs(); p.recentSearches = [q].concat((p.recentSearches||[]).filter(function(x){return x!==q})).slice(0,6); save(LS.prefs,p); }
+      render();
+      var el = document.getElementById('uq'); if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch(e){} }
+    },
+    term: function (i) { S.term = (S.term === i ? null : i); render(); },
+    detailSet: function (v) { var p = prefs(); p.detail = v; save(LS.prefs,p); render(); },
+    pinToggle: function (r) { var p = prefs(); p.pins = p.pins || [];
+      p.pins = p.pins.indexOf(r) >= 0 ? p.pins.filter(function(x){return x!==r}) : p.pins.concat([r]).slice(0,6);
+      save(LS.prefs,p); render(); },
+    wsDraft: function (k,v) { var d = load(LS.drafts,{}); d[k] = String(v||'').slice(0,4000); save(LS.drafts,d); },
     labelPrint: function (id) {
       var e = ULIB.entries.filter(function (x) { return x.id === id; })[0];
       var w = window.open('', '_blank'); if (!w) return;
@@ -548,14 +713,16 @@
 
   function applyPrefs() {
     var p = load(LS.prefs, {});
-    document.documentElement.style.fontSize = p.bigText ? '118%' : '';
+    document.documentElement.style.fontSize = (p.bigText || p.field) ? '118%' : '';
     document.documentElement.classList.toggle('cvd', !!p.cvd);
+    document.documentElement.classList.toggle('fieldmode', !!p.field);
   }
   applyPrefs();
 
   window.LithosFeatures = {
     homeExtras: homeExtras,
     view: function (route) {
+      if (route === 'search') return searchView();
       if (route === 'compare') return compareView();
       if (route === 'learn') return learnView();
       if (route === 'workspace') return workspaceView();

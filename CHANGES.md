@@ -353,3 +353,17 @@ alone. Changes were made in the shipped app files; do not rebuild blindly.
    before/after accuracy measurement.
 4. Verify password-reset email delivery from a real mailbox.
 5. When ready: approve publishing; until then everything stays local.
+
+## QA + UX pass (Ahmed: test everything; add UX ideas)
+Full results in `~/workspace/rockid/TEST-REPORT.md`. New `test/qa.test.js`
+(14 tests) plus existing `test/identify.test.js` (7) pass; static-server smoke,
+9,562-reference link crawl, precache/manifest/data validation done.
+Bugs fixed: guide font/hero paths (18 refs), missing English long-section
+headings (AR/EN parity now 283/283), workspace pin/hide permission enforcement,
+backup-import validation, robust delete-local, quota error message, PDF photo
+escaping, form-field labelling, locale source separator.
+UX added: universal search (encyclopedia + species index + samples + tools +
+workspace, recent searches), continue-where-you-left-off, Simple/Professional
+detail toggle (no locked features), tap-a-term glossary, autosave drafts for
+workspace/correction text, contextual next actions, sunlight/field mode,
+pinned home shortcuts. Still local only; nothing published.

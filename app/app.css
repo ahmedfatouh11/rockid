@@ -1781,3 +1781,8 @@ label.btn:focus-within{outline:2px solid #A78BFA;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.drawer,.drawerpanel{transition:none!important;animation:none!important}}
 html.cvd{--accent:#0072B2;--accent2:#56B4E9;--ok:#009E73;--warn:#E69F00;--bad:#D55E00}
 html.cvd .btn{background:linear-gradient(135deg,#0072B2,#005A8C)}
+
+/* sunlight/field mode: one-tap larger targets and stronger contrast */
+html.fieldmode{--ink:#FFFFFF;--muted:#E8E8F0}
+html.fieldmode .btn,html.fieldmode .chip,html.fieldmode .item,html.fieldmode .drow{min-height:56px;font-size:1.05em}
+html.fieldmode .small{font-size:.95em}

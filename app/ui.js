@@ -80,7 +80,7 @@ const UI = {
     library_props: "Properties", library_desc: "Description", library_tests: "How to confirm", library_assoc: "Associated minerals",
     library_hardness: "Hardness", library_streak: "Streak", library_lustre: "Lustre", library_cleavage: "Cleavage",
     library_fracture: "Fracture", library_habit: "Crystal habit", library_colours: "Colours", library_sg: "Specific gravity",
-    library_acid: "Acid", library_magnet: "Magnet", library_formula: "Formula", library_system: "Crystal system", long_wd: "Check at", long_alabaster: "About the name alabaster", library_group: "Class",
+    library_acid: "Acid", library_magnet: "Magnet", library_formula: "Formula", library_system: "Crystal system", long_wd: "Check at", long_alabaster: "About the name alabaster", library_group: "Class", long_made: "What it is made of", long_hand: "How it looks in hand", long_tell: "How to tell it apart", long_where: "Where it occurs", long_use: "What it is used for", long_appnote: "Note about the app", long_src: "Sources",
     photo_credit: "Photo: {a} — {l}", photo_page: "Photo page", no_photo: "No photo — a colour sketch only",
     no_photo_note: "There is no photo of this mineral in our library, so we show a sketch rather than a picture that might be wrong.",
     rocks_title: "Rock classification", rocks_intro: "Answer what you know and leave the rest blank.",
