@@ -2291,7 +2291,13 @@ function authMsg(k) {
     f_inpass: ["اكتب كلمة المرور.", "Enter your password."],
     rec_sent: ["إن كان البريد مسجلًا فستصله رسالة إعادة التعيين. قد تتأخر: الخادم المجاني يرسل رسالتين في الساعة فقط، فإن لم تصل أعد الطلب بعد قليل.",
       "If that address is registered, a reset email is on its way. It may be slow: the free mailer sends only two messages an hour, so if it does not arrive, ask again a little later."],
-    signed_out: ["سُجّل الخروج.", "Signed out."]
+    signed_out: ["سُجّل الخروج.", "Signed out."],
+    same_pass: ["كلمة المرور الجديدة هي نفسها القديمة. اختر كلمة مختلفة.", "The new password is the same as the old one. Choose a different one."],
+    reset_expired: ["رابط إعادة التعيين انتهى أو استُخدم من قبل. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟».",
+      "That reset link has expired or was already used. Ask for a new one with \u201cForgot password?\u201d."],
+    reset_invalid: ["رابط إعادة التعيين هذا غير صالح. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟».",
+      "That reset link is not valid. Ask for a new one with \u201cForgot password?\u201d."],
+    pass_changed: ["تم تغيير كلمة المرور، وأنت مسجّل الدخول الآن.", "Your password was changed and you are signed in."]
   };
   const e = M[k]; return e ? L(e[0], e[1]) : k;
 }
@@ -2353,6 +2359,36 @@ function viewSignUp() {
     '<p class="small" style="margin-top:16px">' + esc(L("لديك حساب؟", "Already have an account?")) + ' ' +
     '<button class="btn ghost sm" onclick="App.go(\'signin\')">' + esc(L("تسجيل الدخول", "Sign in")) + '</button></p>';
   return h + '</section></div>';
+}
+var SRP = { p1: "", p2: "" };   // reset passwords, memory only like SUP
+S.resetErr = {};
+function passErr(p1) {
+  if (p1.length < 6) return "f_p_len";
+  if (!/[a-z]/.test(p1)) return "f_p_low";
+  if (!/[A-Z]/.test(p1)) return "f_p_up";
+  if (!/[0-9]/.test(p1)) return "f_p_num";
+  return "";
+}
+function viewReset() {
+  const A = window.RockAuth; if (!A) return "";
+  const s = A.state(), e = S.resetErr || {};
+  let h = '<div class="grid"><section class="panel"><h1>' + esc(L("تعيين كلمة مرور جديدة", "Set a new password")) + '</h1>';
+  if (!s.recovery) {
+    /* a direct visit, a refreshed page (tokens are memory-only), or an expired link:
+       say so plainly and offer the way back, never a form that cannot work */
+    h += '<p class="small">' + esc(authMsg(s.err === "reset_invalid" ? "reset_invalid" : "reset_expired")) + '</p>' +
+      '<div class="row" style="margin-top:14px"><button class="btn" onclick="App.go(\'signin\')">' +
+      esc(L("إلى تسجيل الدخول", "Go to sign in")) + '</button></div></section></div>';
+    return h;
+  }
+  h += '<p class="small">' + esc(L("اختر كلمة مرور جديدة لحسابك. ستظل مسجّلًا للدخول على هذا الجهاز بعد التغيير.",
+      "Choose a new password for your account. You will stay signed in on this device afterwards.")) + '</p>' +
+    authField("rsPass", L("كلمة المرور الجديدة", "New password"), "password", SRP.p1, e.pass, "new-password", 'oninput="SRP.p1=this.value"') +
+    authField("rsPass2", L("تأكيد كلمة المرور", "Confirm password"), "password", SRP.p2, e.pass2, "new-password", 'oninput="SRP.p2=this.value"');
+  if (s.err) h += '<p class="small" role="alert" style="color:var(--warn);margin-top:10px">' + esc(authMsg(s.err)) + '</p>';
+  h += '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.authReset()"' + (s.busy ? " disabled" : "") + '>' +
+    esc(L("تغيير كلمة المرور", "Change password")) + '</button></div></section></div>';
+  return h;
 }
 function profRow(r, label, sub, opts) {
   const o = opts || {};
@@ -2444,6 +2480,7 @@ function routeView() {
       return window.LithosFeatures ? LithosFeatures.view(S.route) : viewHome();
     case "signin": return viewSignIn();
     case "signup": return viewSignUp();
+    case "reset": return viewReset();
     default: return viewHome();
   }
 }
@@ -2783,7 +2820,7 @@ function authDo(which) {
 
 /* ---------- history: one entry per screen, so the phone's back button walks back through them ---------- */
 const ROUTES = ["home","capture","identify","rocks","guided","kit","regions","map","mylib","notebook",
-                "settings","about","profile","signin","signup","result","rock","save","describe","chat"];
+                "settings","about","profile","signin","signup","reset","result","rock","save","describe","chat"];
 function histPush(r) { try { history.pushState({ r: r }, "", "#" + (r || "home")); } catch (e) {} }
 function histPushOverlay() { try { history.pushState({ ov: 1 }, "", location.hash || ("#" + S.route)); } catch (e) {} }
 window.addEventListener("popstate", function () {
@@ -3011,6 +3048,22 @@ const App = {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { S.inErr = { email: "f_email" }; render(); return; }
     S.inErr = {};
     A.recover(e).then(function (st) { S.rec = authMsg(st && st.err ? st.err : "rec_sent"); render(); });
+  },
+  authReset() {
+    const A = window.RockAuth; if (!A) return;
+    const val = id => ((document.getElementById(id) || {}).value || "");
+    const p1 = val("rsPass") || SRP.p1, p2 = val("rsPass2") || SRP.p2;
+    SRP.p1 = p1; SRP.p2 = p2;
+    const e = {};
+    const pe = passErr(p1); if (pe) e.pass = pe;
+    if (p1 !== p2) e.pass2 = "f_match";
+    S.resetErr = e;
+    if (Object.keys(e).length) { render(); return; }
+    A.updatePassword(p1).then(function (st) {
+      SRP = { p1: "", p2: "" };
+      if (st.user && st.notice === "pass_changed") { S.resetErr = {}; S.flash = authMsg("pass_changed"); S.route = "profile"; render(true); }
+      else render();
+    });
   },
   authResend() { const e = (((document.getElementById("inEmail") || {}).value || "") || S.inEmail || "").trim(); if (window.RockAuth) RockAuth.resend(e).then(render); },
   authOut() { if (window.RockAuth) RockAuth.signOut(); },
@@ -3591,7 +3644,7 @@ restore();
   try {
     const h = String(location.hash || "").replace(/^#/, "");
     const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
-      "regions","settings","about","profile","signin","signup","describe","chat","result","tree",
+      "regions","settings","about","profile","signin","signup","reset","describe","chat","result","tree",
       "compare","learn","workspace","privacy","tools","fieldtests","correct","start","help","search"];
     if (h && ok.indexOf(h) >= 0) S.route = h;
   } catch (e) { /* no hash: the default route stands */ }

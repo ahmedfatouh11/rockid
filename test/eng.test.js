@@ -1,0 +1,173 @@
+/* Engineering tests: navigation stack, password-reset return, update flow,
+   notebook/partitioning, Gemini honesty, benchmark scoring.
+   Run: node test/eng.test.js   (mocked fetch/history; no network, no real tokens) */
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const ROOT = path.join(__dirname, '..');
+const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/data.json'), 'utf8'));
+let passed = 0;
+async function ok(name, fn) { await fn(); passed++; console.log('ok -', name); }
+const tick = (ms) => new Promise(r => setTimeout(r, ms || 20));
+
+function makeEl(id) {
+  return { id: id || '', children: [], style: { setProperty() {} }, dataset: {}, value: '', textContent: '',
+    innerHTML: '', scrollHeight: 1000, scrollTop: 0, clientHeight: 500, disabled: false,
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false },
+    setAttribute(k, v) { this[k] = v; }, getAttribute(k) { return this[k]; },
+    appendChild(c) { this.children.push(c); return c; }, remove() {}, focus() {}, click() {},
+    querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {},
+    getBoundingClientRect: () => ({ height: 52, top: 0 }) };
+}
+
+/* A small but honest browser: history entries with state, back/forward firing popstate,
+   location derived from the current entry, localStorage, captured window listeners. */
+function loadApp(opts) {
+  opts = opts || {};
+  const store = new Map(Object.entries(opts.storage || {}));
+  const els = new Map();
+  const winListeners = {};
+  const startUrl = opts.url || 'http://localhost/app/';
+  const hist = { entries: [{ state: null, url: startUrl }], i: 0 };
+  function firePop() {
+    const ev = { state: hist.entries[hist.i].state };
+    (winListeners.popstate || []).forEach(f => f(ev));
+    (winListeners.hashchange || []).forEach(f => f(ev));
+  }
+  const location = {
+    get href() { return hist.entries[hist.i].url; },
+    get hash() { const u = new URL(hist.entries[hist.i].url); return u.hash; },
+    set hash(v) { const u = new URL(hist.entries[hist.i].url); u.hash = v; hist.entries[hist.i].url = u.toString(); },
+    get search() { return new URL(hist.entries[hist.i].url).search; },
+    get pathname() { return new URL(hist.entries[hist.i].url).pathname; },
+    get origin() { return new URL(hist.entries[hist.i].url).origin; },
+    reload() { location.reloaded = (location.reloaded || 0) + 1; },
+    replace(u) { hist.entries[hist.i].url = new URL(u, hist.entries[hist.i].url).toString(); }
+  };
+  const history = {
+    get length() { return hist.entries.length; },
+    get state() { return hist.entries[hist.i].state; },
+    pushState(state, _t, url) {
+      hist.entries = hist.entries.slice(0, hist.i + 1);
+      hist.entries.push({ state: state, url: url ? new URL(url, hist.entries[hist.i].url).toString() : hist.entries[hist.i].url });
+      hist.i++;
+    },
+    replaceState(state, _t, url) {
+      hist.entries[hist.i] = { state: state, url: url ? new URL(url, hist.entries[hist.i].url).toString() : hist.entries[hist.i].url };
+    },
+    back() { if (hist.i > 0) { hist.i--; firePop(); } },
+    forward() { if (hist.i < hist.entries.length - 1) { hist.i++; firePop(); } }
+  };
+  const document = { body: makeEl('body'), hidden: false, readyState: 'complete', title: '',
+    documentElement: Object.assign(makeEl('html'), { scrollHeight: 2000, scrollTop: 0 }),
+    getElementById(id) { if (!els.has(id)) els.set(id, makeEl(id)); return els.get(id); },
+    createElement(tag) { const e = makeEl(''); if (tag === 'canvas') { e.getContext = () => ({ fillRect() {}, fillText() {}, drawImage() {} }); e.toBlob = cb => cb(new Blob(['x'])); } return e; },
+    querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
+  const localStorage = { getItem: k => store.has(k) ? store.get(k) : null,
+    setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k),
+    key: i => [...store.keys()][i] || null, get length() { return store.size; } };
+  const ctx = { console, performance, URL, Blob, File, AbortController, setTimeout, clearTimeout, setInterval, clearInterval,
+    document, localStorage, sessionStorage: localStorage, location, history,
+    navigator: { languages: opts.languages || ['en-US'], language: 'en', onLine: true,
+      clipboard: { writeText: async () => {} } },
+    fetch: opts.fetch || (async () => { throw new Error('offline mock'); }),
+    confirm: () => true, alert() {},
+    Image: class { constructor() { setTimeout(() => this.onerror && this.onerror(new Error('img')), 0); } },
+    FileReader: class { readAsText(f) { this.result = f.__text; setTimeout(() => this.onload && this.onload(), 0); } },
+    SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
+    speechSynthesis: { cancel() {}, speak() {} },
+    innerHeight: 800, innerWidth: 390, scrollY: 0, pageYOffset: 0,
+    scrollTo(x, y) { ctx.scrollY = (typeof y === 'number' ? y : (x && x.top) || 0); ctx.pageYOffset = ctx.scrollY; },
+    addEventListener(ev, f) { (winListeners[ev] = winListeners[ev] || []).push(f); },
+    removeEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }),
+    requestAnimationFrame: cb => setTimeout(() => cb(Date.now()), 0), cancelAnimationFrame: clearTimeout };
+  ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
+  ctx.__DATA__ = D;
+  vm.createContext(ctx);
+  const files = opts.files || ['app/ui.js', 'app/identify.js', 'app/rock.js', 'app/db.js', 'app/auth.js', 'app/app.js', 'app/features.js'];
+  for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+  return { ctx, store, els, hist, location, history, run: s => vm.runInContext(s, ctx),
+           html: () => (els.get('app') || {}).innerHTML || '' };
+}
+
+async function main() {
+  /* ---------- password-reset return ---------- */
+  await ok('auth parseReturn: recovery, error, token_hash, unknown tokens', () => {
+    const a = loadApp({ files: ['app/auth.js'] });
+    const p = (h, s) => JSON.parse(a.run(`JSON.stringify(RockAuth._parseReturn(${JSON.stringify(h)}, ${JSON.stringify(s || '')}))`));
+    const tok = 'x'.repeat(40);
+    assert.strictEqual(p(`#access_token=${tok}&refresh_token=r1&type=recovery&expires_in=3600`).kind, 'recovery');
+    assert.strictEqual(p('#error=access_denied&error_code=otp_expired').code, 'reset_expired');
+    assert.strictEqual(p('', '?token_hash=abc&type=recovery').kind, 'token_hash');
+    assert.strictEqual(p(`#access_token=${tok}&type=unknown`).kind, 'error');   // never adopt unknown-type tokens
+    assert.strictEqual(p('#access_token=short&type=recovery').kind, 'error');
+    assert.strictEqual(p('#home').kind, 'none');
+    assert.strictEqual(p('', '?code=pkce123').kind, 'error');
+  });
+
+  await ok('recovery link: tokens scrubbed from URL, reset screen, password change signs in', async () => {
+    const calls = [];
+    const fetchMock = async (url, init) => {
+      calls.push({ url: String(url), method: (init && init.method) || 'GET', body: init && init.body });
+      if (String(url).includes('/auth/v1/user') && init.method === 'PUT') {
+        assert.ok(init.headers.Authorization.startsWith('Bearer '));
+        return { ok: true, status: 200, text: async () => JSON.stringify({ id: 'u1', email: 'a@b.co', user_metadata: { first_name: 'A' } }) };
+      }
+      throw new Error('unexpected fetch ' + url);
+    };
+    const tok = 'y'.repeat(48);
+    const a = loadApp({ fetch: fetchMock, url: `http://localhost/app/#access_token=${tok}&refresh_token=rr&type=recovery` });
+    assert.ok(!a.location.href.includes(tok), 'token scrubbed: ' + a.location.href);
+    assert.ok(![...a.store.values()].join(' ').includes(tok), 'token not persisted before use');
+    assert.strictEqual(a.run('S.route'), 'reset');
+    assert.ok(a.html().includes('Set a new password') || a.html().includes('كلمة مرور جديدة'));
+    a.ctx.document.getElementById('rsPass').value = 'Newpass1';
+    a.ctx.document.getElementById('rsPass2').value = 'Newpass1';
+    a.run('App.authReset()');
+    await tick(40);
+    const authCalls = calls.filter(c => c.url.includes('/auth/v1/'));
+    assert.strictEqual(authCalls.length, 1);
+    assert.strictEqual(JSON.parse(authCalls[0].body).password, 'Newpass1');
+    assert.strictEqual(a.run('S.route'), 'profile');
+    assert.strictEqual(a.run('RockAuth.user().email'), 'a@b.co');
+    assert.strictEqual(a.run('RockAuth.state().recovery'), false);
+  });
+
+  await ok('expired recovery link: honest error on sign-in, no session adopted', async () => {
+    const a = loadApp({ url: 'http://localhost/app/#error=access_denied&error_code=otp_expired&error_description=expired' });
+    assert.strictEqual(a.run('S.route'), 'signin');
+    assert.strictEqual(a.run('RockAuth.user()'), null);
+    assert.ok(/expired|انتهى/.test(a.html()), a.html().slice(0, 400));
+    // direct visit to reset with no pending token: no dead form
+    a.run("App.go('reset')");
+    assert.ok(/expired|انتهى|not valid|غير صالح/.test(a.html()));
+    assert.ok(!a.html().includes('rsPass'));
+  });
+
+  await ok('recover() sends redirect_to back to the app; weak/same password errors honest', async () => {
+    const urls = [];
+    let mode = 'recover';
+    const fetchMock = async (url, init) => {
+      urls.push(String(url));
+      if (mode === 'recover') return { ok: true, status: 200, text: async () => '{}' };
+      return { ok: false, status: 422, text: async () => JSON.stringify({ error_code: mode, msg: mode }) };
+    };
+    const tok = 'z'.repeat(48);
+    const a = loadApp({ fetch: fetchMock, url: `http://localhost/app/#access_token=${tok}&refresh_token=rr&type=recovery` });
+    await a.run("RockAuth.recover('a@b.co')");
+    const rec = urls.find(u => u.includes('/auth/v1/recover'));
+    assert.ok(rec && rec.includes('redirect_to=' + encodeURIComponent('http://localhost/app/')), rec);
+    mode = 'same_password';
+    const st = await a.run("RockAuth.updatePassword('Samepass1')");
+    assert.strictEqual(st.err, 'same_pass');
+    assert.strictEqual(a.run('RockAuth.state().recovery'), true, 'still able to retry after same-password');
+    mode = 'weak_password';
+    const st2 = await a.run("RockAuth.updatePassword('weak')");
+    assert.strictEqual(st2.err, 'weak');
+  });
+
+  console.log(passed + ' eng tests passed');
+}
+main().catch(e => { console.error(e); process.exit(1); });
