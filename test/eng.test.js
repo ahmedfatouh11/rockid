@@ -168,6 +168,94 @@ async function main() {
     assert.strictEqual(st2.err, 'weak');
   });
 
+
+  /* ---------- navigation stack ---------- */
+  await ok('nav: back walks routes with params and scroll, forward returns', () => {
+    const a = loadApp();
+    assert.strictEqual(a.run('S.route'), 'home');
+    a.run("App.go('enc'); App.openMineral('quartz'); App.openMineral('calcite')");
+    assert.strictEqual(a.run('S.mineralId'), 'calcite');
+    assert.strictEqual(a.location.hash, '#/enc/calcite');
+    a.ctx.scrollY = 333;
+    a.run("App.go('settings')");
+    a.history.back();
+    assert.strictEqual(a.run('S.route'), 'enc');
+    assert.strictEqual(a.run('S.mineralId'), 'calcite');
+    assert.strictEqual(a.ctx.scrollY, 333, 'scroll restored');
+    a.history.back();
+    assert.strictEqual(a.run('S.mineralId'), 'quartz');
+    a.history.forward();
+    assert.strictEqual(a.run('S.mineralId'), 'calcite');
+    a.run('App.back()'); a.run('App.back()'); a.run('App.back()');
+    assert.strictEqual(a.run('S.route'), 'home');
+  });
+
+  await ok('nav: deep links seed home beneath, legacy hash, transient and unknown handled', () => {
+    const a = loadApp({ url: 'http://localhost/app/#/rocks/granite' });
+    assert.strictEqual(a.run('S.route'), 'rocks');
+    assert.strictEqual(a.run('S.rockId'), 'granite');
+    a.history.back();
+    assert.strictEqual(a.run('S.route'), 'home', 'back from deep link stays in app');
+    const b = loadApp({ url: 'http://localhost/app/#notebook' });   // legacy + guarded
+    assert.strictEqual(b.run('S.route'), 'signin');
+    assert.strictEqual(b.run('S.returnTo'), 'notebook');
+    const c = loadApp({ url: 'http://localhost/app/#/result' });     // transient
+    assert.strictEqual(c.run('S.route'), 'capture');
+    assert.ok(c.run('S.flash').length > 0);
+    const d = loadApp({ url: 'http://localhost/app/#/nope' });
+    assert.strictEqual(d.run('S.route'), 'home');
+    assert.ok(d.run('S.flash').length > 0);
+    const e = loadApp({ url: 'http://localhost/app/#/search?q=granite' });
+    assert.strictEqual(e.run('S.route'), 'search');
+    assert.strictEqual(e.run('S.uq'), 'granite');
+  });
+
+  await ok('nav: overlay menu/prof back-close, drawer navigation replaces overlay', () => {
+    const a = loadApp();
+    a.run("App.go('enc'); App.tab('more')");
+    assert.strictEqual(a.run('S.menu'), true);
+    a.history.back();
+    assert.strictEqual(a.run('S.menu'), false);
+    assert.strictEqual(a.run('S.route'), 'enc');
+    a.run("App.tab('more'); App.go('learn')");
+    assert.strictEqual(a.run('S.route'), 'learn');
+    a.history.back();
+    assert.strictEqual(a.run('S.route'), 'enc', 'back skips the replaced drawer entry');
+    assert.strictEqual(a.run('S.menu'), false);
+    a.run("App.go('profile'); App.profToggle('x')");
+    assert.strictEqual(a.run('S.profOpen'), 'x');
+    a.run("App.profToggle('x')");
+    assert.strictEqual(a.run('S.profOpen'), null);
+    assert.strictEqual(a.run('S.route'), 'profile');
+  });
+
+  await ok('nav: continue state persisted and #/continue resolves it', () => {
+    const a = loadApp();
+    a.run("App.openRock('basalt')");
+    const saved = JSON.parse(a.store.get('lithos.nav.v1'));
+    assert.strictEqual(saved.route, 'rocks');
+    assert.strictEqual(saved.params.id, 'basalt');
+    const b = loadApp({ url: 'http://localhost/app/#/continue',
+      storage: { 'lithos.nav.v1': a.store.get('lithos.nav.v1') } });
+    assert.strictEqual(b.run('S.route'), 'rocks');
+    assert.strictEqual(b.run('S.rockId'), 'basalt');
+    const c = loadApp({ url: 'http://localhost/app/#/continue' });
+    assert.strictEqual(c.run('S.route'), 'home');
+  });
+
+  await ok('nav: every route has a title and a deep link that round-trips', () => {
+    const a = loadApp();
+    const routes = JSON.parse(a.run('JSON.stringify(ROUTES)'));
+    for (const r of routes) {
+      const parsed = JSON.parse(a.run(`JSON.stringify(navParse('#/${r}'))`));
+      assert.strictEqual(parsed.route, r, r);
+    }
+    a.run("S.lang='en'; App.go('workspace')");
+    assert.strictEqual(a.ctx.document.title, 'Discussion workspace · Lithos');
+    a.run("App.go('home')");
+    assert.strictEqual(a.ctx.document.title, 'Lithos: Rock Identifier');
+  });
+
   console.log(passed + ' eng tests passed');
 }
 main().catch(e => { console.error(e); process.exit(1); });

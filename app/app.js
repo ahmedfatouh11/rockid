@@ -2456,7 +2456,7 @@ function routeView() {
     case "settings": return viewSettings();
     case "capture": return viewCapture();
     /* Colour regions is an action on a photo, not a destination: with no photo there is no screen */
-    case "regions": if (!S.shot || !S.regions) { S.route = "home"; return viewHome(); } return viewRegions();
+    case "regions": if (!S.shot || !S.regions) return viewCapture(); return viewRegions();
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
     case "chat": return viewChat();
@@ -2584,9 +2584,26 @@ const ICO = {
   pal: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 100 17c1.4 0 2-.9 2-1.9 0-1.5-1.4-1.8-1.4-3 0-1 .8-1.7 1.9-1.7h1.7c2.3 0 3.8-1.5 3.8-3.6C20 6.1 16.4 3.5 12 3.5z"></path><circle cx="8.4" cy="9.6" r="1"></circle><circle cx="12" cy="7.8" r="1"></circle><circle cx="15.6" cy="9.4" r="1"></circle></svg>',
   rot: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.6 5.9"></path><path d="M20 5.5V12h-6.3"></path></svg>'
 };
-const TITLES = { result: "result_title", capture: "home_capture", library: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
+const TITLES = { result: "result_title", capture: "home_capture", enc: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
   mylib: "nav_mylib", guided: "home_guided", kit: "home_kit", map: "nav_map", notebook: "nav_notebook",
-  profile: "app", settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title" };
+  profile: "nav_profile", settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title",
+  tree: "nav_tree", rock: "result_title" };
+/* one label per route, shared by document.title (and documented in docs/integrated-navigation.md) */
+const ROUTE_LABELS = {
+  search: ["بحث شامل", "Universal search"], compare: ["مقارنة نوعين", "Compare two types"],
+  learn: ["تعلّم واختبر نفسك", "Learn & quiz"], workspace: ["مساحة النقاش", "Discussion workspace"],
+  privacy: ["الخصوصية وبياناتي", "Privacy & my data"], tools: ["أدوات الحقل", "Field tools"],
+  fieldtests: ["اختبارات ميدانية", "Field tests"], correct: ["تصحيح النتيجة", "Correct a result"],
+  start: ["جولة تعريفية", "Getting started"], help: ["مساعدة", "Help"],
+  signin: ["تسجيل الدخول", "Sign in"], signup: ["إنشاء حساب", "Create account"],
+  reset: ["تعيين كلمة مرور جديدة", "Set a new password"], save: ["حفظ عينة", "Save sample"]
+};
+function routeTitle() {
+  if (S.route === "home") return L("Lithos: تعريف الصخور والمعادن", "Lithos: Rock Identifier");
+  const label = ROUTE_LABELS[S.route] ? L(ROUTE_LABELS[S.route][0], ROUTE_LABELS[S.route][1])
+    : (TITLES[S.route] ? t(TITLES[S.route]) : "");
+  return label ? label + " · Lithos" : "Lithos";
+}
 function screenTitle() {
   // the bar carries the app name; every screen carries its own heading, so nothing is said twice
   return t("app");
@@ -2744,6 +2761,7 @@ function render(top) {
   const focusId = act && act.id ? act.id : null;
   const pos = focusId && act.selectionStart != null ? act.selectionStart : null;
   document.documentElement.lang = S.lang;
+  try { document.title = routeTitle(); } catch (e) {}
   document.documentElement.setAttribute("data-build", BUILD);
   checkBuildOnce();
   /* the page reads in the language being shown: English starts on the left, Arabic on the right, and
@@ -2799,7 +2817,7 @@ function authDo(which) {
     S.suErr = e;
     if (Object.keys(e).length) { render(); return; }   // nothing leaves the device until every field passes
     A.signUp(email, p1, first, last).then(function (st) {
-      if (st.user) { S.route = "profile"; S.suErr = {}; S.su = { first: "", last: "", email: "" }; SUP = { p1: "", p2: "" }; render(true); }
+      if (st.user) { S.suErr = {}; S.su = { first: "", last: "", email: "" }; SUP = { p1: "", p2: "" }; const rt = S.returnTo; S.returnTo = null; navTo(rt || "profile", { replace: true }); }
       else render();
     });
     return;
@@ -2812,44 +2830,276 @@ function authDo(which) {
   S.inErr = e;
   if (Object.keys(e).length) { render(); return; }
   A.signIn(email, pass).then(function (st) {
-    if (st.user) { S.route = "profile"; S.inErr = {}; S.inEmail = ""; render(true); }
+    if (st.user) { S.inErr = {}; S.inEmail = ""; const rt = S.returnTo; S.returnTo = null; navTo(rt || "profile", { replace: true }); }
     else render();
   });
 }
 
 
-/* ---------- history: one entry per screen, so the phone's back button walks back through them ---------- */
-const ROUTES = ["home","capture","identify","rocks","guided","kit","regions","map","mylib","notebook",
-                "settings","about","profile","signin","signup","reset","result","rock","save","describe","chat"];
-function histPush(r) { try { history.pushState({ r: r }, "", "#" + (r || "home")); } catch (e) {} }
-function histPushOverlay() { try { history.pushState({ ov: 1 }, "", location.hash || ("#" + S.route)); } catch (e) {} }
-window.addEventListener("popstate", function () {
-  if (S.menu) { S.menu = false; render(true); return; }
-  if (S.profOpen) { S.profOpen = null; render(true); return; }
-  if (S.route === "home") return;
-  const r = (S.backRoute && S.backRoute !== S.route) ? S.backRoute : "home";
-  S.backRoute = "home"; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
+/* ---------- navigation: one true route stack for the whole product ----------
+   Every screen is a history entry {route, params, scroll} with a deep-link hash:
+     #/home  #/capture  #/enc/quartz  #/rocks/granite  #/search?q=granite
+     #/chat  #/notebook  #/workspace  #/settings  #/help  #/continue
+   Legacy "#route" hashes still parse. Back (header arrow or phone button) walks the
+   stack, restoring params and scroll; forward works too. A non-home deep link is
+   seeded over home, so back never dead-ends out of the app. Overlays (drawer menu,
+   profile groups) are entries too: back closes them first, and navigating from the
+   drawer replaces the overlay entry instead of stacking above it.
+   Transient screens (result/rock/regions/save) need in-memory photo state: a cold
+   deep link to one lands on capture with an explanation, never a broken screen.
+   The last meaningful route is kept in lithos.nav.v1 for continue-where-you-left-off
+   (#/continue, and S.continueRoute for the home continue card). */
+const ROUTES = ["home", "capture", "identify", "enc", "rocks", "tree", "guided", "kit", "regions", "map",
+  "mylib", "notebook", "settings", "about", "profile", "signin", "signup", "reset", "result", "rock",
+  "save", "describe", "chat", "search", "compare", "learn", "workspace", "privacy", "tools",
+  "fieldtests", "correct", "start", "help"];
+const NAV_TRANSIENT = { result: 1, rock: 1, regions: 1, save: 1 };
+const NAV_GUARDED = { mylib: 1, notebook: 1 };
+const NAV_KEY = "lithos.nav.v1";
+let navStack = [], navIndex = -1, navSuppress = false;
+
+function navParams(route) {
+  if (route === "enc") return { id: S.mineralId || "", q: S.search || "" };
+  if (route === "rocks") return { id: S.rockId || "" };
+  if (route === "search") return { q: S.uq || "" };
+  if (route === "chat" && S.chat && S.chat.ctx) return { ctx: S.chat.ctx.kind + ":" + S.chat.ctx.id };
+  return {};
+}
+function navHash(entry) {
+  let h = "#/" + entry.route;
+  const p = entry.params || {};
+  if (p.id) h += "/" + encodeURIComponent(p.id);
+  const qs = [];
+  if (p.q) qs.push("q=" + encodeURIComponent(p.q));
+  if (p.ctx) qs.push("ctx=" + encodeURIComponent(p.ctx));
+  if (qs.length) h += "?" + qs.join("&");
+  return h;
+}
+function navParse(hash) {
+  let h = String(hash || "").replace(/^#\/?/, "");
+  if (!h) return null;
+  const qi = h.indexOf("?");
+  const query = qi >= 0 ? h.slice(qi + 1) : "";
+  if (qi >= 0) h = h.slice(0, qi);
+  const parts = h.split("/").filter(Boolean);
+  let route = parts[0] || "";
+  if (route === "library") route = "enc";       // one encyclopedia, one name (was: external redirect)
+  if (route === "more") return { route: "home", params: {}, overlay: "menu" };
+  if (route === "continue") return { route: "continue", params: {} };
+  if (ROUTES.indexOf(route) < 0) return { route: null, params: {} };
+  const params = {};
+  if (parts[1]) { try { params.id = decodeURIComponent(parts[1]); } catch (e) { params.id = parts[1]; } }
+  query.split("&").forEach(kv => {
+    const i = kv.indexOf("="); if (i < 0) return;
+    const k = kv.slice(0, i);
+    if (k === "q" || k === "ctx") { try { params[k] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
+  });
+  return { route: route, params: params };
+}
+function navApplyParams(entry) {
+  const p = entry.params || {};
+  if (entry.route === "enc") {
+    if (p.id && MIN.concat(D.tier2 || []).some(z => z.id === p.id)) S.mineralId = p.id;
+    if (p.q != null) S.search = p.q;
+  } else if (entry.route === "rocks") {
+    if (p.id && ROCKS_ALL.some(z => z.id === p.id)) S.rockId = p.id;
+  } else if (entry.route === "search") {
+    if (p.q != null) S.uq = p.q;
+  } else if (entry.route === "chat" && p.ctx) {
+    const bits = String(p.ctx).split(":");
+    if (bits.length === 2) S.chat.ctx = { kind: bits[0] === "r" ? "r" : "m", id: bits[1] };
+  }
+}
+function navSaveScroll() {
+  const cur = navStack[navIndex];
+  if (!cur) return;
+  cur.scroll = window.scrollY || document.documentElement.scrollTop || 0;
+  /* only the search text may have changed in place; ids belong to the entry that opened them */
+  if (cur.route === "enc") cur.params = Object.assign({}, cur.params, { q: S.search || "" });
+  if (cur.route === "search") cur.params = Object.assign({}, cur.params, { q: S.uq || "" });
+  try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, cur), "", navHash(cur)); } catch (e) {}
+}
+function navPersistContinue(entry) {
+  if (!entry || entry.overlay || NAV_TRANSIENT[entry.route] ||
+      entry.route === "home" || entry.route === "signin" || entry.route === "signup" || entry.route === "reset") return;
+  try {
+    localStorage.setItem(NAV_KEY, JSON.stringify({ route: entry.route, params: entry.params || {}, at: Date.now() }));
+    S.continueRoute = entry.route;
+  } catch (e) {}
+}
+function navReadContinue() {
+  try {
+    const o = JSON.parse(localStorage.getItem(NAV_KEY) || "null");
+    if (o && ROUTES.indexOf(o.route) >= 0 && !NAV_TRANSIENT[o.route]) return o;
+  } catch (e) {}
+  return null;
+}
+function navGuarded(route) {
+  return NAV_GUARDED[route] && window.RockAuth && !RockAuth.user();
+}
+function navTo(route, opts) {
+  opts = opts || {};
+  if (route === "library") route = "enc";
+  if (route === "more") { navOverlay("menu"); return; }
+  if (ROUTES.indexOf(route) < 0) route = "home";
+  if (navGuarded(route)) {
+    S.returnTo = route;
+    S.inErr = {};
+    return navTo("signin", { flash: L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.",
+      "Your samples and notebook need an account. Sign in or create one; capture works without an account.") });
+  }
+  const params = opts.params || navParams(route);
+  const cur = navStack[navIndex];
+  if (!opts.replace && cur && !cur.overlay && cur.route === route &&
+      JSON.stringify(cur.params || {}) === JSON.stringify(params) && !S.menu) {
+    if (opts.flash) { S.flash = opts.flash; render(true); }
+    return;
+  }
+  navSaveScroll();
+  const entry = { route: route, params: params, scroll: 0 };
+  /* navigating from an overlay replaces it: back returns to the screen under the drawer */
+  const replace = opts.replace || (cur && cur.overlay);
+  if (replace && navIndex >= 0) {
+    navStack[navIndex] = entry;
+    try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  } else {
+    navStack = navStack.slice(0, navIndex + 1);
+    navStack.push(entry); navIndex++;
+    try { history.pushState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  }
+  S.backRoute = cur ? cur.route : "home";
+  S.route = route; S.menu = false; S.profOpen = null;
+  S.flash = opts.flash || "";
+  navApplyParams(entry);
+  navPersistContinue(entry);
+  if (!opts.noRender) render(true);
+}
+function navOverlay(kind, profKey) {
+  const cur = navStack[navIndex];
+  if (cur && cur.overlay === kind && (kind !== "prof" || cur.profKey === profKey)) return;
+  if (cur && cur.overlay) {           // switching overlays replaces, never stacks two
+    cur.overlay = kind; cur.profKey = profKey || null;
+    try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, cur), "", navHash(cur)); } catch (e) {}
+  } else {
+    navSaveScroll();
+    const entry = { route: S.route, params: navParams(S.route), scroll: window.scrollY || 0, overlay: kind, profKey: profKey || null };
+    navStack = navStack.slice(0, navIndex + 1);
+    navStack.push(entry); navIndex++;
+    try { history.pushState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  }
+  if (kind === "menu") S.menu = true;
+  if (kind === "prof") S.profOpen = profKey;
+  render();
+}
+function navCloseOverlay() {
+  const cur = navStack[navIndex];
+  S.menu = false; S.profOpen = null;
+  if (cur && cur.overlay && navIndex > 0) {
+    navSuppress = true;               // the UI already closed; just consume the entry
+    history.back();
+  }
+  render();
+}
+function navApplyEntry(entry) {
+  if (entry.overlay === "menu") { S.menu = true; S.profOpen = null; render(); return; }
+  if (entry.overlay === "prof") { S.profOpen = entry.profKey; S.menu = false; render(); return; }
+  if (navGuarded(entry.route)) {
+    S.returnTo = entry.route;
+    navStack[navIndex] = { route: "signin", params: {}, scroll: 0 };
+    try { history.replaceState({ lithos: 1, idx: navIndex, route: "signin", params: {}, scroll: 0 }, "", "#/signin"); } catch (e) {}
+    entry = navStack[navIndex];
+  }
+  S.backRoute = S.route;
+  S.route = entry.route; S.menu = false; S.profOpen = null; S.flash = "";
+  navApplyParams(entry);
+  navPersistContinue(entry);
+  render(true);
+  if (entry.scroll) { try { window.scrollTo(0, entry.scroll); } catch (e) {} }
+}
+window.addEventListener("popstate", function (ev) {
+  if (navSuppress) { navSuppress = false; if (navIndex > 0) navIndex--; return; }
+  const st = ev && ev.state;
+  if (st && st.lithos && typeof st.idx === "number" && navStack[st.idx]) {
+    navSaveScrollQuiet();
+    navIndex = st.idx;
+    navApplyEntry(navStack[navIndex]);
+    return;
+  }
+  /* a history entry we did not create (manual hash edit, external anchor) */
+  const parsed = navParse(location.hash);
+  if (!parsed || !parsed.route) { navTo("home", { replace: true }); return; }
+  if (parsed.route === "continue") { navContinue(true); return; }
+  const entry = { route: parsed.route, params: parsed.params || {}, scroll: 0, overlay: parsed.overlay || null };
+  navStack = navStack.slice(0, navIndex + 1);
+  navStack.push(entry); navIndex++;
+  try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  navApplyEntry(entry);
 });
+function navSaveScrollQuiet() {
+  const cur = navStack[navIndex];
+  if (cur) cur.scroll = window.scrollY || document.documentElement.scrollTop || 0;
+}
+window.addEventListener("hashchange", function () {
+  const cur = navStack[navIndex];
+  if (cur && navHash(cur) === location.hash) return;   // our own push/pop, already applied
+  const parsed = navParse(location.hash);
+  if (!parsed || !parsed.route) return;
+  if (parsed.route === "continue") { navContinue(false); return; }
+  navTo(parsed.route, { params: parsed.params || {} });
+});
+function navContinue(fromPop) {
+  const saved = navReadContinue();
+  if (saved && !navGuarded(saved.route)) navTo(saved.route, { params: saved.params || {}, replace: !!fromPop });
+  else navTo("home", { replace: !!fromPop });
+}
+function navInit() {
+  const cont = navReadContinue();
+  S.continueRoute = cont ? cont.route : null;
+  let parsed = null;
+  try { parsed = navParse(location.hash); } catch (e) {}
+  let route = parsed && parsed.route ? parsed.route : "home";
+  let params = (parsed && parsed.params) || {};
+  let flash = "";
+  if (parsed && !parsed.route) flash = L("هذا الرابط لا يقود إلى شاشة في Lithos، ففتحنا الرئيسية.", "That link does not lead to a Lithos screen, so we opened Home.");
+  if (route === "continue") {
+    const saved = navReadContinue();
+    if (saved) { route = saved.route; params = saved.params || {}; } else route = "home";
+  }
+  if (NAV_TRANSIENT[route]) {
+    flash = L("هذه الشاشة تحتاج صورة ملتقطة في هذه الجلسة، فابدأ من التصوير.", "That screen needs a photo taken in this session, so start from Capture.");
+    route = "capture"; params = {};
+  }
+  if (navGuarded(route)) { S.returnTo = route; route = "signin"; params = {}; }
+  const home = { route: "home", params: {}, scroll: 0 };
+  const entry = { route: route, params: params, scroll: 0, overlay: parsed && parsed.overlay ? parsed.overlay : null };
+  if (route === "home" && !entry.overlay) {
+    navStack = [entry]; navIndex = 0;
+    try { history.replaceState(Object.assign({ lithos: 1, idx: 0 }, entry), "", navHash(entry)); } catch (e) {}
+  } else {
+    /* seed home beneath a deep link so back walks into the app, not out of it */
+    navStack = [home, entry]; navIndex = 1;
+    try {
+      history.replaceState(Object.assign({ lithos: 1, idx: 0 }, home), "", navHash(home));
+      history.pushState(Object.assign({ lithos: 1, idx: 1 }, entry), "", navHash(entry));
+    } catch (e) {}
+  }
+  S.route = route; S.flash = flash;
+  if (entry.overlay === "menu") S.menu = true;
+  navApplyParams(entry);
+  navPersistContinue(entry);
+}
 
 const App = {
-  go(r) {
-    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
-      S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
-      histPush("signin");
-      S.backRoute = S.route; S.route = "signin"; S.menu = false; S.profOpen = null; S.inErr = {};
-      render(true); return;
-    }
-    if (r === S.route && !S.menu) return;
-    if (r !== "home") histPush(r);
-    S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
+  go(r) { navTo(r); },
+  /* the header arrow and the phone's own back button do the same thing: walk the stack */
+  back() {
+    if (navIndex > 0) history.back();
+    else if (S.route !== "home") navTo("home", { replace: true });
   },
-  /* the header arrow and the phone's own back button do the same thing */
-  back() { if (history.length > 1) history.back(); else { S.route = "home"; render(true); } },
-  describe() { S.backRoute = S.route; S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; S.route = "describe"; render(true); },
+  describe() { S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; navTo("describe"); },
   chat(ctx) {
-    S.backRoute = S.route === "chat" ? S.backRoute : S.route;
     if (ctx !== undefined) S.chat.ctx = ctx;
-    S.route = "chat"; S.chat.err = ""; render(true); chatScroll();
+    S.chat.err = ""; navTo("chat"); chatScroll();
     const el = document.getElementById("rockid-chat-in");
     if (el) el.focus();
   },
@@ -3023,21 +3273,13 @@ const App = {
   },
 
   tab(r) {
-    if (r === "more") { S.menu = true; histPushOverlay(); render(); return; }
-    /* capture and identification are open to everyone; the account gates only personal things */
-    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
-      histPush("signin");
-      S.backRoute = S.route; S.route = "signin"; S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
-      render(true); return;
-    }
+    if (r === "more") { navOverlay("menu"); return; }
     App.go(r);
   },
   refreshAuth() { render(); },
   profToggle(k) {
-    const was = S.profOpen;
-    S.profOpen = (S.profOpen === k ? null : k);
-    if (S.profOpen && S.profOpen !== was) histPushOverlay();   // back closes the open group first
-    render();
+    if (S.profOpen === k) navCloseOverlay();
+    else navOverlay("prof", k);   // back closes the open group first
   },
   authUp() { authDo("up"); },
   authIn() { authDo("in"); },
@@ -3061,7 +3303,7 @@ const App = {
     if (Object.keys(e).length) { render(); return; }
     A.updatePassword(p1).then(function (st) {
       SRP = { p1: "", p2: "" };
-      if (st.user && st.notice === "pass_changed") { S.resetErr = {}; S.flash = authMsg("pass_changed"); S.route = "profile"; render(true); }
+      if (st.user && st.notice === "pass_changed") { S.resetErr = {}; navTo("profile", { replace: true, flash: authMsg("pass_changed") }); }
       else render();
     });
   },
@@ -3110,13 +3352,15 @@ const App = {
   openMineral(id) {
     /* the article opens inside the encyclopedia screen, so the shell, the language and the bar stay */
     if (S.search && !mineralFiltered().some(z => z.id === id)) S.search = "";
-    S.mineralId = id; S.route = "enc"; S.menu = false; render(true);
+    S.mineralId = id;
+    navTo("enc", { params: { id: id, q: S.search || "" } });
     scrollToPanel("minpanel");
   },
   top() { const rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     try { window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
   openRock(id) {
-    S.rockId = id; S.route = "rocks"; S.menu = false; render(true);
+    S.rockId = id;
+    navTo("rocks", { params: { id: id } });
     scrollToPanel("rockpanel");
   },
   trait(k, v) { S.traits[k] = S.traits[k] === v ? null : v; render(); },
@@ -3133,7 +3377,7 @@ const App = {
     if (g.hardness) applyOption(S.tests, "hardness", g.hardness);
     if (g.grain) S.tests.grain = g.grain;
     if (g.acid) S.tests.acid = g.acid;
-    S.route = "identify"; render();
+    navTo("identify");
   },
   kit(id, on) { S.kit[id] = on; persist(); render(); },
   kitReset() { S.kit = {}; persist(); render(); },
@@ -3176,10 +3420,13 @@ const App = {
     S.specimens = S.specimens.filter(s => s.id !== id);
     persist(); render();
   },
-  menu(v) { S.menu = v === undefined ? !S.menu : !!v; render(); },
+  menu(v) {
+    const open = v === undefined ? !S.menu : !!v;
+    if (open) navOverlay("menu"); else navCloseOverlay();
+  },
   loadPhoto(input) { loadPhoto(input); },
   askAgain() { if (!S.photo || !S.key) return; S.error = ""; S.busy = true; const tok = ++S.req; render(); askGemini(tok); },
-  toTests() { S.notice = ""; S.route = "identify"; render(); },
+  toTests() { S.notice = ""; navTo("identify"); },
   saveSettings() {
     const k = document.getElementById("rockid-key"), m = document.getElementById("rockid-model");
     S.key = k ? k.value.trim() : S.key;
@@ -3206,11 +3453,10 @@ const App = {
   },
   useRegions() {
     S.composition = composition();
-    S.route = "identify";
-    render();
+    navTo("identify");
   },
   clearComposition() { S.composition = []; render(); },
-  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.quality = null; S.rock = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; S.route = "capture"; render(); },
+  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.quality = null; S.rock = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; navTo("capture", { replace: S.route === "rock" || S.route === "result" }); },
   exportCSV() {
     const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition"];
     const rows = [head].concat(S.specimens.map(s => {
@@ -3300,7 +3546,7 @@ async function setPhotoLoaded(img) {
     S.flash = "";
     S.match = null;
     S.stage = 0;
-    S.route = "result";
+    navTo("result", { noRender: true });
     S.busy = true;
     startRock(tok, img, img.naturalWidth, img.naturalHeight);   // crop plan from the real image, not the screen copy
     render();
@@ -3639,16 +3885,7 @@ function viewRegions() {
 }
 
 restore();
-/* a deep link opens the screen it names instead of falling back to the default route */
-(function () {
-  try {
-    const h = String(location.hash || "").replace(/^#/, "");
-    const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
-      "regions","settings","about","profile","signin","signup","reset","describe","chat","result","tree",
-      "compare","learn","workspace","privacy","tools","fieldtests","correct","start","help","search"];
-    if (h && ok.indexOf(h) >= 0) S.route = h;
-  } catch (e) { /* no hash: the default route stands */ }
-})();
+navInit();   /* deep link / continue / guarded / transient handling, seeds the stack */
 /* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can
    finish on screen and it can fade itself out instead of being wiped with the old body */
 const __bootEl = document.getElementById("boot");
@@ -4020,7 +4257,7 @@ Object.assign(App, {
     S.save = blankSave();
     S.save.kind = kind === "m" ? "m" : "r";
     if (target) { S.save.mode = "attach"; S.save.target = target; }
-    S.route = "save"; S.menu = false; S.flash = ""; render(true);
+    navTo("save");
   },
   saveKind(k) { S.save.kind = k === "m" ? "m" : "r"; S.save.target = ""; S.save.q = ""; render(); },
   saveMode(m) {
@@ -4072,10 +4309,9 @@ Object.assign(App, {
     }
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
     S.save = blankSave();
-    S.route = S.shot ? "result" : "mylib";
-    render(true);
+    navTo(S.shot ? "result" : "mylib", { replace: true });
   },
-  cancelSave() { S.save = blankSave(); S.route = S.shot ? "result" : "mylib"; render(true); },
+  cancelSave() { S.save = blankSave(); navTo(S.shot ? "result" : "mylib", { replace: true }); },
   editEntry(id) {
     const e = entryById(id);
     if (!e) return;
@@ -4087,7 +4323,7 @@ Object.assign(App, {
       fields: Object.assign({}, e.fields || {}),
       editing: e.id, q: "", thumb: e.thumb || ""
     };
-    S.route = "save"; S.menu = false; render(true);
+    navTo("save");
   },
   delEntry(id) {
     const e = entryById(id);
@@ -4146,7 +4382,7 @@ function rkName(t) { return window.RockModel ? RockModel.nameOf(t, ar() ? "ar" :
 function startRock(tok, img, w, h) {
   if (!window.RockModel || !window.RockIDIdentify) return;
   S.rock = { loading: true, pct: 0, failed: false, pool: null, asked: [], q: null, conf: null, outcome: null, top3: null, hist: [] };
-  S.route = "rock";
+  if (S.route !== "rock") navTo("rock", { noRender: true, replace: S.route === "result" });
   RockModel.load(function (p) { if (tok === S.req && S.rock) { S.rock.pct = p; render(); } })
     .then(function (ok) {
       if (tok !== S.req || !S.rock) return;
@@ -4285,7 +4521,7 @@ function rockCard() {
     const st = S5[m[1]], p = (PHOTOS || [])[0];
     S.photo = p; S.shot = { url: p, w: 0, h: 0 }; S.match = null; S.answer = null; S.busy = false; S.stage = 3;
     S.rock = Object.assign({ loading: false, pct: 1, failed: false }, st);
-    S.route = "rock"; render();
+    navTo("rock", { replace: true });
   }, 1200); }
   if (document.readyState === "complete") boot(); else window.addEventListener("load", boot);
 })();

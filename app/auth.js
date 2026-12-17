@@ -161,13 +161,13 @@
       var r;
       try { r = parseReturn(location.hash, location.search); } catch (e) { return { kind: "none" }; }
       if (r.kind === "none") return r;
-      if (r.kind === "error") { st.err = r.code; scrub("#signin"); return r; }
+      if (r.kind === "error") { st.err = r.code; scrub("#/signin"); return r; }
       if (r.kind === "recovery") {
-        pending = r; st.recovery = true; st.err = ""; scrub("#reset");
+        pending = r; st.recovery = true; st.err = ""; scrub("#/reset");
         return { kind: "recovery" };
       }
       if (r.kind === "token_hash") {
-        scrub(r.type === "recovery" ? "#reset" : "#profile");
+        scrub(r.type === "recovery" ? "#/reset" : "#/profile");
         st.busy = true;
         return call("/auth/v1/verify", { type: r.type, token_hash: r.tokenHash }).then(function (res) {
           st.busy = false;
@@ -184,7 +184,7 @@
         }).catch(function () { st.busy = false; st.err = "offline"; return { kind: "error", code: "offline" }; });
       }
       /* confirmation / magic-link session: adopt only after the server confirms who it is */
-      scrub("#profile"); st.busy = true;
+      scrub("#/profile"); st.busy = true;
       return call("/auth/v1/user", null, r.access, "GET").then(function (res) {
         st.busy = false;
         if (res.ok && res.j && res.j.id) {
