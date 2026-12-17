@@ -98,7 +98,7 @@ SW, SWJS, REDIR = A.SW, A.SWJS, A.REDIR
 
 EN_CSS = '''
 body{font-family:"Montserrat",-apple-system,"Segoe UI",system-ui,sans-serif;line-height:1.75;font-size:16.5px}
-h1,h2,h3{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+h1,h2,h3{font-family:"Fraunces","Montserrat",serif;font-weight:600;letter-spacing:-.015em}
 h1{font-size:34px;line-height:1.25}h2{font-size:24px;line-height:1.3}h3{font-size:19px;line-height:1.35}
 .lead{font-size:18px;line-height:1.85}
 .bar{flex-wrap:wrap;font-size:14px}.bend{display:flex;align-items:center;gap:10px;flex:none}
@@ -120,12 +120,12 @@ def page(title, body, depth, path, extra_head='', script=''):
     alt = ('<link rel="alternate" hreflang="ar" href="' + BASE + 'enc/' + path + '">'
            '<link rel="alternate" hreflang="en" href="' + BASE + 'enc/en/' + path + '">'
            '<link rel="alternate" hreflang="x-default" href="' + BASE + 'enc/' + path + '">')
-    return ('<!doctype html>\n<html lang="en" dir="ltr" data-theme="dark"><head>' + REDIR + A.THEME +
+    return ('<!doctype html>\n<html lang="en" dir="ltr" data-theme="light"><head>' + REDIR + A.THEME +
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>' + E(title) + '</title>' + alt + '<style>' + A.CSS.replace('FDIR', f) + A.ACC_CSS + A.SW_CSS + EN_CSS + A.DENSE_CSS + A.BTN_CSS + A.PRESS_CSS + A.LBG_CSS + '</style>' + extra_head +
-            '</head><body>' + A.LBG_HTML + '<div class="w">' + body + '<p class="ver">Data version: ' + DVER + '</p></div>' + script +
+            '<title>' + E(title) + '</title>' + alt + '<style>' + A.CSS.replace('FDIR', f) + A.ACC_CSS + A.SW_CSS + EN_CSS + A.DENSE_CSS + A.BTN_CSS + A.PRESS_CSS + A.TOP_CSS + '</style>' + extra_head +
+            '</head><body><div class="w">' + body + '<p class="ver">Data version: ' + DVER + '</p></div>' + script +
             (A.ACC_JS if 'class="acc"' in body else '') + (CITE_JS_EN if 'class="rf' in body else '') +
-            SWJS + A.LBG_JS + A.SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n')
+            SWJS + A.THEME_JS + A.SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n')
 
 
 CITE_JS_EN = """<script>(function(){var pop=null;function close(){if(pop){pop.remove();pop=null}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("sup.rf a[href^='#s']");if(!a){if(pop&&!e.target.closest(".pop"))close();return}var li=document.getElementById(a.getAttribute("href").slice(1));if(!li)return;e.preventDefault();close();pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.innerHTML='<button class="x" aria-label="Close">✕</button>'+li.innerHTML;document.body.appendChild(pop);pop.querySelector(".x").onclick=close});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script>"""
@@ -137,7 +137,7 @@ def bar(depth, crumbs, path):
     sw = SW.replace('%A%', ' class="on" aria-current="true"' if cur == 'ar' else '').replace('%B%', ' class="on" aria-current="true"' if cur == 'en' else '')
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)
     c = c.replace('</a><a', '</a><span class="mut">›</span><a').replace('</a><span>', '</a><span class="mut">›</span><span>')
-    return ('<div class="bar"><div class="crumb">%s</div><div class="bend"><a href="%sapp/">Open the app →</a>%s</div></div>' % (c, f, sw))
+    return A.top_bar(depth, c, sw, en=True)
 
 
 class Refs(A.Refs):
