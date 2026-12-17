@@ -4324,7 +4324,7 @@ function viewSave() {
 /* ---------- his library screen ---------- */
 function viewMyLib() {
   const sc = looScore();
-  let h = '<div class="grid"><section class="panel"><h2>' + esc(L("مكتبتي", "My library")) + '</h2>';
+  let h = '<div class="grid"><section class="panel"><h2>' + esc(L("عيناتي", "My samples")) + '</h2>';
   if (!ulibEntries().length) {
     h += '<p class="small">' + esc(L("لا توجد عينات بعد. صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير.",
       "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p>' +
