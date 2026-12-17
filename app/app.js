@@ -4062,6 +4062,7 @@ const RKV = {
   dark: ["بلورات داكنة", "Dark crystals"], light_crystals: ["بلورات فاتحة", "Light crystals"],
   mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"],
   greasy: ["دهني أو صابوني", "Greasy or soapy"], gritty: ["خشن حبيبي", "Gritty"], dry: ["جاف", "Dry"],
+  very_large: ["كبيرة جدًا، سنتيمترات ومتفاوتة", "Very large, centimetres and uneven"],
   colourless: ["بلا لون", "Colourless"], white: ["أبيض", "White"], grey: ["رمادي", "Grey"],
   black: ["أسود", "Black"], brown: ["بنّي", "Brown"], red: ["أحمر", "Red"], green: ["أخضر", "Green"],
   yellow: ["أصفر", "Yellow"], pink: ["وردي", "Pink"]
@@ -4073,7 +4074,9 @@ function rkv(v) { const p = RKV[v] || [v, v]; return rk(p[0], p[1]); }
 const RKV_BY = {
   shade: { dark: ["داكن", "Dark"], light: ["فاتح", "Light"] },
   crystal: { dark: ["بلورات داكنة", "Dark crystals"], light: ["بلورات فاتحة", "Light crystals"], mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"] },
-  heft: { heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"] }
+  heft: { heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"] },
+  crystalsize: { very_large: ["كبيرة جدًا، سنتيمترات ومتفاوتة", "Very large, centimetres and uneven"],
+                 normal: ["أصغر وأكثر تساويًا", "Smaller and more even"] }
 };
 function rkvFor(prop, v) {
   const o = RKV_BY[prop] && RKV_BY[prop][v];
@@ -4112,7 +4115,7 @@ function startRock(tok, img, w, h) {
 function rockStep() {
   const R = S.rock; if (!R || !R.pool) return;
   if (R.pool.length === 1) {
-    const cf = RockModel.confirm(R.pool[0].type, R.asked);
+    const cf = RockModel.confirm(R.pool[0].type, R.asked, R.top3);
     if (cf) { R.conf = cf; R.q = cf.prop; }
     else { R.q = null; R.outcome = "answer"; }
     return;
