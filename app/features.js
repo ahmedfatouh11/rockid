@@ -327,6 +327,78 @@
     return h + '</section></div>';
   }
 
+  /* ---------- onboarding, goals, help, discovery ---------- */
+  var GOALS = [
+    ['student', 'طالب جامعي', 'University student', 'learn'],
+    ['professor', 'دكتور / معيد', 'Professor / TA', 'workspace'],
+    ['geologist', 'جيولوجي محترف', 'Professional geologist', 'compare'],
+    ['exploration', 'استكشاف ميداني', 'Field exploration', 'tools'],
+    ['researcher', 'باحث / مختبر', 'Researcher / lab', 'compare'],
+    ['hobbyist', 'هاوي / جامع عينات', 'Hobbyist / collector', 'learn'],
+    ['public', 'فضول عام', 'Just curious', 'capture']
+  ];
+  function startView() {
+    var p = load(LS.prefs, {});
+    var demo = (typeof RPHOTOS !== 'undefined' && RPHOTOS.gabbro) || '';
+    var h = '<div class="grid"><section class="panel"><h1>' +
+      esc(L('أهلًا بك في Lithos', 'Welcome to Lithos')) + '</h1>' +
+      '<p>' + esc(L('صوّر صخرة أو معدنًا، وسيقارن التطبيق صورتك بالمكتبة على جهازك، ويعطيك أقرب الاحتمالات واختبار التأكيد التالي. كل الميزات متاحة للجميع؛ اختيار هدفك يرتّب الاختصارات فقط.',
+        'Photograph a rock or mineral; the app compares it with the library on your device and gives the closest candidates plus the next confirmation test. Every feature is open to everyone; your goal only orders shortcuts.')) + '</p>' +
+      '<ol class="homesteps" style="justify-content:flex-start">' +
+      '<li><b>1</b><span>' + esc(L('صوّر في ضوء النهار', 'Photograph in daylight')) + '</span></li>' +
+      '<li><b>2</b><span>' + esc(L('أجب عن أسئلة قصيرة', 'Answer short questions')) + '</span></li>' +
+      '<li><b>3</b><span>' + esc(L('أكّد باختبار ميداني', 'Confirm with a field test')) + '</span></li></ol>' +
+      '<h3>' + esc(L('ما هدفك؟ (يمكن تغييره أي وقت)', 'What is your goal? (change anytime)')) + '</h3><div class="chips">' +
+      GOALS.map(function (g) {
+        return '<button class="chip' + (p.goal === g[0] ? ' on' : '') + '" aria-pressed="' + (p.goal === g[0]) +
+          '" onclick="App.goalSet(\'' + g[0] + '\')">' + esc(L(g[1], g[2])) + '</button>';
+      }).join('') + '</div>' +
+      (demo ? '<h3>' + esc(L('مثال تجريبي', 'Try a demo')) + '</h3>' +
+        '<img class="shot" src="' + esc(demo) + '" alt="' + esc(L('عينة جابرو من المكتبة', 'A gabbro sample from the library')) + '">' +
+        '<p class="small">' + esc(L('هذه عينة جابرو (gabbro): صخر ناري خشن الحبيبات. جرّب التعرّف على صورتك أنت الآن.',
+          'This is gabbro: a coarse-grained igneous rock. Now try identifying your own photo.')) + '</p>' : '') +
+      '<div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap">' +
+      '<button class="btn" onclick="App.onboardDone(\'capture\')">' + esc(L('ابدأ بصورة', 'Start with a photo')) + '</button>' +
+      '<button class="btn ghost" onclick="App.onboardDone(\'enc\')">' + esc(L('تصفح الموسوعة', 'Browse the encyclopedia')) + '</button>' +
+      '<button class="btn ghost" onclick="App.onboardDone(\'home\')">' + esc(L('تخطي', 'Skip')) + '</button></div>' +
+      '</section></div>';
+    return h;
+  }
+  function helpView() {
+    var items = [
+      [L('التعرّف من صورة', 'Identify from a photo'), L('من الرئيسية: صوّر أو اختر من المعرض، ثم أجب عن الأسئلة. النتيجة تقدير مع بدائل، والاختبار الميداني يؤكد.', 'From Home: photograph or pick from gallery, then answer the questions. The result is an estimate with alternatives; the field test confirms.')],
+      [L('الموسوعة والفهرس', 'Encyclopedia and index'), L('٢٧٧ مادة بمصادرها، وفهرس ٦٣٢٨ نوعًا معدنيًا بالأسماء والصيغ. ابحث بالعربي أو الإنجليزي.', '277 sourced entries and a 6,328-species index of names and formulas. Search in Arabic or English.')],
+      [L('المقارنة والاختبارات', 'Compare and tests'), L('قارن نوعين لترى الفرق الحاسم، واتبع الاختبارات الموجّهة بأمان.', 'Compare two types for the decisive difference, and follow the guided tests safely.')],
+      [L('مساحة النقاش', 'Discussion workspace'), L('للطالب والدكتور والمعيد وأي مجموعة: منشورات وأسئلة وإجابة أفضل. تعمل على جهازك الآن؛ المزامنة تحتاج تفعيل الخادم.', 'For students, professors, TAs and any group: posts, questions, best answers. Works on your device now; sync needs backend activation.')],
+      [L('الخصوصية', 'Privacy'), L('كل شيء على جهازك افتراضيًا. Gemini والحساب اختياريان. راجع «الخصوصية وبياناتي».', 'Everything is on your device by default. Gemini and accounts are optional. See Privacy & my data.')]
+    ];
+    return '<div class="grid"><section class="panel"><h1>' + esc(L('مساعدة', 'Help')) + '</h1>' +
+      items.map(function (x) { return '<h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p>'; }).join('') +
+      '<button class="btn" onclick="App.go(\'start\')">' + esc(L('إعادة الجولة واختيار الهدف', 'Replay tour and goal choice')) + '</button>' +
+      '</section></div>';
+  }
+  function homeExtras() {
+    var p = load(LS.prefs, {});
+    var h = '';
+    if (!p.onboarded) h += '<section class="howto dest"><button class="drow" onclick="App.go(\'start\')">' +
+      '<span class="tmain"><b>' + esc(L('ابدأ من هنا: جولة قصيرة واختيار هدف', 'Start here: short tour and goal choice')) + '</b>' +
+      '<span class="tsub">' + esc(L('دقيقة واحدة، ويمكن تخطيها', 'One minute, skippable')) + '</span></span>' +
+      '<span class="chev">›</span></button></section>';
+    var g = GOALS.filter(function (x) { return x[0] === p.goal; })[0];
+    var day = Math.floor(Date.now() / 86400000);
+    var disc = MIN[day % MIN.length];
+    h += '<section class="howto dest">' +
+      (g ? '<button class="drow" onclick="App.go(\'' + g[3] + '\')"><span class="tmain"><b>' +
+        esc(L('اختصار هدفك: ', 'Your goal shortcut: ')) + esc(L(g[1], g[2])) + '</b></span><span class="chev">›</span></button>' : '') +
+      '<button class="drow" onclick="App.openMineral(\'' + disc.id + '\')"><span class="tmain"><b>' +
+      esc(L('اكتشاف اليوم: ', 'Discovery of the day: ')) + esc(nm(disc)) + '</b>' +
+      '<span class="tsub">' + esc(disc.formula || '') + '</span></span><span class="chev">›</span></button>' +
+      '<button class="drow" onclick="App.go(\'learn\')"><span class="tmain"><b>' +
+      esc(L('تحدي قصير: سؤال واحد', 'Short challenge: one question')) + '</b></span><span class="chev">›</span></button>' +
+      '</section>';
+    return h;
+  }
+
   /* ---------- actions ---------- */
   Object.assign(App, {
     cmpSet: function (which, id) { if (which === 'A') S.cmpA = id; else S.cmpB = id; render(); },
@@ -457,6 +529,11 @@
       var p = sp.posts.filter(function (x) { return x.id === pid; })[0];
       p.hidden = true; wsSave(st); render();
     },
+    goalSet: function (goal) { var p = load(LS.prefs, {}); p.goal = goal; save(LS.prefs, p); render(); },
+    onboardDone: function (route) {
+      var p = load(LS.prefs, {}); p.onboarded = true; save(LS.prefs, p);
+      if (route === 'enc') App.tab('enc'); else App.go(route);
+    },
     labelPrint: function (id) {
       var e = ULIB.entries.filter(function (x) { return x.id === id; })[0];
       var w = window.open('', '_blank'); if (!w) return;
@@ -477,6 +554,7 @@
   applyPrefs();
 
   window.LithosFeatures = {
+    homeExtras: homeExtras,
     view: function (route) {
       if (route === 'compare') return compareView();
       if (route === 'learn') return learnView();
@@ -485,6 +563,8 @@
       if (route === 'tools') return toolsView();
       if (route === 'fieldtests') return fieldTestsView();
       if (route === 'correct') return correctionView();
+      if (route === 'start') return startView();
+      if (route === 'help') return helpView();
       return '';
     }
   };

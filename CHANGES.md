@@ -193,7 +193,8 @@ sources, and field/lab confirmation remain visible in the UX.
 - Duplicate IDs: **0**. Inverted hardness/SG ranges: **0**. Broken photo
   references: **0**. Minerals with photo: 76/76. Rocks with photo: 200/201
   (granofels has none — honestly shown as no photo). Credits present for
-  76 mineral + 201 rock photos.
+  76 mineral + 201 rock photos. Internal encyclopedia links checked on
+  disk: 0 broken (8 apparent hits are JS template strings, not links).
 - Missing formula: 1 mineral — limonite, correctly: it is a field name for a
   mixture, and its entry says so. Not a gap to fabricate over.
 - Long-form sections: 82 entries have `long` notes; 22 of those lack a `src`
@@ -249,6 +250,36 @@ inputs not in the repo — a normal rebuild is not reproducible from the repo
 alone. Changes were made in the shipped app files; do not rebuild blindly.
 
 ---
+
+## Alignment with ROADMAP.md (phases 0–5, per-user journeys)
+- **Phase 0 (foundation/measurement):** baseline + rollback preserved, local
+  branch, this summary, baseline counts/audits above, question-selection
+  simulation measured before/after. Time-to-result and lookup-success on real
+  devices still need the university pilot.
+- **Phase 1 (global foundation):** bug fixes, language, accessibility, menus/
+  lists, encyclopedia audit, chat, onboarding (below) — done locally as above.
+- **Phase 2 (useful/fun identification):** quality guidance, compare,
+  property ID (existing key + identify screens), guided safe tests, share
+  card/PDF, My Samples search/tags/labels/backup, learn quiz, correction
+  queue — done locally; calibrated smart capture, true QR, level paths and
+  daily-challenge service remain roadmap.
+- **Phase 3 (university/workspace):** local-first workspace + schema draft
+  done; backend activation, assignments/worksheets, pilot = approval/external.
+- **Phase 4 (geologist/exploration):** field tools, grain/scale, region hint,
+  large-text/colour-vision, safety warnings done locally; offline region
+  packs, thin-section, verified-expert review = external/partnership.
+- **Phase 5 (global spread):** PWA/SEO/share, privacy dashboard, pronunciation
+  done locally; more languages, stores, sync, crash reporting = roadmap.
+- **Per-user journeys:** onboarding goal choice (student, professor/TA,
+  geologist, exploration, researcher/lab, hobbyist/collector, general public)
+  orders home shortcuts only — **no feature is locked by goal**; permissions
+  apply only to workspace moderation and precise-location-style data.
+  Discovery-of-the-day and one-question challenge give the exploration loop
+  without slowing urgent lab/field tasks (primary photo action unchanged).
+- **Onboarding/introduction implemented:** skippable first-run tour with
+  3-step explanation, goal selection (changeable anytime via Help), demo
+  specimen (gabbro library photo), home start banner until completed,
+  contextual Help screen, teaching empty states.
 
 ## Phase 2 — built, needs Ahmed's approval/access to activate
 1. Workspace backend: apply `docs/workspace-schema.sql` to the existing

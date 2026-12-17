@@ -1489,6 +1489,7 @@ function viewHome() {
     dr("enc", "x", L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا", ent + " entries")) +
     dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length }) + (signedIn() ? "" : L(" · يحتاج حسابًا", " · account needed"))) +
     dr("map", "m", L("الخريطة الجيولوجية", "Geological map"), L("تكوينات مصر", "Egypt formations")) + '</section>';
+  if (window.LithosFeatures && LithosFeatures.homeExtras) h += LithosFeatures.homeExtras();
   return h;
 }
 
@@ -2434,7 +2435,7 @@ function routeView() {
     case "mylib": return viewMyLib();
     case "profile": return viewProfile();
     case "compare": case "learn": case "workspace": case "privacy":
-    case "tools": case "fieldtests": case "correct":
+    case "tools": case "fieldtests": case "correct": case "start": case "help":
       return window.LithosFeatures ? LithosFeatures.view(S.route) : viewHome();
     case "signin": return viewSignIn();
     case "signup": return viewSignUp();
@@ -2608,14 +2609,15 @@ function menuHTML() {
   const GROUPS = [
     [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["tools", null], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
     [L("تعلّم ونقاش", "Learn & discuss"), [["learn", null], ["workspace", null]]],
-    [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["privacy", null], ["about", "about_title"]]],
+    [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["privacy", null], ["help", null], ["about", "about_title"]]],
     [L("حسابي", "My account"), [["profile", "nav_profile"]]]
   ];
   for (const g of GROUPS) {
     h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';
     const FEAT_LABELS = { compare: ["مقارنة نوعين", "Compare two types"], fieldtests: ["اختبارات ميدانية", "Field tests"],
       tools: ["أدوات الحقل", "Field tools"], learn: ["تعلّم واختبر نفسك", "Learn & quiz"],
-      workspace: ["مساحة النقاش", "Discussion workspace"], privacy: ["الخصوصية وبياناتي", "Privacy & my data"] };
+      workspace: ["مساحة النقاش", "Discussion workspace"], privacy: ["الخصوصية وبياناتي", "Privacy & my data"],
+      help: ["مساعدة وجولة تعريفية", "Help & tour"] };
     for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' +
       esc(n[1] ? t(n[1]) : L(FEAT_LABELS[n[0]][0], FEAT_LABELS[n[0]][1])) + '</button>';
   }
@@ -3576,7 +3578,7 @@ restore();
     const h = String(location.hash || "").replace(/^#/, "");
     const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
       "regions","settings","about","profile","signin","signup","describe","chat","result","tree",
-      "compare","learn","workspace","privacy","tools","fieldtests","correct"];
+      "compare","learn","workspace","privacy","tools","fieldtests","correct","start","help"];
     if (h && ok.indexOf(h) >= 0) S.route = h;
   } catch (e) { /* no hash: the default route stands */ }
 })();
