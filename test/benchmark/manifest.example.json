@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "name": "synthetic example — not real photos, not an accuracy claim",
+  "items": [
+    { "id": "ex-granite-1", "file": "photos/ex-granite-1.jpg", "type": "granite", "specimen": "ex-specimen-a", "verifiedBy": "example", "licence": "example" },
+    { "id": "ex-granite-2", "file": "photos/ex-granite-2.jpg", "type": "granite", "specimen": "ex-specimen-a", "verifiedBy": "example", "licence": "example" },
+    { "id": "ex-basalt-1", "file": "photos/ex-basalt-1.jpg", "type": "basalt", "specimen": "ex-specimen-b", "verifiedBy": "example", "licence": "example" },
+    { "id": "ex-limestone-1", "file": "photos/ex-limestone-1.jpg", "type": "limestone", "specimen": "ex-specimen-c", "verifiedBy": "example", "licence": "example" }
+  ]
+}

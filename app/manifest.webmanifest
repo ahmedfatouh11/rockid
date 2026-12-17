@@ -50,12 +50,12 @@
   {
    "name": "Identify a rock",
    "short_name": "Identify",
-   "url": "./?open=1#capture"
+   "url": "./?open=1#/capture"
   },
   {
    "name": "Encyclopedia",
    "short_name": "Encyclopedia",
-   "url": "./?open=1#enc"
+   "url": "./?open=1#/enc"
   }
  ]
 }

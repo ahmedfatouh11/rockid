@@ -837,7 +837,7 @@ body>.glow{z-index:0}
   </a>
 </div>
 <button id="gotop" type="button" aria-label="لأول الصفحة"><svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>
-<aside id="drawer" class="drawer" aria-hidden="true"><div class="dhead"><b><span data-ar="الصخور والمعادن" data-en="Rocks &amp; Minerals">الصخور والمعادن</span></b><button class="x" id="dclose" type="button" aria-label="إغلاق">✕</button></div><div class="dhalf"><a class="drow" id="auth" href="app/#signin" rel="nofollow"><span id="authlabel" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span class="hint" id="authhint"></span></a><a class="drow" href="guide/"><span data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</span><span class="hint"><span data-ar="خطوة بخطوة" data-en="step by step">خطوة بخطوة</span></span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="الموسوعة" data-en="ENCYCLOPEDIA">الموسوعة</span></div><div class="dhalf"><a class="drow big" href="enc/minerals/"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar="76" data-en="76">76</span></a><a class="drow big" href="enc/rocks/"><span data-ar="الصخور" data-en="Rocks">الصخور</span><span class="hint" data-ar="201" data-en="201">201</span></a><a class="drow big" href="enc/species/"><span data-ar="فهرس الأنواع المعدنية" data-en="Mineral species index">فهرس الأنواع المعدنية</span><span class="hint" data-ar="6,328" data-en="6,328">6,328</span></a></div></aside>
+<aside id="drawer" class="drawer" aria-hidden="true"><div class="dhead"><b><span data-ar="الصخور والمعادن" data-en="Rocks &amp; Minerals">الصخور والمعادن</span></b><button class="x" id="dclose" type="button" aria-label="إغلاق">✕</button></div><div class="dhalf"><a class="drow" id="auth" href="app/#/signin" rel="nofollow"><span id="authlabel" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span class="hint" id="authhint"></span></a><a class="drow" href="guide/"><span data-ar="دليل الاستخدام" data-en="How to use it">دليل الاستخدام</span><span class="hint"><span data-ar="خطوة بخطوة" data-en="step by step">خطوة بخطوة</span></span></a></div><div class="dsep"></div><div class="dlabel"><span data-ar="الموسوعة" data-en="ENCYCLOPEDIA">الموسوعة</span></div><div class="dhalf"><a class="drow big" href="enc/minerals/"><span data-ar="المعادن" data-en="Minerals">المعادن</span><span class="hint" data-ar="76" data-en="76">76</span></a><a class="drow big" href="enc/rocks/"><span data-ar="الصخور" data-en="Rocks">الصخور</span><span class="hint" data-ar="201" data-en="201">201</span></a><a class="drow big" href="enc/species/"><span data-ar="فهرس الأنواع المعدنية" data-en="Mineral species index">فهرس الأنواع المعدنية</span><span class="hint" data-ar="6,328" data-en="6,328">6,328</span></a></div></aside>
 <div class="scrim" id="scrim"></div>
 
 
@@ -863,7 +863,7 @@ body>.glow{z-index:0}
     var u = null;
     try { var st = JSON.parse(localStorage.getItem("rockid.auth.v1") || "null"); if (st && st.access) u = st; } catch (e) {}
     var name = u ? (u.email || ((u.first || "") + " " + (u.last || "")).trim()) : "";
-    row.setAttribute("href", u ? "app/#profile" : "app/#signin");
+    row.setAttribute("href", u ? "app/#/profile" : "app/#/signin");
     if (lab) {
       lab.setAttribute("data-ar", u ? "حسابي" : "تسجيل الدخول");
       lab.setAttribute("data-en", u ? "My account" : "Sign in");
@@ -922,6 +922,6 @@ body>.glow{z-index:0}
   for (var j = 0; j < links.length; j++) links[j].addEventListener("click", function(){ closeDrawer(); });
 })();
 </script>
-<script>/* rockid-root-sw */ if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
+<script src="app/update.js" data-sw="sw.js"></script>
 <script>(function(){document.addEventListener("visibilitychange",function(){var l=document.getElementById("lbg");if(l)l.classList.toggle("paused",document.hidden)})})();</script></body>
 </html>

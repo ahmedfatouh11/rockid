@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-muse-20261218";
+const BUILD = "b-eng-20261218";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -83,10 +83,78 @@ function detectLang() { return browserLang(); }
    allowed to switch it, and there is no default path to light. */
 function curTheme() { return S.theme === "light" ? "light" : "dark"; }
 
+/* ---------- per-account local partitioning (sync-ready, no backend yet) ----------
+   Specimens, kit and tombstones live in partitions keyed by account id ("guest" when
+   signed out). Signing in claims the guest partition into the account (merge by id);
+   signing out or switching account swaps the visible partition, so one person's
+   samples never show under another's account on a shared device. Records carry
+   ownerId + updatedAt and deletions leave tombstones: the shape a future sync
+   (docs/sync-activation.md) needs, with last-writer-wins by updatedAt. */
+const PART = { owner: "guest", partitions: {} };
+function currentOwner() {
+  const u = window.RockAuth && RockAuth.user();
+  return (u && u.id) ? String(u.id) : "guest";
+}
+function blankPartition() { return { specimens: [], kit: {}, tombstones: [] }; }
+function partitionOf(owner) {
+  if (!PART.partitions[owner]) PART.partitions[owner] = blankPartition();
+  const p = PART.partitions[owner];
+  if (!Array.isArray(p.specimens)) p.specimens = [];
+  if (!p.kit || typeof p.kit !== "object") p.kit = {};
+  if (!Array.isArray(p.tombstones)) p.tombstones = [];
+  return p;
+}
+function applyPartition(owner) {
+  PART.owner = owner;
+  const p = partitionOf(owner);
+  S.specimens = p.specimens;
+  S.kit = p.kit;
+}
+function claimGuest(owner) {
+  if (owner === "guest") return;
+  const guest = partitionOf("guest"), mine = partitionOf(owner);
+  const have = {};
+  mine.specimens.forEach(sp => { have[String(sp.id)] = 1; });
+  guest.specimens.forEach(sp => {
+    if (!have[String(sp.id)]) { sp.ownerId = owner; mine.specimens.push(sp); }
+  });
+  Object.keys(guest.kit).forEach(k => { if (!(k in mine.kit)) mine.kit[k] = guest.kit[k]; });
+  mine.tombstones = mine.tombstones.concat(guest.tombstones).slice(-200);
+  PART.partitions.guest = blankPartition();
+  /* user-library entries claim the same way */
+  try {
+    if (typeof ULIB !== "undefined" && ULIB.entries) {
+      let changed = false;
+      ULIB.entries.forEach(e => { if (!e.ownerId || e.ownerId === "guest") { e.ownerId = owner; changed = true; } });
+      if (changed) ulibStore();
+    }
+  } catch (e) {}
+}
+function ownerChanged(user) {
+  const owner = (user && user.id) ? String(user.id) : "guest";
+  if (owner === PART.owner) return;
+  /* save the outgoing partition's current references first */
+  const out = partitionOf(PART.owner);
+  out.specimens = S.specimens; out.kit = S.kit;
+  claimGuest(owner);
+  applyPartition(owner);
+  S.chat = chatLoad();
+  persist();
+  if (owner === "guest" && NAV_GUARDED[S.route]) navTo("signin", { replace: true });
+  else if (typeof render === "function") render();
+}
+function tombstone(kind, id) {
+  const p = partitionOf(PART.owner);
+  p.tombstones.push({ id: String(id), kind: kind, ownerId: PART.owner, deletedAt: new Date().toISOString() });
+  p.tombstones = p.tombstones.slice(-200);
+}
 function persist() {
   try {
-    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
-    if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }); if (r && r.catch) r.catch(function () {}); }
+    const p = partitionOf(PART.owner);
+    p.specimens = S.specimens; p.kit = S.kit;
+    /* specimens/kit mirror the current partition for older builds and backup tools */
+    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
+    if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner); if (r && r.catch) r.catch(function () {}); }
     return true;
   } catch (e) { return false; }
 }
@@ -98,9 +166,34 @@ function restore() {
     S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
     S.langChosen = r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
-    if (Array.isArray(r.specimens)) S.specimens = r.specimens.filter(x => x && typeof x === "object").map(x => Object.assign({}, x,
-      { id: String(x.id != null ? x.id : Date.now() + Math.random()), tests: Object.assign({}, x.tests || {}) }));
-    if (r.kit && typeof r.kit === "object") S.kit = r.kit;
+    const normSpecimens = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object").map(x => {
+      const sp = Object.assign({}, x,
+        { id: String(x.id != null ? x.id : Date.now() + Math.random()), tests: Object.assign({}, x.tests || {}) });
+      /* legacy records stored only display names; recover the type id by exact name
+         match so the notebook row can open the type. No match stays null, never guessed. */
+      if (!sp.typeId) {
+        const hitM = MIN.concat(D.tier2 || []).find(z => z.en === sp.resultEn || z.ar === sp.result);
+        const hitR = !hitM && ROCKS_ALL.find(z => z.en === (sp.resultEn || sp.result) || z.ar === sp.result);
+        if (hitM) { sp.typeId = hitM.id; sp.typeKind = "m"; }
+        else if (hitR) { sp.typeId = hitR.id; sp.typeKind = "r"; }
+        else { sp.typeId = null; sp.typeKind = null; }
+      }
+      return sp;
+    });
+    if (r.partitions && typeof r.partitions === "object") {
+      for (const owner in r.partitions) {
+        const p = r.partitions[owner] || {};
+        PART.partitions[owner] = { specimens: normSpecimens(p.specimens),
+          kit: (p.kit && typeof p.kit === "object") ? p.kit : {},
+          tombstones: Array.isArray(p.tombstones) ? p.tombstones : [] };
+      }
+    } else {
+      /* legacy single-owner storage becomes the current account's (or guest's) partition */
+      const owner = currentOwner();
+      PART.partitions[owner] = { specimens: normSpecimens(r.specimens),
+        kit: (r.kit && typeof r.kit === "object") ? r.kit : {}, tombstones: [] };
+    }
+    applyPartition(currentOwner());
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
   } catch (e) {
@@ -1043,6 +1136,9 @@ function viewDescAnswer() {
       });
       const miss = g.missing || [];
       if (miss.length) h += '<p class="small">' + esc(t("desc_gem_missing")) + ': ' + esc(miss.join(" · ")) + '</p>';
+      else if (g.enough === false) h += '<p class="small">' + esc(L("الوصف وحده لا يكفي للفصل بين الاحتمالات؛ اختبار ميداني أو صورة أوضح قد يحسم.",
+        "The description alone cannot separate the candidates; a field test or a clearer photo may settle it.")) + '</p>';
+      if (g.note) h += '<p class="small"><b>' + esc(L("ما لا يقوله الوصف:", "What the description cannot tell:")) + '</b> ' + esc(g.note) + '</p>';
     }
     h += '<p class="small">' + esc(t("desc_via_gemini")) + '</p>';
   } else if (d.weak && !S.key) {
@@ -1065,8 +1161,8 @@ function descPrompt(text, ranked) {
     "Their description: \"" + text + "\"\n" +
     "A local matcher over a fixed library of Egyptian minerals and rocks ranked these, with a crude fit percentage: " + cands + ".\n" +
     "Answer in " + lang + ".\n" +
-    "Reply with JSON only, no markdown: {\"enough\":true,\"candidates\":[{\"name\":\"type from the library if it fits\",\"reason\":\"one short line\"}],\"missing\":[\"a field test or observation that would separate them\"]}\n" +
-    "At most three candidates, best first. If the description cannot separate them, set enough to false and name what is missing. " +
+    "Reply with JSON only, no markdown: {\"enough\":true,\"candidates\":[{\"name\":\"type from the library if it fits\",\"reason\":\"one short line\"}],\"missing\":[\"a field test or observation that would separate them\"],\"note\":\"what the description cannot tell\"}\n" +
+    "At most three candidates, best first. If the description cannot separate them, set enough to false, name what is missing, and say plainly in note what the words cannot settle. " +
     "Never invent a certainty you do not have: this is a match from words, not a lab result.";
 }
 
@@ -1126,17 +1222,22 @@ function signedIn() {
   try { const o = JSON.parse(localStorage.getItem("rockid.auth.v1") || "null"); return !!(o && o.access); }
   catch (e) { return false; }
 }
+function chatKey() { return CHAT_KEY + "." + currentOwner(); }
 function chatLoad() {
   if (!signedIn()) return { msgs: [], ctx: null };
   try {
-    const o = JSON.parse(localStorage.getItem(CHAT_KEY) || "{}");
+    /* legacy unpartitioned thread moves to the signed-in account once, then is gone */
+    const legacy = localStorage.getItem(CHAT_KEY);
+    if (legacy && !localStorage.getItem(chatKey())) localStorage.setItem(chatKey(), legacy);
+    if (legacy) localStorage.removeItem(CHAT_KEY);
+    const o = JSON.parse(localStorage.getItem(chatKey()) || "{}");
     if (o && Array.isArray(o.msgs)) return { msgs: o.msgs.slice(-40), ctx: o.ctx || null };
   } catch (e) { /* private mode: keep the thread in memory */ }
   return { msgs: [], ctx: null };
 }
 function chatSave() {
   if (!signedIn()) { try { localStorage.removeItem(CHAT_KEY); } catch (e) { /* nothing */ } return; }
-  try { localStorage.setItem(CHAT_KEY, JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
+  try { localStorage.setItem(chatKey(), JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
 }
 
 function chatCtxBlock() {
@@ -1217,7 +1318,8 @@ function chatPrompt(askText) {
     "and the app prints the library photographs of any type you name directly under your reply. So never say you cannot send, show or display images, " +
     "never call yourself text-only, and never open with a disclaimer about what you are or what you lack. If he asks what you can do, say that plainly " +
     "and then answer the question.\n" +
-    "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
+    "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result. " +
+    "When an identification is uncertain, end with one plain line naming what is missing and the test or observation that would settle it, in the answer's language.\n" +
     "GROUNDING: when a library entry below covers the type, prefer its values and say they come from the Lithos encyclopedia entry for that type. Never invent a citation, a source, a page or a measurement. If you are unsure, say what is uncertain and name the field test (hardness, streak, magnet, acid only where safe) or lab test that would settle it, rather than naming a type definitively from a photo alone.\n" +
     "Answer fully from your own knowledge; the library entries below are extra reference for the types they cover, and for those types their hardness, streak, lustre, formula and gravity are authoritative. " +
     "Never refuse a question because the library lacks it, and never claim a type is in the library when it is not. Where the library does cover a type, do not contradict it: if you believe it is wrong, say so as a fault to check rather than smoothing it over.\n" +
@@ -2101,17 +2203,18 @@ function viewNotebook() {
     /* one record per saved specimen: the rock, its class and how many tests back it, with the date */
     h += '<section class="panel" style="grid-column:1/-1">';
     for (const sp of S.specimens) {
-      const rock = ROCKS_ALL.find(z => z.id === sp.rock) || ROCKS_ALL.find(z => nm(z) === sp.result);
+      const rock = sp.typeKind === "r" ? ROCKS_ALL.find(z => z.id === sp.typeId) : null;
+      const mineral = sp.typeKind === "m" ? MIN.concat(D.tier2 || []).find(z => z.id === sp.typeId) : null;
       const tests = ATTRS.filter(a => recorded(sp.tests, a) != null).length + (sp.tests && sp.tests.sg != null ? 1 : 0);
       const when = sp.date ? new Date(String(sp.date).replace(" ", "T")) : null;
       const day = when && !isNaN(when) ? when.toLocaleDateString(ar() ? "ar-EG" : "en-GB", { day: "numeric", month: "short" }) : "";
-      const sub = (rock ? lab("cls", rock.cls) : t("nb_rock")) + " · " +
+      const sub = (rock ? lab("cls", rock.cls) : mineral ? (mineral.group || t("nb_rock")) : t("nb_rock")) + " · " +
         L(tests + " اختبارات مسجّلة", tests + (tests === 1 ? " test recorded" : " tests recorded"));
       h += '<div class="srow">' +
-        '<button class="srowbtn" onclick="' + (rock ? 'App.openRock(\'' + rock.id + '\')' : 'App.go(\'notebook\')') + '">' +
+        '<button class="srowbtn" onclick="' + (rock ? 'App.openRock(\'' + rock.id + '\')' : mineral ? 'App.openMineral(\'' + mineral.id + '\')' : 'App.go(\'notebook\')') + '">' +
         '<span class="srowmain"><b>' + esc(sp.result || t("no_result")) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
         (day ? '<span class="srowdate">' + esc(day) + '</span>' : '') + '</button>' +
-        '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(' + sp.id + ')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
+        '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(\'' + esc(String(sp.id)) + '\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
         '</div>';
     }
     h += '</section>';
@@ -2173,12 +2276,14 @@ function viewResult() {
       '<button class="btn ghost" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button></div>';
   } else if (a.raw && !/^\s*[{\[]/.test(a.raw)) {
     h += '<p style="white-space:pre-wrap">' + esc(a.raw) + '</p>';
-  } else if (a.rock) {
-    // when the model's ranking is drawn as its own card, this panel keeps only what it alone carries: the checks
+  } else if (a.rock || a.ranked || a.candidates || a.enough !== undefined || a.note || a.checks) {
+    /* the prompted schema is {ranked, minerals, checks, enough, note} — there is no
+       a.rock field, so gating on it hid enough/note/checks behind "empty answer".
+       When the ranking is drawn as its own card, this panel keeps what it alone carries. */
+    if (a.enough === false) h += '<p class="small" role="status" style="color:var(--warn)">' + esc(t("ai_notenough")) + '</p>';
     if (!ranked) {
-    h += '<h2>' + esc(a.rock) + '</h2>';
-    if (a.enough === false) h += '<p class="small" style="color:var(--warn)">' + esc(t("ai_notenough")) + '</p>';
-    const cands = a.candidates || [];
+    h += '<h2>' + esc(a.rock || (a.ranked && a.ranked[0] && a.ranked[0].name) || "") + '</h2>';
+    const cands = a.candidates || a.ranked || [];
     if (cands.length) {
       h += '<h3>' + esc(t("ai_candidates")) + '</h3>';
       cands.slice(0, 3).forEach((c, i) => {
@@ -2194,7 +2299,7 @@ function viewResult() {
       if (!ranked) h += '<h3>' + esc(t("ai_checks")) + '</h3>';   // the panel already carries that heading
       h += '<ul class="small">' + checks.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>';
     }
-    if (a.note) h += '<p class="small">' + esc(a.note) + '</p>';
+    if (a.note) h += '<p class="small"><b>' + esc(L("ما لا تُظهره الصورة:", "What the photo cannot tell:")) + '</b> ' + esc(a.note) + '</p>';
   } else {
     h += '<p class="small">' + esc(t("ai_empty")) + '</p>';
   }
@@ -2291,7 +2396,13 @@ function authMsg(k) {
     f_inpass: ["اكتب كلمة المرور.", "Enter your password."],
     rec_sent: ["إن كان البريد مسجلًا فستصله رسالة إعادة التعيين. قد تتأخر: الخادم المجاني يرسل رسالتين في الساعة فقط، فإن لم تصل أعد الطلب بعد قليل.",
       "If that address is registered, a reset email is on its way. It may be slow: the free mailer sends only two messages an hour, so if it does not arrive, ask again a little later."],
-    signed_out: ["سُجّل الخروج.", "Signed out."]
+    signed_out: ["سُجّل الخروج.", "Signed out."],
+    same_pass: ["كلمة المرور الجديدة هي نفسها القديمة. اختر كلمة مختلفة.", "The new password is the same as the old one. Choose a different one."],
+    reset_expired: ["رابط إعادة التعيين انتهى أو استُخدم من قبل. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟».",
+      "That reset link has expired or was already used. Ask for a new one with \u201cForgot password?\u201d."],
+    reset_invalid: ["رابط إعادة التعيين هذا غير صالح. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟».",
+      "That reset link is not valid. Ask for a new one with \u201cForgot password?\u201d."],
+    pass_changed: ["تم تغيير كلمة المرور، وأنت مسجّل الدخول الآن.", "Your password was changed and you are signed in."]
   };
   const e = M[k]; return e ? L(e[0], e[1]) : k;
 }
@@ -2353,6 +2464,36 @@ function viewSignUp() {
     '<p class="small" style="margin-top:16px">' + esc(L("لديك حساب؟", "Already have an account?")) + ' ' +
     '<button class="btn ghost sm" onclick="App.go(\'signin\')">' + esc(L("تسجيل الدخول", "Sign in")) + '</button></p>';
   return h + '</section></div>';
+}
+var SRP = { p1: "", p2: "" };   // reset passwords, memory only like SUP
+S.resetErr = {};
+function passErr(p1) {
+  if (p1.length < 6) return "f_p_len";
+  if (!/[a-z]/.test(p1)) return "f_p_low";
+  if (!/[A-Z]/.test(p1)) return "f_p_up";
+  if (!/[0-9]/.test(p1)) return "f_p_num";
+  return "";
+}
+function viewReset() {
+  const A = window.RockAuth; if (!A) return "";
+  const s = A.state(), e = S.resetErr || {};
+  let h = '<div class="grid"><section class="panel"><h1>' + esc(L("تعيين كلمة مرور جديدة", "Set a new password")) + '</h1>';
+  if (!s.recovery) {
+    /* a direct visit, a refreshed page (tokens are memory-only), or an expired link:
+       say so plainly and offer the way back, never a form that cannot work */
+    h += '<p class="small">' + esc(authMsg(s.err === "reset_invalid" ? "reset_invalid" : "reset_expired")) + '</p>' +
+      '<div class="row" style="margin-top:14px"><button class="btn" onclick="App.go(\'signin\')">' +
+      esc(L("إلى تسجيل الدخول", "Go to sign in")) + '</button></div></section></div>';
+    return h;
+  }
+  h += '<p class="small">' + esc(L("اختر كلمة مرور جديدة لحسابك. ستظل مسجّلًا للدخول على هذا الجهاز بعد التغيير.",
+      "Choose a new password for your account. You will stay signed in on this device afterwards.")) + '</p>' +
+    authField("rsPass", L("كلمة المرور الجديدة", "New password"), "password", SRP.p1, e.pass, "new-password", 'oninput="SRP.p1=this.value"') +
+    authField("rsPass2", L("تأكيد كلمة المرور", "Confirm password"), "password", SRP.p2, e.pass2, "new-password", 'oninput="SRP.p2=this.value"');
+  if (s.err) h += '<p class="small" role="alert" style="color:var(--warn);margin-top:10px">' + esc(authMsg(s.err)) + '</p>';
+  h += '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.authReset()"' + (s.busy ? " disabled" : "") + '>' +
+    esc(L("تغيير كلمة المرور", "Change password")) + '</button></div></section></div>';
+  return h;
 }
 function profRow(r, label, sub, opts) {
   const o = opts || {};
@@ -2420,7 +2561,7 @@ function routeView() {
     case "settings": return viewSettings();
     case "capture": return viewCapture();
     /* Colour regions is an action on a photo, not a destination: with no photo there is no screen */
-    case "regions": if (!S.shot || !S.regions) { S.route = "home"; return viewHome(); } return viewRegions();
+    case "regions": if (!S.shot || !S.regions) return viewCapture(); return viewRegions();
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
     case "chat": return viewChat();
@@ -2444,6 +2585,7 @@ function routeView() {
       return window.LithosFeatures ? LithosFeatures.view(S.route) : viewHome();
     case "signin": return viewSignIn();
     case "signup": return viewSignUp();
+    case "reset": return viewReset();
     default: return viewHome();
   }
 }
@@ -2547,9 +2689,26 @@ const ICO = {
   pal: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 100 17c1.4 0 2-.9 2-1.9 0-1.5-1.4-1.8-1.4-3 0-1 .8-1.7 1.9-1.7h1.7c2.3 0 3.8-1.5 3.8-3.6C20 6.1 16.4 3.5 12 3.5z"></path><circle cx="8.4" cy="9.6" r="1"></circle><circle cx="12" cy="7.8" r="1"></circle><circle cx="15.6" cy="9.4" r="1"></circle></svg>',
   rot: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.6 5.9"></path><path d="M20 5.5V12h-6.3"></path></svg>'
 };
-const TITLES = { result: "result_title", capture: "home_capture", library: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
+const TITLES = { result: "result_title", capture: "home_capture", enc: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
   mylib: "nav_mylib", guided: "home_guided", kit: "home_kit", map: "nav_map", notebook: "nav_notebook",
-  profile: "app", settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title" };
+  profile: "nav_profile", settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title",
+  tree: "nav_tree", rock: "result_title" };
+/* one label per route, shared by document.title (and documented in docs/integrated-navigation.md) */
+const ROUTE_LABELS = {
+  search: ["بحث شامل", "Universal search"], compare: ["مقارنة نوعين", "Compare two types"],
+  learn: ["تعلّم واختبر نفسك", "Learn & quiz"], workspace: ["مساحة النقاش", "Discussion workspace"],
+  privacy: ["الخصوصية وبياناتي", "Privacy & my data"], tools: ["أدوات الحقل", "Field tools"],
+  fieldtests: ["اختبارات ميدانية", "Field tests"], correct: ["تصحيح النتيجة", "Correct a result"],
+  start: ["جولة تعريفية", "Getting started"], help: ["مساعدة", "Help"],
+  signin: ["تسجيل الدخول", "Sign in"], signup: ["إنشاء حساب", "Create account"],
+  reset: ["تعيين كلمة مرور جديدة", "Set a new password"], save: ["حفظ عينة", "Save sample"]
+};
+function routeTitle() {
+  if (S.route === "home") return L("Lithos: تعريف الصخور والمعادن", "Lithos: Rock Identifier");
+  const label = ROUTE_LABELS[S.route] ? L(ROUTE_LABELS[S.route][0], ROUTE_LABELS[S.route][1])
+    : (TITLES[S.route] ? t(TITLES[S.route]) : "");
+  return label ? label + " · Lithos" : "Lithos";
+}
 function screenTitle() {
   // the bar carries the app name; every screen carries its own heading, so nothing is said twice
   return t("app");
@@ -2707,8 +2866,8 @@ function render(top) {
   const focusId = act && act.id ? act.id : null;
   const pos = focusId && act.selectionStart != null ? act.selectionStart : null;
   document.documentElement.lang = S.lang;
+  try { document.title = routeTitle(); } catch (e) {}
   document.documentElement.setAttribute("data-build", BUILD);
-  checkBuildOnce();
   /* the page reads in the language being shown: English starts on the left, Arabic on the right, and
      the chevrons and drawers follow the same edge as the words */
   document.documentElement.dir = ar() ? "rtl" : "ltr";
@@ -2762,7 +2921,7 @@ function authDo(which) {
     S.suErr = e;
     if (Object.keys(e).length) { render(); return; }   // nothing leaves the device until every field passes
     A.signUp(email, p1, first, last).then(function (st) {
-      if (st.user) { S.route = "profile"; S.suErr = {}; S.su = { first: "", last: "", email: "" }; SUP = { p1: "", p2: "" }; render(true); }
+      if (st.user) { S.suErr = {}; S.su = { first: "", last: "", email: "" }; SUP = { p1: "", p2: "" }; const rt = S.returnTo; S.returnTo = null; navTo(rt || "profile", { replace: true }); }
       else render();
     });
     return;
@@ -2775,44 +2934,276 @@ function authDo(which) {
   S.inErr = e;
   if (Object.keys(e).length) { render(); return; }
   A.signIn(email, pass).then(function (st) {
-    if (st.user) { S.route = "profile"; S.inErr = {}; S.inEmail = ""; render(true); }
+    if (st.user) { S.inErr = {}; S.inEmail = ""; const rt = S.returnTo; S.returnTo = null; navTo(rt || "profile", { replace: true }); }
     else render();
   });
 }
 
 
-/* ---------- history: one entry per screen, so the phone's back button walks back through them ---------- */
-const ROUTES = ["home","capture","identify","rocks","guided","kit","regions","map","mylib","notebook",
-                "settings","about","profile","signin","signup","result","rock","save","describe","chat"];
-function histPush(r) { try { history.pushState({ r: r }, "", "#" + (r || "home")); } catch (e) {} }
-function histPushOverlay() { try { history.pushState({ ov: 1 }, "", location.hash || ("#" + S.route)); } catch (e) {} }
-window.addEventListener("popstate", function () {
-  if (S.menu) { S.menu = false; render(true); return; }
-  if (S.profOpen) { S.profOpen = null; render(true); return; }
-  if (S.route === "home") return;
-  const r = (S.backRoute && S.backRoute !== S.route) ? S.backRoute : "home";
-  S.backRoute = "home"; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
+/* ---------- navigation: one true route stack for the whole product ----------
+   Every screen is a history entry {route, params, scroll} with a deep-link hash:
+     #/home  #/capture  #/enc/quartz  #/rocks/granite  #/search?q=granite
+     #/chat  #/notebook  #/workspace  #/settings  #/help  #/continue
+   Legacy "#route" hashes still parse. Back (header arrow or phone button) walks the
+   stack, restoring params and scroll; forward works too. A non-home deep link is
+   seeded over home, so back never dead-ends out of the app. Overlays (drawer menu,
+   profile groups) are entries too: back closes them first, and navigating from the
+   drawer replaces the overlay entry instead of stacking above it.
+   Transient screens (result/rock/regions/save) need in-memory photo state: a cold
+   deep link to one lands on capture with an explanation, never a broken screen.
+   The last meaningful route is kept in lithos.nav.v1 for continue-where-you-left-off
+   (#/continue, and S.continueRoute for the home continue card). */
+const ROUTES = ["home", "capture", "identify", "enc", "rocks", "tree", "guided", "kit", "regions", "map",
+  "mylib", "notebook", "settings", "about", "profile", "signin", "signup", "reset", "result", "rock",
+  "save", "describe", "chat", "search", "compare", "learn", "workspace", "privacy", "tools",
+  "fieldtests", "correct", "start", "help"];
+const NAV_TRANSIENT = { result: 1, rock: 1, regions: 1, save: 1 };
+const NAV_GUARDED = { mylib: 1, notebook: 1 };
+const NAV_KEY = "lithos.nav.v1";
+let navStack = [], navIndex = -1, navSuppress = false;
+
+function navParams(route) {
+  if (route === "enc") return { id: S.mineralId || "", q: S.search || "" };
+  if (route === "rocks") return { id: S.rockId || "" };
+  if (route === "search") return { q: S.uq || "" };
+  if (route === "chat" && S.chat && S.chat.ctx) return { ctx: S.chat.ctx.kind + ":" + S.chat.ctx.id };
+  return {};
+}
+function navHash(entry) {
+  let h = "#/" + entry.route;
+  const p = entry.params || {};
+  if (p.id) h += "/" + encodeURIComponent(p.id);
+  const qs = [];
+  if (p.q) qs.push("q=" + encodeURIComponent(p.q));
+  if (p.ctx) qs.push("ctx=" + encodeURIComponent(p.ctx));
+  if (qs.length) h += "?" + qs.join("&");
+  return h;
+}
+function navParse(hash) {
+  let h = String(hash || "").replace(/^#\/?/, "");
+  if (!h) return null;
+  const qi = h.indexOf("?");
+  const query = qi >= 0 ? h.slice(qi + 1) : "";
+  if (qi >= 0) h = h.slice(0, qi);
+  const parts = h.split("/").filter(Boolean);
+  let route = parts[0] || "";
+  if (route === "library") route = "enc";       // one encyclopedia, one name (was: external redirect)
+  if (route === "more") return { route: "home", params: {}, overlay: "menu" };
+  if (route === "continue") return { route: "continue", params: {} };
+  if (ROUTES.indexOf(route) < 0) return { route: null, params: {} };
+  const params = {};
+  if (parts[1]) { try { params.id = decodeURIComponent(parts[1]); } catch (e) { params.id = parts[1]; } }
+  query.split("&").forEach(kv => {
+    const i = kv.indexOf("="); if (i < 0) return;
+    const k = kv.slice(0, i);
+    if (k === "q" || k === "ctx") { try { params[k] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
+  });
+  return { route: route, params: params };
+}
+function navApplyParams(entry) {
+  const p = entry.params || {};
+  if (entry.route === "enc") {
+    if (p.id && MIN.concat(D.tier2 || []).some(z => z.id === p.id)) S.mineralId = p.id;
+    if (p.q != null) S.search = p.q;
+  } else if (entry.route === "rocks") {
+    if (p.id && ROCKS_ALL.some(z => z.id === p.id)) S.rockId = p.id;
+  } else if (entry.route === "search") {
+    if (p.q != null) S.uq = p.q;
+  } else if (entry.route === "chat" && p.ctx) {
+    const bits = String(p.ctx).split(":");
+    if (bits.length === 2) S.chat.ctx = { kind: bits[0] === "r" ? "r" : "m", id: bits[1] };
+  }
+}
+function navSaveScroll() {
+  const cur = navStack[navIndex];
+  if (!cur) return;
+  cur.scroll = window.scrollY || document.documentElement.scrollTop || 0;
+  /* only the search text may have changed in place; ids belong to the entry that opened them */
+  if (cur.route === "enc") cur.params = Object.assign({}, cur.params, { q: S.search || "" });
+  if (cur.route === "search") cur.params = Object.assign({}, cur.params, { q: S.uq || "" });
+  try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, cur), "", navHash(cur)); } catch (e) {}
+}
+function navPersistContinue(entry) {
+  if (!entry || entry.overlay || NAV_TRANSIENT[entry.route] ||
+      entry.route === "home" || entry.route === "signin" || entry.route === "signup" || entry.route === "reset") return;
+  try {
+    localStorage.setItem(NAV_KEY, JSON.stringify({ route: entry.route, params: entry.params || {}, at: Date.now() }));
+    S.continueRoute = entry.route;
+  } catch (e) {}
+}
+function navReadContinue() {
+  try {
+    const o = JSON.parse(localStorage.getItem(NAV_KEY) || "null");
+    if (o && ROUTES.indexOf(o.route) >= 0 && !NAV_TRANSIENT[o.route]) return o;
+  } catch (e) {}
+  return null;
+}
+function navGuarded(route) {
+  return NAV_GUARDED[route] && window.RockAuth && !RockAuth.user();
+}
+function navTo(route, opts) {
+  opts = opts || {};
+  if (route === "library") route = "enc";
+  if (route === "more") { navOverlay("menu"); return; }
+  if (ROUTES.indexOf(route) < 0) route = "home";
+  if (navGuarded(route)) {
+    S.returnTo = route;
+    S.inErr = {};
+    return navTo("signin", { flash: L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.",
+      "Your samples and notebook need an account. Sign in or create one; capture works without an account.") });
+  }
+  const params = opts.params || navParams(route);
+  const cur = navStack[navIndex];
+  if (!opts.replace && cur && !cur.overlay && cur.route === route &&
+      JSON.stringify(cur.params || {}) === JSON.stringify(params) && !S.menu) {
+    if (opts.flash) { S.flash = opts.flash; render(true); }
+    return;
+  }
+  navSaveScroll();
+  const entry = { route: route, params: params, scroll: 0 };
+  /* navigating from an overlay replaces it: back returns to the screen under the drawer */
+  const replace = opts.replace || (cur && cur.overlay);
+  if (replace && navIndex >= 0) {
+    navStack[navIndex] = entry;
+    try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  } else {
+    navStack = navStack.slice(0, navIndex + 1);
+    navStack.push(entry); navIndex++;
+    try { history.pushState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  }
+  S.backRoute = cur ? cur.route : "home";
+  S.route = route; S.menu = false; S.profOpen = null;
+  S.flash = opts.flash || "";
+  navApplyParams(entry);
+  navPersistContinue(entry);
+  if (!opts.noRender) render(true);
+}
+function navOverlay(kind, profKey) {
+  const cur = navStack[navIndex];
+  if (cur && cur.overlay === kind && (kind !== "prof" || cur.profKey === profKey)) return;
+  if (cur && cur.overlay) {           // switching overlays replaces, never stacks two
+    cur.overlay = kind; cur.profKey = profKey || null;
+    try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, cur), "", navHash(cur)); } catch (e) {}
+  } else {
+    navSaveScroll();
+    const entry = { route: S.route, params: navParams(S.route), scroll: window.scrollY || 0, overlay: kind, profKey: profKey || null };
+    navStack = navStack.slice(0, navIndex + 1);
+    navStack.push(entry); navIndex++;
+    try { history.pushState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  }
+  if (kind === "menu") S.menu = true;
+  if (kind === "prof") S.profOpen = profKey;
+  render();
+}
+function navCloseOverlay() {
+  const cur = navStack[navIndex];
+  S.menu = false; S.profOpen = null;
+  if (cur && cur.overlay && navIndex > 0) {
+    navSuppress = true;               // the UI already closed; just consume the entry
+    history.back();
+  }
+  render();
+}
+function navApplyEntry(entry) {
+  if (entry.overlay === "menu") { S.menu = true; S.profOpen = null; render(); return; }
+  if (entry.overlay === "prof") { S.profOpen = entry.profKey; S.menu = false; render(); return; }
+  if (navGuarded(entry.route)) {
+    S.returnTo = entry.route;
+    navStack[navIndex] = { route: "signin", params: {}, scroll: 0 };
+    try { history.replaceState({ lithos: 1, idx: navIndex, route: "signin", params: {}, scroll: 0 }, "", "#/signin"); } catch (e) {}
+    entry = navStack[navIndex];
+  }
+  S.backRoute = S.route;
+  S.route = entry.route; S.menu = false; S.profOpen = null; S.flash = "";
+  navApplyParams(entry);
+  navPersistContinue(entry);
+  render(true);
+  if (entry.scroll) { try { window.scrollTo(0, entry.scroll); } catch (e) {} }
+}
+window.addEventListener("popstate", function (ev) {
+  if (navSuppress) { navSuppress = false; if (navIndex > 0) navIndex--; return; }
+  const st = ev && ev.state;
+  if (st && st.lithos && typeof st.idx === "number" && navStack[st.idx]) {
+    navSaveScrollQuiet();
+    navIndex = st.idx;
+    navApplyEntry(navStack[navIndex]);
+    return;
+  }
+  /* a history entry we did not create (manual hash edit, external anchor) */
+  const parsed = navParse(location.hash);
+  if (!parsed || !parsed.route) { navTo("home", { replace: true }); return; }
+  if (parsed.route === "continue") { navContinue(true); return; }
+  const entry = { route: parsed.route, params: parsed.params || {}, scroll: 0, overlay: parsed.overlay || null };
+  navStack = navStack.slice(0, navIndex + 1);
+  navStack.push(entry); navIndex++;
+  try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
+  navApplyEntry(entry);
 });
+function navSaveScrollQuiet() {
+  const cur = navStack[navIndex];
+  if (cur) cur.scroll = window.scrollY || document.documentElement.scrollTop || 0;
+}
+window.addEventListener("hashchange", function () {
+  const cur = navStack[navIndex];
+  if (cur && navHash(cur) === location.hash) return;   // our own push/pop, already applied
+  const parsed = navParse(location.hash);
+  if (!parsed || !parsed.route) return;
+  if (parsed.route === "continue") { navContinue(false); return; }
+  navTo(parsed.route, { params: parsed.params || {} });
+});
+function navContinue(fromPop) {
+  const saved = navReadContinue();
+  if (saved && !navGuarded(saved.route)) navTo(saved.route, { params: saved.params || {}, replace: !!fromPop });
+  else navTo("home", { replace: !!fromPop });
+}
+function navInit() {
+  const cont = navReadContinue();
+  S.continueRoute = cont ? cont.route : null;
+  let parsed = null;
+  try { parsed = navParse(location.hash); } catch (e) {}
+  let route = parsed && parsed.route ? parsed.route : "home";
+  let params = (parsed && parsed.params) || {};
+  let flash = "";
+  if (parsed && !parsed.route) flash = L("هذا الرابط لا يقود إلى شاشة في Lithos، ففتحنا الرئيسية.", "That link does not lead to a Lithos screen, so we opened Home.");
+  if (route === "continue") {
+    const saved = navReadContinue();
+    if (saved) { route = saved.route; params = saved.params || {}; } else route = "home";
+  }
+  if (NAV_TRANSIENT[route]) {
+    flash = L("هذه الشاشة تحتاج صورة ملتقطة في هذه الجلسة، فابدأ من التصوير.", "That screen needs a photo taken in this session, so start from Capture.");
+    route = "capture"; params = {};
+  }
+  if (navGuarded(route)) { S.returnTo = route; route = "signin"; params = {}; }
+  const home = { route: "home", params: {}, scroll: 0 };
+  const entry = { route: route, params: params, scroll: 0, overlay: parsed && parsed.overlay ? parsed.overlay : null };
+  if (route === "home" && !entry.overlay) {
+    navStack = [entry]; navIndex = 0;
+    try { history.replaceState(Object.assign({ lithos: 1, idx: 0 }, entry), "", navHash(entry)); } catch (e) {}
+  } else {
+    /* seed home beneath a deep link so back walks into the app, not out of it */
+    navStack = [home, entry]; navIndex = 1;
+    try {
+      history.replaceState(Object.assign({ lithos: 1, idx: 0 }, home), "", navHash(home));
+      history.pushState(Object.assign({ lithos: 1, idx: 1 }, entry), "", navHash(entry));
+    } catch (e) {}
+  }
+  S.route = route; S.flash = flash;
+  if (entry.overlay === "menu") S.menu = true;
+  navApplyParams(entry);
+  navPersistContinue(entry);
+}
 
 const App = {
-  go(r) {
-    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
-      S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
-      histPush("signin");
-      S.backRoute = S.route; S.route = "signin"; S.menu = false; S.profOpen = null; S.inErr = {};
-      render(true); return;
-    }
-    if (r === S.route && !S.menu) return;
-    if (r !== "home") histPush(r);
-    S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
+  go(r) { navTo(r); },
+  /* the header arrow and the phone's own back button do the same thing: walk the stack */
+  back() {
+    if (navIndex > 0) history.back();
+    else if (S.route !== "home") navTo("home", { replace: true });
   },
-  /* the header arrow and the phone's own back button do the same thing */
-  back() { if (history.length > 1) history.back(); else { S.route = "home"; render(true); } },
-  describe() { S.backRoute = S.route; S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; S.route = "describe"; render(true); },
+  describe() { S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; navTo("describe"); },
   chat(ctx) {
-    S.backRoute = S.route === "chat" ? S.backRoute : S.route;
     if (ctx !== undefined) S.chat.ctx = ctx;
-    S.route = "chat"; S.chat.err = ""; render(true); chatScroll();
+    S.chat.err = ""; navTo("chat"); chatScroll();
     const el = document.getElementById("rockid-chat-in");
     if (el) el.focus();
   },
@@ -2986,21 +3377,13 @@ const App = {
   },
 
   tab(r) {
-    if (r === "more") { S.menu = true; histPushOverlay(); render(); return; }
-    /* capture and identification are open to everyone; the account gates only personal things */
-    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
-      histPush("signin");
-      S.backRoute = S.route; S.route = "signin"; S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
-      render(true); return;
-    }
+    if (r === "more") { navOverlay("menu"); return; }
     App.go(r);
   },
   refreshAuth() { render(); },
   profToggle(k) {
-    const was = S.profOpen;
-    S.profOpen = (S.profOpen === k ? null : k);
-    if (S.profOpen && S.profOpen !== was) histPushOverlay();   // back closes the open group first
-    render();
+    if (S.profOpen === k) navCloseOverlay();
+    else navOverlay("prof", k);   // back closes the open group first
   },
   authUp() { authDo("up"); },
   authIn() { authDo("in"); },
@@ -3011,6 +3394,22 @@ const App = {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { S.inErr = { email: "f_email" }; render(); return; }
     S.inErr = {};
     A.recover(e).then(function (st) { S.rec = authMsg(st && st.err ? st.err : "rec_sent"); render(); });
+  },
+  authReset() {
+    const A = window.RockAuth; if (!A) return;
+    const val = id => ((document.getElementById(id) || {}).value || "");
+    const p1 = val("rsPass") || SRP.p1, p2 = val("rsPass2") || SRP.p2;
+    SRP.p1 = p1; SRP.p2 = p2;
+    const e = {};
+    const pe = passErr(p1); if (pe) e.pass = pe;
+    if (p1 !== p2) e.pass2 = "f_match";
+    S.resetErr = e;
+    if (Object.keys(e).length) { render(); return; }
+    A.updatePassword(p1).then(function (st) {
+      SRP = { p1: "", p2: "" };
+      if (st.user && st.notice === "pass_changed") { S.resetErr = {}; navTo("profile", { replace: true, flash: authMsg("pass_changed") }); }
+      else render();
+    });
   },
   authResend() { const e = (((document.getElementById("inEmail") || {}).value || "") || S.inEmail || "").trim(); if (window.RockAuth) RockAuth.resend(e).then(render); },
   authOut() { if (window.RockAuth) RockAuth.signOut(); },
@@ -3057,13 +3456,15 @@ const App = {
   openMineral(id) {
     /* the article opens inside the encyclopedia screen, so the shell, the language and the bar stay */
     if (S.search && !mineralFiltered().some(z => z.id === id)) S.search = "";
-    S.mineralId = id; S.route = "enc"; S.menu = false; render(true);
+    S.mineralId = id;
+    navTo("enc", { params: { id: id, q: S.search || "" } });
     scrollToPanel("minpanel");
   },
   top() { const rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     try { window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
   openRock(id) {
-    S.rockId = id; S.route = "rocks"; S.menu = false; render(true);
+    S.rockId = id;
+    navTo("rocks", { params: { id: id } });
     scrollToPanel("rockpanel");
   },
   trait(k, v) { S.traits[k] = S.traits[k] === v ? null : v; render(); },
@@ -3080,7 +3481,7 @@ const App = {
     if (g.hardness) applyOption(S.tests, "hardness", g.hardness);
     if (g.grain) S.tests.grain = g.grain;
     if (g.acid) S.tests.acid = g.acid;
-    S.route = "identify"; render();
+    navTo("identify");
   },
   kit(id, on) { S.kit[id] = on; persist(); render(); },
   kitReset() { S.kit = {}; persist(); render(); },
@@ -3110,6 +3511,8 @@ const App = {
       id: Date.now(), date: new Date().toISOString().slice(0, 16).replace("T", " "),
       tests: JSON.parse(JSON.stringify(S.tests)),
       result: r.best ? nm(r.best.m) : "", resultEn: r.best ? r.best.m.en : "",
+      typeId: r.best ? r.best.m.id : null, typeKind: r.best ? "m" : null,
+      ownerId: PART.owner, updatedAt: new Date().toISOString(),
       confident: r.confident, unit: f ? nm(f) : "",
       composition: (S.composition || []).slice(),
       lat: S.lat, lon: S.lon
@@ -3120,13 +3523,17 @@ const App = {
   },
   delSpecimen(id) {
     if (!confirm(t("nb_confirm"))) return;
-    S.specimens = S.specimens.filter(s => s.id !== id);
+    S.specimens = S.specimens.filter(s => String(s.id) !== String(id));
+    tombstone("specimen", id);
     persist(); render();
   },
-  menu(v) { S.menu = v === undefined ? !S.menu : !!v; render(); },
+  menu(v) {
+    const open = v === undefined ? !S.menu : !!v;
+    if (open) navOverlay("menu"); else navCloseOverlay();
+  },
   loadPhoto(input) { loadPhoto(input); },
   askAgain() { if (!S.photo || !S.key) return; S.error = ""; S.busy = true; const tok = ++S.req; render(); askGemini(tok); },
-  toTests() { S.notice = ""; S.route = "identify"; render(); },
+  toTests() { S.notice = ""; navTo("identify"); },
   saveSettings() {
     const k = document.getElementById("rockid-key"), m = document.getElementById("rockid-model");
     S.key = k ? k.value.trim() : S.key;
@@ -3153,25 +3560,25 @@ const App = {
   },
   useRegions() {
     S.composition = composition();
-    S.route = "identify";
-    render();
+    navTo("identify");
   },
   clearComposition() { S.composition = []; render(); },
-  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.quality = null; S.rock = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; S.route = "capture"; render(); },
+  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.quality = null; S.rock = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; navTo("capture", { replace: S.route === "rock" || S.route === "result" }); },
   exportCSV() {
-    const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition"];
+    const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition", "type_id", "type_kind"];
     const rows = [head].concat(S.specimens.map(s => {
       const x = s.tests;
       return [s.id, s.date, s.result, s.resultEn, s.confident ? "yes" : "no",
         recorded(x, "hardness") || "", x.streak || "", x.lustre || "", x.acid || "",
         x.magnet == null ? "" : (x.magnet ? "yes" : "no"), x.heft || "", x.fracture || "", x.grain || "",
         x.sg == null ? "" : x.sg, s.unit || "", s.lat == null ? "" : s.lat, s.lon == null ? "" : s.lon,
-        (s.composition || []).map(c => c.id + " " + c.pct + "%").join("; ")];
+        (s.composition || []).map(c => c.id + " " + c.pct + "%").join("; "), s.typeId || "", s.typeKind || ""];
     }));
     download("rockid-samples.csv", "\ufeff" + toCSV(rows), "text/csv;charset=utf-8");
   },
   exportJSON() {
-    download("rockid-samples.json", JSON.stringify({ app: "RockID", version: 2, exported: new Date().toISOString(), specimens: S.specimens }, null, 2), "application/json");
+    download("rockid-samples.json", JSON.stringify({ app: "RockID", version: 3, exported: new Date().toISOString(),
+      ownerId: PART.owner, specimens: S.specimens, tombstones: partitionOf(PART.owner).tombstones }, null, 2), "application/json");
   }
 };
 
@@ -3247,7 +3654,7 @@ async function setPhotoLoaded(img) {
     S.flash = "";
     S.match = null;
     S.stage = 0;
-    S.route = "result";
+    navTo("result", { noRender: true });
     S.busy = true;
     startRock(tok, img, img.naturalWidth, img.naturalHeight);   // crop plan from the real image, not the screen copy
     render();
@@ -3586,16 +3993,8 @@ function viewRegions() {
 }
 
 restore();
-/* a deep link opens the screen it names instead of falling back to the default route */
-(function () {
-  try {
-    const h = String(location.hash || "").replace(/^#/, "");
-    const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
-      "regions","settings","about","profile","signin","signup","describe","chat","result","tree",
-      "compare","learn","workspace","privacy","tools","fieldtests","correct","start","help","search"];
-    if (h && ok.indexOf(h) >= 0) S.route = h;
-  } catch (e) { /* no hash: the default route stands */ }
-})();
+navInit();   /* deep link / continue / guarded / transient handling, seeds the stack */
+if (window.RockAuth && RockAuth.onChange) RockAuth.onChange(ownerChanged);
 /* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can
    finish on screen and it can fade itself out instead of being wiped with the old body */
 const __bootEl = document.getElementById("boot");
@@ -3609,23 +4008,15 @@ if (window.bootDone) window.bootDone();
 
 /* the device database is an improvement, not a gate: it starts after the first paint, shows a small
    progress line while it fills, and until it is ready every search is answered from memory */
-function dbProgress(p) {
-  let el = document.getElementById("dbprog");
-  if (!p) { if (el) el.remove(); return; }
-  if (!el) {
-    el = document.createElement("div");
-    el.id = "dbprog";
-    el.setAttribute("role", "status");
-    el.style.cssText = "position:fixed;inset-inline:12px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:30;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:12px;text-align:center";
-    document.body.appendChild(el);
-  }
-  const pct = p.total ? Math.round(100 * p.done / p.total) : 0;
-  el.textContent = ar() ? ("\u062a\u062c\u0647\u064a\u0632 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a\u2026 " + pct + "\u066a") : ("Preparing the database\u2026 " + pct + "%");
-}
+/* the device database mirrors the current account's records; it seeds nothing and
+   gates nothing, so it starts quietly after first paint */
 (function startDB() {
   if (!window.RockDB) return;
   const go = function () {
-    RockDB.init({ base: "", onProgress: dbProgress }).then(function () { dbProgress(null); }).catch(function () { dbProgress(null); });
+    RockDB.init().then(function () {
+      const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner);
+      if (r && r.catch) r.catch(function () {});
+    }).catch(function () {});
   };
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
 })();
@@ -3673,6 +4064,10 @@ try {
   const raw = localStorage.getItem(ULIB_KEY);
   if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.entries)) ULIB = o; }
 } catch (e) { ULIB = { entries: [] }; }
+/* entries belong to an account partition like specimens; legacy entries are the
+   current account's (or guest's, claimed on sign-in) */
+ULIB.entries.forEach(e => { if (e && !e.ownerId) e.ownerId = PART.owner; });
+function ulibEntries() { return ULIB.entries.filter(e => e && (e.ownerId || "guest") === PART.owner); }
 
 function L(a, e) { return ar() ? a : e; }
 
@@ -3682,7 +4077,7 @@ function ulibStore() {
 }
 function ulibVectors(kind, exclude) {
   const out = {};
-  for (const e of ULIB.entries) {
+  for (const e of ulibEntries()) {
     if (e.id === exclude || !e.target || !e.feat || !e.feat.length) continue;
     if ((e.kind === "m" ? "m" : "r") !== kind) continue;
     (out[e.target] = out[e.target] || []).push(e.feat);
@@ -3696,7 +4091,7 @@ function ulibName(e) {
   }
   return ar() ? (e.nameAr || e.nameEn || L("عينة بدون اسم", "Unnamed sample")) : (e.nameEn || e.nameAr || L("عينة بدون اسم", "Unnamed sample"));
 }
-function entryById(id) { return ULIB.entries.find(e => e.id === id) || null; }
+function entryById(id) { return ulibEntries().find(e => e.id === id) || null; }
 
 /* ranking that also knows his samples; exclude = the entry left out (leave-one-out) */
 function rankPhoto(f, kind, limit, exclude) {
@@ -3720,7 +4115,7 @@ function rankPhoto(f, kind, limit, exclude) {
     out.push({ id: id, score: s });
   }
   // his own new entries are candidates too
-  for (const e of ULIB.entries) {
+  for (const e of ulibEntries()) {
     if (e.id === exclude || e.target || !e.feat || !e.feat.length) continue;
     if ((e.kind === "m" ? "m" : "r") !== kind) continue;
     out.push({ id: "u:" + e.id, score: Math.max(1, Math.min(99, simScore(dist(f, e.feat)))) });
@@ -3738,7 +4133,7 @@ function rankName(kind, id) {
 /* leave-one-out over his own samples: hold one out, re-rank, see where its label lands */
 function looScore() {
   const groups = {};
-  for (const e of ULIB.entries) {
+  for (const e of ulibEntries()) {
     if (!e.feat || !e.feat.length) continue;
     const lab = e.target ? "t:" + e.target : "u:" + e.id;
     (groups[lab] = groups[lab] || []).push(e);
@@ -3762,7 +4157,7 @@ function looScore() {
     per.push(row);
   }
   per.sort((a, b) => b.count - a.count);
-  return { n: n, top1: t1, top3: t3, per: per, total: ULIB.entries.length };
+  return { n: n, top1: t1, top3: t3, per: per, total: ulibEntries().length };
 }
 
 function thumbOf(url, cb) {
@@ -3884,7 +4279,7 @@ function viewSave() {
 function viewMyLib() {
   const sc = looScore();
   let h = '<div class="grid"><section class="panel"><h2>' + esc(L("مكتبتي", "My library")) + '</h2>';
-  if (!ULIB.entries.length) {
+  if (!ulibEntries().length) {
     h += '<p class="small">' + esc(L("لا توجد عينات بعد. صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير.",
       "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p>' +
       '<button class="btn" onclick="App.go(\'capture\')">' + esc(t("capture_cam")) + '</button></section></div>';
@@ -3896,7 +4291,7 @@ function viewMyLib() {
     esc(L("ابحث بالاسم أو الوسم…", "Search by name or tag…")) + '" value="' + esc(S.myQ || "") +
     '" oninput="App.mySearch(this.value)" style="width:100%;margin-bottom:10px">';
   const myQ = String(S.myQ || "").toLowerCase();
-  const myEntries = ULIB.entries.filter(e => !myQ ||
+  const myEntries = ulibEntries().filter(e => !myQ ||
     (ulibName(e) + " " + (e.tags || []).join(" ")).toLowerCase().indexOf(myQ) >= 0);
   if (!myEntries.length) h += '<p class="small" role="status">' + esc(L("لا عينات مطابقة.", "No matching samples.")) + '</p>';
   for (const e of myEntries) {
@@ -3967,7 +4362,7 @@ Object.assign(App, {
     S.save = blankSave();
     S.save.kind = kind === "m" ? "m" : "r";
     if (target) { S.save.mode = "attach"; S.save.target = target; }
-    S.route = "save"; S.menu = false; S.flash = ""; render(true);
+    navTo("save");
   },
   saveKind(k) { S.save.kind = k === "m" ? "m" : "r"; S.save.target = ""; S.save.q = ""; render(); },
   saveMode(m) {
@@ -3999,6 +4394,7 @@ Object.assign(App, {
         e.nameAr = String(sp.nameAr || "").trim().slice(0, 60);
         e.nameEn = String(sp.nameEn || "").trim().slice(0, 60);
         e.fields = fields;
+        e.updatedAt = new Date().toISOString();
         ulibStore();
         S.flash = L("تم التعديل.", "Updated.");
       }
@@ -4012,6 +4408,7 @@ Object.assign(App, {
         fields: fields,
         feat: f.slice(0),
         thumb: (S.shot && S.shot.thumb) || "",
+        ownerId: PART.owner, updatedAt: new Date().toISOString(),
         added: Date.now()
       });
       ulibStore();
@@ -4019,10 +4416,9 @@ Object.assign(App, {
     }
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
     S.save = blankSave();
-    S.route = S.shot ? "result" : "mylib";
-    render(true);
+    navTo(S.shot ? "result" : "mylib", { replace: true });
   },
-  cancelSave() { S.save = blankSave(); S.route = S.shot ? "result" : "mylib"; render(true); },
+  cancelSave() { S.save = blankSave(); navTo(S.shot ? "result" : "mylib", { replace: true }); },
   editEntry(id) {
     const e = entryById(id);
     if (!e) return;
@@ -4034,14 +4430,15 @@ Object.assign(App, {
       fields: Object.assign({}, e.fields || {}),
       editing: e.id, q: "", thumb: e.thumb || ""
     };
-    S.route = "save"; S.menu = false; render(true);
+    navTo("save");
   },
   delEntry(id) {
     const e = entryById(id);
     if (!e) return;
     if (!confirm(L("تحذف العينة دي؟", "Delete this sample?"))) return;
     ULIB.entries = ULIB.entries.filter(z => z.id !== id);
-    ulibStore();
+    tombstone("userlib", id);
+    ulibStore(); persist();
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
     S.flash = L("تم الحذف.", "Deleted.");
     render(true);
@@ -4062,6 +4459,7 @@ const RKV = {
   dark: ["بلورات داكنة", "Dark crystals"], light_crystals: ["بلورات فاتحة", "Light crystals"],
   mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"],
   greasy: ["دهني أو صابوني", "Greasy or soapy"], gritty: ["خشن حبيبي", "Gritty"], dry: ["جاف", "Dry"],
+  very_large: ["كبيرة جدًا، سنتيمترات ومتفاوتة", "Very large, centimetres and uneven"],
   colourless: ["بلا لون", "Colourless"], white: ["أبيض", "White"], grey: ["رمادي", "Grey"],
   black: ["أسود", "Black"], brown: ["بنّي", "Brown"], red: ["أحمر", "Red"], green: ["أخضر", "Green"],
   yellow: ["أصفر", "Yellow"], pink: ["وردي", "Pink"]
@@ -4073,7 +4471,9 @@ function rkv(v) { const p = RKV[v] || [v, v]; return rk(p[0], p[1]); }
 const RKV_BY = {
   shade: { dark: ["داكن", "Dark"], light: ["فاتح", "Light"] },
   crystal: { dark: ["بلورات داكنة", "Dark crystals"], light: ["بلورات فاتحة", "Light crystals"], mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"] },
-  heft: { heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"] }
+  heft: { heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"] },
+  crystalsize: { very_large: ["كبيرة جدًا، سنتيمترات ومتفاوتة", "Very large, centimetres and uneven"],
+                 normal: ["أصغر وأكثر تساويًا", "Smaller and more even"] }
 };
 function rkvFor(prop, v) {
   const o = RKV_BY[prop] && RKV_BY[prop][v];
@@ -4090,7 +4490,7 @@ function rkName(t) { return window.RockModel ? RockModel.nameOf(t, ar() ? "ar" :
 function startRock(tok, img, w, h) {
   if (!window.RockModel || !window.RockIDIdentify) return;
   S.rock = { loading: true, pct: 0, failed: false, pool: null, asked: [], q: null, conf: null, outcome: null, top3: null, hist: [] };
-  S.route = "rock";
+  if (S.route !== "rock") navTo("rock", { noRender: true, replace: S.route === "result" });
   RockModel.load(function (p) { if (tok === S.req && S.rock) { S.rock.pct = p; render(); } })
     .then(function (ok) {
       if (tok !== S.req || !S.rock) return;
@@ -4112,7 +4512,7 @@ function startRock(tok, img, w, h) {
 function rockStep() {
   const R = S.rock; if (!R || !R.pool) return;
   if (R.pool.length === 1) {
-    const cf = RockModel.confirm(R.pool[0].type, R.asked);
+    const cf = RockModel.confirm(R.pool[0].type, R.asked, R.top3);
     if (cf) { R.conf = cf; R.q = cf.prop; }
     else { R.q = null; R.outcome = "answer"; }
     return;
@@ -4229,10 +4629,39 @@ function rockCard() {
     const st = S5[m[1]], p = (PHOTOS || [])[0];
     S.photo = p; S.shot = { url: p, w: 0, h: 0 }; S.match = null; S.answer = null; S.busy = false; S.stage = 3;
     S.rock = Object.assign({ loading: false, pct: 1, failed: false }, st);
-    S.route = "rock"; render();
+    navTo("rock", { replace: true });
   }, 1200); }
   if (document.readyState === "complete") boot(); else window.addEventListener("load", boot);
 })();
+
+/* ---------- benchmark hook (?bench=1 only) ----------
+   test/benchmark/run.js drives the real pipeline headlessly through this. It is
+   inert without the query flag and exposes no user data: it runs one supplied
+   photo and reports the ranked candidates and pool outcome. */
+if (/[?&]bench=1\b/.test(location.search)) {
+  window.__lithosBench = {
+    ready: true,
+    identify: function (dataUrl) {
+      return new Promise(function (resolve) {
+        const t0 = Date.now();
+        setPhoto(dataUrl);
+        const timer = setInterval(function () {
+          const R = S.rock;
+          const done = R && !R.loading && (R.failed || R.outcome || R.q || (R.pool && R.pool.length <= 1));
+          if (done || Date.now() - t0 > 90000) {
+            clearInterval(timer);
+            resolve({
+              ranked: (R && R.top3) || [],
+              pool: R && R.pool ? R.pool.map(c => c.type) : [],
+              outcome: !R || R.failed ? "error" : (R.outcome === "decline" || (R.pool && !R.pool.length) ? "decline" : "answer"),
+              matchRocks: S.match && S.match.rocks ? S.match.rocks.map(c => c.id) : []
+            });
+          }
+        }, 250);
+      });
+    }
+  };
+}
 
 /* ---------- the identify flow's own screen ---------- */
 function rockFamily(t) {
@@ -4326,58 +4755,10 @@ function viewRock() {
   return h;
 }
 
-/* the server can be ahead of the page a phone already has open: compare the stamp in the
-   deployed script with the one this page is running, and offer a reload if they differ */
-var buildChecked = false;   /* var, not let: render() runs before this line is reached */
-function checkBuildOnce() {
-  if (buildChecked) return;
-  buildChecked = true;
-  /* the query is unique on purpose: a plain "app.js" is answered from the worker's cache, which
-     can be the very build this page is already running. This asks the network every time. */
-  fetch("app.js?probe=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
-    const m = /const BUILD = "([^"]+)"/.exec(t);
-    if (!m || m[1] === BUILD) { try { sessionStorage.removeItem("rockid.updTries"); } catch (e) {} return; }
-    if (document.getElementById("newbuild")) return;
-    let tries = 0;
-    try { tries = Number(sessionStorage.getItem("rockid.updTries") || 0); } catch (e) {}
-    const bar = document.createElement("button");
-    bar.id = "newbuild";
-    bar.textContent = tries >= 1
-      ? L("النسخة الجديدة لم تُحمَّل · أغلق التطبيق وافتحه من جديد", "The new version did not load · close the app and open it again")
-      : L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
-    bar.setAttribute("style", "position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline:16px;z-index:80;display:block;margin:0;padding:11px 14px;border:0;border-radius:14px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.34)");
-    bar.onclick = function () { applyUpdate(bar); };
-    document.body.appendChild(bar);
-  }).catch(function () { });
-}
-/* A new build can hide behind three layers: the browser's http cache, the worker's cache, and a
-   worker that is still the old one. Clear all three, then load the document from the network.
-   If it still comes back old, the banner says so instead of pretending the tap worked. */
-function applyUpdate(bar) {
-  try { sessionStorage.setItem("rockid.updTries", String(Number(sessionStorage.getItem("rockid.updTries") || 0) + 1)); } catch (e) {}
-  try { bar.textContent = L("جارٍ التحديث…", "Updating…"); bar.disabled = true; } catch (e) {}
-  const go = function () {
-    try {
-      const u = new URL(location.href);
-      u.searchParams.set("u", String(Date.now()));
-      location.replace(u.toString());
-    } catch (e) { location.reload(); }
-  };
-  const work = [];
-  try {
-    if (window.caches && caches.keys) work.push(caches.keys().then(function (ks) {
-      return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-    }));
-  } catch (e) {}
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) work.push(
-      navigator.serviceWorker.getRegistrations().then(function (rs) {
-        return Promise.all(rs.map(function (r) { return r.unregister(); }));
-      }));
-  } catch (e) {}
-  Promise.all(work).then(go, go);
-}
-document.addEventListener("visibilitychange", function () { if (!document.hidden) { buildChecked = false; checkBuildOnce(); } });
+/* Updates are handled by the one shared mechanism in update.js (waiting worker ->
+   user-visible refresh prompt -> reload only on acceptance). The old build-probe
+   fetch + cache-delete + unregister flow that competed with it is gone. */
+
 /* the keyboard changes the visual viewport, not the layout viewport: follow the one that moves,
    so a composer stays on the keyboard instead of hanging in the middle of the screen */
 (function () {

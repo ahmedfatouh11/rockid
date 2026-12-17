@@ -124,7 +124,7 @@
   }
 
   // narrowing: pick the property that best splits the candidates, drop what the answer rules out
-  var ORDER = ['kind', 'class', 'fizz', 'magnet', 'hardness2', 'banding', 'grainvis', 'crystal', 'feel', 'streak', 'heft', 'hardness', 'grain', 'quartz', 'olivine', 'hornblende', 'mica', 'calcite', 'feldspar', 'structure', 'acid', 'lustre', 'shade'];
+  var ORDER = ['kind', 'class', 'fizz', 'magnet', 'hardness2', 'banding', 'grainvis', 'crystalsize', 'crystal', 'feel', 'streak', 'heft', 'hardness', 'grain', 'quartz', 'olivine', 'hornblende', 'mica', 'calcite', 'feldspar', 'structure', 'acid', 'lustre', 'shade'];
   /* Choose the question with the smallest expected number of candidates left after the answer.
      Candidate weights are softmax(logits): logits can be negative, so raw scores are not masses
      (the old lowest-entropy rule also preferred the most lopsided split, i.e. the question whose
@@ -171,7 +171,26 @@
       });
       if (!best || expected < best.expected - 1e-9) best = { prop: p, expected: expected };
     }
-    return best ? best.prop : null;
+    if (best) return best.prop;
+    /* Last resort, asymmetric tests: one candidate predicts a value and the rest are
+       'any'/missing (granite may or may not show hornblende; granodiorite does). No answer
+       can settle it both ways, but the opposite answer eliminates the predicting type,
+       which beats declining outright. Only asked when no symmetric split exists, and the
+       user can always skip. Prefer the test whose predicting candidates carry most weight. */
+    var asym = null;
+    for (var j = 0; j < ORDER.length; j++) {
+      var q = ORDER[j];
+      if (done.indexOf(q) >= 0) continue;
+      var knownW = 0, knownN = 0, vals2 = {};
+      cands.forEach(function (c, k) {
+        var v = props[c.type] && props[c.type][q];
+        if (v === undefined || v === null || v === 'any') return;
+        vals2[v] = 1; knownW += w[k]; knownN++;
+      });
+      if (Object.keys(vals2).length !== 1 || !knownN || knownN >= cands.length) continue;
+      if (!asym || knownW > asym.knownW + 1e-9) asym = { prop: q, knownW: knownW };
+    }
+    return asym ? asym.prop : null;
   }
 
   /* Photo quality, measured on the downscaled copy the app already makes. Advisory only:
@@ -208,22 +227,47 @@
     return { mean: mean, blur: blur, clipped: clipped / Math.max(1, n), darkShare: dark / Math.max(1, n), flags: flags };
   }
 
-  // one confirmation question: a property the survivor predicts that has not been asked.
-  // a contradiction means the answers are not self-consistent, so we decline rather than name.
+  /* One confirmation question: a property the survivor predicts that has not been asked.
+     A contradiction means the answers are not self-consistent, so we decline rather than name.
+     The old rule took the first property in ORDER that differed from anything at all, which
+     in practice meant fizz=no or magnet=no — answers almost every type predicts, so a "yes,
+     as expected" confirmed almost nothing (mean share of other rock types ruled out: 0.19).
+     Now the question is the one whose expected answer rules out the largest weighted share
+     of the alternatives. Alternatives may be type ids or {type, score} candidates (the
+     photo's runners-up, weighted by softmax like nextQuestion); with no alternatives the
+     caller passes the full type list. Unknown/'any' alternatives count as not ruled out,
+     so a property known for one rival only cannot beat one known for all of them.
+     Ties keep ORDER, so field-cheap tests still win. Measured in test/identify.test.js. */
   function confirmQuestion(survivor, props, asked, types) {
+    var alts = [];
+    (types || []).forEach(function (t) {
+      var id = typeof t === 'string' ? t : (t && t.type);
+      if (!id || id === survivor) return;
+      alts.push({ type: id, score: (t && typeof t.score === 'number') ? t.score : 0 });
+    });
+    if (!alts.length) return null;
+    var mx = -Infinity;
+    alts.forEach(function (a) { if (a.score > mx) mx = a.score; });
+    var total = 0;
+    alts.forEach(function (a) { a.w = Math.exp(a.score - mx); total += a.w; });
+    var best = null;
     for (var i = 0; i < ORDER.length; i++) {
       var p = ORDER[i];
-      if (asked.indexOf(p) >= 0) continue;
+      if ((asked || []).indexOf(p) >= 0) continue;
       var v = props[survivor] && props[survivor][p];
       if (v === undefined || v === null || v === 'any') continue;
-      var discriminates = false;
-      for (var k = 0; k < types.length; k++) {
-        var o = props[types[k]] && props[types[k]][p];
-        if (o !== undefined && o !== null && o !== 'any' && o !== v) { discriminates = true; break; }
+      var diff = 0, diffN = 0;
+      alts.forEach(function (a) {
+        var o = props[a.type] && props[a.type][p];
+        if (o !== undefined && o !== null && o !== 'any' && o !== v) { diff += a.w; diffN++; }
+      });
+      if (!diffN) continue;
+      var share = diff / total;
+      if (!best || share > best.share + 1e-9) {
+        best = { prop: p, expected: v, share: share, discriminates: diffN, alternatives: alts.length };
       }
-      if (discriminates) return { prop: p, expected: v };
     }
-    return null;
+    return best;
   }
 
   function applyAnswer(cands, props, prop, answer) {

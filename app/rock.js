@@ -120,7 +120,13 @@
     nameOf: function (t, lang) { var n = S.names && (S.names[t] || S.names[('rock:' + t)]); return n ? (n[lang] || n.ar || n.en || t) : t; },
     next: function (cands, asked) { return I.nextQuestion(cands, S.qprops || S.props, asked); },
     apply: function (cands, prop, answer) { return I.applyAnswer(cands, S.props, prop, answer); },
-    confirm: function (survivor, asked) { return I.confirmQuestion(survivor, S.qprops || S.props, asked, S.types); },
+    /* alternatives: the photo's runners-up when the caller has them, else every rock type.
+       Minerals never enter the pool, so they must not dilute the confirmation either. */
+    confirm: function (survivor, asked, alts) {
+      var list = (alts && alts.length) ? alts
+        : (S.types || []).filter(function (t) { return S.props && S.props[t] && S.props[t].kind === 'rock'; });
+      return I.confirmQuestion(survivor, S.qprops || S.props, asked, list);
+    },
     ready: function () { return !!S.session; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

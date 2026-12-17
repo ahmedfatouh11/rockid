@@ -297,7 +297,7 @@
   "structure": "crystalline",
   "quartz": "yes",
   "olivine": "no",
-  "hornblende": "no",
+  "hornblende": "any",
   "mica": "yes",
   "calcite": "no",
   "feldspar": "yes",
@@ -309,7 +309,8 @@
   "streak": "colourless",
   "crystal": "light",
   "feel": "dry",
-  "grainvis": "visible"
+  "grainvis": "visible",
+  "crystalsize": "normal"
  },
  "granodiorite": {
   "kind": "rock",
@@ -332,7 +333,8 @@
   "streak": "colourless",
   "crystal": "light",
   "feel": "dry",
-  "grainvis": "visible"
+  "grainvis": "visible",
+  "crystalsize": "normal"
  },
  "gypsum": {
   "kind": "mineral",
@@ -514,7 +516,8 @@
   "streak": "colourless",
   "crystal": "light",
   "feel": "dry",
-  "grainvis": "visible"
+  "grainvis": "visible",
+  "crystalsize": "very_large"
  },
  "peridotite": {
   "kind": "rock",
