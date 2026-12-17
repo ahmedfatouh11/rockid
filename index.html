@@ -922,6 +922,6 @@ body>.glow{z-index:0}
   for (var j = 0; j < links.length; j++) links[j].addEventListener("click", function(){ closeDrawer(); });
 })();
 </script>
-<script>/* rockid-root-sw */ if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});});}</script>
+<script src="app/update.js" data-sw="sw.js"></script>
 <script>(function(){document.addEventListener("visibilitychange",function(){var l=document.getElementById("lbg");if(l)l.classList.toggle("paused",document.hidden)})})();</script></body>
 </html>

@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-muse-20261218";
+const BUILD = "b-eng-20261218";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2763,7 +2763,6 @@ function render(top) {
   document.documentElement.lang = S.lang;
   try { document.title = routeTitle(); } catch (e) {}
   document.documentElement.setAttribute("data-build", BUILD);
-  checkBuildOnce();
   /* the page reads in the language being shown: English starts on the left, Arabic on the right, and
      the chevrons and drawers follow the same edge as the words */
   document.documentElement.dir = ar() ? "rtl" : "ltr";
@@ -4618,58 +4617,10 @@ function viewRock() {
   return h;
 }
 
-/* the server can be ahead of the page a phone already has open: compare the stamp in the
-   deployed script with the one this page is running, and offer a reload if they differ */
-var buildChecked = false;   /* var, not let: render() runs before this line is reached */
-function checkBuildOnce() {
-  if (buildChecked) return;
-  buildChecked = true;
-  /* the query is unique on purpose: a plain "app.js" is answered from the worker's cache, which
-     can be the very build this page is already running. This asks the network every time. */
-  fetch("app.js?probe=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
-    const m = /const BUILD = "([^"]+)"/.exec(t);
-    if (!m || m[1] === BUILD) { try { sessionStorage.removeItem("rockid.updTries"); } catch (e) {} return; }
-    if (document.getElementById("newbuild")) return;
-    let tries = 0;
-    try { tries = Number(sessionStorage.getItem("rockid.updTries") || 0); } catch (e) {}
-    const bar = document.createElement("button");
-    bar.id = "newbuild";
-    bar.textContent = tries >= 1
-      ? L("النسخة الجديدة لم تُحمَّل · أغلق التطبيق وافتحه من جديد", "The new version did not load · close the app and open it again")
-      : L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
-    bar.setAttribute("style", "position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline:16px;z-index:80;display:block;margin:0;padding:11px 14px;border:0;border-radius:14px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.34)");
-    bar.onclick = function () { applyUpdate(bar); };
-    document.body.appendChild(bar);
-  }).catch(function () { });
-}
-/* A new build can hide behind three layers: the browser's http cache, the worker's cache, and a
-   worker that is still the old one. Clear all three, then load the document from the network.
-   If it still comes back old, the banner says so instead of pretending the tap worked. */
-function applyUpdate(bar) {
-  try { sessionStorage.setItem("rockid.updTries", String(Number(sessionStorage.getItem("rockid.updTries") || 0) + 1)); } catch (e) {}
-  try { bar.textContent = L("جارٍ التحديث…", "Updating…"); bar.disabled = true; } catch (e) {}
-  const go = function () {
-    try {
-      const u = new URL(location.href);
-      u.searchParams.set("u", String(Date.now()));
-      location.replace(u.toString());
-    } catch (e) { location.reload(); }
-  };
-  const work = [];
-  try {
-    if (window.caches && caches.keys) work.push(caches.keys().then(function (ks) {
-      return Promise.all(ks.map(function (k) { return caches.delete(k); }));
-    }));
-  } catch (e) {}
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) work.push(
-      navigator.serviceWorker.getRegistrations().then(function (rs) {
-        return Promise.all(rs.map(function (r) { return r.unregister(); }));
-      }));
-  } catch (e) {}
-  Promise.all(work).then(go, go);
-}
-document.addEventListener("visibilitychange", function () { if (!document.hidden) { buildChecked = false; checkBuildOnce(); } });
+/* Updates are handled by the one shared mechanism in update.js (waiting worker ->
+   user-visible refresh prompt -> reload only on acceptance). The old build-probe
+   fetch + cache-delete + unregister flow that competed with it is gone. */
+
 /* the keyboard changes the visual viewport, not the layout viewport: follow the one that moves,
    so a composer stays on the keyboard instead of hanging in the middle of the screen */
 (function () {

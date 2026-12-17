@@ -256,6 +256,56 @@ async function main() {
     assert.strictEqual(a.ctx.document.title, 'Lithos: Rock Identifier');
   });
 
+
+  /* ---------- update flow ---------- */
+  await ok('update: waiting worker prompts, reload only after acceptance', async () => {
+    const listeners = {};
+    const posted = [];
+    const worker = { state: 'installed', postMessage: m => posted.push(m), addEventListener() {} };
+    const reg = { waiting: worker, installing: null, update() {}, addEventListener() {} };
+    let reloaded = 0;
+    const els2 = [];
+    const ctx = { console, setTimeout, clearTimeout,
+      document: { currentScript: { getAttribute: () => 'sw.js' }, documentElement: { lang: 'en' },
+        body: { appendChild: e => els2.push(e) },
+        createElement: () => ({ style: {}, children: [], setAttribute() {},
+          appendChild(c) { this.children.push(c); }, remove() { this.removed = true; } }),
+        addEventListener() {} },
+      navigator: { serviceWorker: { controller: {},
+        register: async () => reg,
+        addEventListener: (ev, f) => { listeners[ev] = f; } } },
+      location: { reload: () => reloaded++ } };
+    ctx.window = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(fs.readFileSync(path.join(ROOT, 'app/update.js'), 'utf8'), ctx);
+    await tick(10);
+    assert.strictEqual(els2.length, 1, 'prompt shown for waiting worker');
+    listeners.controllerchange();
+    assert.strictEqual(reloaded, 0, 'no surprise reload before acceptance');
+    const bar = els2[0];
+    const updateBtn = bar.children[1];
+    updateBtn.onclick();
+    assert.deepStrictEqual(posted, ['skip']);
+    listeners.controllerchange();
+    assert.strictEqual(reloaded, 1, 'reload once after acceptance');
+    listeners.controllerchange();
+    assert.strictEqual(reloaded, 1, 'still once');
+  });
+
+  await ok('update: single mechanism, no competing reload/cache-nuke code', () => {
+    const app = fs.readFileSync(path.join(ROOT, 'app/app.js'), 'utf8');
+    assert.ok(!/function checkBuildOnce|function applyUpdate|getRegistrations|caches\.delete/.test(app));
+    for (const f of ['app/sw.js', 'sw.js']) {
+      const sw = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      const install = sw.slice(sw.indexOf("addEventListener('install'"),
+        Math.min(...["addEventListener('activate'", "addEventListener('message'"].map(x => sw.indexOf(x)).filter(i => i > 0)));
+      assert.ok(!install.includes('self.skipWaiting()'), f + ' must wait for the prompt');
+      assert.ok(sw.includes("e.data === 'skip'"), f + ' accepts skip message');
+    }
+    assert.ok(fs.readFileSync(path.join(ROOT, 'app/index.html'), 'utf8').includes('update.js'));
+    assert.ok(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('app/update.js'));
+  });
+
   console.log(passed + ' eng tests passed');
 }
 main().catch(e => { console.error(e); process.exit(1); });

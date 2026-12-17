@@ -23,7 +23,7 @@ and its "Open the app" link carries ?open=1, which sets the flag for the rest of
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
-<link rel="stylesheet" href="app.css?v=muse20261218">
+<link rel="stylesheet" href="app.css?v=eng20261218">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0E0B18">
 <link rel="canonical" href="https://ahmedfatouh11.github.io/rockid/">
@@ -78,12 +78,12 @@ setTimeout(function(){ var b = document.getElementById('boot'); if (b) b.classLi
 <script src="bg.js"></script><script>
 (function(){
   var load = function(src){ return new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.async = false; s.onload = res; s.onerror = function(){ rej(new Error(src)); }; document.body.appendChild(s); }); };
-  fetch('data.json?v=muse20261218').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
+  fetch('data.json?v=eng20261218').then(function(r){ if(!r.ok) throw new Error('data.json ' + r.status); return r.json(); }).then(function(d){
     window.__DATA__ = d;
     /* fetched together, run in the order they are listed: async=false keeps the sequence these modules
        were written for, and takes the serial network wait out of the boot */
     return Promise.all(['ui.js','identify.js','rock.js','db.js','auth.js','app.js','features.js'].map(function(f){
-      return load(f + '?v=muse20261218');
+      return load(f + '?v=eng20261218');
     }));
   }).catch(function(e){
     var ar = document.documentElement.lang === 'ar';
@@ -99,60 +99,6 @@ setTimeout(function(){ var b = document.getElementById('boot'); if (b) b.classLi
   });
 })();
 </script>
-<script>
-/* Installable app: the service worker makes it open with no network and picks up a new build.
-   If any of this is unavailable the app simply behaves as a web page. */
-(function(){
-  if (!('serviceWorker' in navigator)) return;
-  var reloading = false, bar = null;
-  function offer(worker){
-    if (bar) return;
-    var ar = document.documentElement.lang === 'ar';
-    bar = document.createElement('div');
-    bar.setAttribute('role', 'status');
-    bar.style.cssText = 'position:fixed;z-index:99;inset-inline:12px;bottom:calc(74px + env(safe-area-inset-bottom));' +
-      'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#1C1C1F;color:#F4F4F5;' +
-      'border:1px solid rgba(255,255,255,.14);font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)';
-    var t = document.createElement('span');
-    t.style.flex = '1';
-    t.textContent = ar ? 'نسخة جديدة جاهزة' : 'A new version is ready';
-    var b = document.createElement('button');
-    b.textContent = ar ? 'تحديث' : 'Update';
-    b.style.cssText = 'border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;' +
-      'background:#7C3AED;color:#fff;cursor:pointer';
-    b.onclick = function(){ try { worker.postMessage('skip'); } catch (e) { location.reload(); } };
-    bar.appendChild(t); bar.appendChild(b);
-    document.body.appendChild(bar);
-  }
-  /* A worker taking over for the first time is not a reason to reload: the page in front of the
-     reader is already the right build, and reloading it can land on top of a tap they just made.
-     Only a worker replacing an older one reloads, and never once the page has been touched. */
-  var hadController = !!navigator.serviceWorker.controller, touched = false;
-  ['pointerdown','touchstart','keydown','click'].forEach(function(ev){
-    document.addEventListener(ev, function(){ touched = true; }, {capture:true, passive:true, once:true});
-  });
-  navigator.serviceWorker.addEventListener('controllerchange', function(){
-    if (!hadController) { hadController = true; return; }
-    if (touched || reloading) return;
-    reloading = true; location.reload();
-  });
-  try {
-    navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(function(reg){
-      /* a new build that is already waiting takes over on its own: a normal reload is enough,
-         nobody should have to know to clear a cache */
-      if (reg.waiting && navigator.serviceWorker.controller) { try { reg.waiting.postMessage('skip'); } catch (e) { location.reload(); } }
-      try { reg.update(); } catch (e) { }
-      document.addEventListener('visibilitychange', function(){ if (!document.hidden) { try { reg.update(); } catch (e) { } } });
-      reg.addEventListener('updatefound', function(){
-        var w = reg.installing;
-        if (!w) return;
-        w.addEventListener('statechange', function(){
-          if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w);
-        });
-      });
-    }).catch(function(){ /* no service worker: the app works as a plain page */ });
-  } catch (e) { }
-})();
-</script>
+<script src="update.js" data-sw="sw.js"></script>
 </body>
 </html>
