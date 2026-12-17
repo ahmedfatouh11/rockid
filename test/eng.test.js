@@ -347,6 +347,54 @@ async function main() {
     assert.ok(a.run("chatPrompt('what is this?')").includes('what is missing'), 'chat prompt requires explicit uncertainty');
   });
 
+
+  /* ---------- partitioning + IndexedDB ---------- */
+  await ok('partition: guest claimed on sign-in, accounts isolated, sign-out hides', async () => {
+    const fetchMock = async (url) => {
+      if (String(url).includes('grant_type=password')) {
+        const who = fetchMock.who;
+        return { ok: true, status: 200, text: async () => JSON.stringify({
+          access_token: 'tok-' + who, refresh_token: 'r', expires_in: 3600,
+          user: { id: who, email: who + '@b.co', user_metadata: {} } }) };
+      }
+      if (String(url).includes('/auth/v1/logout')) return { ok: true, status: 200, text: async () => '{}' };
+      throw new Error('offline');
+    };
+    const a = loadApp({ fetch: fetchMock, storage: {
+      'rockid.web.v1': JSON.stringify({ specimens: [{ id: 'g1', result: 'Quartz', resultEn: 'Quartz', tests: {} }], kit: { hammer: true } }) } });
+    assert.strictEqual(a.run('PART.owner'), 'guest');
+    assert.strictEqual(a.run('S.specimens.length'), 1);
+    fetchMock.who = 'u1';
+    await a.run("RockAuth.signIn('u1@b.co','Passw0rd')");
+    assert.strictEqual(a.run('PART.owner'), 'u1');
+    assert.strictEqual(a.run('S.specimens.length'), 1, 'guest specimen claimed');
+    assert.strictEqual(a.run('S.specimens[0].ownerId'), 'u1');
+    a.run("S.specimens.unshift({id:'a1',result:'Granite',resultEn:'Granite',typeId:'granite',typeKind:'r',tests:{}}); persist()");
+    a.run('RockAuth.signOut()');
+    assert.strictEqual(a.run('PART.owner'), 'guest');
+    assert.strictEqual(a.run('S.specimens.length'), 0, 'signed out: account samples hidden');
+    fetchMock.who = 'u2';
+    await a.run("RockAuth.signIn('u2@b.co','Passw0rd')");
+    assert.strictEqual(a.run('S.specimens.length'), 0, 'second account does not see first account samples');
+    a.run('RockAuth.signOut()');
+    fetchMock.who = 'u1';
+    await a.run("RockAuth.signIn('u1@b.co','Passw0rd')");
+    assert.strictEqual(a.run('S.specimens.length'), 2, 'first account samples intact');
+    const stored = JSON.parse(a.store.get('rockid.web.v1'));
+    assert.ok(stored.partitions.u1 && stored.partitions.guest, 'partitions persisted');
+  });
+
+  await ok('db: no seeding, owner-keyed rows, search deprecated to null', async () => {
+    const db = fs.readFileSync(path.join(ROOT, 'app/db.js'), 'utf8');
+    assert.ok(!/speciesRows|articleRows|db_version|fetchJSON/.test(db), 'dead seeding removed');
+    assert.ok(db.includes('seedRemoved'), 'one-time clear of seeded stores');
+    const a = loadApp({ files: ['app/db.js'] });
+    const rows = JSON.parse(a.run("JSON.stringify(RockDB._specimenRows('u1',[{id:'x',updatedAt:'2026-01-01'}]))"));
+    assert.strictEqual(rows[0].id, 'u1:x');
+    assert.strictEqual(rows[0].owner, 'u1');
+    assert.strictEqual(await a.run('RockDB.search("species","quartz")'), null);
+  });
+
   console.log(passed + ' eng tests passed');
 }
 main().catch(e => { console.error(e); process.exit(1); });

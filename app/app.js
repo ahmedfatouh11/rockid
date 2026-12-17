@@ -83,10 +83,78 @@ function detectLang() { return browserLang(); }
    allowed to switch it, and there is no default path to light. */
 function curTheme() { return S.theme === "light" ? "light" : "dark"; }
 
+/* ---------- per-account local partitioning (sync-ready, no backend yet) ----------
+   Specimens, kit and tombstones live in partitions keyed by account id ("guest" when
+   signed out). Signing in claims the guest partition into the account (merge by id);
+   signing out or switching account swaps the visible partition, so one person's
+   samples never show under another's account on a shared device. Records carry
+   ownerId + updatedAt and deletions leave tombstones: the shape a future sync
+   (docs/sync-activation.md) needs, with last-writer-wins by updatedAt. */
+const PART = { owner: "guest", partitions: {} };
+function currentOwner() {
+  const u = window.RockAuth && RockAuth.user();
+  return (u && u.id) ? String(u.id) : "guest";
+}
+function blankPartition() { return { specimens: [], kit: {}, tombstones: [] }; }
+function partitionOf(owner) {
+  if (!PART.partitions[owner]) PART.partitions[owner] = blankPartition();
+  const p = PART.partitions[owner];
+  if (!Array.isArray(p.specimens)) p.specimens = [];
+  if (!p.kit || typeof p.kit !== "object") p.kit = {};
+  if (!Array.isArray(p.tombstones)) p.tombstones = [];
+  return p;
+}
+function applyPartition(owner) {
+  PART.owner = owner;
+  const p = partitionOf(owner);
+  S.specimens = p.specimens;
+  S.kit = p.kit;
+}
+function claimGuest(owner) {
+  if (owner === "guest") return;
+  const guest = partitionOf("guest"), mine = partitionOf(owner);
+  const have = {};
+  mine.specimens.forEach(sp => { have[String(sp.id)] = 1; });
+  guest.specimens.forEach(sp => {
+    if (!have[String(sp.id)]) { sp.ownerId = owner; mine.specimens.push(sp); }
+  });
+  Object.keys(guest.kit).forEach(k => { if (!(k in mine.kit)) mine.kit[k] = guest.kit[k]; });
+  mine.tombstones = mine.tombstones.concat(guest.tombstones).slice(-200);
+  PART.partitions.guest = blankPartition();
+  /* user-library entries claim the same way */
+  try {
+    if (typeof ULIB !== "undefined" && ULIB.entries) {
+      let changed = false;
+      ULIB.entries.forEach(e => { if (!e.ownerId || e.ownerId === "guest") { e.ownerId = owner; changed = true; } });
+      if (changed) ulibStore();
+    }
+  } catch (e) {}
+}
+function ownerChanged(user) {
+  const owner = (user && user.id) ? String(user.id) : "guest";
+  if (owner === PART.owner) return;
+  /* save the outgoing partition's current references first */
+  const out = partitionOf(PART.owner);
+  out.specimens = S.specimens; out.kit = S.kit;
+  claimGuest(owner);
+  applyPartition(owner);
+  S.chat = chatLoad();
+  persist();
+  if (owner === "guest" && NAV_GUARDED[S.route]) navTo("signin", { replace: true });
+  else if (typeof render === "function") render();
+}
+function tombstone(kind, id) {
+  const p = partitionOf(PART.owner);
+  p.tombstones.push({ id: String(id), kind: kind, ownerId: PART.owner, deletedAt: new Date().toISOString() });
+  p.tombstones = p.tombstones.slice(-200);
+}
 function persist() {
   try {
-    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
-    if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }); if (r && r.catch) r.catch(function () {}); }
+    const p = partitionOf(PART.owner);
+    p.specimens = S.specimens; p.kit = S.kit;
+    /* specimens/kit mirror the current partition for older builds and backup tools */
+    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
+    if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner); if (r && r.catch) r.catch(function () {}); }
     return true;
   } catch (e) { return false; }
 }
@@ -98,7 +166,7 @@ function restore() {
     S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
     S.langChosen = r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
-    if (Array.isArray(r.specimens)) S.specimens = r.specimens.filter(x => x && typeof x === "object").map(x => {
+    const normSpecimens = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object").map(x => {
       const sp = Object.assign({}, x,
         { id: String(x.id != null ? x.id : Date.now() + Math.random()), tests: Object.assign({}, x.tests || {}) });
       /* legacy records stored only display names; recover the type id by exact name
@@ -112,7 +180,20 @@ function restore() {
       }
       return sp;
     });
-    if (r.kit && typeof r.kit === "object") S.kit = r.kit;
+    if (r.partitions && typeof r.partitions === "object") {
+      for (const owner in r.partitions) {
+        const p = r.partitions[owner] || {};
+        PART.partitions[owner] = { specimens: normSpecimens(p.specimens),
+          kit: (p.kit && typeof p.kit === "object") ? p.kit : {},
+          tombstones: Array.isArray(p.tombstones) ? p.tombstones : [] };
+      }
+    } else {
+      /* legacy single-owner storage becomes the current account's (or guest's) partition */
+      const owner = currentOwner();
+      PART.partitions[owner] = { specimens: normSpecimens(r.specimens),
+        kit: (r.kit && typeof r.kit === "object") ? r.kit : {}, tombstones: [] };
+    }
+    applyPartition(currentOwner());
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
   } catch (e) {
@@ -1141,17 +1222,22 @@ function signedIn() {
   try { const o = JSON.parse(localStorage.getItem("rockid.auth.v1") || "null"); return !!(o && o.access); }
   catch (e) { return false; }
 }
+function chatKey() { return CHAT_KEY + "." + currentOwner(); }
 function chatLoad() {
   if (!signedIn()) return { msgs: [], ctx: null };
   try {
-    const o = JSON.parse(localStorage.getItem(CHAT_KEY) || "{}");
+    /* legacy unpartitioned thread moves to the signed-in account once, then is gone */
+    const legacy = localStorage.getItem(CHAT_KEY);
+    if (legacy && !localStorage.getItem(chatKey())) localStorage.setItem(chatKey(), legacy);
+    if (legacy) localStorage.removeItem(CHAT_KEY);
+    const o = JSON.parse(localStorage.getItem(chatKey()) || "{}");
     if (o && Array.isArray(o.msgs)) return { msgs: o.msgs.slice(-40), ctx: o.ctx || null };
   } catch (e) { /* private mode: keep the thread in memory */ }
   return { msgs: [], ctx: null };
 }
 function chatSave() {
   if (!signedIn()) { try { localStorage.removeItem(CHAT_KEY); } catch (e) { /* nothing */ } return; }
-  try { localStorage.setItem(CHAT_KEY, JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
+  try { localStorage.setItem(chatKey(), JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
 }
 
 function chatCtxBlock() {
@@ -3426,6 +3512,7 @@ const App = {
       tests: JSON.parse(JSON.stringify(S.tests)),
       result: r.best ? nm(r.best.m) : "", resultEn: r.best ? r.best.m.en : "",
       typeId: r.best ? r.best.m.id : null, typeKind: r.best ? "m" : null,
+      ownerId: PART.owner, updatedAt: new Date().toISOString(),
       confident: r.confident, unit: f ? nm(f) : "",
       composition: (S.composition || []).slice(),
       lat: S.lat, lon: S.lon
@@ -3437,6 +3524,7 @@ const App = {
   delSpecimen(id) {
     if (!confirm(t("nb_confirm"))) return;
     S.specimens = S.specimens.filter(s => String(s.id) !== String(id));
+    tombstone("specimen", id);
     persist(); render();
   },
   menu(v) {
@@ -3489,7 +3577,8 @@ const App = {
     download("rockid-samples.csv", "\ufeff" + toCSV(rows), "text/csv;charset=utf-8");
   },
   exportJSON() {
-    download("rockid-samples.json", JSON.stringify({ app: "RockID", version: 2, exported: new Date().toISOString(), specimens: S.specimens }, null, 2), "application/json");
+    download("rockid-samples.json", JSON.stringify({ app: "RockID", version: 3, exported: new Date().toISOString(),
+      ownerId: PART.owner, specimens: S.specimens, tombstones: partitionOf(PART.owner).tombstones }, null, 2), "application/json");
   }
 };
 
@@ -3905,6 +3994,7 @@ function viewRegions() {
 
 restore();
 navInit();   /* deep link / continue / guarded / transient handling, seeds the stack */
+if (window.RockAuth && RockAuth.onChange) RockAuth.onChange(ownerChanged);
 /* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can
    finish on screen and it can fade itself out instead of being wiped with the old body */
 const __bootEl = document.getElementById("boot");
@@ -3918,23 +4008,15 @@ if (window.bootDone) window.bootDone();
 
 /* the device database is an improvement, not a gate: it starts after the first paint, shows a small
    progress line while it fills, and until it is ready every search is answered from memory */
-function dbProgress(p) {
-  let el = document.getElementById("dbprog");
-  if (!p) { if (el) el.remove(); return; }
-  if (!el) {
-    el = document.createElement("div");
-    el.id = "dbprog";
-    el.setAttribute("role", "status");
-    el.style.cssText = "position:fixed;inset-inline:12px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:30;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:12px;text-align:center";
-    document.body.appendChild(el);
-  }
-  const pct = p.total ? Math.round(100 * p.done / p.total) : 0;
-  el.textContent = ar() ? ("\u062a\u062c\u0647\u064a\u0632 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a\u2026 " + pct + "\u066a") : ("Preparing the database\u2026 " + pct + "%");
-}
+/* the device database mirrors the current account's records; it seeds nothing and
+   gates nothing, so it starts quietly after first paint */
 (function startDB() {
   if (!window.RockDB) return;
   const go = function () {
-    RockDB.init({ base: "", onProgress: dbProgress }).then(function () { dbProgress(null); }).catch(function () { dbProgress(null); });
+    RockDB.init().then(function () {
+      const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner);
+      if (r && r.catch) r.catch(function () {});
+    }).catch(function () {});
   };
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
 })();
@@ -3982,6 +4064,10 @@ try {
   const raw = localStorage.getItem(ULIB_KEY);
   if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.entries)) ULIB = o; }
 } catch (e) { ULIB = { entries: [] }; }
+/* entries belong to an account partition like specimens; legacy entries are the
+   current account's (or guest's, claimed on sign-in) */
+ULIB.entries.forEach(e => { if (e && !e.ownerId) e.ownerId = PART.owner; });
+function ulibEntries() { return ULIB.entries.filter(e => e && (e.ownerId || "guest") === PART.owner); }
 
 function L(a, e) { return ar() ? a : e; }
 
@@ -3991,7 +4077,7 @@ function ulibStore() {
 }
 function ulibVectors(kind, exclude) {
   const out = {};
-  for (const e of ULIB.entries) {
+  for (const e of ulibEntries()) {
     if (e.id === exclude || !e.target || !e.feat || !e.feat.length) continue;
     if ((e.kind === "m" ? "m" : "r") !== kind) continue;
     (out[e.target] = out[e.target] || []).push(e.feat);
@@ -4005,7 +4091,7 @@ function ulibName(e) {
   }
   return ar() ? (e.nameAr || e.nameEn || L("عينة بدون اسم", "Unnamed sample")) : (e.nameEn || e.nameAr || L("عينة بدون اسم", "Unnamed sample"));
 }
-function entryById(id) { return ULIB.entries.find(e => e.id === id) || null; }
+function entryById(id) { return ulibEntries().find(e => e.id === id) || null; }
 
 /* ranking that also knows his samples; exclude = the entry left out (leave-one-out) */
 function rankPhoto(f, kind, limit, exclude) {
@@ -4029,7 +4115,7 @@ function rankPhoto(f, kind, limit, exclude) {
     out.push({ id: id, score: s });
   }
   // his own new entries are candidates too
-  for (const e of ULIB.entries) {
+  for (const e of ulibEntries()) {
     if (e.id === exclude || e.target || !e.feat || !e.feat.length) continue;
     if ((e.kind === "m" ? "m" : "r") !== kind) continue;
     out.push({ id: "u:" + e.id, score: Math.max(1, Math.min(99, simScore(dist(f, e.feat)))) });
@@ -4047,7 +4133,7 @@ function rankName(kind, id) {
 /* leave-one-out over his own samples: hold one out, re-rank, see where its label lands */
 function looScore() {
   const groups = {};
-  for (const e of ULIB.entries) {
+  for (const e of ulibEntries()) {
     if (!e.feat || !e.feat.length) continue;
     const lab = e.target ? "t:" + e.target : "u:" + e.id;
     (groups[lab] = groups[lab] || []).push(e);
@@ -4071,7 +4157,7 @@ function looScore() {
     per.push(row);
   }
   per.sort((a, b) => b.count - a.count);
-  return { n: n, top1: t1, top3: t3, per: per, total: ULIB.entries.length };
+  return { n: n, top1: t1, top3: t3, per: per, total: ulibEntries().length };
 }
 
 function thumbOf(url, cb) {
@@ -4193,7 +4279,7 @@ function viewSave() {
 function viewMyLib() {
   const sc = looScore();
   let h = '<div class="grid"><section class="panel"><h2>' + esc(L("مكتبتي", "My library")) + '</h2>';
-  if (!ULIB.entries.length) {
+  if (!ulibEntries().length) {
     h += '<p class="small">' + esc(L("لا توجد عينات بعد. صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير.",
       "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p>' +
       '<button class="btn" onclick="App.go(\'capture\')">' + esc(t("capture_cam")) + '</button></section></div>';
@@ -4205,7 +4291,7 @@ function viewMyLib() {
     esc(L("ابحث بالاسم أو الوسم…", "Search by name or tag…")) + '" value="' + esc(S.myQ || "") +
     '" oninput="App.mySearch(this.value)" style="width:100%;margin-bottom:10px">';
   const myQ = String(S.myQ || "").toLowerCase();
-  const myEntries = ULIB.entries.filter(e => !myQ ||
+  const myEntries = ulibEntries().filter(e => !myQ ||
     (ulibName(e) + " " + (e.tags || []).join(" ")).toLowerCase().indexOf(myQ) >= 0);
   if (!myEntries.length) h += '<p class="small" role="status">' + esc(L("لا عينات مطابقة.", "No matching samples.")) + '</p>';
   for (const e of myEntries) {
@@ -4308,6 +4394,7 @@ Object.assign(App, {
         e.nameAr = String(sp.nameAr || "").trim().slice(0, 60);
         e.nameEn = String(sp.nameEn || "").trim().slice(0, 60);
         e.fields = fields;
+        e.updatedAt = new Date().toISOString();
         ulibStore();
         S.flash = L("تم التعديل.", "Updated.");
       }
@@ -4321,6 +4408,7 @@ Object.assign(App, {
         fields: fields,
         feat: f.slice(0),
         thumb: (S.shot && S.shot.thumb) || "",
+        ownerId: PART.owner, updatedAt: new Date().toISOString(),
         added: Date.now()
       });
       ulibStore();
@@ -4349,7 +4437,8 @@ Object.assign(App, {
     if (!e) return;
     if (!confirm(L("تحذف العينة دي؟", "Delete this sample?"))) return;
     ULIB.entries = ULIB.entries.filter(z => z.id !== id);
-    ulibStore();
+    tombstone("userlib", id);
+    ulibStore(); persist();
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
     S.flash = L("تم الحذف.", "Deleted.");
     render(true);
