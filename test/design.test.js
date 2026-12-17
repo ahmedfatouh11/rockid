@@ -147,7 +147,7 @@ function tokenColors(tokens) {
       assert.ok(html, name + ' has no <html> tag');
       assert.ok(/\bdata-theme=["']light["']/.test(html[0]),
         name + ' <html> must default to data-theme="light", got: ' + html[0]);
-      for (const script of src.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+      for (const script of src.split(/<\/head>/i)[0].matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) { /* boot scripts only; body toggle legitimately names both themes */
         if (!/data-theme/.test(script[1])) continue;
         assert.ok(!/:\s*["']dark["']\s*[;)]/.test(script[1]) && !/\|\|\s*["']dark["']/.test(script[1]),
           name + ' boot script still falls back to dark: ' + script[1].slice(0, 140));
