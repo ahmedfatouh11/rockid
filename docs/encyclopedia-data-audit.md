@@ -12,7 +12,7 @@ flagged, counts before/after. Nothing published.
 | Species index | 6,328 | 6,328 | unchanged on purpose, see duplicates |
 | Long entries without `src` | 22 | **0** | `build/add_long_sources.py` |
 | Long entries with no refs at all | 2 (granofels, conglomerate) | **0** | BGS + Wikipedia, below |
-| Short articles (no long sections) | 195 | 195 | leads + sources in both languages; see below |
+| Short articles (no five-section long form) | 195 | 195 | 14 gained made/hand/tell sections AR+EN (below) |
 | English long-form | 82/82 entries in `build/en_text.json` | 82/82 | conglomerate `where` filled AR+EN |
 | EN pages dropping paragraph refs | 30 rock pages | **0** | generator bug, below |
 | Species without formula | 601 | 601 | Wikidata has none for them today |
@@ -114,6 +114,20 @@ Gallery rendering gained bilingual alt text, width/height, and note display.
 Still no gallery: 133 rocks2 entries (mostly obscure reference rocks) and
 granofels. Greywacke, marl and ignimbrite searches returned no verified
 hand-specimen photo, so none was added.
+
+## Short-entry expansion (14 entries × 3 sections × 2 languages)
+
+`build/expand_short_entries.py` adds made / hand / tell sections, Arabic and
+English, to obsidian, pumice, scoria, tuff, flint, chalk, kimberlite,
+migmatite, eclogite, anthracite, bauxite, travertine, breccia and tillite.
+Every paragraph paraphrases that entry's already-cited encyclopedic source
+(Wikipedia article read 2026-12-18; chalk gained that ref, labelled
+encyclopedic, alongside its USGS report). Look-alike separations are the
+point: pumice vs scoria, breccia vs conglomerate, travertine vs tufa,
+tillite vs river conglomerate, anthracite vs lignite, flint nodules in chalk.
+Rocks2 entries with any sections: 42 → 44 (chalk, flint were sectionless);
+section paragraphs added: 42 Arabic + 42 English. The remaining 181 short
+entries still need sourced writing, not generation.
 
 ## Remaining unverified / gaps (honest counts)
 

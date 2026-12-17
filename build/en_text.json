@@ -1458,6 +1458,15 @@
  "tuff": {
   "where": [
    "Tuffs can be deposited wherever an explosive volcanic eruption occurs, so they are widespread in place and in age. Among the regions where rhyolitic tuffs are common, carrying pumiceous and glassy shards and small scoria with quartz, alkali feldspar and biotite, are Iceland, Lipari, Hungary, the Basin and Range of the south-western United States, and New Zealand."
+  ],
+  "made": [
+   "Tuff is rock made of volcanic ash ejected from a vent during an eruption, then deposited and lithified. Rock with more than 75% ash is tuff."
+  ],
+  "hand": [
+   "Despite the name it is a relatively soft rock, so it has been used for construction since ancient times."
+  ],
+  "tell": [
+   "Its grains are fine ash, not rounded gravel or large angular fragments; with abundant volcanic bombs and blocks it is called tuff breccia."
   ]
  },
  "obsidian": {
@@ -1466,11 +1475,29 @@
   ],
   "use": [
    "The oldest known archaeological evidence of its use is from Kariandusi in Kenya and other Acheulean sites (beginning 1.5 million years ago) dated to 700,000 BC, although very little was found there compared with the Neolithic. The making of obsidian blades in Lipari reached a high degree of skill by the late Neolithic, and it was traded to Sicily."
+  ],
+  "made": [
+   "Obsidian is a natural volcanic glass: silica-rich felsic lava cools rapidly, and its high viscosity inhibits crystal formation, so the rock freezes as glass with almost no crystals."
+  ],
+  "hand": [
+   "Hard, brittle and amorphous, it fractures with very sharp edges. It is usually black and glassy."
+  ],
+  "tell": [
+   "It has no crystals and few vesicles: that separates it from crystalline basalt and rhyolite, and from vesicle-filled pumice and scoria."
   ]
  },
  "pumice": {
   "where": [
    "Pumice occurs all over the world, from continental and submarine volcanic sources, and ocean currents may carry the floating stones. It is produced by explosive volcanic eruptions under particular conditions, so its natural sources are in volcanically active regions."
+  ],
+  "made": [
+   "Pumice forms when super-heated, highly pressurised rock is rapidly ejected from a volcano; simultaneous rapid cooling and depressurisation freeze gas bubbles in volcanic glass."
+  ],
+  "hand": [
+   "Extremely vesicular, rough-textured volcanic glass, typically light-coloured, which may or may not contain crystals."
+  ],
+  "tell": [
+   "Scoria is also vesicular, but its vesicles are larger, their walls thicker, and it is dark-coloured and denser; pumice is lighter in colour and weight."
   ]
  },
  "scoria": {
@@ -1479,6 +1506,15 @@
   ],
   "use": [
    "Scoria is put to several uses, and it is often extracted as loose construction gravel in Europe, the south-western United States, Oregon and Japan, and among its main uses are making concrete and cinder block, and paving long-life flexible roads."
+  ],
+  "made": [
+   "Scoria is a highly vesicular pyroclastic volcanic rock, formed by molten blobs ejected from a volcano and cooled in the air into discrete clasts."
+  ],
+  "hand": [
+   "Typically dark in colour (brown, black or purplish-red), basaltic or andesitic in composition, with macroscopic ellipsoidal gas vesicles."
+  ],
+  "tell": [
+   "Darker and denser than pumice: most scoriae have specific gravities of at least 1 and sink or stay in place in water, while pumice is lighter."
   ]
  },
  "komatiite": {
@@ -1538,6 +1574,15 @@
   "use": [
    "Breccia has been worked as a stone for sculpture and architecture for thousands of years.",
    "The Romans counted it a precious stone, and used it in their prominent public buildings."
+  ],
+  "made": [
+   "Breccia is a clastic rock of angular coarse fragments bound by a finer-grained matrix and/or cement, with sedimentary, fault, igneous, impact and hydrothermal origins."
+  ],
+  "hand": [
+   "Sharp-angled fragments with clear boundaries set in finer material, in varied sizes."
+  ],
+  "tell": [
+   "Fragment angularity is the difference from conglomerate, whose clasts are rounded; rounded edges mean it is not sedimentary breccia."
   ]
  },
  "travertine": {
@@ -1546,6 +1591,15 @@
   ],
   "use": [
    "Travertine is used as a building material."
+  ],
+  "made": [
+   "Travertine is a freshwater limestone deposited around mineral springs, especially hot springs, by rapid precipitation of calcium carbonate at a spring mouth or in a limestone cave."
+  ],
+  "hand": [
+   "It often has a fibrous or concentric appearance, in white, tan, cream-coloured and rusty varieties."
+  ],
+  "tell": [
+   "Similar but softer, extremely porous deposits from ambient-temperature water are called tufa; travertine is denser and harder."
   ]
  },
  "lignite": {
@@ -1563,6 +1617,15 @@
   ],
   "use": [
    "Ordinary anthracite goes to generating electricity, and its higher ranks go to the metallurgical industries."
+  ],
+  "made": [
+   "Anthracite is a hard, compact coal, the most metamorphosed type of coal though still low-grade metamorphism, and the highest-ranking coal."
+  ],
+  "hand": [
+   "It has a submetallic lustre, the highest carbon content, the fewest impurities and the highest energy density of all coals."
+  ],
+  "tell": [
+   "Harder and shinier than ordinary bituminous coal and lignite, and it barely marks the hand by comparison."
   ]
  },
  "fullers_earth": {
@@ -1584,6 +1647,15 @@
   ],
   "use": [
    "About 63% of bauxite is refined to alumina by the Bayer process, and the rest goes to abrasives, cement, proppants and refractory materials."
+  ],
+  "made": [
+   "Bauxite is an aluminium-rich sedimentary rock consisting mostly of the aluminium minerals gibbsite, boehmite and diaspore, mixed with iron oxides and kaolinite."
+  ],
+  "hand": [
+   "Dull in lustre, reddish-brown, white or tan, with a density of about 2.7 grams per cubic centimetre."
+  ],
+  "tell": [
+   "It is the main source of aluminium and gallium; its earthy colour and sometimes rounded grains separate it from ordinary clay, and confirmation is chemical analysis."
   ]
  },
  "laterite": {
@@ -1607,11 +1679,29 @@
  "migmatite": {
   "where": [
    "The source describes a close association between migmatite and explosion breccia in the schists and phyllites neighbouring diorite and granite intrusions."
+  ],
+  "made": [
+   "Migmatite forms under high-grade metamorphism by partial melting, mixing metamorphic material with newly formed igneous material; it is a transitional stage between metamorphic and igneous rocks."
+  ],
+  "hand": [
+   "It commonly shows distinctive banding and folded structures: light parts that melted and recrystallised, and darker remnants of the original rock."
+  ],
+  "tell": [
+   "Its banding resembles gneiss but is contorted and folded by melt movement; ordinary gneiss did not partially melt."
   ]
  },
  "eclogite": {
   "where": [
    "Eclogite occurs as fragments inside kimberlite pipes."
+  ],
+  "made": [
+   "Eclogite is a metamorphic rock with garnet (almandine-pyrope) in a matrix of sodium-rich pyroxene (omphacite), formed at very high pressure."
+  ],
+  "hand": [
+   "The marker is red garnet grains in a green omphacite groundmass; it is a dense, tough rock."
+  ],
+  "tell": [
+   "Red garnet together with green omphacite separates it from amphibolite and schist; exact confirmation is microscopic mineral examination."
   ]
  },
  "skarn": {
@@ -1668,6 +1758,15 @@
   ],
   "use": [
    "Kimberlite pipes are the main source of mined diamond."
+  ],
+  "made": [
+   "Kimberlite is a rare igneous variant of peridotite, formed deep in the the mantle at depths between 150 and 450 kilometres, rising in vertical pipes and dykes."
+  ],
+  "hand": [
+   "It is the main host rock for diamonds, and its pipes are the most important source of mined diamonds today."
+  ],
+  "tell": [
+   "A hand specimen alone does not prove it; its setting in a volcanic pipe and any diamonds it carries are the markers, and confirmation is a laboratory matter."
   ]
  },
  "caliche": {
@@ -1681,6 +1780,15 @@
  "tillite": {
   "where": [
    "Tillite is till turned to rock by burial."
+  ],
+  "made": [
+   "Tillite is lithified glacial till: unsorted sediment derived from erosion and entrainment by moving glacier ice, deposited some distance down-ice."
+  ],
+  "hand": [
+   "An unsorted mixture of clay, sand and boulders in one mass, with no bedding and no size sorting."
+  ],
+  "tell": [
+   "The absence of sorting is the field evidence of glacial origin; river conglomerate has rounded, comparatively sorted clasts."
   ]
  },
  "aplite": {
@@ -1959,6 +2067,28 @@
   ],
   "where": [
    "According to the Handbook of Mineralogy it occurs as an accessory mineral in igneous and metamorphic rocks, and its crystals reach large sizes in some basic pegmatite."
+  ]
+ },
+ "flint": {
+  "made": [
+   "Flint is a sedimentary cryptocrystalline form of quartz (SiO2), the variety of chert that occurs in chalk or marly limestone, chiefly as nodules and masses."
+  ],
+  "hand": [
+   "Inside the nodule it is dark grey or black, green, white or brown, with a glassy or waxy appearance; the outside usually carries a thin white, rough oxidised layer."
+  ],
+  "tell": [
+   "Nodules inside chalk or limestone that break with sharp edges; that separates it from crystalline quartz and from the softer limestone around it."
+  ]
+ },
+ "chalk": {
+  "made": [
+   "Chalk is a soft, white, porous sedimentary carbonate rock, a form of limestone composed of calcite, originally formed under the sea by accumulation and lithification of mostly microscopic plankton remains."
+  ],
+  "hand": [
+   "White, soft and porous; it marks the hand white and forms steep cliffs where it meets the sea."
+  ],
+  "tell": [
+   "Softer and whiter than most limestone, and it may carry dark flint nodules that contrast sharply with it."
   ]
  }
 }
