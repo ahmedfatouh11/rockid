@@ -11,8 +11,8 @@ import os, re, html
 
 SRC = 'guide/index.html'
 OUT = 'guide/en/index.html'
-SW_CSS = ('.langsw{margin-inline-start:auto;font-size:13.5px;font-weight:700;text-decoration:none;'
-          'color:inherit;opacity:.85;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}')
+SW_CSS = ('.langsw{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:700;text-decoration:none;'
+          'color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap}')
 
 def redirect(here):
     """the encyclopedia's stored-choice redirect, for the guide's two URLs"""
@@ -55,7 +55,8 @@ for _ in range(4):
     en = new
 en = en.replace('<html lang="ar" dir="rtl"', '<html lang="en" dir="ltr"', 1)
 en = re.sub(r'<title>[^<]*</title>', '<title>How to use it &mdash; Rocks &amp; Minerals</title>', en, count=1)
-en = en.replace('href="../app/"', 'href="../../app/"').replace('href="../"', 'href="../../"')
+en = en.replace('href="../app/', 'href="../../app/').replace('href="../"', 'href="../../"')
+en = en.replace('url(../fonts/', 'url(../../fonts/')
 # the twin's switch points back at the Arabic guide, and says so in Arabic
 en = en.replace('<a class="langsw" href="en/?lang=en" hreflang="en">English</a>',
                 '<a class="langsw" href="../?lang=ar" hreflang="ar" lang="ar">العربية</a>')
