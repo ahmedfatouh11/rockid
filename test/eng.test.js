@@ -395,6 +395,36 @@ async function main() {
     assert.strictEqual(await a.run('RockDB.search("species","quartz")'), null);
   });
 
+
+  /* ---------- benchmark harness (synthetic mode) ---------- */
+  await ok('benchmark: validation, scoring, comparison on synthetic data', () => {
+    const B = require('./benchmark/score.js');
+    const I = require('../app/identify.js');
+    const props = require('../app/model/props.json');
+    const fam = t => I.familyOf(props[t]);
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/benchmark/manifest.example.json'), 'utf8'));
+    const pred = JSON.parse(fs.readFileSync(path.join(ROOT, 'test/benchmark/predictions.example.json'), 'utf8'));
+    const v = B.validateManifest(manifest, new Set(Object.keys(props)));
+    assert.deepStrictEqual(v.errors, []);
+    const bad = B.validateManifest({ version: 1, items: [
+      { id: 'x', file: 'a.jpg', type: 'unobtainium' }, { id: 'x', file: 'b.jpg', type: 'granite' }] },
+      new Set(Object.keys(props)));
+    assert.ok(bad.errors.some(e => e.includes('unobtainium')));
+    assert.ok(bad.errors.some(e => e.includes('duplicate')));
+    const s = B.scoreRun(manifest, pred, fam);
+    assert.strictEqual(s.top1.pct, 50);
+    assert.strictEqual(s.top3.pct, 100);
+    assert.strictEqual(s.familyTop1.pct, 75);
+    assert.strictEqual(s.declined, 1);
+    assert.strictEqual(s.specimens, 3);
+    const perfect = B.scoreRun(manifest, { results: manifest.items.map(it => ({ id: it.id, ranked: [it.type], outcome: 'answer' })) }, fam);
+    const cmp = B.compareRuns(s, perfect);
+    assert.strictEqual(cmp.top1Pct.delta, 50);
+    const partial = B.scoreRun(manifest, { results: [] }, fam);
+    assert.strictEqual(partial.top1.pct, 0, 'missing predictions score as wrong');
+    assert.strictEqual(partial.missing, 4);
+  });
+
   console.log(passed + ' eng tests passed');
 }
 main().catch(e => { console.error(e); process.exit(1); });

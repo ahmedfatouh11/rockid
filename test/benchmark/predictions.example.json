@@ -1,0 +1,9 @@
+{
+  "run": { "mode": "synthetic", "note": "hand-written to exercise scoring; not a model run" },
+  "results": [
+    { "id": "ex-granite-1", "ranked": ["granite", "granodiorite", "pegmatite"], "outcome": "answer" },
+    { "id": "ex-granite-2", "ranked": ["granodiorite", "granite", "syenite"], "outcome": "answer" },
+    { "id": "ex-basalt-1", "ranked": ["basalt", "gabbro", "andesite"], "outcome": "answer" },
+    { "id": "ex-limestone-1", "ranked": ["dolostone", "marble", "limestone"], "outcome": "decline" }
+  ]
+}

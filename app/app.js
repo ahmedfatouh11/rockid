@@ -4634,6 +4634,35 @@ function rockCard() {
   if (document.readyState === "complete") boot(); else window.addEventListener("load", boot);
 })();
 
+/* ---------- benchmark hook (?bench=1 only) ----------
+   test/benchmark/run.js drives the real pipeline headlessly through this. It is
+   inert without the query flag and exposes no user data: it runs one supplied
+   photo and reports the ranked candidates and pool outcome. */
+if (/[?&]bench=1\b/.test(location.search)) {
+  window.__lithosBench = {
+    ready: true,
+    identify: function (dataUrl) {
+      return new Promise(function (resolve) {
+        const t0 = Date.now();
+        setPhoto(dataUrl);
+        const timer = setInterval(function () {
+          const R = S.rock;
+          const done = R && !R.loading && (R.failed || R.outcome || R.q || (R.pool && R.pool.length <= 1));
+          if (done || Date.now() - t0 > 90000) {
+            clearInterval(timer);
+            resolve({
+              ranked: (R && R.top3) || [],
+              pool: R && R.pool ? R.pool.map(c => c.type) : [],
+              outcome: !R || R.failed ? "error" : (R.outcome === "decline" || (R.pool && !R.pool.length) ? "decline" : "answer"),
+              matchRocks: S.match && S.match.rocks ? S.match.rocks.map(c => c.id) : []
+            });
+          }
+        }, 250);
+      });
+    }
+  };
+}
+
 /* ---------- the identify flow's own screen ---------- */
 function rockFamily(t) {
   try {
