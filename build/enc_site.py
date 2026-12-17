@@ -273,10 +273,14 @@ def gallery(e, lang='ar'):
         fname = (m.get('local') or '').split('/')[-1]
         if not fname: continue
         prefix = '../../' if lang == 'ar' else '../../../'
-        items += ('<figure><img src="' + prefix + '%s" alt="%s" loading="lazy" decoding="async">'
-                  '<figcaption>%s <a href="%s" rel="noopener">%s</a> · %s %s</figcaption></figure>') % (
-            E(fname), E(e['en']), E('صورة:' if lang == 'ar' else 'Photo:'), E(m.get('source') or ''),
-            E(m.get('author') or ''), E('الترخيص:' if lang == 'ar' else 'Licence:'), lic_html(m.get('licence') or ''))
+        w_, h_ = dims(fname)
+        note = (m.get('note') if lang == 'ar' else (m.get('noteEn') or m.get('note'))) or ''
+        alt = ('%s (%s)' % (e['ar'], e['en'])) if lang == 'ar' else ('%s (%s)' % (e['en'], e['ar']))
+        items += ('<figure><img src="' + prefix + '%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">'
+                  '<figcaption>%s <a href="%s" rel="noopener">%s</a> · %s %s%s</figcaption></figure>') % (
+            E(fname), E(alt), w_, h_, E('صورة:' if lang == 'ar' else 'Photo:'), E(m.get('source') or ''),
+            E(m.get('author') or ''), E('الترخيص:' if lang == 'ar' else 'Licence:'), lic_html(m.get('licence') or ''),
+            (' · ' + E(note)) if note else '')
     head = 'صور أخرى' if lang == 'ar' else 'More photos'
     return '<section class="sec"><h2>%s</h2><div class="gal">%s</div></section>' % (E(head), items)
 

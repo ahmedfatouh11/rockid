@@ -19,7 +19,7 @@ flagged, counts before/after. Nothing published.
 | Species without crystal system | 1,029 | **1,023** | +6 from Wikidata |
 | Arabic species labels | 415/6,328 | **416/6,328** | +1 (halloysite), still flagged unverified |
 | Rocks with a local photo | 200/201 | 200/201 | granofels: no licensed hand specimen found |
-| Gallery (extra) photos | 190 across 105 entries | see photo commit | rocks2 had none |
+| Gallery (extra) photos | 190 across 105 entries | **254 across 143 entries** | +64 photos, 38 rocks2 entries, 13.6 MB |
 
 ## The 22 long entries without a source list
 
@@ -86,6 +86,34 @@ Smith College thin-section (CC BY-NC-SA 4.0, credited, labelled "thin section,
 not a hand specimen", hosted at source) stays. It is not copied locally
 because NC-SA is not a licence this project redistributes under, and a thin
 section must not be presented as a hand specimen.
+
+## Gallery photos (+64, 38 entries)
+
+Ahmed also authorized more photos. The 171 rocks2 entries had a main photo but
+no gallery; 38 high-value teaching rocks (obsidian, pumice, scoria, tuff,
+dacite, trachyte, diabase, tonalite, monzonite, dunite, pyroxenite, arkose,
+mudstone, phosphorite, banded iron formation, oolitic limestone, mylonite,
+greenschist, blueschist, soapstone, carbonatite, anorthosite, bentonite,
+diatomite, chalk, breccia, travertine, lignite, anthracite, bauxite, laterite,
+migmatite, eclogite, skarn, kimberlite, flint, perlite, granulite) gained
+1–2 extra verified photos each: 190 → 254 gallery photos, 105 → 143 entries
+with a gallery, +13.6 MB total (900px q84 in `enc/` + 200px thumbs; lazy
+loaded, not precached). Manifest: `build/gallery_manifest.json`; installer:
+`build/add_gallery_photos.py` (re-checks the licence live before writing).
+
+Verification per photo: Commons file page via MediaWiki API (CC0 / Public
+domain / CC BY / CC BY-SA only), description confirms the identification, and
+the image was visually checked. Rejected: thin sections (several GeoDIL
+files), maps (ignimbrite), landscapes (laterite cliffs, kimberlite forest),
+artefacts (greywacke heads), a town named Marl, mislabelled inclusions
+(anorthosite-in-diabase, dolomite-on-mudstone). Polished, outcrop and
+comparison shots carry a bilingual note (e.g. granite-vs-arkose, obsidian in
+perlite, diamond in kimberlite) instead of posing as plain hand specimens.
+Gallery rendering gained bilingual alt text, width/height, and note display.
+
+Still no gallery: 133 rocks2 entries (mostly obscure reference rocks) and
+granofels. Greywacke, marl and ignimbrite searches returned no verified
+hand-specimen photo, so none was added.
 
 ## Remaining unverified / gaps (honest counts)
 
