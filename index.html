@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
-var t=(r.theme==="dark"&&r.themeChosen===true)?"dark":"light";
+var t=(r.theme==="light"||r.theme==="dark")?r.theme:"light";
 document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -226,15 +226,37 @@ footer nav a{color:#F4EDE1}footer nav a:hover{color:#E3A008}
 @media(max-width:820px){.hero{padding:34px 18px 30px;border-radius:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.strip .track{animation:none}}
 
+html{overflow-x:clip}
+svg{overflow:hidden}
+.langsw{display:inline-flex;gap:2px;align-items:center}
+.langsw .on{background:var(--yellow);color:var(--on-vivid)}
 
-/* Bright clean photo-led final */
-:root{--bg:#FAF6EC;--surface:#FFFFFF;--bar:rgba(250,246,236,.96);--live-a:rgba(14,124,91,.10);--live-b:rgba(20,80,160,.09);--live-c:rgba(199,80,43,.08);--live-d:rgba(227,160,8,.10)}
-[data-theme="dark"]{--bg:#101820;--surface:#1B2632;--bar:rgba(16,24,32,.96);--line:#33465A}
-body::before{opacity:.75}body::after{opacity:.3}
-h1,h2{line-height:1.5;padding-block:.08em;overflow-wrap:break-word}
-.hero{background:#FFFFFF}[data-theme="dark"] .hero{background:#1B2632}
-figure.spec img{height:min(58vh,520px)}
-.card,.spec-card{background:#FFFFFF}[data-theme="dark"] .card,[data-theme="dark"] .spec-card{background:#1B2632}
+/* phone: the top of the page is a name, one search field and content. The other controls
+   stay reachable, but as quiet text under the search instead of a row of identical pills. */
+@media (max-width:640px){
+  .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .topbar .logo{order:1}
+  .topbar .topacts{order:2;flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:flex-start}
+  .topbar .topacts>a[href="app/#/search"]{order:0;flex:1 1 100%;justify-content:flex-start;min-height:52px}
+  .topbar #auth{order:1}
+  .topbar #themetoggle,.topbar .langsw{order:2;background:transparent;border:0;box-shadow:none;padding:0}
+  .topbar #themetoggle,.topbar .langsw button{background:transparent;border:0;box-shadow:none;padding:2px 4px;min-height:0;font-size:13px;color:var(--muted)}
+  .topbar .langsw .on{color:var(--ink);text-decoration:underline;text-underline-offset:3px;background:transparent}
+  .topbar .topnav{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 14px;border:0;background:transparent;box-shadow:none;padding:2px 0 0}
+  .topbar .topnav a{background:transparent;border:0;box-shadow:none;padding:2px 0;font-size:13.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+}
+
+/* phone header, second pass: search is the only filled control; the section row never wraps;
+   the language control keeps a fixed order and marks the current language with a solid chip */
+@media (max-width:640px){
+  .topbar #auth{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 4px!important;min-height:0!important;font-size:13.5px!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .topbar .topnav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:2px 0 0;justify-content:space-between}
+  .topbar .topnav::-webkit-scrollbar{display:none}
+  .topbar .topnav a{white-space:nowrap;flex:0 0 auto;font-size:11.5px;letter-spacing:0}
+  .topbar .langsw{direction:ltr;gap:4px}
+  .topbar .langsw button{padding:2px 7px!important;border-radius:999px!important;font-weight:700;color:var(--muted)}
+  .topbar .langsw button.on{background:var(--ink)!important;color:var(--bg)!important;text-decoration:none!important}
+}
 </style>
 </head>
 <body>
@@ -250,8 +272,8 @@ figure.spec img{height:min(58vh,520px)}
   </nav>
   <div class="topacts">
     <a class="tbtn" href="app/#/search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span data-ar="بحث شامل" data-en="Search everything">بحث شامل</span></a>
-    <button class="tbtn" id="themetoggle" type="button" aria-pressed="false"><span data-ar="🌙 وضع الميدان" data-en="🌙 Field mode">🌙 وضع الميدان</span></button>
-    <button class="tbtn" id="langtoggle" type="button" aria-label="Switch language / تغيير اللغة">EN</button>
+    <button class="tbtn" id="themetoggle" type="button" aria-pressed="false"><span data-ar="وضع الميدان" data-en="Field mode">وضع الميدان</span></button>
+    <span class="langsw" role="group" aria-label="اللغة / Language"><button type="button" class="tbtn" id="langar" aria-pressed="false">AR</button><button type="button" class="tbtn" id="langen" aria-pressed="false">EN</button></span>
     <a class="tbtn" id="auth" href="app/#/signin" rel="nofollow"><span id="authlabel" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span class="hint" id="authhint"></span></a>
   </div>
 </div></header>
@@ -260,13 +282,13 @@ figure.spec img{height:min(58vh,520px)}
     <div>
       <p class="badge" data-ar="الطبقات الحية · للجامعة والميدان والفضول" data-en="Living strata · for university, field and curiosity">الطبقات الحية · للجامعة والميدان والفضول</p>
       <h1><span data-ar="اعرف الصخرة،" data-en="Know the rock,">اعرف الصخرة،</span> <span class="y" data-ar="طبقةً بعد طبقة" data-en="layer by layer">طبقةً بعد طبقة</span></h1>
-      <p class="lead" data-ar="صوّر أي صخرة تقابلك في نور النهار. المقارنة بتحصل على موبايلك وبتشتغل من غير نت، وهنوريك أقرب اسم وإزاي تتأكد بنفسك." data-en="Snap any rock in daylight. Matching runs on your phone, works offline, and shows the closest name plus how to check it yourself.">صوّر أي صخرة تقابلك في نور النهار. المقارنة بتحصل على موبايلك وبتشتغل من غير نت، وهنوريك أقرب اسم وإزاي تتأكد بنفسك.</p>
+      <p class="lead" data-ar="صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك." data-en="Snap any rock you meet, in daylight. Matching runs on your device and works offline. You get the closest calls — and the field test settles it. Optional Gemini and account features stay off unless you turn them on.">صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك.</p>
       <div class="cta">
         <a class="btn" href="app/?open=1" data-ar="عرّف صخرة الآن" data-en="Identify a rock now">عرّف صخرة الآن</a>
         <a class="btn ghost" href="enc/" data-ar="تصفّح الموسوعة" data-en="Browse the encyclopedia">تصفّح الموسوعة</a>
       </div>
       <div class="mini"><span data-ar="🏆 277 مدخلًا بمصادرها" data-en="🏆 277 entries with sources">🏆 277 مدخلًا بمصادرها</span><span data-ar="💎 6,324 نوعًا معدنيًا" data-en="💎 6,324 mineral species">💎 6,324 نوعًا معدنيًا</span><span data-ar="📴 يعمل دون اتصال" data-en="📴 Works offline">📴 يعمل دون اتصال</span></div>
-      <p class="trust"><span aria-hidden="true">◆</span><span data-ar="دي أقرب نتيجة من الصورة، مش تحليل معمل. لو مش متأكدين هنقولك ونقترح اختبار سهل يأكد، وكل معلومة ليها مصدرها." data-en="This is the closest match from a photo, not a lab result. If we are unsure, we say so and suggest an easy test. Every entry has its sources.">دي أقرب نتيجة من الصورة، مش تحليل معمل. لو مش متأكدين هنقولك ونقترح اختبار سهل يأكد، وكل معلومة ليها مصدرها.</span></p>
+      <p class="trust"><span aria-hidden="true">◆</span><span data-ar="تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها." data-en="A photo estimate, not a lab result — when it is close we say so and suggest the test that settles it, and every entry carries its sources.">تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها.</span></p>
     </div>
     <figure class="spec">
       <img src="enc/m_azurite.jpg" alt="أزوريت أزرق / Blue azurite specimen" fetchpriority="high">
@@ -326,27 +348,31 @@ figure.spec img{height:min(58vh,520px)}
 <script>
 (function(){
   var st = {}; try { st = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}"); } catch (e) {}
-  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.languages || [navigator.language || ""]).some(function(l){ return /^ar\b/i.test(l); })) || true;
+  var ar = (st.langChosen === true) ? (st.lang !== "en") : true;
   document.documentElement.lang = ar ? "ar" : "en";
   document.documentElement.dir = ar ? "rtl" : "ltr";
   document.title = ar ? "Lithos: تعريف الصخور والمعادن" : "Lithos: Rock Identifier";
   function store(patch){ try { var o = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}");
     for (var k in patch) o[k] = patch[k]; localStorage.setItem("rockid.web.v1", JSON.stringify(o)); } catch (e) {} }
-  var lt = document.getElementById("langtoggle");
-  if (lt) { lt.textContent = ar ? "EN" : "عربي"; lt.addEventListener("click", function(){
-    store({lang: ar ? "en" : "ar", langChosen: true}); location.reload(); }); }
+  var la = document.getElementById("langar"), le = document.getElementById("langen");
+  if (la && le) {
+    la.classList.toggle("on", ar); le.classList.toggle("on", !ar);
+    la.setAttribute("aria-pressed", String(ar)); le.setAttribute("aria-pressed", String(!ar));
+    la.addEventListener("click", function(){ if (!ar) { store({lang: "ar", langChosen: true}); location.reload(); } });
+    le.addEventListener("click", function(){ if (ar) { store({lang: "en", langChosen: true}); location.reload(); } });
+  }
   /* field mode: one stored theme shared with the app and the encyclopedia; light (explorer) is the default */
   var tt = document.getElementById("themetoggle");
   function paintTheme(){
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
     if (tt) { tt.setAttribute("aria-pressed", dark ? "true" : "false");
-      tt.firstElementChild.textContent = dark ? (ar ? "☀️ وضع المستكشف" : "☀️ Explorer mode") : (ar ? "🌙 وضع الميدان" : "🌙 Field mode"); }
+      tt.firstElementChild.textContent = dark ? (ar ? "☀️ وضع المستكشف" : "☀️ Explorer mode") : (ar ? "وضع الميدان" : "Field mode"); }
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute("content", dark ? "#14181D" : "#F4EDE1");
   }
   if (tt) tt.addEventListener("click", function(){
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next); store({theme: next, themeChosen: true}); paintTheme(); });
+    document.documentElement.setAttribute("data-theme", next); store({theme: next}); paintTheme(); });
   paintTheme();
   (function paintAuth(){
     var row = document.getElementById("auth"), lab = document.getElementById("authlabel"), hint = document.getElementById("authhint");
