@@ -2757,7 +2757,7 @@ function shell() {
     '<img class="hdmark" src="icon-192.png" alt="" width="30" height="30">' +
     '<p class="title"><button id="brand" class="brandlink" onclick="App.go(\'home\')">' + esc(screenTitle()) + '</button></p><span class="spacer"></span>' +
     '<button id="searchbtn" class="iconbtn" onclick="App.go(\'search\')" aria-label="' + esc(L("بحث شامل", "Universal search")) + '">' + ICO.search + '</button>' +
-    '<button id="langbtn" class="iconbtn" onclick="App.lang(ar() ? \'en\' : \'ar\')" aria-label="' + esc(L("تغيير اللغة إلى الإنجليزية", "Switch language to Arabic")) + '"><span>' + (ar() ? "EN" : "AR") + '</span></button>' +
+    '<div class="langsw" role="group" aria-label="' + esc(L("اللغة", "Language")) + '">' +'<button type="button" id="langAr" class="' + (ar() ? "on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">AR</button>' +'<button type="button" id="langEn" class="' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">EN</button></div>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(L("المساعد الذكي", "AI assistant")) + '">' +
       '<svg viewBox="0 0 24 24">' +
         '<path class="bub" d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path>' +
@@ -2867,8 +2867,6 @@ function syncChrome() {
   if (abtn) abtn.setAttribute("aria-label", L("\u0627\u0644\u0645\u0633\u0627\u0639\u062f \u0627\u0644\u0630\u0643\u064a", "AI assistant"));
   const acb = document.getElementById("accbtn");
   if (acb) acb.setAttribute("aria-label", (window.RockAuth && window.RockAuth.user()) ? L("\u0627\u0644\u062d\u0633\u0627\u0628", "Account") : L("\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644", "Sign in"));
-  const lb = document.getElementById("langbtn");
-  if (lb) { const sp = lb.querySelector("span"); if (sp) sp.textContent = ar() ? "EN" : "AR"; lb.setAttribute("aria-label", L("\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629", "Switch language to Arabic")); }
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
   if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
