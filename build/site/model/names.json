@@ -1,0 +1,178 @@
+{
+ "andesite": {
+  "ar": "أنديزيت",
+  "en": "Andesite"
+ },
+ "apatite": {
+  "ar": "أباتيت",
+  "en": "Apatite"
+ },
+ "basalt": {
+  "ar": "بازلت",
+  "en": "Basalt"
+ },
+ "calcite": {
+  "ar": "كالسيت",
+  "en": "Calcite"
+ },
+ "chert": {
+  "ar": "صوّان",
+  "en": "Chert"
+ },
+ "chromite": {
+  "ar": "كروميت",
+  "en": "Chromite"
+ },
+ "coal": {
+  "ar": "فحم",
+  "en": "Coal"
+ },
+ "copper": {
+  "ar": "نحاس",
+  "en": "Copper"
+ },
+ "diorite": {
+  "ar": "ديوريت",
+  "en": "Diorite"
+ },
+ "dolostone": {
+  "ar": "دولوستون",
+  "en": "Dolostone"
+ },
+ "fluorite": {
+  "ar": "فلوريت",
+  "en": "Fluorite"
+ },
+ "gabbro": {
+  "ar": "جابرو",
+  "en": "Gabbro"
+ },
+ "galena": {
+  "ar": "جالينا",
+  "en": "Galena"
+ },
+ "gneiss": {
+  "ar": "نايس",
+  "en": "Gneiss"
+ },
+ "gold": {
+  "ar": "ذهب",
+  "en": "Gold"
+ },
+ "granite": {
+  "ar": "جرانيت",
+  "en": "Granite"
+ },
+ "granodiorite": {
+  "ar": "جرانوديوريت",
+  "en": "Granodiorite"
+ },
+ "gypsum": {
+  "ar": "جبس",
+  "en": "Gypsum"
+ },
+ "halite": {
+  "ar": "هاليت",
+  "en": "Halite"
+ },
+ "hornfels": {
+  "ar": "هورنفلس",
+  "en": "Hornfels"
+ },
+ "limestone": {
+  "ar": "حجر جيري",
+  "en": "Limestone"
+ },
+ "magnetite": {
+  "ar": "ماجنتيت",
+  "en": "Magnetite"
+ },
+ "malachite": {
+  "ar": "مالاكيت",
+  "en": "Malachite"
+ },
+ "marble": {
+  "ar": "رخام",
+  "en": "Marble"
+ },
+ "muscovite": {
+  "ar": "مسكوفيت",
+  "en": "Muscovite"
+ },
+ "orthoclase": {
+  "ar": "أورثوكلاز",
+  "en": "Orthoclase"
+ },
+ "pegmatite": {
+  "ar": "بجماتيت",
+  "en": "Pegmatite"
+ },
+ "peridotite": {
+  "ar": "بيريدوتيت",
+  "en": "Peridotite"
+ },
+ "phyllite": {
+  "ar": "فيليت",
+  "en": "Phyllite"
+ },
+ "plagioclase": {
+  "ar": "بلاجيوكليز",
+  "en": "Plagioclase"
+ },
+ "pyrite": {
+  "ar": "بيريت",
+  "en": "Pyrite"
+ },
+ "quartz": {
+  "ar": "كوارتز",
+  "en": "Quartz"
+ },
+ "quartzite": {
+  "ar": "كوارتزايت",
+  "en": "Quartzite"
+ },
+ "rhyolite": {
+  "ar": "ريوليت",
+  "en": "Rhyolite"
+ },
+ "sandstone": {
+  "ar": "حجر رملي",
+  "en": "Sandstone"
+ },
+ "schist": {
+  "ar": "شست",
+  "en": "Schist"
+ },
+ "serpentinite": {
+  "ar": "سربنتينيت",
+  "en": "Serpentinite"
+ },
+ "shale": {
+  "ar": "طفلة",
+  "en": "Shale"
+ },
+ "siltstone": {
+  "ar": "غرينيت",
+  "en": "Siltstone"
+ },
+ "slate": {
+  "ar": "اردواز",
+  "en": "Slate"
+ },
+ "sphalerite": {
+  "ar": "سفاليريت",
+  "en": "Sphalerite"
+ },
+ "sulfur": {
+  "ar": "كبريت",
+  "en": "Sulfur"
+ },
+ "syenite": {
+  "ar": "سيينايت",
+  "en": "Syenite"
+ },
+ "wolframite": {
+  "ar": "ولفراميت",
+  "en": "Wolframite"
+ }
+}

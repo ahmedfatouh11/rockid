@@ -1,0 +1,352 @@
+{
+ "rocks": [
+  {
+   "id": "granite",
+   "sections": {
+    "where": [
+     {
+      "t": "تظهر مكاشف الجرانيت عادةً صخورًا بارزة مستديرة القمة، وقبابًا وكتلًا مستديرة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُباع الجرانيت حجر بناء وتكسية، وهو الثاني بعد الحجر الجيري في وزن الحجر المنحوت المباع أو المستعمل في الولايات المتحدة.",
+      "k": [
+       "u1"
+      ]
+     },
+     {
+      "t": "ويوفر الجرانيت نحو ١٤٪ من الحجر المكسّر المنتج في الولايات المتحدة عام ٢٠٢٥، ركامًا للبناء.",
+      "k": [
+       "u2"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Granite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Granite"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Dimension)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-dimension.pdf"
+    ],
+    "u2": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Crushed)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-crushed.pdf"
+    ]
+   }
+  },
+  {
+   "id": "granodiorite",
+   "sections": {
+    "where": [
+     {
+      "t": "يتوضع الجرانوديوريت في باتوليتات من نوع الأنديز عند هوامش الصفائح المتقاربة، كما في باتوليت كوهستان على الحد الفاصل بين الصفيحتين الهندية والأوراسية.",
+      "k": [
+       "p1"
+      ]
+     },
+     {
+      "t": "ويتصلب الجرانوديوريت في باتوليتات وكتل صغيرة تحت السطح.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "p1": [
+     "Khan and others, Tectonics, 1999",
+     "https://doi.org/10.1029/1999tc900042"
+    ],
+    "w1": [
+     "Wikipedia, Granodiorite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Granodiorite"
+    ]
+   }
+  },
+  {
+   "id": "diorite",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد الديوريت في أحزمة بناء الجبال عند هوامش القارات.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "ويكوّن الديوريت باتوليتات من أقدم الوحدات الجوفية في تيرين ما قبل الكمبري.",
+      "k": [
+       "u1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "اشتُغل الديوريت حجرًا زخرفيًّا منذ عصور ما قبل التاريخ.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Diorite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Diorite"
+    ],
+    "u1": [
+     "USGS Professional Paper 1131",
+     "https://doi.org/10.3133/pp1131"
+    ]
+   }
+  },
+  {
+   "id": "gabbro",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد الجابرو في الأجسام الجوفية، أي صخرًا متداخلًا خشن الحبيبات.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "ويتوضع الجابرو مع الديوريت والجرانوديوريت في باتوليتات من نوع الأنديز.",
+      "k": [
+       "p1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Gabbro، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Gabbro"
+    ],
+    "p1": [
+     "Khan and others, Tectonics, 1999",
+     "https://doi.org/10.1029/1999tc900042"
+    ]
+   }
+  },
+  {
+   "id": "basalt",
+   "sections": {
+    "where": [
+     {
+      "t": "ثار البازلت في مقاطعات بازلت الفيضانات القارية، ومن حالاتها المصوّرة مصائد الدكن في الهند.",
+      "k": [
+       "p1"
+      ]
+     },
+     {
+      "t": "ويشيع البازلت أيضًا حول أقواس البراكين، خصوصًا حيث تكون القشرة رقيقة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يوفر البازلت المقلع حجرًا مكسرًا نحو ٦٪ من الحجر المكسّر المنتج في الولايات المتحدة.",
+      "k": [
+       "u1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "p1": [
+     "Keller and others, Science, 2010",
+     "https://doi.org/10.1126/science.1177265"
+    ],
+    "w1": [
+     "Wikipedia, Basalt، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Basalt"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Crushed)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-crushed.pdf"
+    ]
+   }
+  },
+  {
+   "id": "andesite",
+   "sections": {
+    "where": [
+     {
+      "t": "الأنديزيت مميز لهوامش الصفائح المتقاربة.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "ويغزر الأنديزيت في جبال الأنديز، ومنها اشتُق اسمه.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Andesite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Andesite"
+    ]
+   }
+  },
+  {
+   "id": "rhyolite",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد الريوليت في قباب اللابة والسدادات البركانية والقواطع والبريشيات.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "وكثير من ثورات الريوليت شديدة الانفجار، فهو يوجد أكثر ما يوجد راسبًا بركانيًّا فتاتيًّا لا تدفق لابة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "قُلع الريوليت على نطاق واسع في شرق بنسلفانيا وجبال بوستون لأدوات وسلاح ما قبل التاريخ.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Rhyolite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Rhyolite"
+    ]
+   }
+  },
+  {
+   "id": "pegmatite",
+   "sections": {
+    "where": [
+     {
+      "t": "أكثر هذه البغماتيتات ذات التوقيع NYF لا يرتبط بجرانيت أب، بل يوجد في تيرينات متحولة عالية الدرجة.",
+      "k": [
+       "p1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "تُستكشف البغماتيتات وتُعدّن مصدرًا لمواد أولية نادرة العناصر لتقنيات الطاقة النظيفة.",
+      "k": [
+       "p2"
+      ]
+     },
+     {
+      "t": "والفلسبار، وهو المعدن الأساسي في كثير من البغماتيتات، يُنتج صاهرًا للزجاج والخزف.",
+      "k": [
+       "u1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "p1": [
+     "Van Lichtervelde and others, The Canadian Mineralogist, 2017",
+     "https://doi.org/10.3749/canmin.1600075"
+    ],
+    "p2": [
+     "Kaeter and others, Ore Geology Reviews, 2022",
+     "https://doi.org/10.1016/j.oregeorev.2022.105155"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Feldspar and Nepheline Syenite",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-feldspar.pdf"
+    ]
+   }
+  },
+  {
+   "id": "peridotite",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد البيريدوتيت في الأفيوليتات، وهي شرائح مرفوعة من القشرة المحيطية والوشاح الأعلى، كما في أفيوليت سمائل في عُمان.",
+      "k": [
+       "p1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُستهلك الأوليفين، وهو المعدن الأساسي في البيريدوتيت والدونيت، مادةً حرارية.",
+      "k": [
+       "u1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "p1": [
+     "Kelemen and Matter, PNAS, 2008",
+     "https://doi.org/10.1073/pnas.0805794105"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Magnesium Compounds",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-magnesium-compounds.pdf"
+    ]
+   }
+  },
+  {
+   "id": "syenite",
+   "sections": {
+    "where": [
+     {
+      "t": "يكوّن السيانيت النيفيليني بلوتونات في مجمعات قلوية، وهنا توضع أثناء دفع كتلة فوق أخرى.",
+      "k": [
+       "p1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُنتج السيانيت النيفيليني ويُستعمل صاهرًا في الزجاج والخزف.",
+      "k": [
+       "u1"
+      ]
+     },
+     {
+      "t": "واستُعمل السيانيت حجر بناء في مصر القديمة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "p1": [
+     "Tectonics, 2007",
+     "https://doi.org/10.1029/2006tc002005"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Feldspar and Nepheline Syenite",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-feldspar.pdf"
+    ],
+    "w1": [
+     "Wikipedia, Syenite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Syenite"
+    ]
+   }
+  }
+ ]
+}
