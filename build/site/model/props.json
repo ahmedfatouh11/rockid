@@ -1,0 +1,354 @@
+{
+ "andesite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "massive"
+ },
+ "apatite": {
+  "kind": "mineral",
+  "hardness": "medium",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "weak",
+  "lustre": "nonmetallic"
+ },
+ "basalt": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "massive"
+ },
+ "calcite": {
+  "kind": "mineral",
+  "hardness": "medium",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "strong",
+  "lustre": "nonmetallic"
+ },
+ "chert": {
+  "kind": "rock",
+  "class": "رسوبية",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "any",
+  "structure": "massive"
+ },
+ "chromite": {
+  "kind": "mineral",
+  "hardness": "hard",
+  "streak": "coloured",
+  "magnet": "yes",
+  "acid": "none",
+  "lustre": "metallic"
+ },
+ "coal": {
+  "kind": "rock",
+  "class": "رسوبية",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "massive"
+ },
+ "copper": {
+  "kind": "mineral",
+  "hardness": "soft",
+  "streak": "coloured",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "metallic"
+ },
+ "diorite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "medium",
+  "acid": "none",
+  "shade": "light",
+  "structure": "crystalline"
+ },
+ "dolostone": {
+  "kind": "rock",
+  "class": "رسوبية",
+  "grain": "fine",
+  "acid": "weak",
+  "shade": "light",
+  "structure": "massive"
+ },
+ "fluorite": {
+  "kind": "mineral",
+  "hardness": "medium",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "gabbro": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "coarse",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "crystalline"
+ },
+ "galena": {
+  "kind": "mineral",
+  "hardness": "soft",
+  "streak": "coloured",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "metallic"
+ },
+ "gneiss": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "coarse",
+  "acid": "none",
+  "shade": "any",
+  "structure": "banded"
+ },
+ "gold": {
+  "kind": "mineral",
+  "hardness": "soft",
+  "streak": "coloured",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "metallic"
+ },
+ "granite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "coarse",
+  "acid": "none",
+  "shade": "light",
+  "structure": "crystalline"
+ },
+ "granodiorite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "medium",
+  "acid": "none",
+  "shade": "light",
+  "structure": "crystalline"
+ },
+ "gypsum": {
+  "kind": "mineral",
+  "hardness": "soft",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "halite": {
+  "kind": "mineral",
+  "hardness": "soft",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "hornfels": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "massive"
+ },
+ "limestone": {
+  "kind": "rock",
+  "class": "رسوبية",
+  "grain": "fine",
+  "acid": "strong",
+  "shade": "light",
+  "structure": "massive"
+ },
+ "magnetite": {
+  "kind": "mineral",
+  "hardness": "hard",
+  "streak": "coloured",
+  "magnet": "yes",
+  "acid": "none",
+  "lustre": "metallic"
+ },
+ "malachite": {
+  "kind": "mineral",
+  "hardness": "medium",
+  "streak": "coloured",
+  "magnet": "no",
+  "acid": "strong",
+  "lustre": "nonmetallic"
+ },
+ "marble": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "medium",
+  "acid": "strong",
+  "shade": "light",
+  "structure": "crystalline"
+ },
+ "muscovite": {
+  "kind": "mineral",
+  "hardness": "soft",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "orthoclase": {
+  "kind": "mineral",
+  "hardness": "hard",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "pegmatite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "coarse",
+  "acid": "none",
+  "shade": "light",
+  "structure": "crystalline"
+ },
+ "peridotite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "coarse",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "crystalline"
+ },
+ "phyllite": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "any",
+  "structure": "foliated"
+ },
+ "plagioclase": {
+  "kind": "mineral",
+  "hardness": "hard",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "pyrite": {
+  "kind": "mineral",
+  "hardness": "hard",
+  "streak": "coloured",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "metallic"
+ },
+ "quartz": {
+  "kind": "mineral",
+  "hardness": "hard",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "quartzite": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "light",
+  "structure": "crystalline"
+ },
+ "rhyolite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "light",
+  "structure": "massive"
+ },
+ "sandstone": {
+  "kind": "rock",
+  "class": "رسوبية",
+  "grain": "medium",
+  "acid": "none",
+  "shade": "light",
+  "structure": "clastic"
+ },
+ "schist": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "medium",
+  "acid": "none",
+  "shade": "any",
+  "structure": "foliated"
+ },
+ "serpentinite": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "massive"
+ },
+ "shale": {
+  "kind": "rock",
+  "class": "رسوبية",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "clastic"
+ },
+ "siltstone": {
+  "kind": "rock",
+  "class": "رسوبية",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "any",
+  "structure": "clastic"
+ },
+ "slate": {
+  "kind": "rock",
+  "class": "متحولة",
+  "grain": "fine",
+  "acid": "none",
+  "shade": "dark",
+  "structure": "foliated"
+ },
+ "sphalerite": {
+  "kind": "mineral",
+  "hardness": "medium",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "sulfur": {
+  "kind": "mineral",
+  "hardness": "soft",
+  "streak": "colourless",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ },
+ "syenite": {
+  "kind": "rock",
+  "class": "نارية",
+  "grain": "coarse",
+  "acid": "none",
+  "shade": "light",
+  "structure": "crystalline"
+ },
+ "wolframite": {
+  "kind": "mineral",
+  "hardness": "medium",
+  "streak": "coloured",
+  "magnet": "no",
+  "acid": "none",
+  "lustre": "nonmetallic"
+ }
+}

@@ -133,25 +133,5 @@
   ],
   "why_ar": "حبيبات خضراء زيتونية صغيرة، غالباً في صخر داكن.",
   "why_en": "Small olive-green grains, usually in a dark rock."
- },
- "hornblende": {
-  "en": "Do you see black, elongated prism-shaped crystals?",
-  "ar": "هل ترى بلورات سوداء مستطيلة عمودية الشكل؟",
-  "vals": [
-   "yes",
-   "no"
-  ],
-  "why_ar": "الهورنبلند بلورات سوداء عمودية مستطيلة، تختلف عن رقائق الميكا اللامعة المسطحة.",
-  "why_en": "Hornblende is black, elongated prismatic crystals, unlike flat shiny mica flakes."
- },
- "crystalsize": {
-  "en": "Are individual crystals very large — centimetres across and uneven in size?",
-  "ar": "هل البلورات المفردة كبيرة جدًا — بضعة سنتيمترات ومتفاوتة الحجم؟",
-  "vals": [
-   "very_large",
-   "normal"
-  ],
-  "why_ar": "في البجماتيت تكبر البلورات حتى سنتيمترات وتتفاوت أحجامها؛ في الجرانيت أصغر وأكثر تساويًا.",
-  "why_en": "In pegmatite crystals grow to centimetres and vary in size; in granite they are smaller and more even."
  }
 }

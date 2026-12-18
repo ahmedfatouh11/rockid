@@ -1,15 +1,19 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-bright20261218d';
+<<<<<<< HEAD
+var CACHE = 'rockid-53011d73';
+=======
+var CACHE = 'rockid-53011d73';
+>>>>>>> d78e622f (living backgrounds: a quartz cluster, a cut gem and strata behind the app and the landing)
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
   var html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#FAF7F0;color:#1B2430;' +
+    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#0A0A0B;color:#E9EDEF;' +
     'font:600 17px/1.5 system-ui,sans-serif;text-align:center;padding:24px">' +
     '<div><p style="margin:0 0 6px">Lithos</p>' +
-    '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#55606E">The page could not load. Check the connection, then try again. · لم تُحمَّل الصفحة. تحقق من الاتصال ثم حاول مرة أخرى.</p>' +
-    '<a href="." style="color:#0A5F45;font-size:14px">Try again</a></div></body>';
+    '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#8a8f98">The page could not load. Check the connection, then try again.</p>' +
+    '<a href="." style="color:#A78BFA;font-size:14px">Try again</a></div></body>';
   return new Response(html, {headers:{"Content-Type":"text/html; charset=utf-8"}});
 }
 var PRECACHE = [
@@ -19,13 +23,6 @@ var PRECACHE = [
  "app.css",
  "ui.js",
  "app.js",
- "mineral_index.json",
- "bg.js",
- "auth.js",
- "rock.js",
- "identify.js",
- "features.js",
- "update.js",
  "data.json",
  "photos/s_gabbro.jpg",
  "photos/s_gneiss_garnet.jpg",
@@ -134,15 +131,13 @@ var PRECACHE = [
 ];
 
 self.addEventListener('install', function(e){
-  /* a new build takes over on the next load, without anyone clearing anything: the waiting
-     state is what left phones showing yesterday's shell for hours */
+  // take over as soon as the new worker is ready: a returning visitor must not sit on the old build
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){
-    return Promise.all(PRECACHE.map(function(u){
-      return fetch(u, {cache:'reload'}).then(function(r){ if (r && r.ok) return c.put(u, r); }).catch(function(){});
-    }));
-  }).catch(function(){}));
+    return c.addAll(PRECACHE.map(function(p){ return new Request(p, {cache:'reload'}); }));
+  }).catch(function(){ /* a missing file must not block the install */ }));
 });
+
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
     /* only its own caches: the root worker owns rockid-root-* and must not be wiped from here */

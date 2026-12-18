@@ -46,8 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-bright-bright20261218d";
-let ULIB = { entries: [] }; // declared early: cold deep link to mylib renders before the library section loads
+const BUILD = "b-53011d73";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -67,141 +66,47 @@ S.shot = null;          // {url, w, h} of the photo being analysed, in memory on
 S.regions = null;       // colour regions of that photo
 S.composition = [];     // [{id, pct}] he confirmed from the regions
 
-/* Arabic-first: Lithos starts in Arabic for its first audience (Egyptian
-   universities and Arabic readers everywhere). A saved explicit choice always
-   wins, and the EN / عربي switch sits in the top bar on every screen. */
+// Arabic-first: a phone's browser reports its own UI language, which is often English even
+// when the reader is Arabic, so the app opens in Arabic and the AR / EN switch sits in the
+// top bar. A saved choice wins.
 function browserLang() {
   let list = [];
   try { list = (navigator.languages && navigator.languages.length) ? navigator.languages.slice() : [navigator.language || ""]; } catch (e) { list = []; }
   for (const l of list) if (/^ar\b/i.test(String(l))) return "ar";
-  return "ar"; /* Arabic-first default; English is one tap away and then saved */
+  return "other";
 }
-function detectLang() { return browserLang(); }
+function detectLang() {
+  // Arabic-first for everyone, whatever the phone's own language is: a phone set to English was
+  // handing an Arabic reader an English interface on every screen, and the switch is the only way
+  // to English. A saved explicit choice still wins, in restore().
+  return "ar";
+}
 
 /* the app lives on its dark violet ground. The device's colour scheme does not change that: a phone set
    to light must not hand him a white app he has never seen, so only an explicit choice in Settings is
    allowed to switch it, and there is no default path to light. */
-function curTheme() { return (S.theme === "dark" && S.themeChosen === true) ? "dark" : "light"; } /* bright default; field mode only when chosen */
+function curTheme() { return S.theme === "light" ? "light" : "dark"; }
 
-/* ---------- per-account local partitioning (sync-ready, no backend yet) ----------
-   Specimens, kit and tombstones live in partitions keyed by account id ("guest" when
-   signed out). Signing in claims the guest partition into the account (merge by id);
-   signing out or switching account swaps the visible partition, so one person's
-   samples never show under another's account on a shared device. Records carry
-   ownerId + updatedAt and deletions leave tombstones: the shape a future sync
-   (docs/sync-activation.md) needs, with last-writer-wins by updatedAt. */
-const PART = { owner: "guest", partitions: {} };
-function currentOwner() {
-  const u = window.RockAuth && RockAuth.user();
-  return (u && u.id) ? String(u.id) : "guest";
-}
-function blankPartition() { return { specimens: [], kit: {}, tombstones: [] }; }
-function partitionOf(owner) {
-  if (!PART.partitions[owner]) PART.partitions[owner] = blankPartition();
-  const p = PART.partitions[owner];
-  if (!Array.isArray(p.specimens)) p.specimens = [];
-  if (!p.kit || typeof p.kit !== "object") p.kit = {};
-  if (!Array.isArray(p.tombstones)) p.tombstones = [];
-  return p;
-}
-function applyPartition(owner) {
-  PART.owner = owner;
-  const p = partitionOf(owner);
-  S.specimens = p.specimens;
-  S.kit = p.kit;
-}
-function claimGuest(owner) {
-  if (owner === "guest") return;
-  const guest = partitionOf("guest"), mine = partitionOf(owner);
-  const have = {};
-  mine.specimens.forEach(sp => { have[String(sp.id)] = 1; });
-  guest.specimens.forEach(sp => {
-    if (!have[String(sp.id)]) { sp.ownerId = owner; mine.specimens.push(sp); }
-  });
-  Object.keys(guest.kit).forEach(k => { if (!(k in mine.kit)) mine.kit[k] = guest.kit[k]; });
-  mine.tombstones = mine.tombstones.concat(guest.tombstones).slice(-200);
-  PART.partitions.guest = blankPartition();
-  /* user-library entries claim the same way */
-  try {
-    if (typeof ULIB !== "undefined" && ULIB.entries) {
-      let changed = false;
-      ULIB.entries.forEach(e => { if (!e.ownerId || e.ownerId === "guest") { e.ownerId = owner; changed = true; } });
-      if (changed) ulibStore();
-    }
-  } catch (e) {}
-}
-function ownerChanged(user) {
-  const owner = (user && user.id) ? String(user.id) : "guest";
-  if (owner === PART.owner) return;
-  /* save the outgoing partition's current references first */
-  const out = partitionOf(PART.owner);
-  out.specimens = S.specimens; out.kit = S.kit;
-  claimGuest(owner);
-  applyPartition(owner);
-  S.chat = chatLoad();
-  persist();
-  if (owner === "guest" && NAV_GUARDED[S.route]) navTo("signin", { replace: true });
-  else if (typeof render === "function") render();
-}
-function tombstone(kind, id) {
-  const p = partitionOf(PART.owner);
-  p.tombstones.push({ id: String(id), kind: kind, ownerId: PART.owner, deletedAt: new Date().toISOString() });
-  p.tombstones = p.tombstones.slice(-200);
-}
 function persist() {
   try {
-    const p = partitionOf(PART.owner);
-    p.specimens = S.specimens; p.kit = S.kit;
-    /* specimens/kit mirror the current partition for older builds and backup tools */
-    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, themeChosen: S.themeChosen === true, prefsV: 3, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
-    if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner); if (r && r.catch) r.catch(function () {}); }
-    return true;
-  } catch (e) { return false; }
+    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, key: S.key, model: S.model }));
+    if (window.RockDB) RockDB.syncState({ specimens: S.specimens, kit: S.kit });
+  } catch (e) { /* private mode: keep working, just do not persist */ }
 }
 function restore() {
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     /* an explicit choice wins over the device language, on every load and every route */
-    /* prefsV<3 choices predate the bright release and were often set by old
-       defaults, not by the person: reset once to light/Arabic (Ahmed's phone
-       stayed dark/English after bf290d5 because restore honoured them). */
-    const fresh = r.prefsV === 3;
-    S.lang = (fresh && r.langChosen === true && (r.lang === "en" || r.lang === "ar")) ? r.lang : detectLang();
-    S.theme = (fresh && (r.theme === "light" || r.theme === "dark")) ? r.theme : "light"; S.themeChosen = fresh && r.themeChosen === true;
-    S.langChosen = fresh && r.langChosen === true;
+    S.lang = (r.langChosen === true && r.lang === "en") ? "en" : "ar";
+    S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
+    S.langChosen = r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
-    const normSpecimens = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object").map(x => {
-      const sp = Object.assign({}, x,
-        { id: String(x.id != null ? x.id : Date.now() + Math.random()), tests: Object.assign({}, x.tests || {}) });
-      /* legacy records stored only display names; recover the type id by exact name
-         match so the notebook row can open the type. No match stays null, never guessed. */
-      if (!sp.typeId) {
-        const hitM = MIN.concat(D.tier2 || []).find(z => z.en === sp.resultEn || z.ar === sp.result);
-        const hitR = !hitM && ROCKS_ALL.find(z => z.en === (sp.resultEn || sp.result) || z.ar === sp.result);
-        if (hitM) { sp.typeId = hitM.id; sp.typeKind = "m"; }
-        else if (hitR) { sp.typeId = hitR.id; sp.typeKind = "r"; }
-        else { sp.typeId = null; sp.typeKind = null; }
-      }
-      return sp;
-    });
-    if (r.partitions && typeof r.partitions === "object") {
-      for (const owner in r.partitions) {
-        const p = r.partitions[owner] || {};
-        PART.partitions[owner] = { specimens: normSpecimens(p.specimens),
-          kit: (p.kit && typeof p.kit === "object") ? p.kit : {},
-          tombstones: Array.isArray(p.tombstones) ? p.tombstones : [] };
-      }
-    } else {
-      /* legacy single-owner storage becomes the current account's (or guest's) partition */
-      const owner = currentOwner();
-      PART.partitions[owner] = { specimens: normSpecimens(r.specimens),
-        kit: (r.kit && typeof r.kit === "object") ? r.kit : {}, tombstones: [] };
-    }
-    applyPartition(currentOwner());
+    if (Array.isArray(r.specimens)) S.specimens = r.specimens;
+    if (r.kit && typeof r.kit === "object") S.kit = r.kit;
     if (typeof r.key === "string") S.key = r.key;
     if (typeof r.model === "string" && r.model && DEAD_MODELS.indexOf(r.model) < 0) S.model = r.model;
   } catch (e) {
-    S.lang = detectLang();
+    S.lang = "ar";
   }
 }
 
@@ -235,7 +140,7 @@ function labs(kind, str) {            // "uneven,earthy" -> two labels
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-function fmt(n) { return String(n); }
+function fmt(n) { return String(n).replace(".", ar() ? "٫" : "."); }
 
 /* ---------- mineral engine (same rules as the app) ---------- */
 const W = { hardness: 3.0, streak: 2.6, magnet: 2.2, acid: 2.2, heft: 2.2, lustre: 1.6, fracture: 0.7, sg: 3.0, grain: 0.4 };
@@ -1074,7 +979,7 @@ function viewDescribe() {
   let h = '<div class="grid wide"><section class="panel">';
   h += '<h2>' + esc(t("desc_title")) + '</h2><p class="small">' + esc(t("desc_lead")) + '</p>';
   const micOK = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-  h += '<div class="fieldwrap"><textarea aria-label="' + esc(t("desc_title")) + '" id="rockid-desc" name="rockid-desc" class="bigfield" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
+  h += '<div class="fieldwrap"><textarea id="rockid-desc" name="rockid-desc" class="bigfield" rows="4" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" oninput="App.descText(this.value)" placeholder="' +
        esc(t("desc_ph")) + '">' + esc(d.text) + '</textarea>' +
        (micOK ? '<button class="fmic" type="button" aria-label="' + esc(L("تكلّم بالوصف", "Speak the description")) + '" onclick="App.descMic()">' +
          '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' : '') +
@@ -1140,9 +1045,6 @@ function viewDescAnswer() {
       });
       const miss = g.missing || [];
       if (miss.length) h += '<p class="small">' + esc(t("desc_gem_missing")) + ': ' + esc(miss.join(" · ")) + '</p>';
-      else if (g.enough === false) h += '<p class="small">' + esc(L("الوصف وحده لا يكفي للفصل بين الاحتمالات؛ اختبار ميداني أو صورة أوضح قد يحسم.",
-        "The description alone cannot separate the candidates; a field test or a clearer photo may settle it.")) + '</p>';
-      if (g.note) h += '<p class="small"><b>' + esc(L("ما لا يقوله الوصف:", "What the description cannot tell:")) + '</b> ' + esc(g.note) + '</p>';
     }
     h += '<p class="small">' + esc(t("desc_via_gemini")) + '</p>';
   } else if (d.weak && !S.key) {
@@ -1165,8 +1067,8 @@ function descPrompt(text, ranked) {
     "Their description: \"" + text + "\"\n" +
     "A local matcher over a fixed library of Egyptian minerals and rocks ranked these, with a crude fit percentage: " + cands + ".\n" +
     "Answer in " + lang + ".\n" +
-    "Reply with JSON only, no markdown: {\"enough\":true,\"candidates\":[{\"name\":\"type from the library if it fits\",\"reason\":\"one short line\"}],\"missing\":[\"a field test or observation that would separate them\"],\"note\":\"what the description cannot tell\"}\n" +
-    "At most three candidates, best first. If the description cannot separate them, set enough to false, name what is missing, and say plainly in note what the words cannot settle. " +
+    "Reply with JSON only, no markdown: {\"enough\":true,\"candidates\":[{\"name\":\"type from the library if it fits\",\"reason\":\"one short line\"}],\"missing\":[\"a field test or observation that would separate them\"]}\n" +
+    "At most three candidates, best first. If the description cannot separate them, set enough to false and name what is missing. " +
     "Never invent a certainty you do not have: this is a match from words, not a lab result.";
 }
 
@@ -1207,7 +1109,7 @@ async function descAskGemini(tok) {
     }
   }
   d.busy = false;
-  d.err = unknown ? t("ai_nomodel") : (last === "429" ? t("ai_quota") : t("ai_busy"));
+  d.err = unknown ? t("ai_nomodel") : t("ai_busy");
   render();
 }
 
@@ -1222,26 +1124,20 @@ const SESSION_KEY = "rockid.session.v1";
    is allowed to keep a thread, and until accounts exist that thread is kept on this device and
    is labelled as such - nothing is claimed to be on a server. */
 function signedIn() {
-  if (window.RockAuth && RockAuth.user()) return true;
-  try { const o = JSON.parse(localStorage.getItem("rockid.auth.v1") || "null"); return !!(o && o.access); }
+  try { const o = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); return !!(o && o.name); }
   catch (e) { return false; }
 }
-function chatKey() { return CHAT_KEY + "." + currentOwner(); }
 function chatLoad() {
   if (!signedIn()) return { msgs: [], ctx: null };
   try {
-    /* legacy unpartitioned thread moves to the signed-in account once, then is gone */
-    const legacy = localStorage.getItem(CHAT_KEY);
-    if (legacy && !localStorage.getItem(chatKey())) localStorage.setItem(chatKey(), legacy);
-    if (legacy) localStorage.removeItem(CHAT_KEY);
-    const o = JSON.parse(localStorage.getItem(chatKey()) || "{}");
+    const o = JSON.parse(localStorage.getItem(CHAT_KEY) || "{}");
     if (o && Array.isArray(o.msgs)) return { msgs: o.msgs.slice(-40), ctx: o.ctx || null };
   } catch (e) { /* private mode: keep the thread in memory */ }
   return { msgs: [], ctx: null };
 }
 function chatSave() {
   if (!signedIn()) { try { localStorage.removeItem(CHAT_KEY); } catch (e) { /* nothing */ } return; }
-  try { localStorage.setItem(chatKey(), JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
+  try { localStorage.setItem(CHAT_KEY, JSON.stringify({ msgs: S.chat.msgs.slice(-40), ctx: S.chat.ctx })); } catch (e) { /* nothing to do */ }
 }
 
 function chatCtxBlock() {
@@ -1322,9 +1218,7 @@ function chatPrompt(askText) {
     "and the app prints the library photographs of any type you name directly under your reply. So never say you cannot send, show or display images, " +
     "never call yourself text-only, and never open with a disclaimer about what you are or what you lack. If he asks what you can do, say that plainly " +
     "and then answer the question.\n" +
-    "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result. " +
-    "When an identification is uncertain, end with one plain line naming what is missing and the test or observation that would settle it, in the answer's language.\n" +
-    "GROUNDING: when a library entry below covers the type, prefer its values and say they come from the Lithos encyclopedia entry for that type. Never invent a citation, a source, a page or a measurement. If you are unsure, say what is uncertain and name the field test (hardness, streak, magnet, acid only where safe) or lab test that would settle it, rather than naming a type definitively from a photo alone.\n" +
+    "Never invent certainty. If a question needs a test or a lab, say which test would settle it. This is field guidance, not a lab result.\n" +
     "Answer fully from your own knowledge; the library entries below are extra reference for the types they cover, and for those types their hardness, streak, lustre, formula and gravity are authoritative. " +
     "Never refuse a question because the library lacks it, and never claim a type is in the library when it is not. Where the library does cover a type, do not contradict it: if you believe it is wrong, say so as a fault to check rather than smoothing it over.\n" +
     chatLibraryContext((S.chat.msgs.filter(m => m.role === "me").slice(-1)[0] || {}).text || "") +
@@ -1386,23 +1280,16 @@ async function chatAskGemini(tok) {
       const sys = chatPrompt(lastUser) + (forced
         ? "\nSTOP. The previous reply came back in the wrong language. Write the answer again, now, entirely in Arabic as written in Egypt. Not one English sentence, not one English heading."
         : "");
-      const ctl = window.AbortController ? new AbortController() : null;
-      S.chatAbort = ctl;
-      const timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 60000) : null;
-      let r;
-      try {
-        r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
-          ":generateContent?key=" + encodeURIComponent(S.key), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: ctl ? ctl.signal : undefined,
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sys }] },
-            contents: hist,
-            generationConfig: { maxOutputTokens: 600 }   // a short answer by default, not an essay
-          })
-        });
-      } finally { if (timer) clearTimeout(timer); }
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+        ":generateContent?key=" + encodeURIComponent(S.key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: sys }] },
+          contents: hist,
+          generationConfig: { maxOutputTokens: 600 }   // a short answer by default, not an essay
+        })
+      });
       let j = null;
       try { j = await r.json(); } catch (e) { j = null; }
       if (tok !== S.req) return;
@@ -1424,53 +1311,31 @@ async function chatAskGemini(tok) {
       return;
     } catch (e) {
       if (tok !== S.req) return;
-      if (e && e.name === "AbortError") {
-        c.busy = false;
-        c.err = S.chatStopped
-          ? L("أوقفتَ الرد. سؤالك محفوظ، ويمكنك إعادة المحاولة.", "You stopped the reply. Your question is kept; you can retry.")
-          : L("طال الانتظار دون رد (60 ثانية). تحقق من الاتصال وأعد المحاولة؛ سؤالك محفوظ.",
-              "No answer within 60 seconds. Check the connection and retry; your question is kept.");
-        S.chatStopped = false; render(); return;
-      }
       last = String(e && e.message ? e.message : e); unknown = false;
-      if (navigator && navigator.onLine === false) {
-        c.busy = false;
-        c.err = L("لا اتصال بالإنترنت الآن. سؤالك محفوظ هنا؛ أعد المحاولة عند عودة الاتصال، أو أكمل بالموسوعة والاختبارات دون اتصال.",
-                  "No internet connection right now. Your question is kept here; retry when you are back online, or carry on with the encyclopedia and tests offline.");
-        render(); return;
-      }
     }
   }
   c.busy = false;
-  c.err = unknown ? t("ai_nomodel") : (last === "429" ? t("ai_quota") : t("ai_busy"));
+  c.err = unknown ? t("ai_nomodel") : t("ai_busy");
   render();
 }
 
-function chatScroll(force) {
+function chatScroll() {
   const el = document.getElementById("chatscroll");
-  if (!el) return;
-  const near = el.scrollHeight - el.scrollTop - el.clientHeight < 160;
-  if (force || near || el.scrollTop === 0) el.scrollTop = el.scrollHeight;
+  if (el) el.scrollTop = el.scrollHeight;
 }
 
 const CHAT_IDEA_GROUPS = [
   { id: "specimen", items: [
-    ["اشرح لي نتيجة التعرّف هذه، وما الاختبار الذي يحسمها؟", "Explain this identification result, and which test would settle it?"],
     ["ما الفرق بين الجرانيت والريوليت؟", "What is the difference between granite and rhyolite?"],
-    ["كيف أفرّق بين الكالسيت والكوارتز بالعين؟", "How do I tell calcite from quartz by eye?"],
-    ["قارن بين الجابرو والدوليريت في النسيج والمعادن", "Compare gabbro and dolerite: texture and minerals"]
+    ["كيف أفرّق بين الكالسيت والكوارتز بالعين؟", "How do I tell calcite from quartz by eye?"]
   ] },
   { id: "tests", items: [
-    ["كيف أختبر الصلابة في الحقل بأمان؟", "How do I test hardness in the field, safely?"],
-    ["ما معنى الانفصال البلوري؟", "What does cleavage mean?"],
-    ["متى أستخدم اختبار الحمض، وما احتياطات السلامة؟", "When do I use the acid test, and what are the safety precautions?"],
-    ["كيف أفرّق بين المخدش ولون المعدن نفسه؟", "How is streak different from the mineral's own colour?"]
+    ["كيف أختبر القساوة في الحقل؟", "How do I test hardness in the field?"],
+    ["ما معنى الانفصال البلوري؟", "What does cleavage mean?"]
   ] },
   { id: "library", items: [
     ["كيف يتكوّن الملاكيت؟", "How does malachite form?"],
-    ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"],
-    ["اشرح الفرق بين الصخور النارية الجوفية والسطحية بمثالين", "Explain intrusive vs extrusive igneous rocks with two examples"],
-    ["ما أهم معادن صخور القاعدة في مصر؟", "What are the key basement-rock minerals in Egypt?"]
+    ["ما الذي يدلّ على تكوين رسوبي في الحقل؟", "What tells you a formation is sedimentary in the field?"]
   ] }
 ];
 
@@ -1486,13 +1351,6 @@ function chatFormat(t) {
        .replace(/\\_/g, "_");
   s = s.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/__([^_\n]+)__/g, "<b>$1</b>");
   s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
-  s = s.replace(/^#{1,4}\s+(.+)$/gm, "<b>$1</b>");
-  s = s.replace(/(^|\n)((?:\|[^\n]*\|\n?)+)/g, function (m, pre, block) {
-    const rows = block.trim().split("\n").filter(r => !/^\|[\s:|-]+\|$/.test(r.trim()));
-    if (rows.length < 2) return m;
-    const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => "<td>" + c.trim() + "</td>").join("");
-    return pre + '<table class="chattable">' + rows.map(r => "<tr>" + cells(r) + "</tr>").join("") + "</table>";
-  });
   s = s.replace(/^\s*[-*•]\s+/gm, "• ").replace(/^\s*\d+[.)]\s+/gm, "• ");
   return s.replace(/\n{3,}/g, "\n\n").replace(/\n/g, "<br>");
 }
@@ -1509,9 +1367,6 @@ function chatDay(ms) {
 function viewChat() {
   const c = S.chat;
   let h = '<div class="chatwrap">';
-  h += '<div class="chatbar"><h1 class="chattitle">' + esc(L("مساعد Lithos", "Lithos assistant")) + '</h1>' +
-    (c.msgs.length ? '<button class="btn ghost sm" onclick="App.chatClear()">' +
-      esc(L("محادثة جديدة", "New chat")) + '</button>' : '') + '</div>';
   if (c.ctx) {
     const o = (c.ctx.kind === "r" ? ROCKS : MIN).filter(z => z.id === c.ctx.id)[0];
     if (o) h += '<div class="ctxchip"><span>' + esc(t("chat_ctx", { n: nm(o) })) + '</span>' +
@@ -1521,11 +1376,11 @@ function viewChat() {
   if (!c.msgs.length) {
     h += '<p class="small">' + esc(t("chat_empty")) + '</p><div class="chips ideas">';
     const g = S.chat.ctx ? CHAT_IDEA_GROUPS[0] : (S.backRoute === "identify" ? CHAT_IDEA_GROUPS[1] : CHAT_IDEA_GROUPS[2]);
-    for (const q of g.items) h += '<button class="chip idea" onclick="App.chatChip(\'' + esc(L(q[0], q[1])).replace(/'/g, "&#39;") + '\')">' + esc(L(q[0], q[1])) + '</button>';
+    for (const q of g.items) h += '<button class="chip idea" onclick="App.chatChip(\'' + q[0] + '\')">' + esc(L(q[0], q[1])) + '</button>';
     h += '</div>';
   }
-  let lastDay = null, mi = -1;
-  for (const m of c.msgs) { mi++;
+  let lastDay = null;
+  for (const m of c.msgs) {
     const ms = (m && m.ts) || Date.now();
     const dk = new Date(ms).toDateString();
     if (dk !== lastDay) { lastDay = dk; h += '<div class="daydiv">' + esc(chatDay(ms)) + '</div>'; }
@@ -1542,66 +1397,44 @@ function viewChat() {
         h += '</div>';
       }
     }
-    if (m.role !== "me") h += '<div class="bubacts"><button class="btn ghost sm" onclick="App.chatCopy(' + mi + ')">' +
-      esc(L("نسخ", "Copy")) + '</button>' +
-      (mi === c.msgs.length - 1 && !c.busy ? '<button class="btn ghost sm" onclick="App.chatRegen()">' +
-        esc(L("إعادة توليد", "Regenerate")) + '</button>' : '') + '</div>';
     h += '<time>' + chatHM(m) + (m.role === "me" ? ' <span class="ticks">✓✓</span>' : '') + '</time></div>';
   }
-  if (c.busy) h += '<div class="bub ai" role="status" aria-live="polite"><span class="small">' + esc(t("chat_thinking")) + '</span>' +
-    ' <button class="btn ghost sm" onclick="App.chatStop()">' + esc(L("إيقاف", "Stop")) + '</button></div>';
-  if (c.err) h += '<div class="bub ai err" role="alert">' + esc(c.err) +
-    '<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">' +
-    (c.msgs.some(m => m.role === "me") ? '<button class="btn ghost sm" onclick="App.chatRetry()">' + esc(t("ai_retry")) + '</button>' : '') +
-    '<button class="btn ghost sm" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button></div></div>';
+  if (c.busy) h += '<div class="bub ai"><span class="small">' + esc(t("chat_thinking")) + '</span></div>';
+  if (c.err) h += '<div class="bub ai err">' + esc(c.err) + '</div>';
   h += '</div>';
   h += '<div class="composer"><div class="crow">' +
-    '<textarea id="rockid-chat-in" dir="' + (ar() ? "rtl" : "ltr") + '" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" aria-label="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)" onkeydown="App.chatKey(event)"></textarea>' +
+    '<textarea id="rockid-chat-in" dir="' + (ar() ? "rtl" : "ltr") + '" name="rockid-chat-in" rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("chat_ph")) + '" oninput="App.chatGrow(this)"></textarea>' +
     '<button class="send" data-empty="1" aria-pressed="false" onclick="App.chatAct()" aria-label="' + esc(t("chat_send")) + '">' +
     '<svg class="arw" viewBox="0 0 24 24"><path d="M12 20V5"></path><path d="M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
     '<svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>' +
     '</div>' +
-    '<p class="chatfoot">' + esc(signedIn()
-      ? L("المحادثة محفوظة على هذا الجهاز فقط. الردود إرشاد ميداني، لا نتيجة مخبرية.",
-          "This chat is kept on this device only. Answers are field guidance, not a lab result.")
-      : L("المحادثة مؤقتة ولا تُحفظ. الردود إرشاد ميداني، لا نتيجة مخبرية.",
-          "The conversation is temporary and is not saved. Answers are field guidance, not a lab result.")) + '</p></div></div>';
+    '<p class="chatfoot">' + esc(L("المحادثة مؤقتة ولا تُحفظ.", "The conversation is temporary and is not saved.")) + '</p></div></div>';
   return h;
 }
 
+const HERO_CUBE = '<svg width="96" height="96" viewBox="0 0 48 48" fill="none"><path d="M24 4 L41 14 L41 34 L24 44 L7 34 L7 14 Z" fill="#A98BF2"/><path d="M24 4 L41 14 L24 24 L7 14 Z" fill="#fff" opacity="0.22"/><path d="M24 24 L41 14 L41 34 L24 44 Z" fill="#000" opacity="0.18"/></svg>';
 function viewHome() {
-  let h = '<div class="hero herocard">';
-  h += '<div class="herophoto"><img src="photos/m_azurite.jpg" alt="' +
-    esc(L("عينة أزوريت زرقاء", "Blue azurite specimen")) + '" loading="eager" decoding="async">' +
-    '<span class="herotag">' + esc(L("أزوريت · Azurite", "Azurite · أزوريت")) + '</span></div>';
-  h += '<div class="herotx">';
+  let h = '<div class="hero herocard"><span class="herocube" aria-hidden="true">' + HERO_CUBE + '</span>';
   h += '<h1>' + esc(t("home_capture")) + '</h1>';
+  h += '<div class="leadbox">';
   h += '<p>' + esc(t("home_lead_short")) + '</p>';
   if (S.notice) h += '<p class="small">' + esc(S.notice) + '</p>';
-  if (S.flash) h += '<p class="small" role="alert" style="color:var(--bad)">' + esc(S.flash) + '</p>';
+  if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
+  h += '</div>';
   h += '<div class="btns">';
   h += '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>';
-  h += '<div class="sub">';
   h += '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>';
   h += '<button class="btn ghost big" onclick="App.describe()"><span class="grp"><span class="bi">' + ICO.spark + '</span><span class="btxt">' + esc(t("ask_lithos")) + '</span></span></button>';
-  h += '</div></div>';
-  h += '<ol class="homesteps" aria-label="' + esc(t("how_title")) + '">' +
-    '<li><b>1</b><span><strong>' + esc(t("how_1b")) + '</strong> ' + esc(t("how_1")) + '</span></li>' +
-    '<li><b>2</b><span><strong>' + esc(t("how_2b")) + '</strong> ' + esc(t("how_2")) + '</span></li>' +
-    '<li><b>3</b><span><strong>' + esc(t("how_3b")) + '</strong> ' + esc(t("how_3")) + '</span></li></ol>';
-  h += '<p class="small homenote">' + esc(t("home_note_short")) + '</p>';
-  h += '</div></div>';
+  h += '</div>';
+  h += '</div>';
+  const dr = (route, col, title, sub) => '<button class="drow" onclick="App.' + (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' +
+    '<span class="tico" aria-hidden="true">' + treeCube(col) + '</span><span class="tmain"><b>' + esc(title) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
+    '<span class="chev">' + ICO.chev + '</span></button>';
   const ent = CNT().entries;
-  const dc = (route, icon, title, sub) => '<button class="destcard" onclick="App.' +
-    (route === "enc" ? "tab('enc')" : "go('" + route + "')") + '">' + icon +
-    '<b>' + esc(title) + '</b><span>' + esc(sub) + '</span></button>';
-  h += '<section class="destgrid" aria-label="' + esc(L("وجهات رئيسية", "Main destinations")) + '">' +
-    dc("enc", ICO.book, L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا موثقًا", ent + " sourced entries")) +
-    dc("learn", ICO.spark, L("تعلّم واكتشف", "Learn & discover"), L("تحدي اليوم ومسارات قصيرة", "Daily challenge and short paths")) +
-    dc("workspace", ICO.users, L("مساحة النقاش", "Discussion workspace"), L("طلاب ودكاترة ومعيدون", "Students, professors and TAs")) +
-    dc("mylib", ICO.box, L("عيناتي", "My samples"), t("nb_count", { n: S.specimens.length })) +
-    '</section>';
-  if (window.LithosFeatures && LithosFeatures.homeExtras) h += LithosFeatures.homeExtras();
+  h += '<section class="howto dest">' +
+    dr("enc", "x", L("الموسوعة", "Encyclopedia"), L(ent + " مدخلًا", ent + " entries")) +
+    dr("notebook", "رسوبية", L("دفتر العينات", "Sample notebook"), t("nb_count", { n: S.specimens.length })) +
+    dr("map", "m", L("الخريطة الجيولوجية", "Geological map"), L("تكوينات مصر", "Egypt formations")) + '</section>';
   return h;
 }
 
@@ -1713,10 +1546,7 @@ function qhit(q,hay){return qscore(q,hay)>0}
 var HAY = new Map();
 function hayOf(x, parts) {
   var h = HAY.get(x);
-  if (h === undefined) {
-    h = nzs((parts || []).concat([x.alias || "", x.ar || "", x.en || "", x.id || ""]).join(" "));
-    HAY.set(x, h);
-  }
+  if (h === undefined) { h = nzs((parts || []).join(" ")); HAY.set(x, h); }
   return h;
 }
 function rankHits(list, partsOf) {
@@ -1736,9 +1566,7 @@ function rockFiltered() {
 }
 function mineralListHTML(list) {
   let h = "";
-  const limit = S.libLimit || 60;
-  const shown = list.slice(0, limit);
-  for (const m of shown) {
+  for (const m of list) {
     h += '<button class="item" onclick="App.openMineral(\'' + m.id + '\')">' + thumb(m.id, "thumb") +
       '<span><b>' + esc(nm(m)) + '</b><br><span class="small">' + esc(ar() ? m.en : m.ar) + ' \u00b7 ' + esc(m.formula) + '</span></span></button>';
   }
@@ -1746,11 +1574,7 @@ function mineralListHTML(list) {
     h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
       '<span><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span></button>';
   }
-  if (!h) h += '<p class="small" role="status">' + esc(L("لا نتائج لـ«" + String(S.search || "") + "». تحقق من الإملاء أو امسح البحث.",
-      "No results for \u201c" + String(S.search || "") + "\u201d. Check the spelling or clear the search.")) + '</p>' +
-    '<button class="btn ghost sm" onclick="App.search(\'\')">' + esc(L("امسح البحث", "Clear search")) + '</button>';
-  if (list.length > shown.length) h += '<button class="btn ghost" onclick="App.libMore()">' +
-    esc(L("عرض المزيد (" + shown.length + " من " + list.length + ")", "Show more (" + shown.length + " of " + list.length + ")")) + '</button>';
+  if (!h) h += '<p class="small">\u2014</p>';
   return h;
 }
 
@@ -1758,9 +1582,7 @@ function viewLibrary() {
   const list = mineralFiltered();
   let h = '<div class="grid wide">';
   h += '<section class="panel"><div class="libhead">' +
-       '<input id="rockid-lib-q" name="rockid-lib-q" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" aria-label="' + esc(t("library_search")) + '" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)">' +
-       (S.search ? '<button class="iconbtn" onclick="App.search(\'\')" aria-label="' + esc(L("امسح البحث", "Clear search")) + '">✕</button>' : '') + '</div>' +
-       '<p class="small" role="status" aria-live="polite">' + esc(L(list.length + " نتيجة", list.length + (list.length === 1 ? " result" : " results"))) + '</p>' +
+       '<input id="rockid-lib-q" name="rockid-lib-q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(t("library_search")) + '" value="' + esc(S.search) + '" oninput="App.search(this.value)"></div>' +
        '<div class="list" id="minlist" style="margin-top:10px">' + mineralListHTML(list) + '</div></section>';
 
   /* the article must belong to what is on screen now: an empty result set means no article,
@@ -1807,7 +1629,7 @@ function viewLibrary() {
     }
     h += '</div>';
   }
-  h += '</div>' + (window.LithosFeatures && LithosFeatures.nextActions ? LithosFeatures.nextActions(m.id) : '') + '</section>';
+  h += '</div></section>';
   h += longHTML(m.id);
   return h + '</div>';
 }
@@ -1816,19 +1638,16 @@ function longHTML(id) {
   const lg = LONG[id];
   if (!lg) {                                  /* rocks2 entries keep their sections on the entry, not in long */
     const r2 = (D.rocks2 || []).find(x => x.id === id);
-    if (!r2 || !r2.secs) return "";
-    if (!ar()) return '<section class="panel"><p class="small">' +
-      esc(L("", "Long-form notes for this entry are in Arabic for now; the facts above are complete in English.")) + '</p></section>';
+    if (!r2 || !r2.secs || !ar()) return "";
     const sc = r2.secs;
     return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["where", "long_where"], ["use", "long_use"]]
       .filter(x => (sc[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + (sc[x[0]] || []).map(y => '<p>' + esc(y) + '</p>').join("")).join("") + '</section>';
   }
-  if (!ar()) return '<section class="panel"><p class="small">' +
-    esc(L("", "Long-form notes for this entry are in Arabic for now; the facts above are complete in English.")) + '</p></section>';
+  if (!ar()) return "";
   const paras = k => (lg[k] || []).map(x => '<p>' + esc(x) + '</p>').join("");
   return '<section class="panel" id="rocklong">' + [["made", "long_made"], ["hand", "long_hand"], ["tell", "long_tell"], ["alabaster", "long_alabaster"], ["where", "long_where"], ["use", "long_use"]]
     .filter(x => (lg[x[0]] || []).length).map(x => '<h3>' + esc(t(x[1])) + '</h3>' + paras(x[0])).join("") +
-    ((lg.src || []).filter(x => !/^Wikidata /.test(x)).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.filter(x => !/^Wikidata /.test(x)).join(ar() ? "؛ " : "; ")) + '</p>' : '') +
+    ((lg.src || []).filter(x => !/^Wikidata /.test(x)).length ? '<p class="small">' + esc(t("long_src")) + ": " + esc(lg.src.filter(x => !/^Wikidata /.test(x)).join("؛ ")) + '</p>' : '') +
     (((MIN.find(z => z.id === id) || {}).qid) ? '<p class="small">' + esc(t("long_wd")) + ': <a href="https://www.wikidata.org/wiki/' + MIN.find(z => z.id === id).qid + '" target="_blank" rel="noopener">Wikidata</a></p>' : '') +
     (lg.appnote ? '<p class="small appnote"><b>' + esc(t("long_appnote")) + ":</b> " + esc(lg.appnote) + '</p>' : '') + '</section>';
 }
@@ -2051,7 +1870,7 @@ function viewRocks() {
     '<h3>' + esc(t("rocks_keyminerals")) + '</h3><div class="chips">' +
     (r.keyMinerals || []).map(id => { const m = MIN.find(z => z.id === id); return m
       ? '<a class="chip" href="#" onclick="App.openMineral(\'' + id + '\');return false">' + esc(nm(m)) + '</a>' : ''; }).join("") +
-    '</div>' + (window.LithosFeatures && LithosFeatures.nextActions ? LithosFeatures.nextActions(r.id) : '') + '</section>';
+    '</div></section>';
   h += longHTML(r.id);
   const sp = SPEC.filter(z => z.rock === r.id);
   if (sp.length) {
@@ -2096,8 +1915,8 @@ function viewMap() {
   for (const u of UNITS) h += '<button class="item" onclick="App.pickUnit(null,\'' + u.id + '\')"><span>' + esc(nm(u)) + '<br><span class="small">' + esc(ar() ? u.eraAr : u.eraEn) + '</span></span></button>';
   h += '</div></section>';
   h += '<section class="panel"><h3>' + esc(t("map_lat")) + ' / ' + esc(t("map_lon")) + '</h3>' +
-    '<input aria-label="' + esc(t("map_lat")) + '" type="number" step="0.0001" id="lat" placeholder="27.18" value="' + (S.lat == null ? "" : S.lat) + '">' +
-    '<input aria-label="' + esc(t("map_lon")) + '" type="number" step="0.0001" id="lon" placeholder="31.18" style="margin-top:8px" value="' + (S.lon == null ? "" : S.lon) + '">' +
+    '<input type="number" step="0.0001" id="lat" placeholder="27.18" value="' + (S.lat == null ? "" : S.lat) + '">' +
+    '<input type="number" step="0.0001" id="lon" placeholder="31.18" style="margin-top:8px" value="' + (S.lon == null ? "" : S.lon) + '">' +
     '<div class="row" style="margin-top:8px"><button class="btn sm" onclick="App.findUnit()">' + esc(t("map_find")) + '</button></div></section>';
   h += '<section class="panel"><h3>' + esc(f ? nm(f) : t("map_outside")) + '</h3>';
   if (f) {
@@ -2133,8 +1952,8 @@ function attrDistinct(a, ranked) {
     const m = c.m || {}, v = a === "streak" ? String(m.streak || "").split(",").sort().join(",")
       : a === "lustre" ? (m.lustre || []).slice().sort().join(",")
       : a === "acid" ? String(m.acid)
-      : a === "magnet" ? String(m.mag >= 1)
-      : a === "heft" ? heftOf(m)
+      : a === "magnet" ? String(!!m.magnetic)
+      : a === "heft" ? String(m.heft)
       : a === "fracture" ? String(m.fracture || "") : "";
     set[v] = 1;
   }
@@ -2205,31 +2024,23 @@ function viewNotebook() {
   h += '<section class="panel" style="grid-column:1/-1"><h2>' + esc(t("nb_title")) + '</h2>' +
     '<p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p></section>';
   if (!S.specimens.length) {
-    h += '<section class="panel"><p class="small">' + esc(t("nb_empty")) + '</p>' +
-      '<button class="btn" onclick="App.go(\'capture\')">' + esc(t("capture_cam")) + '</button></section>';
+    h += '<section class="panel"><p class="small">' + esc(t("nb_empty")) + '</p></section>';
   } else {
     /* one record per saved specimen: the rock, its class and how many tests back it, with the date */
     h += '<section class="panel" style="grid-column:1/-1">';
     for (const sp of S.specimens) {
-      const rock = sp.typeKind === "r" ? ROCKS_ALL.find(z => z.id === sp.typeId) : null;
-      const mineral = sp.typeKind === "m" ? MIN.concat(D.tier2 || []).find(z => z.id === sp.typeId) : null;
+      const rock = ROCKS_ALL.find(z => z.id === sp.rock) || ROCKS_ALL.find(z => nm(z) === sp.result);
       const tests = ATTRS.filter(a => recorded(sp.tests, a) != null).length + (sp.tests && sp.tests.sg != null ? 1 : 0);
       const when = sp.date ? new Date(String(sp.date).replace(" ", "T")) : null;
       const day = when && !isNaN(when) ? when.toLocaleDateString(ar() ? "ar-EG" : "en-GB", { day: "numeric", month: "short" }) : "";
-      const sub = (rock ? lab("cls", rock.cls) : mineral ? (mineral.group || t("nb_rock")) : t("nb_rock")) + " · " +
+      const sub = (rock ? lab("cls", rock.cls) : t("nb_rock")) + " · " +
         L(tests + " اختبارات مسجّلة", tests + (tests === 1 ? " test recorded" : " tests recorded"));
       h += '<div class="srow">' +
-        '<button class="srowbtn" onclick="' + (rock ? 'App.openRock(\'' + rock.id + '\')' : mineral ? 'App.openMineral(\'' + mineral.id + '\')' : 'App.go(\'notebook\')') + '">' +
+        '<button class="srowbtn" onclick="' + (rock ? 'App.openRock(\'' + rock.id + '\')' : 'App.go(\'notebook\')') + '">' +
         '<span class="srowmain"><b>' + esc(sp.result || t("no_result")) + '</b><span class="tsub">' + esc(sub) + '</span></span>' +
         (day ? '<span class="srowdate">' + esc(day) + '</span>' : '') + '</button>' +
-        '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(\'' + esc(String(sp.id)) + '\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
-        '</div>' +
-        '<div class="row" style="gap:8px;flex-wrap:wrap;margin:4px 0 10px">' +
-        '<button class="btn ghost sm" onclick="App.labelForSpecimen(\'' + esc(String(sp.id)) + '\')">' + esc(L("ملصق QR", "QR label")) + '</button>' +
-        (rock ? '<button class="btn ghost sm" onclick="App.discussType(\'' + rock.id + '\')">' + esc(L("ناقش في المساحة", "Discuss in workspace")) + '</button>' +
-          '<button class="btn ghost sm" onclick="App.chat({kind:\'r\',id:\'' + rock.id + '\'})">' + esc(L("اسأل الذكاء", "Ask AI")) + '</button>' +
-          '<button class="btn ghost sm" onclick="App.cmpSet(\'A\',\'' + rock.id + '\');App.go(\'compare\')">' + esc(L("قارن", "Compare")) + '</button>' : '') +
-        '<button class="btn ghost sm" onclick="App.pdfReport()">' + esc(L("تقرير للطباعة", "Printable report")) + '</button></div>';
+        '<button class="srowdel" aria-label="' + esc(t("nb_delete")) + '" onclick="App.delSpecimen(' + sp.id + ')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M8 7l1 12h6l1-12"></path></svg></button>' +
+        '</div>';
     }
     h += '</section>';
     /* the two exports sit in their own card above the tab bar */
@@ -2267,8 +2078,7 @@ function viewAbout() {
 function viewResult() {
   const a = S.answer || {};
   let h = '<div class="grid wide"><section class="panel">';
-  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="' + esc(L("صورة العينة التي التقطتها", "Your specimen photo")) + '">';
-  h += qualityNote();
+  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="">';
   h += '<div class="row" style="margin-top:10px"><button class="btn" onclick="App.toTests()">' + esc(t("confirm_tests")) + '</button>' +
     '<button class="btn ghost" onclick="App.go(\'regions\')"><span class="bi">' + ICO.pal + '</span>' + esc(t("region_title")) + '</button></div>' +
     '<div class="row" style="margin-top:8px;justify-content:flex-start"><button class="btn ghost sm" onclick="App.go(\'home\')"><span class="bi">' + ICO.rot + '</span>' + esc(t("retake")) + '</button></div></section>';
@@ -2282,22 +2092,20 @@ function viewResult() {
     : '<section class="panel"><h1>' + esc(t("result_title")) + '</h1>';
   if (S.busy) {
     const st = S.stage || 0;
-    h += '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (20 + st * 26) + '" style="margin-bottom:8px"><i style="width:' + (20 + st * 26) + '%"></i></div>' +
-      '<p role="status" aria-live="polite">' + esc(ms(["stage1", "stage1", "stage2", "stage3", "stage4"][Math.min(4, st)])) + '</p>';
+    h += '<div class="bar" style="margin-bottom:8px"><i style="width:' + (20 + st * 26) + '%"></i></div>' +
+      '<p>' + esc(ms(["stage1", "stage1", "stage2", "stage3", "stage4"][Math.min(4, st)])) + '</p>';
   } else if (S.error) {
-    h += '<p role="alert" style="color:var(--bad)">' + esc(S.error) + '</p><p class="small">' + esc(t("ai_error_hint")) + '</p>' +
+    h += '<p style="color:var(--bad)">' + esc(S.error) + '</p><p class="small">' + esc(t("ai_error_hint")) + '</p>' +
       '<div class="row"><button class="btn ghost" onclick="App.askAgain()">' + esc(t("ai_retry")) + '</button>' +
       '<button class="btn ghost" onclick="App.go(\'settings\')">' + esc(t("nav_settings")) + '</button></div>';
   } else if (a.raw && !/^\s*[{\[]/.test(a.raw)) {
     h += '<p style="white-space:pre-wrap">' + esc(a.raw) + '</p>';
-  } else if (a.rock || a.ranked || a.candidates || a.enough !== undefined || a.note || a.checks) {
-    /* the prompted schema is {ranked, minerals, checks, enough, note} — there is no
-       a.rock field, so gating on it hid enough/note/checks behind "empty answer".
-       When the ranking is drawn as its own card, this panel keeps what it alone carries. */
-    if (a.enough === false) h += '<p class="small" role="status" style="color:var(--warn)">' + esc(t("ai_notenough")) + '</p>';
+  } else if (a.rock) {
+    // when the model's ranking is drawn as its own card, this panel keeps only what it alone carries: the checks
     if (!ranked) {
-    h += '<h2>' + esc(a.rock || (a.ranked && a.ranked[0] && a.ranked[0].name) || "") + '</h2>';
-    const cands = a.candidates || a.ranked || [];
+    h += '<h2>' + esc(a.rock) + '</h2>';
+    if (a.enough === false) h += '<p class="small" style="color:var(--warn)">' + esc(t("ai_notenough")) + '</p>';
+    const cands = a.candidates || [];
     if (cands.length) {
       h += '<h3>' + esc(t("ai_candidates")) + '</h3>';
       cands.slice(0, 3).forEach((c, i) => {
@@ -2313,21 +2121,16 @@ function viewResult() {
       if (!ranked) h += '<h3>' + esc(t("ai_checks")) + '</h3>';   // the panel already carries that heading
       h += '<ul class="small">' + checks.map(c => '<li>' + esc(c) + '</li>').join("") + '</ul>';
     }
-    if (a.note) h += '<p class="small"><b>' + esc(L("ما لا تُظهره الصورة:", "What the photo cannot tell:")) + '</b> ' + esc(a.note) + '</p>';
+    if (a.note) h += '<p class="small">' + esc(a.note) + '</p>';
   } else {
     h += '<p class="small">' + esc(t("ai_empty")) + '</p>';
   }
-  h += '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' + (ranked ? '</div></details>' : '</section>');
+  h += (S.key ? '<p class="small" style="margin-top:12px">' + esc(t("result_honest")) + '</p>' : "") + (ranked ? '</div></details>' : '</section>');
   }
   if (S.modelRank && S.modelRank.length) h += modelCard();
   if (S.rock) h += rockCard();
   if (S.match && (S.answer || S.error)) h += matchCard();
   if (S.match && S.shot && S.route === "result") h += saveCard();
-  if (window.LithosFeatures && LithosFeatures.nextActions) {
-    const topId = (S.modelRank && S.modelRank[0] && S.modelRank[0].id) ||
-      (S.match && S.match.rocks && S.match.rocks[0] && S.match.rocks[0].id) || null;
-    h += '<section class="panel">' + LithosFeatures.nextActions(topId) + '</section>';
-  }
   h += '</div>';
   return h;
 }
@@ -2361,17 +2164,18 @@ function viewSettings() {
     '<p class="small">' + esc(t("settings_lang_note")) + '</p>' +
     '<h3>' + esc(t("settings_theme")) + '</h3>' +
     '<div class="row" role="group" aria-label="' + esc(t("settings_theme")) + '">' +
-      '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
       '<button class="chip' + (curTheme() === "dark" ? " on" : "") + '" aria-pressed="' + (curTheme() === "dark") + '" onclick="App.setTheme(\'dark\')">' + esc(t("theme_dark")) + '</button>' +
+      '<button class="chip' + (curTheme() === "light" ? " on" : "") + '" aria-pressed="' + (curTheme() === "light") + '" onclick="App.setTheme(\'light\')">' + esc(t("theme_light")) + '</button>' +
     '</div>' +
     '<p class="small">' + esc(t("settings_theme_note")) + '</p></section>';
   /* the key card names the model it is for, and Save stays off until a key is typed */
-  h += '<section class="panel">' +
+  h += '<section class="panel"><h3>' + esc(t("settings_model")) + '</h3>' +
+    '<input id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
-    '<input aria-label="' + esc(t("settings_key")) + '" id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="" value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=false">' +
+    '<input id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=!this.value.trim()">' +
     '<div class="row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">' +
-    '<button class="btn" id="rockid-save" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
+    '<button class="btn" id="rockid-save"' + (keyOn ? '' : ' disabled') + ' onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     '<a class="btn ghost sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">' + esc(t("settings_key_get")) + '</a>' +
     (S.flash ? '<span class="small" style="color:var(--ok)">' + esc(S.flash) + '</span>' : '') + '</div>' +
     '<p class="small">' + esc(t("settings_free")) + '</p>' +
@@ -2414,13 +2218,7 @@ function authMsg(k) {
     f_inpass: ["اكتب كلمة المرور.", "Enter your password."],
     rec_sent: ["إن كان البريد مسجلًا فستصله رسالة إعادة التعيين. قد تتأخر: الخادم المجاني يرسل رسالتين في الساعة فقط، فإن لم تصل أعد الطلب بعد قليل.",
       "If that address is registered, a reset email is on its way. It may be slow: the free mailer sends only two messages an hour, so if it does not arrive, ask again a little later."],
-    signed_out: ["سُجّل الخروج.", "Signed out."],
-    same_pass: ["كلمة المرور الجديدة هي نفسها القديمة. اختر كلمة مختلفة.", "The new password is the same as the old one. Choose a different one."],
-    reset_expired: ["رابط إعادة التعيين انتهى أو استُخدم من قبل. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟».",
-      "That reset link has expired or was already used. Ask for a new one with \u201cForgot password?\u201d."],
-    reset_invalid: ["رابط إعادة التعيين هذا غير صالح. اطلب رابطًا جديدًا من «نسيت كلمة المرور؟».",
-      "That reset link is not valid. Ask for a new one with \u201cForgot password?\u201d."],
-    pass_changed: ["تم تغيير كلمة المرور، وأنت مسجّل الدخول الآن.", "Your password was changed and you are signed in."]
+    signed_out: ["سُجّل الخروج.", "Signed out."]
   };
   const e = M[k]; return e ? L(e[0], e[1]) : k;
 }
@@ -2471,7 +2269,7 @@ function viewSignUp() {
   const s = A.state(), e = S.suErr || {};
   let h = '<div class="grid"><section class="panel"><h1>' + esc(L("إنشاء حساب", "Create an account")) + '</h1>' +
     '<p class="small">' + esc(L("الحساب لعيّناتك ودفترك على هذا الجهاز، ويتزامن مع هذا الحساب فقط. التصوير والتعريف يعملان بلا حساب.",
-      "The account is for your samples and notebook on this device, and they stay on this device for now. Capture and identification work without an account.")) + '</p>' +
+      "The account is for your samples and notebook on this device, and syncs to this account only. Capture and identification work without an account.")) + '</p>' +
     authField("suFirst", L("الاسم الأول", "First name"), "text", S.su.first, e.first, "given-name") +
     authField("suLast", L("الاسم الأخير", "Last name"), "text", S.su.last, e.last, "family-name") +
     authField("suEmail", L("البريد الإلكتروني", "Email"), "email", S.su.email, e.email, "email") +
@@ -2482,36 +2280,6 @@ function viewSignUp() {
     '<p class="small" style="margin-top:16px">' + esc(L("لديك حساب؟", "Already have an account?")) + ' ' +
     '<button class="btn ghost sm" onclick="App.go(\'signin\')">' + esc(L("تسجيل الدخول", "Sign in")) + '</button></p>';
   return h + '</section></div>';
-}
-var SRP = { p1: "", p2: "" };   // reset passwords, memory only like SUP
-S.resetErr = {};
-function passErr(p1) {
-  if (p1.length < 6) return "f_p_len";
-  if (!/[a-z]/.test(p1)) return "f_p_low";
-  if (!/[A-Z]/.test(p1)) return "f_p_up";
-  if (!/[0-9]/.test(p1)) return "f_p_num";
-  return "";
-}
-function viewReset() {
-  const A = window.RockAuth; if (!A) return "";
-  const s = A.state(), e = S.resetErr || {};
-  let h = '<div class="grid"><section class="panel"><h1>' + esc(L("تعيين كلمة مرور جديدة", "Set a new password")) + '</h1>';
-  if (!s.recovery) {
-    /* a direct visit, a refreshed page (tokens are memory-only), or an expired link:
-       say so plainly and offer the way back, never a form that cannot work */
-    h += '<p class="small">' + esc(authMsg(s.err === "reset_invalid" ? "reset_invalid" : "reset_expired")) + '</p>' +
-      '<div class="row" style="margin-top:14px"><button class="btn" onclick="App.go(\'signin\')">' +
-      esc(L("إلى تسجيل الدخول", "Go to sign in")) + '</button></div></section></div>';
-    return h;
-  }
-  h += '<p class="small">' + esc(L("اختر كلمة مرور جديدة لحسابك. ستظل مسجّلًا للدخول على هذا الجهاز بعد التغيير.",
-      "Choose a new password for your account. You will stay signed in on this device afterwards.")) + '</p>' +
-    authField("rsPass", L("كلمة المرور الجديدة", "New password"), "password", SRP.p1, e.pass, "new-password", 'oninput="SRP.p1=this.value"') +
-    authField("rsPass2", L("تأكيد كلمة المرور", "Confirm password"), "password", SRP.p2, e.pass2, "new-password", 'oninput="SRP.p2=this.value"');
-  if (s.err) h += '<p class="small" role="alert" style="color:var(--warn);margin-top:10px">' + esc(authMsg(s.err)) + '</p>';
-  h += '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.authReset()"' + (s.busy ? " disabled" : "") + '>' +
-    esc(L("تغيير كلمة المرور", "Change password")) + '</button></div></section></div>';
-  return h;
 }
 function profRow(r, label, sub, opts) {
   const o = opts || {};
@@ -2579,7 +2347,7 @@ function routeView() {
     case "settings": return viewSettings();
     case "capture": return viewCapture();
     /* Colour regions is an action on a photo, not a destination: with no photo there is no screen */
-    case "regions": if (!S.shot || !S.regions) return viewCapture(); return viewRegions();
+    case "regions": if (!S.shot || !S.regions) { S.route = "home"; return viewHome(); } return viewRegions();
     case "identify": return viewIdentify();
     case "describe": return viewDescribe();
     case "chat": return viewChat();
@@ -2598,13 +2366,8 @@ function routeView() {
     case "save": return viewSave();
     case "mylib": return viewMyLib();
     case "profile": return viewProfile();
-    case "search": case "compare": case "learn": case "workspace": case "privacy":
-    case "tools": case "fieldtests": case "correct": case "start": case "help":
-    case "smartcapture": case "labels": case "classroom": case "modes":
-      return window.LithosFeatures ? LithosFeatures.view(S.route) : viewHome();
     case "signin": return viewSignIn();
     case "signup": return viewSignUp();
-    case "reset": return viewReset();
     default: return viewHome();
   }
 }
@@ -2706,67 +2469,48 @@ const ICO = {
   more: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4"></rect><circle cx="8.5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="15.5" cy="12" r="1"></circle></svg>',
   gal: '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4.5 17l4.6-4.4 3.4 3.2 2.6-2.4 4.4 4"></path></svg>',
   pal: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 100 17c1.4 0 2-.9 2-1.9 0-1.5-1.4-1.8-1.4-3 0-1 .8-1.7 1.9-1.7h1.7c2.3 0 3.8-1.5 3.8-3.6C20 6.1 16.4 3.5 12 3.5z"></path><circle cx="8.4" cy="9.6" r="1"></circle><circle cx="12" cy="7.8" r="1"></circle><circle cx="15.6" cy="9.4" r="1"></circle></svg>',
-  home: '<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5h4v5"></path></svg>',
-  book: '<svg viewBox="0 0 24 24"><path d="M5 4h13v16H5z"></path><path d="M5 4v16M9 8h6M9 12h6"></path></svg>',
-  users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19c.7-3 2.8-4.6 5.5-4.6s4.8 1.6 5.5 4.6"></path><circle cx="17" cy="9.5" r="2.6"></circle><path d="M16.5 14.6c2 .3 3.4 1.7 4 4.4"></path></svg>',
-  box: '<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"></path><path d="M4 8l8 4 8-4M12 12v8"></path></svg>',
   rot: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.6 5.9"></path><path d="M20 5.5V12h-6.3"></path></svg>'
 };
-const TITLES = { result: "result_title", capture: "home_capture", enc: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
+const TITLES = { result: "result_title", capture: "home_capture", library: "nav_library", rocks: "nav_rocks", identify: "nav_identify",
   mylib: "nav_mylib", guided: "home_guided", kit: "home_kit", map: "nav_map", notebook: "nav_notebook",
-  profile: "nav_profile", settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title",
-  tree: "nav_tree", rock: "result_title" };
-/* one label per route, shared by document.title (and documented in docs/integrated-navigation.md) */
-const ROUTE_LABELS = {
-  search: ["بحث شامل", "Universal search"], compare: ["مقارنة نوعين", "Compare two types"],
-  learn: ["تعلّم واختبر نفسك", "Learn & quiz"], workspace: ["مساحة النقاش", "Discussion workspace"],
-  privacy: ["الخصوصية وبياناتي", "Privacy & my data"], tools: ["أدوات الحقل", "Field tools"],
-  fieldtests: ["اختبارات ميدانية", "Field tests"], correct: ["تصحيح النتيجة", "Correct a result"],
-  start: ["جولة تعريفية", "Getting started"], help: ["مساعدة", "Help"],
-  signin: ["تسجيل الدخول", "Sign in"], signup: ["إنشاء حساب", "Create account"],
-  reset: ["تعيين كلمة مرور جديدة", "Set a new password"], save: ["حفظ عينة", "Save sample"],
-  smartcapture: ["تصوير ذكي موجّه", "Guided smart capture"], labels: ["ملصقات QR للعينات", "QR specimen labels"],
-  classroom: ["الفصل الدراسي والمهام", "Classroom and assignments"], modes: ["أوضاع متخصصة وحزم مناطق", "Specialist modes and region packs"]
-};
-function routeTitle() {
-  if (S.route === "home") return L("Lithos: تعريف الصخور والمعادن", "Lithos: Rock Identifier");
-  const label = ROUTE_LABELS[S.route] ? L(ROUTE_LABELS[S.route][0], ROUTE_LABELS[S.route][1])
-    : (TITLES[S.route] ? t(TITLES[S.route]) : "");
-  return label ? label + " · Lithos" : "Lithos";
-}
+  profile: "app", settings: "nav_settings", about: "about_title", regions: "region_title", describe: "desc_bar", chat: "chat_title" };
 function screenTitle() {
   // the bar carries the app name; every screen carries its own heading, so nothing is said twice
   return t("app");
 }
 function tabbarHTML() {
-  const items = [["home", "home", L("الرئيسية", "Home")], ["enc", "book", L("الموسوعة", "Encyclopedia")],
-    ["capture", "cam", L("عرّف", "Identify")], ["workspace", "users", L("المساحة", "Workspace")],
-    ["mylib", "box", L("عيناتي", "My samples")]];
+  const items = [["capture", "cam", L("تصوير", "Capture")], ["enc", "grid", L("الموسوعة", "Encyclopedia")], ["more", "more", L("المزيد", "More")]];
+  /* the auth screens are reached from Profile: the tab the user came from stays marked, never a tab they are not in */
   const cur = activeTab();
-  let h = '<nav class="tabs" aria-label="' + esc(L("التنقل الرئيسي", "Main navigation")) + '">';
+  let h = '<nav class="tabs">';
   for (const it of items) {
-    const fab = it[0] === "capture";
-    h += '<button data-route="' + it[0] + '"' + (fab ? ' class="fabwrap"' : '') +
-      (cur === it[0] ? ' aria-current="page"' : '') + ' onclick="App.tab(\'' + it[0] + '\')">' +
-      (fab ? '<span class="fab">' + ICO[it[1]] + '</span>' : ICO[it[1]]) +
-      '<span class="tablbl">' + esc(it[2]) + '</span></button>';
+    h += '<button data-route="' + it[0] + '" aria-current="' + (cur === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
+         ICO[it[1]] + '<span>' + esc(it[2]) + '</span></button>';
+  }
+  h += '<button class="avatar" data-route="profile" aria-current="' + (cur === "profile") + '" aria-label="' + esc(L("ملفي الشخصي", "Profile")) + '" onclick="App.go(\'profile\')">' + ICO.user + '<span>' + esc(L("ملفي", "Profile")) + '</span></button>';
+  return h + '</nav>';
+}
+function topNavHTML() {
+  const items = [["capture", L("تصوير", "Capture")], ["enc", L("الموسوعة", "Encyclopedia")], ["more", L("المزيد", "More")]];
+  let h = '<nav class="topnav">';
+  for (const it of items) {
+    h += '<button data-route="' + it[0] + '" aria-current="' + (S.route === it[0]) + '" onclick="App.tab(\'' + it[0] + '\')">' +
+         '<span>' + esc(it[1]) + '</span></button>';
   }
   return h + '</nav>';
 }
-function topNavHTML() { return ""; } /* one navigation: the five-item bar serves phone and desktop */
 function shell() {
   return '<header class="top">' +
     '<button id="backbtn" class="iconbtn back" onclick="App.back()" aria-label="' + esc(L("رجوع", "Back")) + '">' + ICO.chev + '</button>' +
     '<img class="hdmark" src="icon-192.png" alt="" width="30" height="30">' +
-    '<p class="title"><button id="brand" class="brandlink" onclick="App.go(\'home\')">' + esc(screenTitle()) + '</button></p><span class="spacer"></span>' +
-    '<button id="searchbtn" class="iconbtn" onclick="App.go(\'search\')" aria-label="' + esc(L("بحث شامل", "Universal search")) + '">' + ICO.search + '</button>' +
-    '<div class="langsw" role="group" aria-label="' + esc(L("اللغة", "Language")) + '">' +'<button type="button" id="langAr" class="' + (ar() ? "on" : "") + '" aria-pressed="' + ar() + '" onclick="App.lang(\'ar\')">AR</button>' +'<button type="button" id="langEn" class="' + (ar() ? "" : "on") + '" aria-pressed="' + (!ar()) + '" onclick="App.lang(\'en\')">EN</button></div>' +
+    '<h1 class="title"><a id="brand" class="brandlink" href="../index.html">' + esc(screenTitle()) + '</a></h1>' + topNavHTML() + '<span class="spacer"></span>' +
+    '<button id="askdesk" onclick="App.describe()">' + ICO.spark + '<span class="lbl">' + esc(t("capsule_lbl")) + '</span></button>' +
     '<button id="askbtn" class="iconbtn" onclick="App.chat()" aria-label="' + esc(L("المساعد الذكي", "AI assistant")) + '">' +
-      '<svg viewBox="0 0 24 24">' +
+      '<svg viewBox="0 0 24 24"><defs><linearGradient id="chatgrad" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#A231FD"></stop><stop offset="1" stop-color="#5563EE"></stop></linearGradient></defs>' +
         '<path class="bub" d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.1-3.3C4.3 15.8 3.5 14.1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"></path>' +
         '</svg><span class="ailbl">' + esc(L("المساعد الذكي", "AI assistant")) + '</span>' +
     '</button>' +
-    '<button id="morebtn" class="iconbtn" onclick="App.menu(true)" aria-label="' + esc(L("المزيد", "More")) + '">' + ICO.more + '</button>' +
     '<button id="accbtn" class="iconbtn accbtn" data-on="' + (window.RockAuth && window.RockAuth.user() ? "1" : "0") + '" onclick="App.go(window.RockAuth && window.RockAuth.user() ? \'profile\' : \'signin\')" aria-label="' + esc(window.RockAuth && window.RockAuth.user() ? L("الحساب", "Account") : L("تسجيل الدخول", "Sign in")) + '">' +
       ICO.user + '</button>' +
 
@@ -2776,34 +2520,28 @@ function shell() {
     '<div class="shell"><main id="app"></main></div>' +
     '<button id="totop" onclick="App.top()" aria-label="' + esc(L("لأول الصفحة", "Back to top")) + '">' +
       '<svg viewBox="0 0 24 24"><path d="M12 19V6"></path><path d="M6 12l6-6 6 6"></path></svg></button>' +
-    tabbarHTML();
+    '<button class="capsule" onclick="App.describe()"><span class="ledring" aria-hidden="true"></span><span class="chipicon">' + ICO.spark + '</span>' +
+    '<span class="lbl">' + esc(t("capsule_lbl")) + '</span>' +
+    '<span class="chev">' + ICO.chev + '</span></button>' + tabbarHTML();
 }
 
 function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
-  h += '<div class="drawerhead"><button class="drawerbrand" onclick="App.go(\'home\')"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</button><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>';
+  h += '<div class="drawerhead"><a class="drawerbrand" href="../index.html"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</a><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
+  h += '<button class="draweritem' + (S.route === "home" ? " on" : "") + '" onclick="App.go(\'home\')">' + esc(L("الرئيسية", "Home")) + '</button>';
   /* the account first: it is what the notebook and the saved samples hang on */
   const du = (window.RockAuth && RockAuth.user()) || null;
   h += '<button class="draweritem" onclick="App.go(\'' + (du ? 'profile' : 'signin') + '\')">' +
     esc(du ? L("حسابي", "My account") : L("تسجيل الدخول", "Sign in")) +
     (du && du.email ? '<span class="small" style="display:block;opacity:.72;font-weight:500">' + esc(du.email) + '</span>' : '') + '</button>';
   const GROUPS = [
-    [L("تعلّم واكتشف", "Learn & discover"), [["learn", null], ["classroom", null], ["guided", "home_guided"], ["tree", "nav_tree"], ["map", "nav_map"]]],
-    [L("أدوات واختبارات", "Tools & tests"), [["smartcapture", null], ["identify", "nav_identify"], ["compare", null], ["fieldtests", null], ["tools", null], ["kit", "home_kit"], ["labels", null], ["modes", null], ["rocks", "nav_rocks"]]],
-    [L("حسابي وبياناتي", "Account & data"), [["notebook", "nav_notebook"], ["privacy", null]]],
-    [L("إعدادات ومساعدة", "Settings & help"), [["settings", "nav_settings"], ["help", null], ["about", "about_title"]]]
+    [L("أدوات", "Tools"), [["rocks", "nav_rocks"], ["identify", "nav_identify"], ["guided", "home_guided"], ["kit", "home_kit"], ["map", "nav_map"], ["tree", "nav_tree"]]],
+    [L("إعدادات", "Settings"), [["settings", "nav_settings"], ["about", "about_title"]]],
+    [L("حسابي", "My account"), [["profile", "nav_profile"]]]
   ];
   for (const g of GROUPS) {
     h += '<p class="psub dgroup">' + esc(g[0]) + '</p>';
-    const FEAT_LABELS = { compare: ["مقارنة نوعين", "Compare two types"], fieldtests: ["اختبارات ميدانية", "Field tests"],
-      tools: ["أدوات الحقل", "Field tools"], learn: ["تعلّم واختبر نفسك", "Learn & quiz"],
-      search: ["بحث شامل", "Universal search"], workspace: ["مساحة النقاش", "Discussion workspace"], privacy: ["الخصوصية وبياناتي", "Privacy & my data"],
-      smartcapture: ["تصوير ذكي موجّه", "Guided smart capture"], labels: ["ملصقات QR للعينات", "QR specimen labels"],
-      classroom: ["الفصل الدراسي والمهام", "Classroom & assignments"],
-      modes: ["أحافير وأحجار كريمة وشرائح", "Fossils, gems & thin sections"],
-      help: ["مساعدة وجولة تعريفية", "Help & tour"] };
-    for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' +
-      esc(n[1] ? t(n[1]) : L(FEAT_LABELS[n[0]][0], FEAT_LABELS[n[0]][1])) + '</button>';
+    for (const n of g[1]) h += '<button class="draweritem' + (S.route === n[0] ? " on" : "") + '" onclick="App.go(\'' + n[0] + '\')">' + esc(t(n[1])) + '</button>';
   }
   h += '</nav></div>';
   return h;
@@ -2811,16 +2549,8 @@ function menuHTML() {
 
 /* the tab the page belongs to: the auth screens are reached from Profile, so Profile stays marked there and no
    tab is ever marked for a page the user is not on */
-function activeTab() {
-  const r = S.route;
-  if (["capture","regions","result","rock","smartcapture","describe","identify","correct"].includes(r)) return "capture";
-  if (["enc","library","rocks","tree","map"].includes(r)) return "enc";
-  if (["workspace","classroom"].includes(r)) return "workspace";
-  if (["mylib","notebook","save","labels"].includes(r)) return "mylib";
-  if (r === "home" || r === "start") return "home";
-  return r;
-}
-const TAB_LABELS = { home: ["الرئيسية", "Home"], capture: ["عرّف", "Identify"], enc: ["الموسوعة", "Encyclopedia"], workspace: ["المساحة", "Workspace"], mylib: ["عيناتي", "Samples"] };
+function activeTab() { return (S.route === "signin" || S.route === "signup") ? "profile" : S.route; }
+const TAB_LABELS = { capture: ["تصوير", "Capture"], enc: ["الموسوعة", "Encyclopedia"], rocks: ["تصنيف الصخور", "Rock class"], more: ["المزيد", "More"] };
 /* the bar's real height, measured: a list's last row must clear it on every device, not only the one it was
    tuned on, and a phone with a tall gesture area makes the guess wrong */
 function measureChrome() {
@@ -2850,19 +2580,21 @@ function syncChrome() {
   const brand = document.getElementById("brand");
   if (brand) brand.textContent = screenTitle();
   const cs = document.getElementById("chatscroll");
-  if (cs) requestAnimationFrame(function(){
-    if (window.__chatStick) cs.scrollTop = cs.scrollHeight;
-    else if (window.__chatPos != null) cs.scrollTop = window.__chatPos;
-  });
+  if (cs) requestAnimationFrame(function(){ cs.scrollTop = cs.scrollHeight; });
   requestAnimationFrame(fitHomeScreen);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHomeScreen);
   const acc = document.getElementById("accbtn");
   if (acc) acc.setAttribute("data-on", (window.RockAuth && window.RockAuth.user()) ? "1" : "0");
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
     const l = TAB_LABELS[b.dataset.route];
-    if (l) { const s = b.querySelector(".tablbl"); if (s) s.textContent = L(l[0], l[1]); }
-    if (b.dataset.route === activeTab()) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
+    b.setAttribute("aria-current", String(b.dataset.route === activeTab()));
   });
+  /* the floating capsule carries the button's own name; the top-bar pill keeps its own label */
+  const cap = document.querySelector(".capsule .lbl");
+  if (cap) cap.textContent = t("ask_lithos");
+  const dcap = document.querySelector("#askdesk .lbl");
+  if (dcap) dcap.textContent = t("capsule_lbl");
   /* the top-bar assistant carries a visible label on phones: it has to follow a language switch like the rest */
   const ail = document.querySelector("#askbtn .ailbl");
   if (ail) ail.textContent = L("\u0627\u0644\u0645\u0633\u0627\u0639\u062f \u0627\u0644\u0630\u0643\u064a", "AI assistant");
@@ -2870,47 +2602,36 @@ function syncChrome() {
   if (abtn) abtn.setAttribute("aria-label", L("\u0627\u0644\u0645\u0633\u0627\u0639\u062f \u0627\u0644\u0630\u0643\u064a", "AI assistant"));
   const acb = document.getElementById("accbtn");
   if (acb) acb.setAttribute("aria-label", (window.RockAuth && window.RockAuth.user()) ? L("\u0627\u0644\u062d\u0633\u0627\u0628", "Account") : L("\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644", "Sign in"));
+  const lb = document.getElementById("langbtn");
+  if (lb) { const sp = lb.querySelector("span"); if (sp) sp.textContent = ar() ? "EN" : "AR"; lb.setAttribute("aria-label", L("\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629 \u0625\u0644\u0649 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629", "Switch language to Arabic")); }
+  const av = document.querySelector("nav.tabs .avatar");
+  if (av) { const sp = av.querySelector("span"); if (sp) sp.textContent = L("\u0645\u0644\u0641\u064a", "Profile"); av.setAttribute("aria-label", L("\u0645\u0644\u0641\u064a \u0627\u0644\u0634\u062e\u0635\u064a", "Profile")); }
   const a1 = document.getElementById("langAr"), a2 = document.getElementById("langEn");
   if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(b => {
-    if (b.dataset.key) { const s = b.querySelector(".tablbl"); if (s) s.textContent = t(b.dataset.key); }
-    if (b.dataset.route === activeTab()) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    if (b.dataset.key) { const s = b.querySelector("span"); if (s) s.textContent = t(b.dataset.key); }
+    b.setAttribute("aria-current", String(b.dataset.route === activeTab()));
   });
 }
 
-/* every screen: exactly one h1, no skipped levels, whatever the view emitted */
-function normalizeHeadings(html) {
-  let prev = 0, seen = false;
-  return String(html).replace(/<h([1-6])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g, function (m, lvl, attrs, inner) {
-    let n = Number(lvl);
-    if (!seen) { n = 1; seen = true; }
-    else if (n === 1) n = 2;
-    if (n > prev + 1) n = prev + 1;
-    prev = n;
-    return "<h" + n + (attrs || "") + ">" + inner + "</h" + n + ">";
-  });
-}
 let lastRoute = null;
 function render(top) {
   const act = document.activeElement;
   const focusId = act && act.id ? act.id : null;
   const pos = focusId && act.selectionStart != null ? act.selectionStart : null;
   document.documentElement.lang = S.lang;
-  try { document.title = routeTitle(); } catch (e) {}
   document.documentElement.setAttribute("data-build", BUILD);
+  checkBuildOnce();
   /* the page reads in the language being shown: English starts on the left, Arabic on the right, and
      the chevrons and drawers follow the same edge as the words */
   document.documentElement.dir = ar() ? "rtl" : "ltr";
   document.documentElement.setAttribute("data-theme", curTheme());
-  const __cs = document.getElementById("chatscroll");
-  if (__cs) { window.__chatPos = __cs.scrollTop;
-    window.__chatStick = __cs.scrollHeight - __cs.scrollTop - __cs.clientHeight < 160; }
-  document.getElementById("app").innerHTML = normalizeHeadings(view());
+  document.getElementById("app").innerHTML = view();
   document.body.dataset.route = S.route;
   if (window.__navReset) window.__navReset();
   document.body.dataset.menu = S.menu ? "1" : "0";
-  try { markNames(); } catch (e) { /* older engines without lookbehind: names stay plain text */ }
+  markNames();
   syncChrome();
   if (focusId) {
     const n = document.getElementById(focusId);
@@ -2952,7 +2673,7 @@ function authDo(which) {
     S.suErr = e;
     if (Object.keys(e).length) { render(); return; }   // nothing leaves the device until every field passes
     A.signUp(email, p1, first, last).then(function (st) {
-      if (st.user) { S.suErr = {}; S.su = { first: "", last: "", email: "" }; SUP = { p1: "", p2: "" }; const rt = S.returnTo; S.returnTo = null; navTo(rt || "profile", { replace: true }); }
+      if (st.user) { S.route = "profile"; S.suErr = {}; S.su = { first: "", last: "", email: "" }; SUP = { p1: "", p2: "" }; render(true); }
       else render();
     });
     return;
@@ -2965,284 +2686,44 @@ function authDo(which) {
   S.inErr = e;
   if (Object.keys(e).length) { render(); return; }
   A.signIn(email, pass).then(function (st) {
-    if (st.user) { S.inErr = {}; S.inEmail = ""; const rt = S.returnTo; S.returnTo = null; navTo(rt || "profile", { replace: true }); }
+    if (st.user) { S.route = "profile"; S.inErr = {}; S.inEmail = ""; render(true); }
     else render();
   });
 }
 
 
-/* ---------- navigation: one true route stack for the whole product ----------
-   Every screen is a history entry {route, params, scroll} with a deep-link hash:
-     #/home  #/capture  #/enc/quartz  #/rocks/granite  #/search?q=granite
-     #/chat  #/notebook  #/workspace  #/settings  #/help  #/continue
-   Legacy "#route" hashes still parse. Back (header arrow or phone button) walks the
-   stack, restoring params and scroll; forward works too. A non-home deep link is
-   seeded over home, so back never dead-ends out of the app. Overlays (drawer menu,
-   profile groups) are entries too: back closes them first, and navigating from the
-   drawer replaces the overlay entry instead of stacking above it.
-   Transient screens (result/rock/regions/save) need in-memory photo state: a cold
-   deep link to one lands on capture with an explanation, never a broken screen.
-   The last meaningful route is kept in lithos.nav.v1 for continue-where-you-left-off
-   (#/continue, and S.continueRoute for the home continue card). */
-const ROUTES = ["home", "capture", "identify", "enc", "rocks", "tree", "guided", "kit", "regions", "map",
-  "mylib", "notebook", "settings", "about", "profile", "signin", "signup", "reset", "result", "rock",
-  "save", "describe", "chat", "search", "compare", "learn", "workspace", "privacy", "tools",
-  "fieldtests", "correct", "start", "help", "smartcapture", "labels", "classroom", "modes"];
-const NAV_TRANSIENT = { result: 1, rock: 1, regions: 1, save: 1 };
-const NAV_GUARDED = {}; // samples/notebook are device-local: no sign-in wall (account stays optional)
-const NAV_KEY = "lithos.nav.v1";
-let navStack = [], navIndex = -1, navSuppress = false;
-
-function navParams(route) {
-  if (route === "enc") return { id: S.mineralId || "", q: S.search || "" };
-  if (route === "rocks") return { id: S.rockId || "" };
-  if (route === "search") return { q: S.uq || "" };
-  if (route === "chat" && S.chat && S.chat.ctx) return { ctx: S.chat.ctx.kind + ":" + S.chat.ctx.id };
-  if (route === "labels" && S.labelSel && S.labelSel.kind === "specimen") return { specimen: String(S.labelSel.id) };
-  return {};
-}
-function navHash(entry) {
-  let h = "#/" + entry.route;
-  const p = entry.params || {};
-  if (p.id) h += "/" + encodeURIComponent(p.id);
-  const qs = [];
-  if (p.q) qs.push("q=" + encodeURIComponent(p.q));
-  if (p.ctx) qs.push("ctx=" + encodeURIComponent(p.ctx));
-  if (p.specimen) qs.push("specimen=" + encodeURIComponent(p.specimen));
-  if (qs.length) h += "?" + qs.join("&");
-  return h;
-}
-function navParse(hash) {
-  let h = String(hash || "").replace(/^#\/?/, "");
-  if (!h) return null;
-  let qm;
-  if ((qm = /^specimen:(.+)$/.exec(h))) return { route: "labels", params: { specimen: decodeURIComponent(qm[1]) } };
-  if ((qm = /^entry:([mr]):(.+)$/.exec(h))) return qm[1] === "r" ? { route: "rocks", params: { id: decodeURIComponent(qm[2]) } } : { route: "enc", params: { id: decodeURIComponent(qm[2]) } };
-  if (/^workspace:.+$/.test(h)) return { route: "workspace", params: {} };
-  const qi = h.indexOf("?");
-  const query = qi >= 0 ? h.slice(qi + 1) : "";
-  if (qi >= 0) h = h.slice(0, qi);
-  const parts = h.split("/").filter(Boolean);
-  let route = parts[0] || "";
-  if (route === "library") route = "enc";       // one encyclopedia, one name (was: external redirect)
-  if (route === "more") return { route: "home", params: {}, overlay: "menu" };
-  if (route === "continue") return { route: "continue", params: {} };
-  if (ROUTES.indexOf(route) < 0) return { route: null, params: {} };
-  const params = {};
-  if (parts[1]) { try { params.id = decodeURIComponent(parts[1]); } catch (e) { params.id = parts[1]; } }
-  query.split("&").forEach(kv => {
-    const i = kv.indexOf("="); if (i < 0) return;
-    const k = kv.slice(0, i);
-    if (k === "q" || k === "ctx" || k === "specimen") { try { params[k] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
-  });
-  return { route: route, params: params };
-}
-function navApplyParams(entry) {
-  const p = entry.params || {};
-  if (entry.route === "enc") {
-    if (p.id && MIN.concat(D.tier2 || []).some(z => z.id === p.id)) S.mineralId = p.id;
-    if (p.q != null) S.search = p.q;
-  } else if (entry.route === "rocks") {
-    if (p.id && ROCKS_ALL.some(z => z.id === p.id)) S.rockId = p.id;
-  } else if (entry.route === "search") {
-    if (p.q != null) S.uq = p.q;
-  } else if (entry.route === "labels" && p.specimen) {
-    S.labelSel = { kind: "specimen", id: p.specimen };
-  } else if (entry.route === "chat" && p.ctx) {
-    const bits = String(p.ctx).split(":");
-    if (bits.length === 2) S.chat.ctx = { kind: bits[0] === "r" ? "r" : "m", id: bits[1] };
-  }
-}
-function navSaveScroll() {
-  const cur = navStack[navIndex];
-  if (!cur) return;
-  cur.scroll = window.scrollY || document.documentElement.scrollTop || 0;
-  /* only the search text may have changed in place; ids belong to the entry that opened them */
-  if (cur.route === "enc") cur.params = Object.assign({}, cur.params, { q: S.search || "" });
-  if (cur.route === "search") cur.params = Object.assign({}, cur.params, { q: S.uq || "" });
-  try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, cur), "", navHash(cur)); } catch (e) {}
-}
-function navPersistContinue(entry) {
-  if (!entry || entry.overlay || NAV_TRANSIENT[entry.route] ||
-      entry.route === "home" || entry.route === "signin" || entry.route === "signup" || entry.route === "reset") return;
-  try {
-    localStorage.setItem(NAV_KEY, JSON.stringify({ route: entry.route, params: entry.params || {}, at: Date.now() }));
-    S.continueRoute = entry.route;
-  } catch (e) {}
-}
-function navReadContinue() {
-  try {
-    const o = JSON.parse(localStorage.getItem(NAV_KEY) || "null");
-    if (o && ROUTES.indexOf(o.route) >= 0 && !NAV_TRANSIENT[o.route]) return o;
-  } catch (e) {}
-  return null;
-}
-function navGuarded(route) {
-  return NAV_GUARDED[route] && window.RockAuth && !RockAuth.user();
-}
-function navTo(route, opts) {
-  opts = opts || {};
-  if (route === "library") route = "enc";
-  if (route === "more") { navOverlay("menu"); return; }
-  if (ROUTES.indexOf(route) < 0) route = "home";
-  if (navGuarded(route)) {
-    S.returnTo = route;
-    S.inErr = {};
-    return navTo("signin", { flash: L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.",
-      "Your samples and notebook need an account. Sign in or create one; capture works without an account.") });
-  }
-  const params = opts.params || navParams(route);
-  const cur = navStack[navIndex];
-  if (!opts.replace && cur && !cur.overlay && cur.route === route &&
-      JSON.stringify(cur.params || {}) === JSON.stringify(params) && !S.menu) {
-    if (opts.flash) { S.flash = opts.flash; render(true); }
-    return;
-  }
-  navSaveScroll();
-  const entry = { route: route, params: params, scroll: 0 };
-  /* navigating from an overlay replaces it: back returns to the screen under the drawer */
-  const replace = opts.replace || (cur && cur.overlay);
-  if (replace && navIndex >= 0) {
-    navStack[navIndex] = entry;
-    try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
-  } else {
-    navStack = navStack.slice(0, navIndex + 1);
-    navStack.push(entry); navIndex++;
-    try { history.pushState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
-  }
-  S.backRoute = cur ? cur.route : "home";
-  S.route = route; S.menu = false; S.profOpen = null;
-  S.flash = opts.flash || "";
-  navApplyParams(entry);
-  navPersistContinue(entry);
-  if (!opts.noRender) render(true);
-}
-function navOverlay(kind, profKey) {
-  const cur = navStack[navIndex];
-  if (cur && cur.overlay === kind && (kind !== "prof" || cur.profKey === profKey)) return;
-  if (cur && cur.overlay) {           // switching overlays replaces, never stacks two
-    cur.overlay = kind; cur.profKey = profKey || null;
-    try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, cur), "", navHash(cur)); } catch (e) {}
-  } else {
-    navSaveScroll();
-    const entry = { route: S.route, params: navParams(S.route), scroll: window.scrollY || 0, overlay: kind, profKey: profKey || null };
-    navStack = navStack.slice(0, navIndex + 1);
-    navStack.push(entry); navIndex++;
-    try { history.pushState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
-  }
-  if (kind === "menu") S.menu = true;
-  if (kind === "prof") S.profOpen = profKey;
-  render();
-}
-function navCloseOverlay() {
-  const cur = navStack[navIndex];
-  S.menu = false; S.profOpen = null;
-  if (cur && cur.overlay && navIndex > 0) {
-    navSuppress = true;               // the UI already closed; just consume the entry
-    history.back();
-  }
-  render();
-}
-function navApplyEntry(entry) {
-  if (entry.overlay === "menu") { S.menu = true; S.profOpen = null; render(); return; }
-  if (entry.overlay === "prof") { S.profOpen = entry.profKey; S.menu = false; render(); return; }
-  if (navGuarded(entry.route)) {
-    S.returnTo = entry.route;
-    navStack[navIndex] = { route: "signin", params: {}, scroll: 0 };
-    try { history.replaceState({ lithos: 1, idx: navIndex, route: "signin", params: {}, scroll: 0 }, "", "#/signin"); } catch (e) {}
-    entry = navStack[navIndex];
-  }
-  S.backRoute = S.route;
-  S.route = entry.route; S.menu = false; S.profOpen = null; S.flash = "";
-  navApplyParams(entry);
-  navPersistContinue(entry);
-  render(true);
-  if (entry.scroll) { try { window.scrollTo(0, entry.scroll); } catch (e) {} }
-}
-window.addEventListener("popstate", function (ev) {
-  if (navSuppress) { navSuppress = false; if (navIndex > 0) navIndex--; return; }
-  const st = ev && ev.state;
-  if (st && st.lithos && typeof st.idx === "number" && navStack[st.idx]) {
-    navSaveScrollQuiet();
-    navIndex = st.idx;
-    navApplyEntry(navStack[navIndex]);
-    return;
-  }
-  /* a history entry we did not create (manual hash edit, external anchor) */
-  const parsed = navParse(location.hash);
-  if (!parsed || !parsed.route) { navTo("home", { replace: true }); return; }
-  if (parsed.route === "continue") { navContinue(true); return; }
-  const entry = { route: parsed.route, params: parsed.params || {}, scroll: 0, overlay: parsed.overlay || null };
-  navStack = navStack.slice(0, navIndex + 1);
-  navStack.push(entry); navIndex++;
-  try { history.replaceState(Object.assign({ lithos: 1, idx: navIndex }, entry), "", navHash(entry)); } catch (e) {}
-  navApplyEntry(entry);
+/* ---------- history: one entry per screen, so the phone's back button walks back through them ---------- */
+const ROUTES = ["home","capture","identify","rocks","guided","kit","regions","map","mylib","notebook",
+                "settings","about","profile","signin","signup","result","rock","save","describe","chat"];
+function histPush(r) { try { history.pushState({ r: r }, "", "#" + (r || "home")); } catch (e) {} }
+function histPushOverlay() { try { history.pushState({ ov: 1 }, "", location.hash || ("#" + S.route)); } catch (e) {} }
+window.addEventListener("popstate", function () {
+  if (S.menu) { S.menu = false; render(true); return; }
+  if (S.profOpen) { S.profOpen = null; render(true); return; }
+  if (S.route === "home") return;
+  const r = (S.backRoute && S.backRoute !== S.route) ? S.backRoute : "home";
+  S.backRoute = "home"; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
 });
-function navSaveScrollQuiet() {
-  const cur = navStack[navIndex];
-  if (cur) cur.scroll = window.scrollY || document.documentElement.scrollTop || 0;
-}
-window.addEventListener("hashchange", function () {
-  const cur = navStack[navIndex];
-  if (cur && navHash(cur) === location.hash) return;   // our own push/pop, already applied
-  const parsed = navParse(location.hash);
-  if (!parsed || !parsed.route) return;
-  if (parsed.route === "continue") { navContinue(false); return; }
-  navTo(parsed.route, { params: parsed.params || {} });
-});
-function navContinue(fromPop) {
-  const saved = navReadContinue();
-  if (saved && !navGuarded(saved.route)) navTo(saved.route, { params: saved.params || {}, replace: !!fromPop });
-  else navTo("home", { replace: !!fromPop });
-}
-function navInit() {
-  const cont = navReadContinue();
-  S.continueRoute = cont ? cont.route : null;
-  let parsed = null;
-  try { parsed = navParse(location.hash); } catch (e) {}
-  let route = parsed && parsed.route ? parsed.route : "home";
-  let params = (parsed && parsed.params) || {};
-  let flash = "";
-  if (parsed && !parsed.route) flash = L("هذا الرابط لا يقود إلى شاشة في Lithos، ففتحنا الرئيسية.", "That link does not lead to a Lithos screen, so we opened Home.");
-  if (route === "continue") {
-    const saved = navReadContinue();
-    if (saved) { route = saved.route; params = saved.params || {}; } else route = "home";
-  }
-  if (NAV_TRANSIENT[route]) {
-    flash = L("هذه الشاشة تحتاج صورة ملتقطة في هذه الجلسة، فابدأ من التصوير.", "That screen needs a photo taken in this session, so start from Capture.");
-    route = "capture"; params = {};
-  }
-  if (navGuarded(route)) { S.returnTo = route; route = "signin"; params = {}; }
-  const home = { route: "home", params: {}, scroll: 0 };
-  const entry = { route: route, params: params, scroll: 0, overlay: parsed && parsed.overlay ? parsed.overlay : null };
-  if (route === "home" && !entry.overlay) {
-    navStack = [entry]; navIndex = 0;
-    try { history.replaceState(Object.assign({ lithos: 1, idx: 0 }, entry), "", navHash(entry)); } catch (e) {}
-  } else {
-    /* seed home beneath a deep link so back walks into the app, not out of it */
-    navStack = [home, entry]; navIndex = 1;
-    try {
-      history.replaceState(Object.assign({ lithos: 1, idx: 0 }, home), "", navHash(home));
-      history.pushState(Object.assign({ lithos: 1, idx: 1 }, entry), "", navHash(entry));
-    } catch (e) {}
-  }
-  S.route = route; S.flash = flash;
-  if (entry.overlay === "menu") S.menu = true;
-  navApplyParams(entry);
-  navPersistContinue(entry);
-}
 
 const App = {
-  go(r) { navTo(r); },
-  /* the header arrow and the phone's own back button do the same thing: walk the stack */
-  back() {
-    if (navIndex > 0) history.back();
-    else if (S.route !== "home") navTo("home", { replace: true });
+  go(r) {
+    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
+      S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
+      histPush("signin");
+      S.backRoute = S.route; S.route = "signin"; S.menu = false; S.profOpen = null; S.inErr = {};
+      render(true); return;
+    }
+    if (r === S.route && !S.menu) return;
+    if (r !== "home") histPush(r);
+    S.backRoute = S.route; S.route = r; S.flash = ""; S.menu = false; S.profOpen = null; render(true);
   },
-  describe() { S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; navTo("describe"); },
+  /* the header arrow and the phone's own back button do the same thing */
+  back() { if (history.length > 1) history.back(); else { S.route = "home"; render(true); } },
+  describe() { S.backRoute = S.route; S.desc.ans = null; S.desc.err = ""; S.desc.gem = null; S.route = "describe"; render(true); },
   chat(ctx) {
+    S.backRoute = S.route === "chat" ? S.backRoute : S.route;
     if (ctx !== undefined) S.chat.ctx = ctx;
-    S.chat.err = ""; navTo("chat"); chatScroll();
+    S.route = "chat"; S.chat.err = ""; render(true); chatScroll();
     const el = document.getElementById("rockid-chat-in");
     if (el) el.focus();
   },
@@ -3250,38 +2731,7 @@ const App = {
   chatChip(q) { this.chatText(q); this.chatSend(); },
   chatText(v) { const el = document.getElementById("rockid-chat-in"); if (el) el.value = v; },
   chatGrow(el) { el.style.height = "auto"; el.style.height = Math.min(120, el.scrollHeight) + "px"; el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden"; var b = document.querySelector(".composer .send"); if (b) b.setAttribute("data-empty", el.value.trim() ? "0" : "1"); },
-  chatClear() { S.chat = { msgs: [], ctx: S.chat.ctx, busy: false, err: "" }; chatSave(); render();
-    const el = document.getElementById("rockid-chat-in"); if (el) el.focus(); },
-  chatKey(ev) {
-    // Enter sends on a fine pointer (desktop); Shift+Enter is a newline; phones keep Enter as newline
-    const fine = window.matchMedia && matchMedia("(pointer:fine)").matches;
-    if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing && fine) { ev.preventDefault(); this.chatAct(); }
-  },
-  chatStop() { S.chatStopped = true; if (S.chatAbort) { try { S.chatAbort.abort(); } catch (e) {} } },
-  chatRetry() {
-    const c = S.chat;
-    if (c.busy || !c.msgs.some(m => m.role === "me")) return;
-    if (!S.key) { c.err = t("chat_nokey"); render(); return; }
-    c.err = ""; c.busy = true; render(); chatScroll(true);
-    chatAskGemini(++S.req);
-  },
-  chatRegen() {
-    const c = S.chat;
-    if (c.busy) return;
-    if (c.msgs.length && c.msgs[c.msgs.length - 1].role !== "me") c.msgs.pop();
-    chatSave(); this.chatRetry();
-  },
-  chatCopy(i) {
-    const m = S.chat.msgs[i]; if (!m) return;
-    const done = () => { S.flash = L("نُسخ الرد", "Answer copied"); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m.text).then(done, done);
-    else {
-      const ta = document.createElement("textarea");
-      ta.value = m.text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      ta.remove(); done();
-    }
-  },
+  chatClear() { S.chat = { msgs: [], ctx: S.chat.ctx, busy: false, err: "" }; chatSave(); render(); },
   /* the round button in the composer sends when there is text and dictates when there is not */
   chatAct() {
     const el = document.getElementById("rockid-chat-in");
@@ -3399,8 +2849,7 @@ const App = {
     const d = S.desc;
     const i = d.off.indexOf(k);
     if (i >= 0) d.off.splice(i, 1); else d.off.push(k);
-    if (!d.ans.allAttrs) d.ans.allAttrs = d.ans.attrs.slice();
-    const attrs = d.ans.allAttrs.filter(a => d.off.indexOf(a.key) < 0);
+    const attrs = d.ans.attrs.filter(a => d.off.indexOf(a.key) < 0);
     const ranked = [];
     const all = MIN.map(o => ["m", o]).concat(ROCKS.map(o => ["r", o]));
     for (const pair of all) {
@@ -3416,13 +2865,21 @@ const App = {
   },
 
   tab(r) {
-    if (r === "more") { navOverlay("menu"); return; }
+    if (r === "more") { S.menu = true; histPushOverlay(); render(); return; }
+    /* capture and identification are open to everyone; the account gates only personal things */
+    if ((r === "mylib" || r === "notebook") && window.RockAuth && !RockAuth.user()) {
+      histPush("signin");
+      S.backRoute = S.route; S.route = "signin"; S.flash = L("عيّناتك ودفترك يحتاجان حسابًا. سجّل الدخول أو أنشئ حسابًا، والتصوير يعمل بلا حساب.", "Your samples and notebook need an account. Sign in or create one; capture works without an account.");
+      render(true); return;
+    }
     App.go(r);
   },
   refreshAuth() { render(); },
   profToggle(k) {
-    if (S.profOpen === k) navCloseOverlay();
-    else navOverlay("prof", k);   // back closes the open group first
+    const was = S.profOpen;
+    S.profOpen = (S.profOpen === k ? null : k);
+    if (S.profOpen && S.profOpen !== was) histPushOverlay();   // back closes the open group first
+    render();
   },
   authUp() { authDo("up"); },
   authIn() { authDo("in"); },
@@ -3432,23 +2889,7 @@ const App = {
     S.inEmail = e; S.rec = "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { S.inErr = { email: "f_email" }; render(); return; }
     S.inErr = {};
-    A.recover(e).then(function (st) { S.rec = authMsg(st && st.err ? st.err : "rec_sent"); render(); });
-  },
-  authReset() {
-    const A = window.RockAuth; if (!A) return;
-    const val = id => ((document.getElementById(id) || {}).value || "");
-    const p1 = val("rsPass") || SRP.p1, p2 = val("rsPass2") || SRP.p2;
-    SRP.p1 = p1; SRP.p2 = p2;
-    const e = {};
-    const pe = passErr(p1); if (pe) e.pass = pe;
-    if (p1 !== p2) e.pass2 = "f_match";
-    S.resetErr = e;
-    if (Object.keys(e).length) { render(); return; }
-    A.updatePassword(p1).then(function (st) {
-      SRP = { p1: "", p2: "" };
-      if (st.user && st.notice === "pass_changed") { S.resetErr = {}; navTo("profile", { replace: true, flash: authMsg("pass_changed") }); }
-      else render();
-    });
+    A.recover(e).then(function (st) { S.rec = authMsg(st && st.notice === "offline" ? "offline" : "rec_sent"); render(); });
   },
   authResend() { const e = (((document.getElementById("inEmail") || {}).value || "") || S.inEmail || "").trim(); if (window.RockAuth) RockAuth.resend(e).then(render); },
   authOut() { if (window.RockAuth) RockAuth.signOut(); },
@@ -3466,12 +2907,7 @@ const App = {
     btn.setAttribute("aria-label", on ? L("إخفاء كلمة المرور", "Hide the password") : L("إظهار كلمة المرور", "Show the password"));
   },
   toggleEmail() { S.emailFull = S.emailFull !== true; render(); },
-  setTheme(v) { S.theme = (v === "dark") ? "dark" : "light"; S.themeChosen = true;
-    try { const p = JSON.parse(localStorage.getItem("lithos.prefs.v1") || "{}");
-      p.field = S.theme === "dark"; localStorage.setItem("lithos.prefs.v1", JSON.stringify(p));
-      document.documentElement.classList.toggle("fieldmode", !!p.field);
-      document.documentElement.style.fontSize = p.bigText ? "118%" : ""; } catch (e) {}
-    persist(); render(); },
+  setTheme(v) { S.theme = (v === "light") ? "light" : "dark"; persist(); render(); },
   set(attr, v) {
     const x = S.tests;
     const cur = recorded(x, attr);
@@ -3490,25 +2926,19 @@ const App = {
   },
   toggleExpert() { S.tests.expert = !S.tests.expert; render(); },
   reset() { S.tests = blankTests(); S.flash = ""; render(); },
-  mySearch(v) { S.myQ = v; render(); },
-  myTags(id, v) { const e = entryById(id); if (e) { e.tags = v.split(",").map(x => x.trim()).filter(Boolean); ulibStore(); } },
-  search(v) {                        // re-render list AND article together; render() preserves focus/caret
-    S.search = v; S.libLimit = 60;
-    render();
+  search(v) {                        // only the list changes, so the keyboard and the cursor are left alone
+    S.search = v;
+    const el = document.getElementById("minlist");
+    if (el) el.innerHTML = mineralListHTML(mineralFiltered()); else render();
   },
-  libMore() { S.libLimit = (S.libLimit || 60) + 60; render(); },
   openMineral(id) {
     /* the article opens inside the encyclopedia screen, so the shell, the language and the bar stay */
-    if (S.search && !mineralFiltered().some(z => z.id === id)) S.search = "";
-    S.mineralId = id;
-    navTo("enc", { params: { id: id, q: S.search || "" } });
+    S.mineralId = id; S.route = "enc"; S.menu = false; render(true);
     scrollToPanel("minpanel");
   },
-  top() { const rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    try { window.scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
+  top() { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } },
   openRock(id) {
-    S.rockId = id;
-    navTo("rocks", { params: { id: id } });
+    S.rockId = id; S.route = "rocks"; S.menu = false; render(true);
     scrollToPanel("rockpanel");
   },
   trait(k, v) { S.traits[k] = S.traits[k] === v ? null : v; render(); },
@@ -3525,7 +2955,7 @@ const App = {
     if (g.hardness) applyOption(S.tests, "hardness", g.hardness);
     if (g.grain) S.tests.grain = g.grain;
     if (g.acid) S.tests.acid = g.acid;
-    navTo("identify");
+    S.route = "identify"; render();
   },
   kit(id, on) { S.kit[id] = on; persist(); render(); },
   kitReset() { S.kit = {}; persist(); render(); },
@@ -3555,8 +2985,6 @@ const App = {
       id: Date.now(), date: new Date().toISOString().slice(0, 16).replace("T", " "),
       tests: JSON.parse(JSON.stringify(S.tests)),
       result: r.best ? nm(r.best.m) : "", resultEn: r.best ? r.best.m.en : "",
-      typeId: r.best ? r.best.m.id : null, typeKind: r.best ? "m" : null,
-      ownerId: PART.owner, updatedAt: new Date().toISOString(),
       confident: r.confident, unit: f ? nm(f) : "",
       composition: (S.composition || []).slice(),
       lat: S.lat, lon: S.lon
@@ -3567,17 +2995,13 @@ const App = {
   },
   delSpecimen(id) {
     if (!confirm(t("nb_confirm"))) return;
-    S.specimens = S.specimens.filter(s => String(s.id) !== String(id));
-    tombstone("specimen", id);
+    S.specimens = S.specimens.filter(s => s.id !== id);
     persist(); render();
   },
-  menu(v) {
-    const open = v === undefined ? !S.menu : !!v;
-    if (open) navOverlay("menu"); else navCloseOverlay();
-  },
+  menu(v) { S.menu = v === undefined ? !S.menu : !!v; render(); },
   loadPhoto(input) { loadPhoto(input); },
   askAgain() { if (!S.photo || !S.key) return; S.error = ""; S.busy = true; const tok = ++S.req; render(); askGemini(tok); },
-  toTests() { S.notice = ""; navTo("identify"); },
+  toTests() { S.notice = ""; S.route = "identify"; render(); },
   saveSettings() {
     const k = document.getElementById("rockid-key"), m = document.getElementById("rockid-model");
     S.key = k ? k.value.trim() : S.key;
@@ -3604,43 +3028,28 @@ const App = {
   },
   useRegions() {
     S.composition = composition();
-    navTo("identify");
+    S.route = "identify";
+    render();
   },
   clearComposition() { S.composition = []; render(); },
-  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.quality = null; S.rock = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; navTo("capture", { replace: S.route === "rock" || S.route === "result" }); },
+  retake() { S.req++; S.busy = false; S.photo = null; S.shot = null; S.regions = null; S.match = null; S.stage = 0; S.answer = null; S.error = ""; S.route = "capture"; render(); },
   exportCSV() {
-    const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition", "type_id", "type_kind"];
+    const head = ["id", "date", "result", "result_en", "confident", "hardness", "streak", "lustre", "acid", "magnet", "heft", "fracture", "grain", "sg", "unit", "lat", "lon", "composition"];
     const rows = [head].concat(S.specimens.map(s => {
       const x = s.tests;
       return [s.id, s.date, s.result, s.resultEn, s.confident ? "yes" : "no",
         recorded(x, "hardness") || "", x.streak || "", x.lustre || "", x.acid || "",
         x.magnet == null ? "" : (x.magnet ? "yes" : "no"), x.heft || "", x.fracture || "", x.grain || "",
         x.sg == null ? "" : x.sg, s.unit || "", s.lat == null ? "" : s.lat, s.lon == null ? "" : s.lon,
-        (s.composition || []).map(c => c.id + " " + c.pct + "%").join("; "), s.typeId || "", s.typeKind || ""];
+        (s.composition || []).map(c => c.id + " " + c.pct + "%").join("; ")];
     }));
     download("rockid-samples.csv", "\ufeff" + toCSV(rows), "text/csv;charset=utf-8");
   },
   exportJSON() {
-    download("rockid-samples.json", JSON.stringify({ app: "RockID", version: 3, exported: new Date().toISOString(),
-      ownerId: PART.owner, specimens: S.specimens, tombstones: partitionOf(PART.owner).tombstones }, null, 2), "application/json");
+    download("rockid-samples.json", JSON.stringify({ app: "RockID", version: 2, exported: new Date().toISOString(), specimens: S.specimens }, null, 2), "application/json");
   }
 };
 
-
-/* Advisory photo-quality note: never blocks, tells him when a retake beats another question. */
-function qualityNote() {
-  const q = S.quality;
-  if (!q || !q.flags || !q.flags.length) return "";
-  const msg = {
-    dark: ["الصورة داكنة؛ قد تقلّ الدقة. جرّب ضوء نهار غير مباشر إن أمكن.",
-           "This photo is dark, which can lower accuracy. Indirect daylight would help."],
-    bright: ["الصورة شديدة السطوع أو مغسولة؛ قد تقلّ الدقة. تجنّب الشمس المباشرة والفلاش.",
-             "This photo looks blown out, which can lower accuracy. Avoid direct sun and flash."],
-    soft: ["الصورة بلا تفاصيل حادة (اهتزاز أو عينة صغيرة في الإطار)؛ صورة أقرب وأثبت قد تحسم أكثر.",
-           "This photo has little sharp detail (blur, or the specimen is small in frame). A closer, steadier photo may settle more."]
-  };
-  return q.flags.map(f => '<p class="small" role="status" style="color:var(--warn)">' + esc(L(msg[f][0], msg[f][1])) + '</p>').join("");
-}
 
 /* ---------- photo capture and colour-region analysis ----------
    Same method as the Android app: downscale, k-means in RGB (k=5, 12 passes),
@@ -3662,18 +3071,9 @@ function loadPhoto(input) {
 
 function setPhoto(url) {
   const img = new Image();
-  const selTok = ++S.req;
   img.onload = async function () {
-    if (selTok !== S.req) return;
-    try { await setPhotoLoaded(img); }
-    catch (e) { S.flash = t("capture_badfile"); S.busy = false; render(); }
-  };
-  img.onerror = function () { if (selTok === S.req) { S.flash = t("capture_badfile"); render(); } };
-  img.src = url;
-}
-async function setPhotoLoaded(img) {
     if (!img.naturalWidth || !img.naturalHeight) { S.flash = t("capture_badfile"); render(); return; }
-    const tok = S.req;                   // token assigned at selection time in setPhoto
+    const tok = ++S.req;                 // a newer photo or a retake cancels everything below
     // one smaller JPEG for the screen and for the model: quicker to send, and always a real JPEG
     const sm = reduceTo(img, 1280), cv = document.createElement("canvas");
     cv.width = sm.w; cv.height = sm.h;
@@ -3681,13 +3081,6 @@ async function setPhotoLoaded(img) {
     const jpg = cv.toDataURL("image/jpeg", 0.88);
     S.photo = jpg;
     S.shot = { url: jpg, w: sm.w, h: sm.h };
-    try {
-      const qc = document.createElement("canvas");
-      const qs = Math.min(1, 320 / Math.max(sm.w, sm.h));
-      qc.width = Math.max(2, Math.round(sm.w * qs)); qc.height = Math.max(2, Math.round(sm.h * qs));
-      const qg = qc.getContext("2d"); qg.drawImage(cv, 0, 0, qc.width, qc.height);
-      S.quality = window.RockIDIdentify ? RockIDIdentify.imageQuality(qg.getImageData(0, 0, qc.width, qc.height).data, qc.width, qc.height) : null;
-    } catch (e) { S.quality = null; }
     S.regions = segment(cv);
     thumbOf(jpg, function (t) { if (S.shot) S.shot.thumb = t; });
     S.composition = [];
@@ -3698,7 +3091,7 @@ async function setPhotoLoaded(img) {
     S.flash = "";
     S.match = null;
     S.stage = 0;
-    navTo("result", { noRender: true });
+    S.route = "result";
     S.busy = true;
     startRock(tok, img, img.naturalWidth, img.naturalHeight);   // crop plan from the real image, not the screen copy
     render();
@@ -3713,6 +3106,9 @@ async function setPhotoLoaded(img) {
     S.busy = !!S.key;
     render();
     if (S.key) askGemini(tok);
+  };
+  img.onerror = function () { S.flash = t("capture_badfile"); render(); };
+  img.src = url;
 }
 
 /* ---------- the photo answer ---------- */
@@ -3830,13 +3226,12 @@ async function askGemini(tok) {
     }
   }
   S.busy = false;
-  S.error = unknown ? t("ai_nomodel") : (last === "429" ? t("ai_quota") : t("ai_busy"));
+  S.error = unknown ? t("ai_nomodel") : t("ai_busy");
   render();
 }
 
 function segment(img) {
-  const scale = Math.min(AW / img.width, 512 / Math.max(1, img.height));
-  const w = Math.max(2, Math.round(img.width * scale)), h = Math.max(2, Math.round(img.height * scale));
+  const w = AW, h = Math.max(1, Math.round(img.height * AW / img.width));
   const cv = document.createElement("canvas");
   cv.width = w; cv.height = h;
   const cx = cv.getContext("2d");
@@ -3986,20 +3381,15 @@ function viewCapture() {
   let h = '<div class="grid"><section class="panel cap">';
   h += '<h1>' + esc(t("capture_title")) + '</h1>';
   h += '<p class="caplead">' + esc(t("capture_lead")) + '</p>';
-  h += '<div class="caps"><h2>' + esc(L("لصورة جيدة", "For a good photo")) + '</h2><ol>';
-  for (const s of steps) h += '<li><span>' + esc(t(s)) + '</span></li>';
-  h += '</ol></div>';
-  h += '<p class="small">' + esc(t("capture_note")) + ' ' +
-    esc(L("أول تعرّف ينزّل نموذجًا بنحو 25 ميغابايت مرة واحدة، ثم يعمل دون اتصال.",
-          "The first identification downloads a model of about 25 MB once, then works offline.")) + '</p>';
   h += '<div class="btns">' +
     '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>' +
     '<label class="btn ghost big"><input type="file" accept="image/*" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.gal + '</span><span class="btxt">' + esc(t("capture_gal")) + '</span></span>' + '</label>' +
     '</div>';
-  h += '<div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="App.go(\'smartcapture\')">' +
-    esc(L("تصوير ذكي موجّه: زاوية ثانية ومقياس", "Guided smart capture: second angle and scale")) + '</button></div>';
+  h += '<div class="caps"><h2>' + esc(t("how_title")) + '</h2><ol>';
+  for (const s of steps) h += '<li><span>' + esc(t(s)) + '</span></li>';
+  h += '</ol></div>';
   if (S.shot) h += '<button class="btn ghost sm" onclick="App.go(\'regions\')">' + esc(t("capture_last")) + '</button>';
-  if (S.flash) h += '<p class="small" role="alert" style="color:var(--bad)">' + esc(S.flash) + '</p>';
+  if (S.flash) h += '<p class="small" style="color:var(--bad)">' + esc(S.flash) + '</p>';
   h += '</section></div>';
   return h;
 }
@@ -4022,7 +3412,7 @@ function viewRegions() {
     list += '<div class="regrow"><span class="swatch" style="background:rgb(' + r.color.join(",") + ')"></span>' +
       '<b>#' + (r.i + 1) + '</b>' +
       '<span class="small">' + esc(fmt(Math.round(r.fraction * 100)) + "%") + '</span>' +
-      '<select aria-label="' + esc(t("region_pick")) + ' ' + (r.i + 1) + '" onchange="App.assignRegion(' + r.i + ', this.value)"' + (r.ignored ? " disabled" : "") + '>' +
+      '<select aria-label="' + esc(t("region_pick")) + '" onchange="App.assignRegion(' + r.i + ', this.value)"' + (r.ignored ? " disabled" : "") + '>' +
       mineralOptions(r.label) + '</select>' +
       '<button class="chip' + (r.ignored ? " on" : "") + '" onclick="App.ignoreRegion(' + r.i + ')">' +
       esc(t(r.ignored ? "region_unignore" : "region_ignore")) + '</button></div>';
@@ -4039,9 +3429,15 @@ function viewRegions() {
 }
 
 restore();
-window.addEventListener('lithos:features', function () { render(); });
-navInit();   /* deep link / continue / guarded / transient handling, seeds the stack */
-if (window.RockAuth && RockAuth.onChange) RockAuth.onChange(ownerChanged);
+/* a deep link opens the screen it names instead of falling back to the default route */
+(function () {
+  try {
+    const h = String(location.hash || "").replace(/^#/, "");
+    const ok = ["home","capture","enc","library","rocks","identify","guided","kit","map","notebook",
+      "regions","settings","about","profile","signin","signup","describe","chat","result","tree"];
+    if (h && ok.indexOf(h) >= 0) S.route = h;
+  } catch (e) { /* no hash: the default route stands */ }
+})();
 /* the opening overlay lives outside the shell: hold the node across the body swap so its sequence can
    finish on screen and it can fade itself out instead of being wiped with the old body */
 const __bootEl = document.getElementById("boot");
@@ -4055,15 +3451,23 @@ if (window.bootDone) window.bootDone();
 
 /* the device database is an improvement, not a gate: it starts after the first paint, shows a small
    progress line while it fills, and until it is ready every search is answered from memory */
-/* the device database mirrors the current account's records; it seeds nothing and
-   gates nothing, so it starts quietly after first paint */
+function dbProgress(p) {
+  let el = document.getElementById("dbprog");
+  if (!p) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "dbprog";
+    el.setAttribute("role", "status");
+    el.style.cssText = "position:fixed;inset-inline:12px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:30;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:12px;text-align:center";
+    document.body.appendChild(el);
+  }
+  const pct = p.total ? Math.round(100 * p.done / p.total) : 0;
+  el.textContent = ar() ? ("\u062a\u062c\u0647\u064a\u0632 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a\u2026 " + pct + "\u066a") : ("Preparing the database\u2026 " + pct + "%");
+}
 (function startDB() {
   if (!window.RockDB) return;
   const go = function () {
-    RockDB.init().then(function () {
-      const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner);
-      if (r && r.catch) r.catch(function () {});
-    }).catch(function () {});
+    RockDB.init({ base: "", onProgress: dbProgress }).then(function () { dbProgress(null); }).catch(function () { dbProgress(null); });
   };
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300);
 })();
@@ -4106,14 +3510,11 @@ onScrollTop();
    Matching uses the photo features only; the fields make it a full record.
    ===================================================================== */
 const ULIB_KEY = "rockid.userlib.1";
+let ULIB = { entries: [] };
 try {
   const raw = localStorage.getItem(ULIB_KEY);
   if (raw) { const o = JSON.parse(raw); if (o && Array.isArray(o.entries)) ULIB = o; }
 } catch (e) { ULIB = { entries: [] }; }
-/* entries belong to an account partition like specimens; legacy entries are the
-   current account's (or guest's, claimed on sign-in) */
-ULIB.entries.forEach(e => { if (e && !e.ownerId) e.ownerId = PART.owner; });
-function ulibEntries() { return ULIB.entries.filter(e => e && (e.ownerId || "guest") === PART.owner); }
 
 function L(a, e) { return ar() ? a : e; }
 
@@ -4123,7 +3524,7 @@ function ulibStore() {
 }
 function ulibVectors(kind, exclude) {
   const out = {};
-  for (const e of ulibEntries()) {
+  for (const e of ULIB.entries) {
     if (e.id === exclude || !e.target || !e.feat || !e.feat.length) continue;
     if ((e.kind === "m" ? "m" : "r") !== kind) continue;
     (out[e.target] = out[e.target] || []).push(e.feat);
@@ -4137,7 +3538,7 @@ function ulibName(e) {
   }
   return ar() ? (e.nameAr || e.nameEn || L("عينة بدون اسم", "Unnamed sample")) : (e.nameEn || e.nameAr || L("عينة بدون اسم", "Unnamed sample"));
 }
-function entryById(id) { return ulibEntries().find(e => e.id === id) || null; }
+function entryById(id) { return ULIB.entries.find(e => e.id === id) || null; }
 
 /* ranking that also knows his samples; exclude = the entry left out (leave-one-out) */
 function rankPhoto(f, kind, limit, exclude) {
@@ -4161,7 +3562,7 @@ function rankPhoto(f, kind, limit, exclude) {
     out.push({ id: id, score: s });
   }
   // his own new entries are candidates too
-  for (const e of ulibEntries()) {
+  for (const e of ULIB.entries) {
     if (e.id === exclude || e.target || !e.feat || !e.feat.length) continue;
     if ((e.kind === "m" ? "m" : "r") !== kind) continue;
     out.push({ id: "u:" + e.id, score: Math.max(1, Math.min(99, simScore(dist(f, e.feat)))) });
@@ -4179,7 +3580,7 @@ function rankName(kind, id) {
 /* leave-one-out over his own samples: hold one out, re-rank, see where its label lands */
 function looScore() {
   const groups = {};
-  for (const e of ulibEntries()) {
+  for (const e of ULIB.entries) {
     if (!e.feat || !e.feat.length) continue;
     const lab = e.target ? "t:" + e.target : "u:" + e.id;
     (groups[lab] = groups[lab] || []).push(e);
@@ -4203,7 +3604,7 @@ function looScore() {
     per.push(row);
   }
   per.sort((a, b) => b.count - a.count);
-  return { n: n, top1: t1, top3: t3, per: per, total: ulibEntries().length };
+  return { n: n, top1: t1, top3: t3, per: per, total: ULIB.entries.length };
 }
 
 function thumbOf(url, cb) {
@@ -4279,7 +3680,7 @@ function viewSave() {
     for (const id of cands) h += '<button class="chip' + (sp.target === id ? " on" : "") + '" onclick="App.saveTarget(\'' + id + '\')">' +
       esc(rankName(kind, id)) + '</button>';
     h += '</div>';
-    h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" aria-label="' + esc(L("ابحث عن نوع آخر", "Search another type")) + '" placeholder="' + esc(L("ابحث عن نوع آخر", "Search another type")) +
+    h += '<input id="rockid-utype" name="rockid-utype" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="' + esc(L("ابحث عن نوع آخر", "Search another type")) +
       '" value="' + esc(sp.q || "") + '" oninput="App.saveSearch(this.value)" style="margin-top:10px">';
     const q = nzs(sp.q || "");
     const hits = list.map(o => [q ? qscore(q, hayOf(o, [o.ar, o.en, o.id, o.alias || ""])) : 0, o]).filter(p => !q || p[0] > 0)
@@ -4324,23 +3725,15 @@ function viewSave() {
 /* ---------- his library screen ---------- */
 function viewMyLib() {
   const sc = looScore();
-  let h = '<div class="grid"><section class="panel"><h2>' + esc(L("عيناتي", "My samples")) + '</h2>';
-  if (!ulibEntries().length) {
+  let h = '<div class="grid"><section class="panel"><h2>' + esc(L("مكتبتي", "My library")) + '</h2>';
+  if (!ULIB.entries.length) {
     h += '<p class="small">' + esc(L("لا توجد عينات بعد. صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير.",
-      "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p>' +
-      '<button class="btn" onclick="App.go(\'capture\')">' + esc(t("capture_cam")) + '</button></section></div>';
+      "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p></section></div>';
     return h;
   }
   h += '<p class="small">' + esc(L("كل صورة تضيفها تُحتسب مرجعًا في المطابقة. والعينات تُحفظ على الجهاز فقط.",
     "Every photo you add counts as a reference in the match. Samples are stored on this device only.")) + '</p>';
-  h += '<input type="search" aria-label="' + esc(L("ابحث في عيناتي", "Search my samples")) + '" placeholder="' +
-    esc(L("ابحث بالاسم أو الوسم…", "Search by name or tag…")) + '" value="' + esc(S.myQ || "") +
-    '" oninput="App.mySearch(this.value)" style="width:100%;margin-bottom:10px">';
-  const myQ = String(S.myQ || "").toLowerCase();
-  const myEntries = ulibEntries().filter(e => !myQ ||
-    (ulibName(e) + " " + (e.tags || []).join(" ")).toLowerCase().indexOf(myQ) >= 0);
-  if (!myEntries.length) h += '<p class="small" role="status">' + esc(L("لا عينات مطابقة.", "No matching samples.")) + '</p>';
-  for (const e of myEntries) {
+  for (const e of ULIB.entries) {
     h += '<div class="rank" style="align-items:center">' +
       (e.thumb ? '<img src="' + esc(e.thumb) + '" alt="" style="width:54px;height:54px;object-fit:cover;border-radius:8px">' : '') +
       '<div style="flex:1;margin-left:10px"><div><b>' + esc(ulibName(e)) + '</b> <span class="small">' +
@@ -4350,9 +3743,6 @@ function viewMyLib() {
           e.fields.sgMin || e.fields.sgMax ? "SG " + (e.fields.sgMin || "?") + "–" + (e.fields.sgMax || "?") : "",
           e.fields.streak ? L("مخدش ", "streak ") + e.fields.streak : "", e.fields.lustre || ""].filter(Boolean).join(" · ")) + '</div>' : "") +
       '</div>' +
-      '<input aria-label="' + esc(L("وسوم", "Tags")) + '" placeholder="' + esc(L("وسوم", "tags")) + '" value="' +
-        esc((e.tags || []).join(", ")) + '" onchange="App.myTags(\'' + e.id + '\',this.value)" style="width:110px">' +
-      '<button class="btn ghost sm" onclick="App.labelPrint(\'' + e.id + '\')">' + esc(L("ملصق", "Label")) + '</button>' +
       '<button class="btn ghost sm" onclick="App.editEntry(\'' + e.id + '\')">' + esc(L("تعديل", "Edit")) + '</button>' +
       '<button class="btn ghost sm" onclick="App.delEntry(\'' + e.id + '\')">' + esc(L("حذف", "Delete")) + '</button></div>';
   }
@@ -4364,7 +3754,7 @@ function viewMyLib() {
   } else {
     const p1 = Math.round(100 * sc.top1 / sc.n), p3 = Math.round(100 * sc.top3 / sc.n);
     h += '<p><b>' + esc(L("النوع الأول صح: ", "Right type first: ") + p1 + "%") + '</b> · ' +
-      esc(L("داخل أول 3: ", "in the top three: ") + p3 + "%") + ' <span class="small">(' +
+      esc(L("داخل أول ٣: ", "in the top three: ") + p3 + "%") + ' <span class="small">(' +
       esc(L("من ", "out of ") + sc.n + L(" عينة", " samples")) + ')</span></p>';
     h += '<p class="small">' + esc(L("يُحسب هذا الرقم باستبعاد كل عينة على حدة، وإعادة تشغيل المطابقة، ثم رؤية أين يظهر نوعها. وهو ليس نسبة ثقة ولا منحنى تعلّم.",
       "This is measured by leaving each sample out, re-running the match, and seeing where its type lands. It is not a confidence score and not a learning curve.")) + '</p>';
@@ -4375,7 +3765,7 @@ function viewMyLib() {
       h += '<div class="rank"><div style="flex:1"><div>' + esc(r.name) + ' <span class="small">' +
         esc(r.count + L(" عينة", " samples")) + '</span></div>' +
         (r.scored ? '<div class="bar"><i style="width:' + Math.round(100 * r.top1 / r.scored) + '%"></i></div>' : '') + '</div>' +
-        '<span class="small">' + (r.scored ? Math.round(100 * r.top1 / r.scored) + "%" : esc(L("يلزم 2+", "needs 2+"))) + '</span></div>';
+        '<span class="small">' + (r.scored ? Math.round(100 * r.top1 / r.scored) + "%" : esc(L("يلزم ٢+", "needs 2+"))) + '</span></div>';
     }
     h += '</div>';
   }
@@ -4408,7 +3798,7 @@ Object.assign(App, {
     S.save = blankSave();
     S.save.kind = kind === "m" ? "m" : "r";
     if (target) { S.save.mode = "attach"; S.save.target = target; }
-    navTo("save");
+    S.route = "save"; S.menu = false; S.flash = ""; render(true);
   },
   saveKind(k) { S.save.kind = k === "m" ? "m" : "r"; S.save.target = ""; S.save.q = ""; render(); },
   saveMode(m) {
@@ -4440,7 +3830,6 @@ Object.assign(App, {
         e.nameAr = String(sp.nameAr || "").trim().slice(0, 60);
         e.nameEn = String(sp.nameEn || "").trim().slice(0, 60);
         e.fields = fields;
-        e.updatedAt = new Date().toISOString();
         ulibStore();
         S.flash = L("تم التعديل.", "Updated.");
       }
@@ -4454,7 +3843,6 @@ Object.assign(App, {
         fields: fields,
         feat: f.slice(0),
         thumb: (S.shot && S.shot.thumb) || "",
-        ownerId: PART.owner, updatedAt: new Date().toISOString(),
         added: Date.now()
       });
       ulibStore();
@@ -4462,9 +3850,10 @@ Object.assign(App, {
     }
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
     S.save = blankSave();
-    navTo(S.shot ? "result" : "mylib", { replace: true });
+    S.route = S.shot ? "result" : "mylib";
+    render(true);
   },
-  cancelSave() { S.save = blankSave(); navTo(S.shot ? "result" : "mylib", { replace: true }); },
+  cancelSave() { S.save = blankSave(); S.route = S.shot ? "result" : "mylib"; render(true); },
   editEntry(id) {
     const e = entryById(id);
     if (!e) return;
@@ -4476,15 +3865,14 @@ Object.assign(App, {
       fields: Object.assign({}, e.fields || {}),
       editing: e.id, q: "", thumb: e.thumb || ""
     };
-    navTo("save");
+    S.route = "save"; S.menu = false; render(true);
   },
   delEntry(id) {
     const e = entryById(id);
     if (!e) return;
     if (!confirm(L("تحذف العينة دي؟", "Delete this sample?"))) return;
     ULIB.entries = ULIB.entries.filter(z => z.id !== id);
-    tombstone("userlib", id);
-    ulibStore(); persist();
+    ulibStore();
     if (S.match) S.match = { f: S.match.f, rocks: rankPhoto(S.match.f, "r", 3), minerals: rankPhoto(S.match.f, "m", 3) };
     S.flash = L("تم الحذف.", "Deleted.");
     render(true);
@@ -4505,7 +3893,6 @@ const RKV = {
   dark: ["بلورات داكنة", "Dark crystals"], light_crystals: ["بلورات فاتحة", "Light crystals"],
   mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"],
   greasy: ["دهني أو صابوني", "Greasy or soapy"], gritty: ["خشن حبيبي", "Gritty"], dry: ["جاف", "Dry"],
-  very_large: ["كبيرة جدًا، سنتيمترات ومتفاوتة", "Very large, centimetres and uneven"],
   colourless: ["بلا لون", "Colourless"], white: ["أبيض", "White"], grey: ["رمادي", "Grey"],
   black: ["أسود", "Black"], brown: ["بنّي", "Brown"], red: ["أحمر", "Red"], green: ["أخضر", "Green"],
   yellow: ["أصفر", "Yellow"], pink: ["وردي", "Pink"]
@@ -4517,9 +3904,7 @@ function rkv(v) { const p = RKV[v] || [v, v]; return rk(p[0], p[1]); }
 const RKV_BY = {
   shade: { dark: ["داكن", "Dark"], light: ["فاتح", "Light"] },
   crystal: { dark: ["بلورات داكنة", "Dark crystals"], light: ["بلورات فاتحة", "Light crystals"], mixed: ["مختلطة", "Mixed"], none: ["لا بلورات ظاهرة", "No visible crystals"] },
-  heft: { heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"] },
-  crystalsize: { very_large: ["كبيرة جدًا، سنتيمترات ومتفاوتة", "Very large, centimetres and uneven"],
-                 normal: ["أصغر وأكثر تساويًا", "Smaller and more even"] }
+  heft: { heavy: ["ثقيل", "Heavy"], normal: ["عادي", "Normal"], light: ["خفيف", "Light"] }
 };
 function rkvFor(prop, v) {
   const o = RKV_BY[prop] && RKV_BY[prop][v];
@@ -4535,8 +3920,8 @@ function rkName(t) { return window.RockModel ? RockModel.nameOf(t, ar() ? "ar" :
 
 function startRock(tok, img, w, h) {
   if (!window.RockModel || !window.RockIDIdentify) return;
-  S.rock = { loading: true, pct: 0, failed: false, pool: null, asked: [], q: null, conf: null, outcome: null, top3: null, hist: [] };
-  if (S.route !== "rock") navTo("rock", { noRender: true, replace: S.route === "result" });
+  S.rock = { loading: true, pct: 0, failed: false, pool: null, asked: [], q: null, conf: null, outcome: null, top3: null };
+  S.route = "rock";
   RockModel.load(function (p) { if (tok === S.req && S.rock) { S.rock.pct = p; render(); } })
     .then(function (ok) {
       if (tok !== S.req || !S.rock) return;
@@ -4558,7 +3943,7 @@ function startRock(tok, img, w, h) {
 function rockStep() {
   const R = S.rock; if (!R || !R.pool) return;
   if (R.pool.length === 1) {
-    const cf = RockModel.confirm(R.pool[0].type, R.asked, R.top3);
+    const cf = RockModel.confirm(R.pool[0].type, R.asked);
     if (cf) { R.conf = cf; R.q = cf.prop; }
     else { R.q = null; R.outcome = "answer"; }
     return;
@@ -4569,26 +3954,8 @@ function rockStep() {
   R.q = prop;
 }
 
-function rockSnapshot(R) {
-  R.hist = R.hist || [];
-  R.hist.push(JSON.stringify({ pool: R.pool, asked: R.asked, q: R.q, conf: R.conf, outcome: R.outcome,
-    outside: !!R.outside, confAsked: !!R.confAsked, confSkipped: !!R.confSkipped }));
-}
-function rockUndo() {
-  const R = S.rock; if (!R || !R.hist || !R.hist.length) return;
-  const prev = JSON.parse(R.hist.pop());
-  Object.assign(R, prev); render();
-}
-function rockRetry() {
-  if (!S.photo) { App.go("capture"); return; }
-  const img = new Image();
-  img.onload = function () { startRock(++S.req, img, img.naturalWidth, img.naturalHeight); render(); };
-  img.onerror = function () { S.flash = t("capture_badfile"); render(); };
-  img.src = S.photo;
-}
 function rockAnswer(prop, val) {
   const R = S.rock; if (!R || R.q !== prop) return;
-  rockSnapshot(R);
   if (R.conf && R.conf.prop === prop) {
     R.outcome = (val === R.conf.expected) ? "answer" : "decline";
     R.outside = (R.outcome === "decline");
@@ -4602,19 +3969,13 @@ function rockAnswer(prop, val) {
   render();
 }
 function rockSkip() {
-  const R = S.rock; if (!R || !R.q) return;
-  rockSnapshot(R);
-  /* "I don't know" is information about the question, not a verdict: move to the next
-     question that can still split the pool, and only decline when none is left. */
-  if (R.conf && R.conf.prop === R.q) {
-    R.conf = null; R.confSkipped = true; R.outcome = "answer"; R.q = null; render(); return;
-  }
+  const R = S.rock; if (!R) return;
+  if (R.conf && R.conf.prop === R.q) { R.conf = null; R.outcome = "answer"; R.q = null; render(); return; }
   R.asked.push(R.q);
-  R.q = null;
-  rockStep();
+  R.q = null; R.outcome = R.pool && R.pool.length > 1 ? "decline" : (R.pool && R.pool.length === 1 ? "answer" : "decline");
   render();
 }
-Object.assign(App, { rockAnswer: rockAnswer, rockSkip: rockSkip, rockUndo: rockUndo, rockRetry: rockRetry });
+Object.assign(App, { rockAnswer: rockAnswer, rockSkip: rockSkip });
 
 function rockCard() {
   const R = S.rock;
@@ -4624,7 +3985,7 @@ function rockCard() {
     // after the bytes are in, the model still has to be prepared on the device: say so instead of sitting at 100%
     const line = pct >= 100
       ? esc(rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…"))
-      : esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو 25 ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline"));
+      : esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline"));
     return '<section class="panel"><h3>' + line + '</h3>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p></section>';
   }
@@ -4675,39 +4036,10 @@ function rockCard() {
     const st = S5[m[1]], p = (PHOTOS || [])[0];
     S.photo = p; S.shot = { url: p, w: 0, h: 0 }; S.match = null; S.answer = null; S.busy = false; S.stage = 3;
     S.rock = Object.assign({ loading: false, pct: 1, failed: false }, st);
-    navTo("rock", { replace: true });
+    S.route = "rock"; render();
   }, 1200); }
   if (document.readyState === "complete") boot(); else window.addEventListener("load", boot);
 })();
-
-/* ---------- benchmark hook (?bench=1 only) ----------
-   test/benchmark/run.js drives the real pipeline headlessly through this. It is
-   inert without the query flag and exposes no user data: it runs one supplied
-   photo and reports the ranked candidates and pool outcome. */
-if (/[?&]bench=1\b/.test(location.search)) {
-  window.__lithosBench = {
-    ready: true,
-    identify: function (dataUrl) {
-      return new Promise(function (resolve) {
-        const t0 = Date.now();
-        setPhoto(dataUrl);
-        const timer = setInterval(function () {
-          const R = S.rock;
-          const done = R && !R.loading && (R.failed || R.outcome || R.q || (R.pool && R.pool.length <= 1));
-          if (done || Date.now() - t0 > 90000) {
-            clearInterval(timer);
-            resolve({
-              ranked: (R && R.top3) || [],
-              pool: R && R.pool ? R.pool.map(c => c.type) : [],
-              outcome: !R || R.failed ? "error" : (R.outcome === "decline" || (R.pool && !R.pool.length) ? "decline" : "answer"),
-              matchRocks: S.match && S.match.rocks ? S.match.rocks.map(c => c.id) : []
-            });
-          }
-        }, 250);
-      });
-    }
-  };
-}
 
 /* ---------- the identify flow's own screen ---------- */
 function rockFamily(t) {
@@ -4721,56 +4053,35 @@ function rockFamily(t) {
 function viewRock() {
   const R = S.rock || {};
   let h = '<div class="grid"><section class="panel" spellcheck="false" style="padding-bottom:96px">';
-  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="' + esc(rk("صورة العينة التي التقطتها", "Your specimen photo")) + '">';
-  h += qualityNote();
+  if (S.photo) h += '<img class="shot" src="' + S.photo + '" alt="">';
   if (R.failed) {
-    h += '<p class="small" role="alert">' + esc(rk("لم يكتمل تحميل نموذج التعرّف (قد يكون الاتصال ضعيفًا). صورتك محفوظة هنا، ويمكنك إعادة المحاولة أو التصوير من جديد.", "The identification model did not load (the connection may be weak). Your photo is kept here; retry, or take another photo.")) + '</p>' +
-      '<div class="row" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">' +
-      '<button class="btn" onclick="App.rockRetry()">' + esc(rk("إعادة المحاولة", "Try again")) + '</button>' +
-      '<button class="btn ghost" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
+    h += '<p class="small">' + esc(rk("لم يكتمل تحميل نموذج التعرّف. يمكنك المحاولة مرة أخرى.", "The identification model did not load. You can try again.")) + '</p>';
   } else if (R.loading) {
     const pct = Math.round((R.pct || 0) * 100);
-    h += '<h3>' + esc(pct >= 100 ? rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…") : rk("يُنزّل نموذج التعرّف مرة واحدة (نحو 25 ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
-      '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div><p class="small" role="status" aria-live="polite">' + pct + '%</p>';
+    h += '<h3>' + esc(pct >= 100 ? rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…") : rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p>';
   } else if (R.outcome === "answer" && R.pool && R.pool[0]) {
     const t0 = R.pool[0].type, fam = rockFamily(t0);
     h += '<h1 style="font-size:40px;line-height:1.15;margin:16px 0 2px;font-weight:800">' + esc(rkName(t0)) + '</h1>';
     if (fam) h += '<p style="margin:0 0 8px;font-size:15px;opacity:.75">' + esc(fam) + '</p>';
     const nq = (R.asked || []).length + (R.confAsked ? 1 : 0), start = R.startPool || nq + 1;
-    const how = R.confSkipped
-      ? rk("رشّحتها الصورة والأسئلة، لكن سؤال التأكيد تُرك دون إجابة، فالنتيجة غير مؤكدة بعد.",
-           "The photo and questions proposed it, but the confirmation question was skipped, so this is not confirmed yet.")
-      : nq === 0
-      ? rk("رشّحتها الصورة وحدها؛ لم تُسأل أسئلة تأكيد.", "The photo alone proposed it; no confirmation questions were asked.")
-      : nq >= 3
+    const how = nq >= 3
       ? rk("ضيّقت الصورة الاحتمال إلى " + start + " أنواع، وحسمتها إجاباتك عن " + nq + " أسئلة.",
            "The photo narrowed it to " + start + " types, and your answers to " + nq + " questions settled it.")
       : rk("رشّحتها الصورة، وأكّدها " + (nq === 1 ? "سؤال واحد" : nq + " سؤالين") + ".",
            "The photo proposed it, and " + (nq === 1 ? "one question" : nq + " questions") + " confirmed it.");
-    const alts = (R.top3 || []).filter(function (x) { return x !== t0; }).slice(0, 2);
     h += '<p class="small">' + esc(how) + '</p>' +
-      (alts.length ? '<p class="small">' + esc(rk("احتمالات قريبة أخرى: ", "Other close candidates: ")) +
-        alts.map(function (x) { return '<button class="chip" onclick="App.openRock(\'' + x + '\')">' + esc(rkName(x)) + '</button>'; }).join(" ") + '</p>' : "") +
-      '<p class="small">' + esc(t("result_honest")) + '</p>' +
       '<div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
       '<button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button>' +
-      '<button class="btn ghost" onclick="App.openRock(\'' + t0 + '\')">' + esc(rk("صفحة النوع", "Type page")) + '</button>' +
-      '<button class="btn ghost" onclick="App.shareCard()">' + esc(rk("بطاقة مشاركة", "Share card")) + '</button>' +
-      '<button class="btn ghost" onclick="App.pdfReport()">' + esc(rk("تقرير PDF", "PDF report")) + '</button>' +
-      '<button class="btn ghost" onclick="App.go(\'compare\')">' + esc(rk("قارن", "Compare")) + '</button>' +
-      '<button class="btn ghost" onclick="App.go(\'correct\')">' + esc(rk("تصحيح", "Correct")) + '</button></div>';
+      '<button class="btn ghost" onclick="App.openRock(\'' + t0 + '\')">' + esc(rk("صفحة النوع", "Type page")) + '</button></div>';
   } else if (R.outcome === "decline") {
     const cands = (R.pool && R.pool.length ? R.pool : (R.top3 || []).map(function (t) { return { type: t }; })).slice(0, 3);
     h += '<h3 style="margin:14px 0 6px">' + esc(rk("لم تحسمه الصورة ولا الأسئلة", "The photo and the questions did not settle it")) + '</h3>' +
       '<p class="small">' + esc(rk("ضيّقت الصورة الاحتمال إلى أنواع قليلة لم تفصل بينها إجاباتك، وقد تحسمها صورة أوضح في ضوء النهار.", "The photo narrowed it to a few types and your answers could not separate them. A clearer photo in daylight may settle it.")) + '</p>' +
       (R.outside ? '<p class="small">' + esc(rk("هذا النوع قد لا يكون ضمن المكتبة.", "This type may not be in the library.")) + '</p>' : "") +
       '<p style="margin:10px 0 2px">' + esc(rk("أقرب الاحتمالات", "Closest candidates")) + '</p>' +
-      '<div class="chips" style="margin:6px 0 0">' + cands.map(function (c) {
-        return '<button class="chip" onclick="App.openRock(\'' + c.type + '\')">' + esc(rkName(c.type)) + '</button>'; }).join("") + '</div>' +
-      '<p class="small">' + esc(t("result_honest")) + '</p>' +
-      '<div class="row" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
-      '<button class="btn" onclick="App.toTests()">' + esc(t("confirm_tests")) + '</button>' +
-      '<button class="btn ghost" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
+      '<p style="font-size:19px;line-height:1.5;margin:4px 0 0">' + cands.map(function (c) { return esc(rkName(c.type)); }).join(" · ") + '</p>' +
+      '<div class="row" style="margin-top:16px"><button class="btn" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
   } else if (R.q) {
     const Q = rkQ(R.q), QS = (window.RockModel && RockModel.questions()) || {};
     if (!Q.q) {
@@ -4780,10 +4091,6 @@ function viewRock() {
       return h;
     }
     const vals = R.conf ? [R.conf.expected, "__other"] : ((QS[R.q] || {}).vals || ["yes", "no"]);
-    const qn = (R.asked || []).length + 1, left = R.pool ? R.pool.length : 0;
-    h += '<p class="small" role="status">' + esc(R.conf
-      ? rk("سؤال تأكيد أخير", "One last confirmation question")
-      : rk("سؤال " + qn + " · تبقّى " + left + " احتمالات", "Question " + qn + " · " + left + " candidates left")) + '</p>';
     h += '<h3 style="margin:14px 0 6px">' + esc(Q.q) + '</h3>' + (Q.why ? '<p class="small">' + esc(Q.why) + '</p>' : "");
     for (const v of vals) {
       // the second button must name the answer it actually is, not repeat the first button's word
@@ -4792,19 +4099,63 @@ function viewRock() {
       h += '<button class="btn" style="margin-top:8px" onclick="App.rockAnswer(\'' + R.q + '\',\'' + v + '\')">' + esc(label) + '</button>';
     }
     h += '<button class="btn ghost" style="margin-top:8px" onclick="App.rockSkip()">' + esc(rk("لا أعرف", "I don't know")) + '</button>';
-    if (R.hist && R.hist.length) h += '<button class="btn ghost" style="margin-top:8px" onclick="App.rockUndo()">' +
-      esc(rk("رجوع للسؤال السابق", "Back to the previous question")) + '</button>';
   }
-  h += '</section>';
-  if ((R.outcome === "answer" || R.outcome === "decline") && S.match && S.shot) h += saveCard();
-  h += '</div>';
+  h += '</section></div>';
   return h;
 }
 
-/* Updates are handled by the one shared mechanism in update.js (waiting worker ->
-   user-visible refresh prompt -> reload only on acceptance). The old build-probe
-   fetch + cache-delete + unregister flow that competed with it is gone. */
-
+/* the server can be ahead of the page a phone already has open: compare the stamp in the
+   deployed script with the one this page is running, and offer a reload if they differ */
+var buildChecked = false;   /* var, not let: render() runs before this line is reached */
+function checkBuildOnce() {
+  if (buildChecked) return;
+  buildChecked = true;
+  /* the query is unique on purpose: a plain "app.js" is answered from the worker's cache, which
+     can be the very build this page is already running. This asks the network every time. */
+  fetch("app.js?probe=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+    const m = /const BUILD = "([^"]+)"/.exec(t);
+    if (!m || m[1] === BUILD) { try { sessionStorage.removeItem("rockid.updTries"); } catch (e) {} return; }
+    if (document.getElementById("newbuild")) return;
+    let tries = 0;
+    try { tries = Number(sessionStorage.getItem("rockid.updTries") || 0); } catch (e) {}
+    const bar = document.createElement("button");
+    bar.id = "newbuild";
+    bar.textContent = tries >= 1
+      ? L("النسخة الجديدة لم تُحمَّل · أغلق التطبيق وافتحه من جديد", "The new version did not load · close the app and open it again")
+      : L("نسخة أحدث جاهزة · تحديث", "A newer version is ready · Update");
+    bar.setAttribute("style", "position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline:16px;z-index:80;display:block;margin:0;padding:11px 14px;border:0;border-radius:14px;background:#7C3AED;color:#fff;font:700 14px system-ui,sans-serif;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.34)");
+    bar.onclick = function () { applyUpdate(bar); };
+    document.body.appendChild(bar);
+  }).catch(function () { });
+}
+/* A new build can hide behind three layers: the browser's http cache, the worker's cache, and a
+   worker that is still the old one. Clear all three, then load the document from the network.
+   If it still comes back old, the banner says so instead of pretending the tap worked. */
+function applyUpdate(bar) {
+  try { sessionStorage.setItem("rockid.updTries", String(Number(sessionStorage.getItem("rockid.updTries") || 0) + 1)); } catch (e) {}
+  try { bar.textContent = L("جارٍ التحديث…", "Updating…"); bar.disabled = true; } catch (e) {}
+  const go = function () {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set("u", String(Date.now()));
+      location.replace(u.toString());
+    } catch (e) { location.reload(); }
+  };
+  const work = [];
+  try {
+    if (window.caches && caches.keys) work.push(caches.keys().then(function (ks) {
+      return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+    }));
+  } catch (e) {}
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) work.push(
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister(); }));
+      }));
+  } catch (e) {}
+  Promise.all(work).then(go, go);
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) { buildChecked = false; checkBuildOnce(); } });
 /* the keyboard changes the visual viewport, not the layout viewport: follow the one that moves,
    so a composer stays on the keyboard instead of hanging in the middle of the screen */
 (function () {

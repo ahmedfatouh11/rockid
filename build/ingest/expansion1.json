@@ -1,0 +1,380 @@
+{
+ "entries": [
+  {
+   "id": "breccia",
+   "ar": "بريشيا",
+   "en": "Breccia",
+   "cls": "رسوبية",
+   "lead": "البريشيا صخر فتاتي من شظايا زاويّة تماسكت في موضعها، وتُعرف بزوايا شظاياها.",
+   "leadEn": "Breccia is a clastic rock of angular fragments cemented in place, recognised by the angularity of its fragments.",
+   "caveat": "الشظايا الزاويّة هي ما يميّزها عن التكتّل الحصوي (conglomerate) الذي شظاياه مستديرة."
+  },
+  {
+   "id": "travertine",
+   "ar": "ترافرتين",
+   "en": "Travertine",
+   "cls": "رسوبية",
+   "lead": "الترافرتين صخر رسوبي كيميائي من كربونات الكالسيوم يترسّب حول الينابيع المعدنية.",
+   "leadEn": "Travertine is a chemical sedimentary rock of calcium carbonate deposited around mineral springs.",
+   "caveat": "المقال يفصله عن الكلس المتبقّي في التربة (calcrete) الذي يتكوّن في أفق ترابي لا في ترسيب نبع."
+  },
+  {
+   "id": "lignite",
+   "ar": "لجنيت",
+   "en": "Lignite",
+   "cls": "رسوبية",
+   "lead": "اللجنيت أدنى رتب الفحم، ويُعدّن في أنحاء العالم فحمًا منخفض الرتبة.",
+   "leadEn": "Lignite is the lowest rank of coal, mined worldwide as a low-rank coal.",
+   "caveat": ""
+  },
+  {
+   "id": "anthracite",
+   "ar": "أنثراسيت",
+   "en": "Anthracite",
+   "cls": "متحولة",
+   "lead": "الأنثراسيت فحم غيّره تحوّل منخفض الدرجة، وهو أعلى رتب الفحم.",
+   "leadEn": "Anthracite is coal altered by low-grade metamorphism and the highest rank of coal.",
+   "caveat": ""
+  },
+  {
+   "id": "oil_shale",
+   "ar": "سجيل زيتي",
+   "en": "Oil shale",
+   "cls": "رسوبية",
+   "lead": "السجيل الزيتي صخر رسوبي دقيق الحبيبات غني بالمواد العضوية.",
+   "leadEn": "Oil shale is a fine-grained sedimentary rock rich in organic matter.",
+   "caveat": "السجيل الزيتي ليس الصخر الزيتي الذي يُنتج غاز السجيل؛ والمقال ينبّه إلى أن الزيت المستخرج منه ليس زيتًا محكمًا (tight oil)."
+  },
+  {
+   "id": "bauxite",
+   "ar": "بوكسيت",
+   "en": "Bauxite",
+   "cls": "رسوبية",
+   "lead": "البوكسيت صخر غني بالألومنيوم ينشأ متبقّيًا من التجوية.",
+   "leadEn": "Bauxite is an aluminium-rich rock formed as a residual weathering product.",
+   "caveat": "يُعدّ صخرًا بالاصطلاح، لكنه ناتج تجوية متبقٍّ لا رواسب منقولة."
+  },
+  {
+   "id": "laterite",
+   "ar": "لاتيريت",
+   "en": "Laterite",
+   "cls": "رسوبية",
+   "lead": "اللاتيريت ناتج تجوية متبقٍّ غني بالحديد والألومنيوم، يتكوّن في المناخات المدارية الرطبة.",
+   "leadEn": "Laterite is an iron- and aluminium-rich residual weathering product formed in hot wet tropical climates.",
+   "caveat": "اللاتيريت في الأصل أفق ترابي أو ناتج تجوية، لا صخر مرسوب، وهذا ما يجب أن يقوله المقال."
+  },
+  {
+   "id": "coquina",
+   "ar": "كوكينا",
+   "en": "Coquina",
+   "cls": "رسوبية",
+   "lead": "الكوكينا حجر جيري فتاتي حيوي المنشأ من أصداف متماسكة تماسكًا ضعيفًا.",
+   "leadEn": "Coquina is a poorly cemented bioclastic limestone of shells.",
+   "caveat": "تماسكها ضعيف، وتتصلّب بعد الجفاف، ولهذا قُطعت كتلًا للبناء."
+  },
+  {
+   "id": "migmatite",
+   "ar": "مجماتيت",
+   "en": "Migmatite",
+   "cls": "متحولة",
+   "lead": "المجماتيت صخر متحول عالي الدرجة، بعضه انصهر وبعضه بقي صلبًا.",
+   "leadEn": "Migmatite is a high-grade metamorphic rock, partly melted and partly residual.",
+   "caveat": "الشرائط الفاتحة (leucosome) والداكنة (melanosome) هي علامته في الحقل."
+  },
+  {
+   "id": "eclogite",
+   "ar": "إكلوجيت",
+   "en": "Eclogite",
+   "cls": "متحولة",
+   "lead": "الإكلوجيت صخر متحول مافي تكوّن في ضغوط عالية جدًا.",
+   "leadEn": "Eclogite is a mafic metamorphic rock formed at very high pressure.",
+   "caveat": "غارنته الأحمر في بيروكسين أخضر، وهو مؤشر ضغط لا مادة بناء."
+  }
+ ],
+ "rocks": [
+  {
+   "id": "breccia",
+   "sections": {
+    "where": [
+     {
+      "t": "تتكوّن البريشيا حيث تتماسك الحطامات الزاويّة في موضعها، كما في السفوح عند أسفل جرف.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "اشتُغلت البريشيا حجرًا للنحت والعمارة لآلاف السنين.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "وعدّها الرومان حجرًا نفيسًا، فاستعملوها في مبانيهم العامة البارزة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Breccia، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Breccia"
+    ]
+   }
+  },
+  {
+   "id": "travertine",
+   "sections": {
+    "where": [
+     {
+      "t": "يترسّب الترافرتين حول الينابيع المعدنية، وخاصة الينابيع الساخنة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُستعمل الترافرتين مادة بناء.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Travertine، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Travertine"
+    ]
+   }
+  },
+  {
+   "id": "lignite",
+   "sections": {
+    "where": [
+     {
+      "t": "يُعدّن اللجنيت في العالم فحمًا من أدنى الرتب.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُحرق اللجنيت وقودًا لتوليد الكهرباء بالبخار في معظم استعماله.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Lignite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Lignite"
+    ]
+   }
+  },
+  {
+   "id": "anthracite",
+   "sections": {
+    "where": [
+     {
+      "t": "ينشأ الأنثراسيت من فحم غيّره تحوّل منخفض الدرجة، كما في حوض ناراغانست.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "وهو نحو ١٪ من احتياطي الفحم في العالم، ولا يُعدّن إلا في بلدان قليلة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يذهب الأنثراسيت العادي إلى توليد الكهرباء، وتذهب رتبه الأعلى إلى الصناعات المعدنية.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Anthracite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Anthracite"
+    ]
+   }
+  },
+  {
+   "id": "oil_shale",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد السجيل الزيتي في جميع مقاطعات النفط في العالم، ومعظمه في أعماق لا تسمح باستخراجه.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُحرق السجيل الزيتي وقودًا منخفض الرتبة، أو يُستعمل مادةً كيميائية ومادة بناء.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Oil_shale، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Oil_shale"
+    ]
+   }
+  },
+  {
+   "id": "bauxite",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد البوكسيت عند السطح أو قريبًا منه رواسبَ متبقّية، ولهذا يُعدّن بالحفر المكشوف.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُكرَّر نحو ٦٣٪ من البوكسيت إلى ألومينا بعملية باير في ملخص ٢٠٢٦، والباقي إلى مواد ساحجة وأسمنت ودعامات ومواد صهر.",
+      "k": [
+       "u1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Bauxite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Bauxite"
+    ],
+    "u1": [
+     "USGS، ملخصات السلع المعدنية ٢٠٢٦، فصل البوكسيت والألومينا، ص. ١",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bauxite-alumina.pdf"
+    ]
+   }
+  },
+  {
+   "id": "laterite",
+   "sections": {
+    "where": [
+     {
+      "t": "يتكوّن اللاتيريت في المناخات المدارية الحارة الرطبة بتجوية طويلة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُقطع اللاتيريت ويُستعمل مادة بناء محلية في غرب أفريقيا.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "ويُقطع اللاتيريت الرطب كتلًا للبناء.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Laterite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Laterite"
+    ]
+   }
+  },
+  {
+   "id": "coquina",
+   "sections": {
+    "where": [
+     {
+      "t": "تتكوّن الكوكينا في رواسب أصداف ساحلية، كما في الساحل الشمالي الشرقي لخليج كاليفورنيا.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "قُلعت الكوكينا حجر بناءٍ للقواعد والحصون.",
+      "k": [
+       "w1"
+      ]
+     },
+     {
+      "t": "واستُعملت مادةً للرصف.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Coquina، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Coquina"
+    ]
+   }
+  },
+  {
+   "id": "migmatite",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد المجماتيت في أقاليم التحول العالي بجوار التداخلات الجرانيتية.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Migmatite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Migmatite"
+    ]
+   }
+  },
+  {
+   "id": "eclogite",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد الإكلوجيت شظايا داخل أنابيب الكمبرليت وفي أقاليم التحول العالي الضغط.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": []
+   },
+   "refs": {
+    "w1": [
+     "ويكيبيديا (الإنجليزية)، مقالة Eclogite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Eclogite"
+    ]
+   }
+  }
+ ]
+}
