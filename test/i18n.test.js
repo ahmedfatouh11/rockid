@@ -92,7 +92,7 @@ const placeholders = s => [...String(s).matchAll(/\{(\w+)\}/g)].map(m => m[1]).s
   await ok('number/date formatting sanity (fmt decimal separator, chatDay locale)', () => {
     const a = loadApp();
     a.run("S.lang='ar'");
-    assert.strictEqual(a.run('fmt(6.5)'), '6٫5');
+    assert.strictEqual(a.run('fmt(6.5)'), '6.5');
     a.run("S.lang='en'");
     assert.strictEqual(a.run('fmt(6.5)'), '6.5');
     const dayEn = a.run('chatDay(Date.UTC(2026,0,15))');

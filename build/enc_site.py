@@ -78,9 +78,9 @@ def dims(name):
     return 900, 900
 PHNOTE = {
  'diamond': 'بلورة ألماس صغيرة داخل صخر الكمبرلايت (أنبوب مير)، وليست عيّنة يدوية منفصلة.',
- 'opal': 'يظهر في الصورة مقياس رسم محروق بطول ١ سم.',
- 'rutile': 'يظهر في الصورة مقياس رسم محروق بطول ١ سم.',
- 'uraninite': 'الصورة للصنف البلوري الرمادي، وليست للبتشبلند الأسود. يظهر مقياس رسم محروق بطول ١ سم.',
+ 'opal': 'يظهر في الصورة مقياس رسم محروق بطول 1 سم.',
+ 'rutile': 'يظهر في الصورة مقياس رسم محروق بطول 1 سم.',
+ 'uraninite': 'الصورة للصنف البلوري الرمادي، وليست للبتشبلند الأسود. يظهر مقياس رسم محروق بطول 1 سم.',
  'stibnite': 'الصورة منزوعة التشبّع اللوني، فألوانها أقل من ألوان العيّنة الحقيقية.',
 }
 CROPNOTE = 'قُصَّت حافة الصورة لإزالة ملصق أو بطاقة تعريف، ولم يُعدَّل شيء من محتواها.'
@@ -548,7 +548,7 @@ def rocks_index():
 def door():
     idx = [dict(k=e['kind'], i=e['id'], a=e['ar'], e=e['en'], f=e.get('formula') or '', s=(e.get('alias') or '')) for e in MINS + ROCKS]
     js = ('<script>(function(){%s var IDX=%s;var h=location.hash;if(/^#m-/.test(h))location.replace("m/"+h.slice(3)+"/");else if(/^#r-/.test(h))location.replace("r/"+h.slice(3)+"/");else if(h==="#minerals")location.replace("minerals/");else if(h==="#rocks")location.replace("rocks/");'
-          'var q=document.getElementById("q"),res=document.getElementById("res"),AD="٠١٢٣٤٥٦٧٨٩";function LNK(x){return \'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}function starter(){res.innerHTML=\'<li class="mut" style="padding:12px 4px">اكتب اسمًا للبحث، أو ابدأ من أحد هذه المداخل:</li>\'+IDX.slice(0,8).map(LNK).join("")}q.addEventListener("input",function(){var s=nzs(q.value.trim());if(!s){starter();return}var o=[];for(var i=0;i<IDX.length;i++){var x=IDX[i];var sc=qscore(s,nzs(x.a+" "+x.e+" "+x.f+" "+x.s));if(sc)o.push([sc,i])}o.sort(function(p,r){return p[0]-r[0]||p[1]-r[1]});o=o.slice(0,24).map(function(p){return IDX[p[1]]});res.innerHTML=o.length?o.map(LNK).join(""):\'<li class="mut" style="padding:12px 4px">لا نتيجة في المكتبة.</li>\'});starter();})();</script>') % (norm_js(), json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
+          'var q=document.getElementById("q"),res=document.getElementById("res"),AD="0123456789";function LNK(x){return \'<li><a href="\'+(x.k==="m"?"m/":"r/")+x.i+\'/"><span class="k">\'+(x.k==="m"?"معدن":"صخر")+\'</span><b>\'+x.a+\'</b><span class="lat mut sm">\'+x.e+\'</span></a></li>\'}function starter(){res.innerHTML=\'<li class="mut" style="padding:12px 4px">اكتب اسمًا للبحث، أو ابدأ من أحد هذه المداخل:</li>\'+IDX.slice(0,8).map(LNK).join("")}q.addEventListener("input",function(){var s=nzs(q.value.trim());if(!s){starter();return}var o=[];for(var i=0;i<IDX.length;i++){var x=IDX[i];var sc=qscore(s,nzs(x.a+" "+x.e+" "+x.f+" "+x.s));if(sc)o.push([sc,i])}o.sort(function(p,r){return p[0]-r[0]||p[1]-r[1]});o=o.slice(0,24).map(function(p){return IDX[p[1]]});res.innerHTML=o.length?o.map(LNK).join(""):\'<li class="mut" style="padding:12px 4px">لا نتيجة في المكتبة.</li>\'});starter();})();</script>') % (norm_js(), json.dumps(idx, ensure_ascii=False, separators=(',', ':')))
     sw = SW.replace('%A%', ' class="on" aria-current="true"').replace('%B%', '')
     body = bar(1, [('../', '← الرئيسية')])
     body += '<div class="hero"><h1>موسوعة الصخور والمعادن</h1><p>%s مادة، لكل منها مقال بمصادره.</p></div>' % an(len(MINS) + len(ROCKS))
@@ -631,7 +631,7 @@ def mineral_article(e):
         if e['id'] == 'spinel':
             rr['الصلابة (موس)'] = ['w', 'p']; rr['الوزن النوعي'] = ['p']
         row_refs = rr; chk = list(t2.get('check', []))
-        KW = {'الصلابة (موس)': ('صلادة',), 'الوزن النوعي': ('كثافة', 'وزن'), 'المخدش': ('مخدش',), 'الكسر': ('كسر',), 'الانفصال': ('انفصال', 'الانفصال')}
+        KW = {'الصلابة (موس)': ('صلابة',), 'الوزن النوعي': ('كثافة', 'وزن'), 'المخدش': ('مخدش',), 'الكسر': ('كسر',), 'الانفصال': ('انفصال', 'الانفصال')}
         for k, ws in KW.items():
             if any(any(w in c and 'اعتُمد' in c for w in ws) for c in chk): ne_rows.add(k)
     else:
@@ -728,9 +728,9 @@ def mineral_article(e):
             body += '<section class="sec"><h2>عن اسم «الألباستر»</h2><div class="txt">%s</div></section>' % ''.join('<p>%s</p>' % E(x) for x in L[e['id']]['alabaster'])
     # sources
     srcn = ''
-    if t2: srcn = '<p class="sm mut">العلامات [١] وما بعدها تشير إلى مصدر كل خاصية وكل فقرة. العلامة ≠ تعني أن مصدرين اختلفا واعتمدنا أحدهما، والتفصيل في «مراجعة المصادر».</p>'
-    elif cit: srcn = '<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني أن المصدر يدعم المعلومة جزئيًّا. حيث لا علامة فلا مصدر مسجَّل للمعلومة. قيم الصلابة والوزن النوعي مأخوذة من مدخل Handbook of Mineralogy حيث وُجد.</p>'
-    else: srcn = '<p class="sm mut">العلامات [١] تشير إلى مصدر الخاصية المعلَّمة وحدها. الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
+    if t2: srcn = '<p class="sm mut">العلامات [1] وما بعدها تشير إلى مصدر كل خاصية وكل فقرة. العلامة ≠ تعني أن مصدرين اختلفا واعتمدنا أحدهما، والتفصيل في «مراجعة المصادر».</p>'
+    elif cit: srcn = '<p class="sm mut">العلامة [1] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني أن المصدر يدعم المعلومة جزئيًّا. حيث لا علامة فلا مصدر مسجَّل للمعلومة. قيم الصلابة والوزن النوعي مأخوذة من مدخل Handbook of Mineralogy حيث وُجد.</p>'
+    else: srcn = '<p class="sm mut">العلامات [1] تشير إلى مصدر الخاصية المعلَّمة وحدها. الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'
     sh = R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>'
     chkh = ('<details class="chk" id="chk"><summary>مراجعة المصادر لهذا المعدن</summary><ul>%s</ul></details>' % ''.join('<li>%s</li>' % E(an(c)) for c in chk)) if chk else ''
     body += '<section class="sec"><h2>المصادر</h2>%s%s%s</section>' % (srcn, sh, chkh)
@@ -783,8 +783,8 @@ def rock2_article(e):
         marks = ps.get(k) or []
         if items: body += acc(k, a, '<div class="txt">%s</div>' % ''.join('<p>%s%s</p>' % (E(x), R.mark(marks[i] if i < len(marks) else ['p'])) for i, x in enumerate(items)))
         else: body += acc(k, a, '<p class="pending">لم يُكتب هذا القسم بعد. لا نكتب فيه شيئًا ما لم نجد له مصدرًا.</p>')
-    src_line = ('مصدر هذا المقال بيان من هيئة المسح الجيولوجي الأمريكية (USGS)، والعلامة [١] بجانب المعلومة تفتح مرجعه.'
-                if u else 'مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية، ولم تُربط به أوراق محكَّمة بعد. العلامة [١] بجانب المعلومة تفتح مرجعها.')
+    src_line = ('مصدر هذا المقال بيان من هيئة المسح الجيولوجي الأمريكية (USGS)، والعلامة [1] بجانب المعلومة تفتح مرجعه.'
+                if u else 'مقال قصير: مصدره ويكيداتا وويكيبيديا الإنجليزية، ولم تُربط به أوراق محكَّمة بعد. العلامة [1] بجانب المعلومة تفتح مرجعها.')
     body += '<section class="sec"><h2>المصادر</h2><p class="sm mut">%s</p>%s</section>' % (E(src_line), R.html())
     rel = [('../%s/' % x['id'], x['ar']) for x in ROCKS if x['cls'] == e['cls'] and x['id'] != e['id']][:6]
     body += '<section class="sec"><h2>مقالات متصلة</h2><div class="chips">%s</div></section>' % ''.join('<a href="%s">%s</a>' % (h_, E(t)) for h_, t in rel)
@@ -859,8 +859,8 @@ def rock_article(e):
         for z in sp:
             body += '<h3>%s</h3>' % E(z['ar']) + ''.join('<img loading="lazy" decoding="async" src="../../../app/photos/%s" alt="%s" width="800" height="800">' % (E(u.split('/')[-1]), E(z['en'])) for u in d['sphotos'].get(z['id'], []) if not (u.split('/')[-1] == 's_%s.jpg' % e['id'] and e['id'] not in d['rphotos'])) + '<p>%s</p>' % E(drop_s(z['thisAr'], EGP) if cit and eg_removed(cit) else z['thisAr'])
         body += '</section>'
-    srcn = ('<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها، وكل فقرة تحمل مرجعها.</p>' if lg.get('psrc') else
-            ('<p class="sm mut">العلامة [١] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني دعمًا جزئيًّا. فقرات الأقسام الخمسة لم تُنسب فقرةً فقرة بعد.</p>' if cit else
+    srcn = ('<p class="sm mut">العلامة [1] بجانب المعلومة تفتح مرجعها، وكل فقرة تحمل مرجعها.</p>' if lg.get('psrc') else
+            ('<p class="sm mut">العلامة [1] بجانب المعلومة تفتح مرجعها. العلامة المتقطعة تعني دعمًا جزئيًّا. فقرات الأقسام الخمسة لم تُنسب فقرةً فقرة بعد.</p>' if cit else
              '<p class="sm mut">الفقرات في الأقسام الخمسة لم تُنسب فقرةً فقرة بعد، ومصادرها العامة في القائمة.</p>'))
     body += '<section class="sec"><h2>المصادر</h2>%s%s</section>' % (srcn, R.html() if R.items else '<p class="pending">لا مصدر مسجَّل لهذا المقال بعد.</p>')
     if lg.get('appnote'): body += '<p class="sm mut"><b>ملاحظة عن التطبيق:</b> %s</p>' % E(lg['appnote'])
