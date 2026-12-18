@@ -2366,11 +2366,10 @@ function viewSettings() {
     '</div>' +
     '<p class="small">' + esc(t("settings_theme_note")) + '</p></section>';
   /* the key card names the model it is for, and Save stays off until a key is typed */
-  h += '<section class="panel"><h3>' + esc(t("settings_model")) + '</h3>' +
-    '<input aria-label="' + esc(t("settings_model")) + '" id="rockid-model" name="rockid-model" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" value="' + esc(S.model) + '" style="width:100%">' +
+  h += '<section class="panel">' +
     '<h3>' + esc(t("settings_key")) + '</h3>' +
     '<p class="small">' + esc(t("settings_key_why")) + '</p>' +
-    '<input aria-label="' + esc(t("settings_key")) + '" id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="AIza..." value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=false">' +
+    '<input aria-label="' + esc(t("settings_key")) + '" id="rockid-key" name="rockid-key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="" value="' + esc(S.key) + '" style="width:100%" oninput="var b=document.getElementById(\'rockid-save\');if(b)b.disabled=false">' +
     '<div class="row" style="margin-top:10px;align-items:center;gap:10px;flex-wrap:wrap">' +
     '<button class="btn" id="rockid-save" onclick="App.saveSettings()">' + esc(t("settings_save")) + '</button>' +
     '<a class="btn ghost sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">' + esc(t("settings_key_get")) + '</a>' +
