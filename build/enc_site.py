@@ -260,6 +260,19 @@ def hot_box(hot, lang='ar'):
         E(hot.get('labelEn') or hot.get('label') or 'Rights not confirmed'), E(hot['page']), E(hot['author']),
         (' · ' + E(hot.get('noteEn') or hot.get('note'))) if (hot.get('noteEn') or hot.get('note')) else '')
 
+PASS_CSS = """
+/* design pass: one spacing scale, Arabic line height, and the bar may never widen the page */
+:root{--s1:6px;--s2:10px;--s3:16px;--s4:24px;--s5:34px}
+html[lang="ar"] body{line-height:1.75}
+.hero{padding:var(--s5) 0 var(--s2);margin-bottom:var(--s3)}
+.sec{margin:var(--s4) 0}.row{min-height:64px}
+.bar{max-width:100%;box-sizing:border-box;row-gap:6px}
+.bend{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}
+.bend>a,.bend>.tbtn{white-space:nowrap}
+html,body{overflow-x:clip}
+@media (max-width:520px){.bar{padding:8px 14px;gap:6px}.tbtn{padding:6px 10px;font-size:12.5px}
+h1{font-size:clamp(24px,7vw,32px);line-height:1.3}.hero{padding:var(--s4) 0 var(--s2)}}
+"""
 GAL_CSS = ('.gal{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}'
            '.gal figure{margin:0;flex:1 1 200px;max-width:240px}'
            '.gal img{width:100%;height:auto;border-radius:10px;display:block}'
@@ -281,7 +294,7 @@ def gallery(e, lang='ar'):
 
 def page(title, body, depth, extra_head='', script=''):
     f = '../' * depth
-    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + LBG_CSS + GAL_CSS + '</style>' + extra_head + '</head><body>' + LBG_HTML + '<div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + LBG_JS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
+    return '<!doctype html>\n<html lang="ar" dir="rtl" data-theme="dark"><head>' + REDIR + THEME + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + E(title) + '</title><style>' + CSS.replace('FDIR', f) + ACC_CSS + SW_CSS + DENSE_CSS + BTN_CSS + PRESS_CSS + LBG_CSS + GAL_CSS + PASS_CSS + '</style>' + extra_head + '</head><body>' + LBG_HTML + '<div class="w">' + body + '<p class="ver">إصدار البيانات: ' + DVER + '</p></div>' + script + (ACC_JS if 'class="acc"' in body else '') + (CITE_JS if 'class="rf' in body else '') + SWJS + LBG_JS + SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n'
 def bar(depth, crumbs):
     f = '../' * depth
     c = ''.join(('<a href="%s">%s</a>' % (h, E(t))) if h else '<span>%s</span>' % E(t) for h, t in crumbs)

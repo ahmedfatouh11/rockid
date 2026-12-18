@@ -21,6 +21,16 @@ tot = _c['entries']
 t = re.sub(r'<span class="arrsub" data-ar="[^"]*مادة، لكل منها[^"]*" data-en="[^"]*">[^<]*</span>', '<span class="arrsub" data-ar="%s مادة، لكل منها مقال بمصادره" data-en="%s entries, each with its sources">%s مادة، لكل منها مقال بمصادره</span>' % (AR(tot), AR(tot), AR(tot)), t, count=1)
 assert ('%d entries, each with its sources' % tot) in t, 'landing entry count did not take'
 t = re.sub(r'(<a class="arrowrow" href="enc/species/">.*?<span class="arrsub" data-ar=")[^"]*(" data-en=")[^"]*(">)[^<]*(</span>)', lambda x: x.group(1) + AR(nidx) + ' نوعاً: أسماء وصيغ فقط، وليست مقالات' + x.group(2) + '%s species: names and formulas only, not articles' % AR(nidx) + x.group(3) + AR(nidx) + ' نوعاً: أسماء وصيغ فقط، وليست مقالات' + x.group(4), t, count=1, flags=re.S)
+# GALLERY PATH FIX: an English article sits one directory deeper than the Arabic one, so a gallery
+# photo stored with the Arabic relative path resolved a level short and 404ed.
+import glob as _glob
+_fixed = 0
+for _f in _glob.glob('enc/en/**/index.html', recursive=True):
+    _h = open(_f, encoding='utf-8').read()
+    _n = _h.replace('src="../../m_', 'src="../../../m_').replace('src="../../r_', 'src="../../../r_')
+    if _n != _h:
+        open(_f, 'w', encoding='utf-8').write(_n); _fixed += 1
+print('gallery paths fixed in', _fixed, 'english pages')
 open('index.html', 'w', encoding='utf-8').write(t)
 w = open('sw.js').read()
 pre = ''.join(' "%s",\n' % p for p in pages)

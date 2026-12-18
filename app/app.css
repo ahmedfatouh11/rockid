@@ -1759,3 +1759,13 @@ body[data-route="home"] main#app,body[data-route="capture"] main#app{flex:1 1 au
 body[data-route="home"] .hero,body[data-route="capture"] .hero{min-height:0;max-height:100%;overflow:hidden}
 nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;transform:none}
 body[data-route="home"][data-nav="0"] nav.tabs,body[data-route="capture"][data-nav="0"] nav.tabs{transform:none}
+
+/* ---- design pass: one scale across the shell ---- */
+:root{--s1:6px;--s2:10px;--s3:16px;--s4:24px;--s5:34px}
+main{padding:var(--s3) var(--s3) var(--clear,84px)}
+.grid{gap:var(--s2)}
+.panel{padding:var(--s3)}
+h2{font-size:20px;line-height:1.4}
+html[lang="ar"] body{line-height:1.75}
+.list .item{min-height:64px}
+.chip,.btn,.iconbtn{min-height:44px}

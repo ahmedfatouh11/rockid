@@ -748,6 +748,27 @@ html{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){.lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none}}
 body>.lp,body>.top{position:relative;z-index:1}
 body>.glow{z-index:0}
+
+/* ---- design pass: one scale, Arabic type, a deliberate header ---- */
+:root{--s1:6px;--s2:10px;--s3:16px;--s4:24px;--s5:34px}
+.lp{gap:var(--s3)}
+.herotext{padding:var(--s4) 14px var(--s3)}
+.herotext h1{font-size:clamp(26px,7.2vw,34px);line-height:1.32;letter-spacing:0;margin:var(--s2) 0}
+.herotext p{line-height:1.75;max-width:60ch}
+.arrowrow{padding:var(--s3);gap:var(--s2)}
+html[lang="ar"] body{line-height:1.75}
+h2{line-height:1.4}
+@media (max-width:560px){
+  /* the mark and the sections live in the header, one tap away, instead of a lone burger in the corner */
+  .top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:10px 14px}
+  .top .brand{display:block;font-size:19px;letter-spacing:.2px}
+  .top .toplinks{grid-column:1/-1;display:flex;gap:8px;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .top .toplinks::-webkit-scrollbar{display:none}
+  .top .toplinks a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+    border:1px solid var(--line);border-radius:999px;font-size:13.5px;text-decoration:none}
+  .topacts{grid-column:2;grid-row:1;margin:0}
+  .burger{min-width:44px;min-height:44px}
+}
 </style></head>
 <body data-build="r2-1216c">
 <div class="lbg" id="lbg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
