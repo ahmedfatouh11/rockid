@@ -48,10 +48,11 @@
     document.body.appendChild(bar);
   }
 
-  /* Reload only when the person accepted the update. A first install taking control,
-     or a worker activating in the background, never reloads the page under them. */
+  /* A new worker takes control on its own now, so the page reloads once to show the build
+     it brought. A first install (no controller yet) never reloads under the person. */
+  var hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', function () {
-    if (accepted) reloadOnce();
+    if (accepted || hadController) reloadOnce();
   });
 
   function check() { if (reg) { try { reg.update(); } catch (e) {} } }

@@ -1,6 +1,6 @@
 /* RockID service worker. Versioned by the build hash: a new deploy is a new cache, and the
    old ones are deleted on activate. Nothing here is allowed to break the app if it fails. */
-var CACHE = 'rockid-living20261218';
+var CACHE = 'rockid-living20261218b';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
@@ -134,14 +134,15 @@ var PRECACHE = [
 ];
 
 self.addEventListener('install', function(e){
-  /* no skipWaiting here: the new worker waits until update.js offers the refresh
-     prompt and the person accepts (message 'skip' below). First install activates
-     on its own because there is no older worker to wait behind. */
+  /* a new build takes over on the next load, without anyone clearing anything: the waiting
+     state is what left phones showing yesterday's shell for hours */
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){
-    return c.addAll(PRECACHE.map(function(p){ return new Request(p, {cache:'reload'}); }));
-  }).catch(function(){ /* a missing file must not block the install */ }));
+    return Promise.all(PRECACHE.map(function(u){
+      return fetch(u, {cache:'reload'}).then(function(r){ if (r && r.ok) return c.put(u, r); }).catch(function(){});
+    }));
+  }).catch(function(){}));
 });
-
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
     /* only its own caches: the root worker owns rockid-root-* and must not be wiped from here */

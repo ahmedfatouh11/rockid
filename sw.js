@@ -1,6 +1,6 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-living20261218';
+var CACHE = 'rockid-root-living20261218b';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
@@ -310,7 +310,8 @@ var PRECACHE = [
  "enc/m_fluorite.jpg"
 ];
 self.addEventListener('install', function(e){
-  /* waits for the update.js prompt, like the app worker */
+  /* a new build takes over on the next load, without anyone clearing anything */
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){
     return c.addAll(PRECACHE.map(function(p){ return new Request(p, {cache:'reload'}); }));
   }).catch(function(){}));
