@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
-<script>try{var st=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var lg=(st.langChosen===true&&(st.lang==="en"||st.lang==="ar"))?st.lang:(((navigator.languages||[navigator.language||""]).some(function(l){return /^ar\b/i.test(l)}))?"ar":"en");document.documentElement.lang=lg;document.documentElement.dir=(lg==="ar")?"rtl":"ltr";document.documentElement.setAttribute('data-theme',st.theme==='dark'?'dark':'light');}catch(e){}</script>
+<script>try{var st=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");var lg=(st.langChosen===true&&(st.lang==="en"||st.lang==="ar"))?st.lang:(((navigator.languages||[navigator.language||""]).some(function(l){return /^ar\b/i.test(l)}))?"ar":"ar");document.documentElement.lang=lg;document.documentElement.dir=(lg==="ar")?"rtl":"ltr";document.documentElement.setAttribute('data-theme',(st.theme==='dark'&&st.themeChosen===true)?'dark':'light');}catch(e){}</script>
 <script>/* an installed copy opens on the landing page, not straight into the app: the landing is the front door
 and its "Open the app" link carries ?open=1, which sets the flag for the rest of the session */
 (function(){try{

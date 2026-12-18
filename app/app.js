@@ -67,22 +67,21 @@ S.shot = null;          // {url, w, h} of the photo being analysed, in memory on
 S.regions = null;       // colour regions of that photo
 S.composition = [];     // [{id, pct}] he confirmed from the regions
 
-/* First run follows the reader, not one fixed language: a saved choice wins; otherwise Arabic
-   anywhere in the browser's language list opens Arabic (an Arabic reader's phone often reports
-   English first, with Arabic second), and everyone else opens English instead of being stranded
-   in Arabic. The AR / EN switch sits in the top bar on every screen. */
+/* Arabic-first: Lithos starts in Arabic for its first audience (Egyptian
+   universities and Arabic readers everywhere). A saved explicit choice always
+   wins, and the EN / عربي switch sits in the top bar on every screen. */
 function browserLang() {
   let list = [];
   try { list = (navigator.languages && navigator.languages.length) ? navigator.languages.slice() : [navigator.language || ""]; } catch (e) { list = []; }
   for (const l of list) if (/^ar\b/i.test(String(l))) return "ar";
-  return "en";
+  return "ar"; /* Arabic-first default; English is one tap away and then saved */
 }
 function detectLang() { return browserLang(); }
 
 /* the app lives on its dark violet ground. The device's colour scheme does not change that: a phone set
    to light must not hand him a white app he has never seen, so only an explicit choice in Settings is
    allowed to switch it, and there is no default path to light. */
-function curTheme() { return S.theme === "dark" ? "dark" : "light"; } /* explorer paper default; dark = field mode on ink */
+function curTheme() { return (S.theme === "dark" && S.themeChosen === true) ? "dark" : "light"; } /* bright default; field mode only when chosen */
 
 /* ---------- per-account local partitioning (sync-ready, no backend yet) ----------
    Specimens, kit and tombstones live in partitions keyed by account id ("guest" when
@@ -154,7 +153,7 @@ function persist() {
     const p = partitionOf(PART.owner);
     p.specimens = S.specimens; p.kit = S.kit;
     /* specimens/kit mirror the current partition for older builds and backup tools */
-    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
+    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, themeChosen: S.themeChosen === true, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
     if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner); if (r && r.catch) r.catch(function () {}); }
     return true;
   } catch (e) { return false; }
@@ -164,7 +163,7 @@ function restore() {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     /* an explicit choice wins over the device language, on every load and every route */
     S.lang = (r.langChosen === true && (r.lang === "en" || r.lang === "ar")) ? r.lang : detectLang();
-    S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null;
+    S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null; S.themeChosen = r.themeChosen === true;
     S.langChosen = r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
     const normSpecimens = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object").map(x => {
@@ -3466,7 +3465,7 @@ const App = {
     btn.setAttribute("aria-label", on ? L("إخفاء كلمة المرور", "Hide the password") : L("إظهار كلمة المرور", "Show the password"));
   },
   toggleEmail() { S.emailFull = S.emailFull !== true; render(); },
-  setTheme(v) { S.theme = (v === "dark") ? "dark" : "light";
+  setTheme(v) { S.theme = (v === "dark") ? "dark" : "light"; S.themeChosen = true;
     try { const p = JSON.parse(localStorage.getItem("lithos.prefs.v1") || "{}");
       p.field = S.theme === "dark"; localStorage.setItem("lithos.prefs.v1", JSON.stringify(p));
       document.documentElement.classList.toggle("fieldmode", !!p.field);

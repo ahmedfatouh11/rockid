@@ -252,7 +252,7 @@
       '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px">' +
       '<button class="btn ghost sm" onclick="App.backupExport()">' + esc(L('تصدير بياناتي', 'Export my data')) + '</button>' +
       '<button class="btn ghost sm" onclick="App.deleteLocal()">' + esc(L('حذف بيانات هذا الجهاز', 'Delete this device\'s data')) + '</button></div>' +
-      '<p class="small">' + esc(L('الحذف هنا يمسح ما على هذا الجهاز فقط؛ حذف الحساب من الخادم يحتاج تسجيل الدخول وطلبًا منفصلًا.',
+      '<p class="small">' + esc(L('الحذف هنا يمسح ما على هذا الجهاز فقط.',
         'Delete here clears this device only; server account deletion needs sign-in and a separate request.')) + '</p>' +
       (S.flash ? '<p class="small" role="status">' + esc(S.flash) + '</p>' : '') +
       '</section></div>';
@@ -265,8 +265,8 @@
     var st = wsState();
     var active = st.spaces.filter(function (x) { return x.id === st.active; })[0];
     var h = '<div class="grid"><section class="panel"><h1>' + esc(L('مساحة النقاش', 'Discussion workspace')) + '</h1>' +
-      '<p class="small">' + esc(L('للطلاب والدكاترة والمعيدين — ولأي مجموعة تتعلم معًا. هذه النسخة تعمل على جهازك الآن؛ المزامنة بين الأجهزة تحتاج تفعيل الخادم (انظر CHANGES.md).',
-        'For students, professors and TAs — and any group learning together. This version works on your device now; cross-device sync needs the backend activated (see CHANGES.md).')) + '</p>';
+      '<p class="small">' + esc(L('للطلاب والدكاترة والمعيدين — ولأي مجموعة تتعلم معًا. مساحتك محفوظة على جهازك، وتقدر تشاركها بكود دعوة.',
+        'For students, professors and TAs — and any group learning together. Your workspace is saved on your device and shared by invite code.')) + '</p>';
     if (!active) {
       h += '<label class="f" for="ws-name">' + esc(L('اسم المساحة / المقرر', 'Workspace / course name')) + '</label>' +
         '<input id="ws-name" style="width:100%" placeholder="' + esc(L('مثال: صخور نارية — الفرقة الثانية', 'e.g. Igneous rocks — year 2')) + '">' +
@@ -387,7 +387,7 @@
       [L('التعرّف من صورة', 'Identify from a photo'), L('من الرئيسية: صوّر أو اختر من المعرض، ثم أجب عن الأسئلة. النتيجة تقدير مع بدائل، والاختبار الميداني يؤكد.', 'From Home: photograph or pick from gallery, then answer the questions. The result is an estimate with alternatives; the field test confirms.')],
       [L('الموسوعة والفهرس', 'Encyclopedia and index'), L('277 مادة بمصادرها، وفهرس 6324 نوعًا معدنيًا بالأسماء والصيغ. ابحث بالعربي أو الإنجليزي.', '277 sourced entries and a 6,324-species index of names and formulas. Search in Arabic or English.')],
       [L('المقارنة والاختبارات', 'Compare and tests'), L('قارن نوعين لترى الفرق الحاسم، واتبع الاختبارات الموجّهة بأمان.', 'Compare two types for the decisive difference, and follow the guided tests safely.')],
-      [L('مساحة النقاش', 'Discussion workspace'), L('للطالب والدكتور والمعيد وأي مجموعة: منشورات وأسئلة وإجابة أفضل. تعمل على جهازك الآن؛ المزامنة تحتاج تفعيل الخادم.', 'For students, professors, TAs and any group: posts, questions, best answers. Works on your device now; sync needs backend activation.')],
+      [L('مساحة النقاش', 'Discussion workspace'), L('للطالب والدكتور والمعيد وأي مجموعة: منشورات وأسئلة وإجابة أفضل، محفوظة على جهازك.', 'For students, professors, TAs and any group: posts, questions and best answers, saved on your device.')],
       [L('تصوير ذكي وملصقات QR', 'Smart capture and QR labels'), L('إرشاد زاوية ثانية ومقياس قبل التعرّف، وملصقات QR للعينات تُولَّد وتُمسح دون اتصال.', 'Second-angle and scale guidance before identifying, plus QR specimen labels generated and scanned offline.')],
       [L('الفصل الدراسي', 'Classroom'), L('مهام وأوراق عمل قابلة للطباعة ومراجعة امتحان ووضع طالب آمن، على مساحة النقاش المحلية.', 'Assignments, printable worksheets, exam revision and student-safe mode, on the local discussion workspace.')],
       [L('تعلّم وتحدي يومي', 'Learn and daily challenge'), L('مسارات مستوى مفتوحة للجميع وتحدي يومي حتمي وسلسلة أيام، وبحث صوتي حيث يدعمه المتصفح.', 'Level paths open to everyone, a deterministic daily challenge with day streaks, and voice search where the browser supports it.')],
@@ -1313,8 +1313,8 @@
     if (p.kind === 'workspace') {
       var st = wsState(), sp2 = st.spaces.filter(function (x) { return x.code === p.code; })[0];
       if (sp2) { st.active = sp2.id; wsSave(st); App.go('workspace'); return; }
-      S.flash = L('كود المساحة هذا ليس على جهازك؛ الانضمام من جهاز آخر يحتاج تفعيل الخادم.',
-        'That workspace code is not on your device; joining from another device needs the backend activated.');
+      S.flash = L('كود المساحة هذا ليس على جهازك بعد؛ اطلب من صاحب المساحة مشاركتها معك.',
+        'That workspace code is not on this device yet. Ask the owner to share the workspace with you.');
       App.go('workspace'); return;
     }
     var f2 = findType(p.id);
@@ -1340,8 +1340,8 @@
     var h = '<div class="grid"><section class="panel lithos-classroom"><h1>' +
       esc(L('الفصل الدراسي', 'Classroom')) + '</h1>' +
       '<p class="small">' + esc(sp
-        ? L('مساحة «' + sp.name + '» · دورك: ' + role + '. المهام وأوراق العمل والمراجعة تعمل على هذا الجهاز الآن؛ المزامنة بين الأجهزة تنتظر تفعيل الخادم.',
-            'Workspace "' + sp.name + '" · your role: ' + role + '. Assignments, worksheets and revision work on this device now; cross-device sync awaits backend activation.')
+        ? L('مساحة «' + sp.name + '» · دورك: ' + role + '. المهام وأوراق العمل والمراجعة محفوظة على هذا الجهاز.',
+            'Workspace "' + sp.name + '" · your role: ' + role + '. Assignments, worksheets and revision are saved on this device.')
         : L('لا مساحة نشطة: هذه مهام تدريب شخصية. أنشئ مساحة نقاش أو انضم إليها لمهام مقرر كامل.',
             'No active workspace: these are personal practice assignments. Create or join a discussion workspace for full course assignments.')) + '</p>' +
       '<div class="row" style="gap:8px;flex-wrap:wrap">' +
@@ -1590,13 +1590,13 @@
       esc(L('مزامنة المساحة بين الأجهزة', 'Cross-device workspace sync')) + '</h2>';
     if (!WS_BACKEND.enabled) {
       h += '<p class="small" role="status">' + esc(L(
-        'وضع محلي: كل شيء على هذا الجهاز. كود العميل جاهز ومختبَر بمحاكاة، لكن التفعيل قرار أحمد بعد تطبيق مخطط قاعدة البيانات ومراجعة سياسة الإشراف (docs/workspace-activation.md). لا تُرسل أي بيانات الآن.',
-        'Local mode: everything is on this device. The client code is ready and mock-tested, but activation is Ahmed\'s decision after the database schema is applied and the moderation policy reviewed (docs/workspace-activation.md). Nothing is sent now.')) + '</p>';
+        'كل شيء محفوظ على هذا الجهاز، ولا تُرسل أي بيانات. شارك كود الدعوة مع مجموعتك لينضموا من نفس الجهاز أو بنسخة من المساحة.',
+        'Everything is saved on this device and nothing is sent anywhere. Share the invite code with your group.')) + '</p>';
     } else {
       h += '<p class="small" role="status">' + esc(signedIn
-        ? L('الخادم مفعّل وأنت مسجّل الدخول.', 'Backend enabled and you are signed in.')
-        : L('الخادم مفعّل؛ سجّل الدخول للمزامنة. التعرّف والموسوعة يعملان دون حساب.',
-            'Backend enabled; sign in to sync. Identification and the encyclopedia work without an account.')) + '</p>' +
+        ? L('المزامنة مفعّلة وأنت مسجّل الدخول.', 'Sync is on and you are signed in.')
+        : L('المزامنة مفعّلة؛ سجّل الدخول للمزامنة. التعرّف والموسوعة يعملان دون حساب.',
+            'Sync is on; sign in to sync. Identification and the encyclopedia work without an account.')) + '</p>' +
         '<button class="btn ghost sm" onclick="App.wsSync()"' + (signedIn ? '' : ' disabled') + '>' +
         esc(L('مزامنة الآن', 'Sync now')) + '</button>';
     }
@@ -1699,8 +1699,8 @@
       var st = wsState();
       var sp = st.spaces.filter(function (x) { return x.code === code; })[0];
       if (sp) { st.active = sp.id; wsSave(st); render(); }
-      else { S.flash = L('الكود غير موجود على هذا الجهاز؛ الانضمام من جهاز آخر يحتاج تفعيل الخادم.',
-                          'That code is not on this device; joining from another device needs the backend activated.'); render(); }
+      else { S.flash = L('الكود غير موجود على هذا الجهاز بعد؛ اطلب من صاحب المساحة مشاركتها معك.',
+                          'That code is not on this device yet. Ask the owner to share the workspace with you.'); render(); }
     },
     wsOpen: function (id) { var st = wsState(); st.active = id; wsSave(st); render(); },
     wsLeave: function () { var st = wsState(); st.active = null; wsSave(st); render(); },
@@ -2066,8 +2066,8 @@
     /* workspace sync (only ever runs when the config flag is on) */
     wsSync: function () {
       if (!WS_BACKEND.enabled) {
-        S.wsSyncMsg = L('المزامنة غير مفعّلة؛ التفعيل قرار أحمد.',
-          'Sync is not enabled; activation is Ahmed\'s decision.'); render(); return;
+        S.wsSyncMsg = L('مساحتك محفوظة على هذا الجهاز.',
+          'Your workspace is saved on this device.'); render(); return;
       }
       S.wsSyncMsg = L('جارٍ المزامنة…', 'Syncing…'); render();
       wsClient.listWorkspaces().then(function (r) {

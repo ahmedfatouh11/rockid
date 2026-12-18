@@ -102,9 +102,9 @@ const ROUTES = ['home','capture','enc','rocks','identify','guided','kit','map','
   'fieldtests','correct','start','help','search'];
 
 async function main() {
-  await ok('language: Arabic anywhere in list opens Arabic, else English', () => {
+  await ok('language: Arabic-first default, saved choice wins', () => {
     assert.strictEqual(loadApp({ languages: ['en-US', 'ar-EG'] }).run('S.lang'), 'ar');
-    assert.strictEqual(loadApp({ languages: ['fr-FR'] }).run('S.lang'), 'en');
+    assert.strictEqual(loadApp({ languages: ['fr-FR'] }).run('S.lang'), 'ar'); /* Arabic-first */
   });
   await ok('all routes render in Arabic and English without undefined keys', () => {
     const a = loadApp();
@@ -167,7 +167,7 @@ async function main() {
       return { ok: false, status: 400, json: async () => ({ error: { message: 'API key not valid' } }) };
     };
     const a = loadApp({ fetch: fetchMock });
-    a.run("S.key='TEST';S.route='chat';render();App.chatChip('What is granite?')");
+    a.run("S.lang='en';S.key='TEST';S.route='chat';render();App.chatChip('What is granite?')");
     await new Promise(r => setTimeout(r, 60));
     assert.strictEqual(JSON.parse(a.run('JSON.stringify(S.chat.msgs)')).length, 2);
     mode = 'quota'; a.run("App.chatChip('Again?')");
@@ -179,7 +179,7 @@ async function main() {
   });
   await ok('UX: universal search, pins, detail, field mode, drafts, glossary, continue', async () => {
     const a = loadApp({ fetch: async () => ({ ok: true, json: async () => ({ items: [{ en: 'granite-like', ar: '', f: ['SiO2'] }] }) }) });
-    a.run("S.route='search';render();App.uSearch('granite')");
+    a.run("S.lang='en';S.route='search';render();App.uSearch('granite')");
     await new Promise(r => setTimeout(r, 40));
     const h = a.els.get('app').innerHTML;
     assert.ok(h.includes('Granite') && h.includes('granite-like'));

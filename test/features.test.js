@@ -395,7 +395,7 @@ async function main() {
     b.run('App.wsPost(false)');
     assert.ok(b.html().includes('Attached entry'));
     assert.ok(b.html().includes('lithos-wsbackend'), 'backend status panel present');
-    assert.ok(b.html().includes('Local mode'), 'honest local-mode status');
+    assert.ok(b.html().includes('saved on this device'), 'honest on-device status, no dev copy');
   });
 
   await ok('learn flow: daily answers persist XP/streak; path unit completes', () => {

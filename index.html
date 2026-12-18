@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
-var t=(r.theme==="light"||r.theme==="dark")?r.theme:"light";
+var t=(r.theme==="dark"&&r.themeChosen===true)?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -226,6 +226,15 @@ footer nav a{color:#F4EDE1}footer nav a:hover{color:#E3A008}
 @media(max-width:820px){.hero{padding:34px 18px 30px;border-radius:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.strip .track{animation:none}}
 
+
+/* Bright clean photo-led final */
+:root{--bg:#FAF6EC;--surface:#FFFFFF;--bar:rgba(250,246,236,.96);--live-a:rgba(14,124,91,.10);--live-b:rgba(20,80,160,.09);--live-c:rgba(199,80,43,.08);--live-d:rgba(227,160,8,.10)}
+[data-theme="dark"]{--bg:#101820;--surface:#1B2632;--bar:rgba(16,24,32,.96);--line:#33465A}
+body::before{opacity:.75}body::after{opacity:.3}
+h1,h2{line-height:1.5;padding-block:.08em;overflow-wrap:break-word}
+.hero{background:#FFFFFF}[data-theme="dark"] .hero{background:#1B2632}
+figure.spec img{height:min(58vh,520px)}
+.card,.spec-card{background:#FFFFFF}[data-theme="dark"] .card,[data-theme="dark"] .spec-card{background:#1B2632}
 </style>
 </head>
 <body>
@@ -251,13 +260,13 @@ footer nav a{color:#F4EDE1}footer nav a:hover{color:#E3A008}
     <div>
       <p class="badge" data-ar="الطبقات الحية · للجامعة والميدان والفضول" data-en="Living strata · for university, field and curiosity">الطبقات الحية · للجامعة والميدان والفضول</p>
       <h1><span data-ar="اعرف الصخرة،" data-en="Know the rock,">اعرف الصخرة،</span> <span class="y" data-ar="طبقةً بعد طبقة" data-en="layer by layer">طبقةً بعد طبقة</span></h1>
-      <p class="lead" data-ar="صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك." data-en="Snap any rock you meet, in daylight. Matching runs on your device and works offline. You get the closest calls — and the field test settles it. Optional Gemini and account features stay off unless you turn them on.">صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك.</p>
+      <p class="lead" data-ar="صوّر أي صخرة تقابلك في نور النهار. المقارنة بتحصل على موبايلك وبتشتغل من غير نت، وهنوريك أقرب اسم وإزاي تتأكد بنفسك." data-en="Snap any rock in daylight. Matching runs on your phone, works offline, and shows the closest name plus how to check it yourself.">صوّر أي صخرة تقابلك في نور النهار. المقارنة بتحصل على موبايلك وبتشتغل من غير نت، وهنوريك أقرب اسم وإزاي تتأكد بنفسك.</p>
       <div class="cta">
         <a class="btn" href="app/?open=1" data-ar="عرّف صخرة الآن" data-en="Identify a rock now">عرّف صخرة الآن</a>
         <a class="btn ghost" href="enc/" data-ar="تصفّح الموسوعة" data-en="Browse the encyclopedia">تصفّح الموسوعة</a>
       </div>
       <div class="mini"><span data-ar="🏆 277 مدخلًا بمصادرها" data-en="🏆 277 entries with sources">🏆 277 مدخلًا بمصادرها</span><span data-ar="💎 6,324 نوعًا معدنيًا" data-en="💎 6,324 mineral species">💎 6,324 نوعًا معدنيًا</span><span data-ar="📴 يعمل دون اتصال" data-en="📴 Works offline">📴 يعمل دون اتصال</span></div>
-      <p class="trust"><span aria-hidden="true">◆</span><span data-ar="تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها." data-en="A photo estimate, not a lab result — when it is close we say so and suggest the test that settles it, and every entry carries its sources.">تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها.</span></p>
+      <p class="trust"><span aria-hidden="true">◆</span><span data-ar="دي أقرب نتيجة من الصورة، مش تحليل معمل. لو مش متأكدين هنقولك ونقترح اختبار سهل يأكد، وكل معلومة ليها مصدرها." data-en="This is the closest match from a photo, not a lab result. If we are unsure, we say so and suggest an easy test. Every entry has its sources.">دي أقرب نتيجة من الصورة، مش تحليل معمل. لو مش متأكدين هنقولك ونقترح اختبار سهل يأكد، وكل معلومة ليها مصدرها.</span></p>
     </div>
     <figure class="spec">
       <img src="enc/m_azurite.jpg" alt="أزوريت أزرق / Blue azurite specimen" fetchpriority="high">
@@ -317,7 +326,7 @@ footer nav a{color:#F4EDE1}footer nav a:hover{color:#E3A008}
 <script>
 (function(){
   var st = {}; try { st = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}"); } catch (e) {}
-  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.languages || [navigator.language || ""]).some(function(l){ return /^ar\b/i.test(l); }));
+  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.languages || [navigator.language || ""]).some(function(l){ return /^ar\b/i.test(l); })) || true;
   document.documentElement.lang = ar ? "ar" : "en";
   document.documentElement.dir = ar ? "rtl" : "ltr";
   document.title = ar ? "Lithos: تعريف الصخور والمعادن" : "Lithos: Rock Identifier";
@@ -337,7 +346,7 @@ footer nav a{color:#F4EDE1}footer nav a:hover{color:#E3A008}
   }
   if (tt) tt.addEventListener("click", function(){
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next); store({theme: next}); paintTheme(); });
+    document.documentElement.setAttribute("data-theme", next); store({theme: next, themeChosen: true}); paintTheme(); });
   paintTheme();
   (function paintAuth(){
     var row = document.getElementById("auth"), lab = document.getElementById("authlabel"), hint = document.getElementById("authhint");
