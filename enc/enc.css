@@ -17,7 +17,8 @@ body{line-height:1.82}
 
 /* one filled control per screen: on an article the app link is the action, the rest is
    text or outline. The facts strip balances itself whatever number of cells survive. */
-.facts{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.facts{grid-template-columns:1fr 1fr}
+.facts:has(.fact:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
 .bar .bend>.tbtn{background:var(--surface);color:var(--ink);border:var(--bd);box-shadow:var(--sh-sm)}
 .bar .sw{border:0;box-shadow:none;background:transparent}
 .bar .sw a{color:var(--muted)}
