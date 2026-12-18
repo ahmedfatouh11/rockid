@@ -94,7 +94,7 @@ function routerRoutes() {
   });
   await ok('landing/app consistency: brand, encyclopedia, guide, app entry, language switch', () => {
     const landing = read('index.html'), shell = read('app/index.html');
-    for (const s of ['href="enc/"', 'href="app/?open=1"', 'href="guide/"', 'manifest.webmanifest', 'langtoggle'])
+    for (const s of ['href="enc/"', 'href="app/?open=1"', 'href="guide/"', 'manifest.webmanifest', 'id="langar"', 'id="langen"'])
       assert.ok(landing.includes(s), 'landing missing ' + s);
     assert.ok(landing.includes('Lithos'), 'landing brand');
     assert.ok(shell.includes('manifest.webmanifest') && shell.includes('Lithos'), 'app shell brand/manifest');
