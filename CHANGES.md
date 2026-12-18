@@ -388,3 +388,40 @@ prototypes/redesign-v2/3-bold-explorer.html ("اعمل دا").
   575 HTML, 0 broken.
 - Data honesty unchanged: 277 entries, 6,324 species. Workspace backend
   still separate/unapproved. Rollback 6547d8b (v3.7) preserved.
+
+## Final overnight completion — 2026-12-18 (supersedes design sections above)
+Ahmed rejected the museum A+B+C design, the bold colourful explorer, the dull
+dark live look, and the dark/muddy Living Strata mockup. Final direction
+shipped and published to GitHub main: **bright, clean, professional,
+photo-led** premium science app.
+- Arabic-first default on landing and app (saved explicit choice still wins;
+  EN/عربي control shows both languages with the active one marked).
+- Simple Egyptian-friendly Arabic copy on key surfaces («الصخرة دي اسمها
+  إيه؟», «صوّر بالكاميرا», «اختار صورة من الموبايل») with equally simple
+  English and bilingual key terms (اللمعة Lustre، الصلادة Hardness،
+  المخدش Streak). Full-app copy sweep in this voice is still pending.
+- Many live/animated geological backgrounds (strata, crystal, lava glow,
+  aurora, shimmer) as light subtle motion; transform/opacity only,
+  reduced-motion still, paused when hidden.
+- Real specimen photos front and centre (hero + destination cards);
+  image fallback so standalone previews retry from the live site; credits
+  wrap without clipping; toast/notice is a horizontal pill that never
+  overlaps the bottom nav (root cause was `inset-inline:50%` collapsing
+  width to a vertical column).
+- Bottom nav fixed to 5 columns with safe bottom padding; no developer/
+  internal copy anywhere user-facing.
+- First measured photo-ID benchmark (`test/benchmark/RESULTS-2026-12-18.md`):
+  112 in-library labelled photos, top-1 29.5%, top-3 54.5%, family top-1
+  57.1%; question-loop simulation 56/79 correct with truthful answers.
+  These are optimistic upper bounds (in-library leakage), NOT field
+  accuracy. No identification code changed on this evidence; held-out
+  photos and head retraining are the recommended next steps.
+- Gallery before the current photo-expansion round: 254 licensed photos
+  across 143 of 277 entries. Expansion for entries without gallery is in
+  progress; counts will be updated when it lands. No unlicensed or AI
+  specimen photos.
+- Tests: all 12 suites passed (115 tests) after merging Instinct's
+  parallel pushes. Rollback baseline 6547d8b (v3.7) preserved, no
+  force-push. Workspace backend remains off/unapproved. No "100%
+  accurate" or flawless claim: zero known test failures at publish time,
+  real-device and held-out accuracy verification still pending.
