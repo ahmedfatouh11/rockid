@@ -2016,3 +2016,8 @@ nav.tabs button[data-route="capture"] .tablbl{margin-top:2px}
 /* the assistant draws the same kind of icon as the account control, not a bare dot */
 .iconbtn svg .bub{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .iconbtn svg .bub2{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+
+/* the destination cards draw the same line icons as the bar: one family, one weight */
+.destcard svg{width:26px;height:26px;flex:none}
+.destcard svg path,.destcard svg circle,.destcard svg rect,.destcard svg polygon,.destcard svg line{
+  fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
