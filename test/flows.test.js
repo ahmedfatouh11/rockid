@@ -139,12 +139,12 @@ async function chatApp(fetch, opts) {
     assert.ok(!bare.store.has('lithos.workspace.v1') ||
       JSON.parse(bare.store.get('lithos.workspace.v1')).spaces.length === 0);
   });
-  await ok('workspace: join with unknown code explains the backend limit, does not crash', () => {
+  await ok('workspace: join with unknown code explains what to do instead, does not crash', () => {
     const a = loadApp();
     a.run("S.lang='en';S.route='workspace';render()");
     a.ctx.document.getElementById('ws-code').value = 'ZZZZZZ';
     a.run('App.wsJoin()');
-    assert.ok(/backend/.test(a.run('S.flash')), a.run('S.flash'));
+    assert.ok(/not on this device|ليس على جهازك/i.test(a.run('S.flash')), a.run('S.flash'));
   });
   finish();
 })();
