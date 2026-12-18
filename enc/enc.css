@@ -59,3 +59,10 @@ body{background:var(--bg);color:var(--ink)}
 .bar{background:var(--bg);box-shadow:0 1px 0 var(--line)}
 /* the header actions flow from the start, so a single item does not sit alone on its own line */
 .bar .bend{justify-content:flex-start;flex-wrap:wrap}
+
+/* at the narrowest widths the header actions pair up instead of leaving one alone on a row */
+@media(max-width:400px){
+  .bar .bend{flex:1 1 100% !important;width:100%;justify-content:flex-start}
+  .bar .bend>.tbtn,.bar .bend>a{padding-inline:10px;font-size:13px;flex:0 1 auto}
+  .bar .bend .sw a{padding-inline:8px}
+}
