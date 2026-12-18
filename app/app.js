@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-bright-bright20261218c";
+const BUILD = "b-bright-bright20261218d";
 let ULIB = { entries: [] }; // declared early: cold deep link to mylib renders before the library section loads
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
@@ -153,7 +153,7 @@ function persist() {
     const p = partitionOf(PART.owner);
     p.specimens = S.specimens; p.kit = S.kit;
     /* specimens/kit mirror the current partition for older builds and backup tools */
-    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, themeChosen: S.themeChosen === true, prefsV: 2, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
+    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, themeChosen: S.themeChosen === true, prefsV: 3, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
     if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner); if (r && r.catch) r.catch(function () {}); }
     return true;
   } catch (e) { return false; }
@@ -162,9 +162,13 @@ function restore() {
   try {
     const r = JSON.parse(localStorage.getItem(LS) || "{}");
     /* an explicit choice wins over the device language, on every load and every route */
-    S.lang = (r.langChosen === true && (r.lang === "en" || r.lang === "ar")) ? r.lang : detectLang();
-    S.theme = (r.theme === "light" || r.theme === "dark") ? r.theme : null; S.themeChosen = r.themeChosen === true;
-    S.langChosen = r.langChosen === true;
+    /* prefsV<3 choices predate the bright release and were often set by old
+       defaults, not by the person: reset once to light/Arabic (Ahmed's phone
+       stayed dark/English after bf290d5 because restore honoured them). */
+    const fresh = r.prefsV === 3;
+    S.lang = (fresh && r.langChosen === true && (r.lang === "en" || r.lang === "ar")) ? r.lang : detectLang();
+    S.theme = (fresh && (r.theme === "light" || r.theme === "dark")) ? r.theme : "light"; S.themeChosen = fresh && r.themeChosen === true;
+    S.langChosen = fresh && r.langChosen === true;
     S.treeView = (r.treeView === "grid") ? "grid" : "list";
     const normSpecimens = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === "object").map(x => {
       const sp = Object.assign({}, x,
