@@ -2781,7 +2781,7 @@ function shell() {
 
 function menuHTML() {
   let h = '<div class="drawer" onclick="App.menu(false)"><nav class="drawerpanel" onclick="event.stopPropagation()">';
-  h += '<div class="drawerhead"><button class="drawerbrand" onclick="App.go(\'home\')"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</button><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '">✕</button></div>';
+  h += '<div class="drawerhead"><button class="drawerbrand" onclick="App.go(\'home\')"><img src="icon-192.png" alt="" width="26" height="26">' + esc(t("app")) + '</button><button class="iconbtn dclose" onclick="App.menu(false)" aria-label="' + esc(L("إغلاق", "Close")) + '"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>';
   /* the account first: it is what the notebook and the saved samples hang on */
   const du = (window.RockAuth && RockAuth.user()) || null;
   h += '<button class="draweritem" onclick="App.go(\'' + (du ? 'profile' : 'signin') + '\')">' +
