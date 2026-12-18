@@ -66,3 +66,9 @@ body{background:var(--bg);color:var(--ink)}
   .bar .bend>.tbtn,.bar .bend>a{padding-inline:10px;font-size:13px;flex:0 1 auto}
   .bar .bend .sw a{padding-inline:8px}
 }
+
+/* the four header actions always pair up: two and two, never one alone on a row */
+@media(max-width:700px){
+  .bar .bend{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:8px 10px}
+  .bar .bend>*{justify-self:start}
+}
