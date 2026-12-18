@@ -1,15 +1,15 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-explorer20261218';
+var CACHE = 'rockid-root-living20261218';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
   var html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#FFF7E8;color:#191410;' +
+    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#F4EDE1;color:#14181D;' +
     'font:600 17px/1.5 system-ui,sans-serif;text-align:center;padding:24px">' +
     '<div><p style="margin:0 0 6px">Lithos</p>' +
     '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#57493A">The page could not load. Check the connection, then try again.</p>' +
-    '<a href="." style="color:#C62F24;font-size:14px">Try again</a></div></body>';
+    '<a href="." style="color:#0A5F45;font-size:14px">Try again</a></div></body>';
   return new Response(html, {headers:{"Content-Type":"text/html; charset=utf-8"}});
 }
 var PRECACHE = [

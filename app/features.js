@@ -77,9 +77,9 @@
     var r = resultSummary(), cv = document.createElement('canvas');
     cv.width = 1080; cv.height = 1350;
     var g = cv.getContext('2d');
-    g.fillStyle = '#FFF7E8'; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = '#F4EDE1'; g.fillRect(0, 0, 1080, 1350);
     g.fillStyle = '#C62F24'; g.font = '700 44px system-ui'; g.fillText('Lithos', 64, 96);
-    g.fillStyle = '#191410'; g.font = '800 84px system-ui';
+    g.fillStyle = '#14181D'; g.font = '800 84px system-ui';
     g.fillText(r.name.slice(0, 26), 64, 300);
     g.font = '400 40px system-ui'; g.fillStyle = '#57493A';
     g.fillText(L('أقرب الاحتمالات: ', 'Closest candidates: ') + r.alts.join(' · '), 64, 400);

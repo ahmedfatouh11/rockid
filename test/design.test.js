@@ -1,7 +1,8 @@
-/* Redesign contracts for direction 3 "bold colourful explorer" (Ahmed's pick,
-   prototypes/redesign-v2/3-bold-explorer.html), replacing the rejected A+B+C
-   museum look: paper/ink, yellow/coral/teal/blue/pink, ink borders, hard
-   offset shadows, sticker badges; dark/field mode keeps the identity on ink;
+/* Redesign contracts for "Living Strata" (final professional identity,
+   prototypes/creative-leap), replacing the rejected museum A+B+C and bold
+   colourful explorer looks: warm paper/ink, malachite/azurite/carnelian/
+   sulfur mineral colours, soft shadows, many animated geological
+   backgrounds (strata/aurora/crystal/lava/shimmer); dark = field mode;
    bottom nav of five with a prominent
    centre Identify, assistant in the layout (no floating capsule), top-bar
    search/language/account, at most two font families per language with
@@ -143,7 +144,7 @@ function tokenColors(tokens) {
     }
   });
 
-  await ok('default theme is light (explorer paper) in app/index.html + index.html, no dark fallback in boot scripts', () => {
+  await ok('default theme is light (living-strata paper) in app/index.html + index.html, no dark fallback in boot scripts', () => {
     for (const [name, src] of [['app/index.html', APPHTML], ['index.html', LANDING]]) {
       const html = src.match(/<html\b[^>]*>/i);
       assert.ok(html, name + ' has no <html> tag');
@@ -160,37 +161,42 @@ function tokenColors(tokens) {
       'app.js curTheme() still defaults to dark: ' + cur[1].trim());
   });
 
-  await ok('palette tokens: explorer paper/ink/yellow/coral/teal/blue/pink in light, ink+yellow in dark, no museum remnants', () => {
+  await ok('palette tokens: living-strata paper/ink/malachite/azurite/carnelian/sulfur, animated geological backgrounds, no rejected-design remnants', () => {
     const light = tokenColors(LIGHT), dark = tokenColors(DARK);
     const has = (list, pred) => list.some(x => pred(hsl(x.c)));
-    /* explorer: warm paper ground, saturated yellow, coral-red primary, teal, blue, pink */
-    assert.ok(has(light, x => x.l >= 0.88 && x.h >= 30 && x.h <= 60),
-      'light theme has no paper token (warm, lightness >= .88)');
-    assert.ok(has(light, x => x.h >= 38 && x.h <= 55 && x.s >= 0.85 && x.l >= 0.5 && x.l <= 0.7),
-      'light theme has no explorer yellow token');
-    assert.ok(has(light, x => x.h <= 12 && x.s >= 0.55 && x.l >= 0.3 && x.l <= 0.55),
-      'light theme has no coral-red token');
-    assert.ok(has(light, x => x.h >= 165 && x.h <= 195 && x.s >= 0.5),
-      'light theme has no teal token');
-    assert.ok(has(light, x => x.h >= 205 && x.h <= 235 && x.s >= 0.5),
-      'light theme has no explorer blue token');
-    assert.ok(has(light, x => x.h >= 325 && x.h <= 355 && x.s >= 0.6),
-      'light theme has no explorer pink token');
-    /* dark/field: ink ground, same yellow */
-    assert.ok(has(dark, x => x.l <= 0.14),
-      'dark theme has no ink ground token');
-    assert.ok(has(dark, x => x.h >= 38 && x.h <= 55 && x.s >= 0.85),
-      'dark theme has no explorer yellow token');
+    assert.ok(has(light, x => x.l >= 0.85 && x.h >= 25 && x.h <= 60),
+      'light theme has no warm paper token');
+    assert.ok(has(light, x => x.h >= 140 && x.h <= 175 && x.s >= 0.45),
+      'light theme has no malachite token');
+    assert.ok(has(light, x => x.h >= 205 && x.h <= 235 && x.s >= 0.45),
+      'light theme has no azurite token');
+    assert.ok(has(light, x => x.h >= 8 && x.h <= 28 && x.s >= 0.45),
+      'light theme has no carnelian token');
+    assert.ok(has(light, x => x.h >= 36 && x.h <= 55 && x.s >= 0.7),
+      'light theme has no sulfur token');
+    assert.ok(has(dark, x => x.l <= 0.16), 'dark theme has no ink ground token');
+    assert.ok(has(dark, x => x.h >= 140 && x.h <= 175 && x.s >= 0.45),
+      'dark theme has no malachite token');
     for (const [name, src] of [['app/app.css', CSS], ['index.html', LANDING], ['app/index.html', APPHTML]])
-      for (const hex of ['#0e5a52', '#9a521f'])
-        assert.ok(!src.toLowerCase().includes(hex), name + ' still contains rejected museum ' + hex.toUpperCase());
-    assert.ok(/box-shadow:\s*\d+px \d+px 0/.test(CSS), 'app.css has no hard offset shadow (explorer identity)');
-    assert.ok(/border:2\.5px solid/.test(CSS), 'app.css has no 2.5px ink border (explorer identity)');
+      for (const hex of ['#0e5a52', '#9a521f', '#ffc531', '#ff8fb2'])
+        assert.ok(!src.toLowerCase().includes(hex),
+          name + ' still contains rejected-design ' + hex.toUpperCase());
+    /* many live backgrounds: named keyframes + route variants + landing layers */
+    for (const name of ['livingAurora', 'livingStrata', 'livingShimmer', 'livingPulse'])
+      assert.ok(CSS.includes('@keyframes ' + name), 'app.css missing @keyframes ' + name);
+    assert.ok(/body\[data-route="capture"\]/.test(CSS), 'identify route has no living-background variant');
+    assert.ok(/body\[data-route="learn"\]/.test(CSS), 'learn route has no living-background variant');
+    assert.ok(LANDING.includes('livingAurora') && LANDING.includes('livingStrata'),
+      'landing has no animated geological background');
+    const bg = read('app/bg.js');
+    for (const cls of ['lbg-a', 'lbg-b', 'lbg-c'])
+      assert.ok(bg.includes(cls) && CSS.includes('.' + cls),
+        'living background layer ' + cls + ' not wired in bg.js + app.css');
     for (const [theme, tokens] of [['light', LIGHT], ['dark', DARK]]) {
       const p = pick(tokens, ALIAS.primary, 'primary', theme);
       assert.ok(!isPurple(p.color), theme + ' primary ' + p.name + ' is purple: ' + p.value);
-      const bg = pick(tokens, ALIAS.bg, 'background', theme);
-      console.log('   ', theme, 'bg', bg.value, 'primary', p.name, p.value);
+      const bgc = pick(tokens, ALIAS.bg, 'background', theme);
+      console.log('   ', theme, 'bg', bgc.value, 'primary', p.name, p.value);
     }
     const lbg = hsl(pick(LIGHT, ALIAS.bg, 'background', 'light').color);
     const dbg = hsl(pick(DARK, ALIAS.bg, 'background', 'dark').color);

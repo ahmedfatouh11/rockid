@@ -9,7 +9,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Lithos: identify rocks and minerals from a photo, on your device, with a sourced encyclopedia. تعريف الصخور والمعادن من صورة على جهازك، مع موسوعة بمصادرها.">
 <link rel="preload" as="image" href="enc/m_azurite.jpg" fetchpriority="high">
-<meta name="theme-color" content="#FFF7E8">
+<meta name="theme-color" content="#F4EDE1">
 <meta property="og:image" content="https://ahmedfatouh11.github.io/rockid/enc/m_azurite.jpg">
 <meta name="twitter:image" content="https://ahmedfatouh11.github.io/rockid/enc/m_azurite.jpg">
 <link rel="canonical" href="https://ahmedfatouh11.github.io/rockid/">
@@ -40,13 +40,13 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 @font-face{font-family:"Plex";src:url(fonts/Plex-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Montserrat";src:url(fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Design 3: bold colorful explorer. Light = paper playground; dark = field mode (ink ground, same vivid accents). */
-:root{--bg:#FFF7E8;--page:#FFEDCB;--surface:#FFFFFF;--bar:#FFF7E8;--ink:#191410;--muted:#57493A;
---line:#191410;--primary:#C62F24;--on-primary:#FFFFFF;--accent:#00776E;--tint:#FFE9B8;--card2:#FFD9D4;
---focus:#2D6CDF;--shc:#191410;--yellow:#FFC531;--coral:#FF5A4E;--teal:#00A99D;--blue:#2D6CDF;--pink:#FF8FB2;
+:root{--bg:#F4EDE1;--page:#FFEDCB;--surface:#FFFFFF;--bar:#F4EDE1;--ink:#14181D;--muted:#57493A;
+--line:#14181D;--primary:#C62F24;--on-primary:#FFFFFF;--accent:#00776E;--tint:#FFE9B8;--card2:#FFD9D4;
+--focus:#1450A0;--shc:#14181D;--yellow:#E3A008;--coral:#C7502B;--teal:#0E7C5B;--blue:#1450A0;--pink:#B83A63;
 --bd:2.5px solid var(--line);--shadow:6px 6px 0 var(--shc);--r:22px}
-[data-theme="dark"]{--bg:#191410;--page:#211A14;--surface:#2A221B;--bar:#191410;--ink:#FFF7E8;--muted:#DECDB2;
---line:#FFF7E8;--primary:#FFC531;--on-primary:#191410;--accent:#FFC531;--tint:#3A2E1B;--card2:#3A2622;
---focus:#FFC531;--shc:#FFC531;--shadow:6px 6px 0 var(--shc)}
+[data-theme="dark"]{--bg:#14181D;--page:#211A14;--surface:#2A221B;--bar:#14181D;--ink:#F4EDE1;--muted:#DECDB2;
+--line:#F4EDE1;--primary:#E3A008;--on-primary:#14181D;--accent:#E3A008;--tint:#3A2E1B;--card2:#3A2622;
+--focus:#E3A008;--shc:#E3A008;--shadow:6px 6px 0 var(--shc)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Almarai","Montserrat",system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
 html[lang="en"] body{font-family:"Montserrat","Almarai",system-ui,"Segoe UI",sans-serif}
@@ -59,23 +59,23 @@ h1{font-size:clamp(34px,5.6vw,58px)}h2{font-size:clamp(25px,3.6vw,38px)}
 .topbar .wrap{display:flex;align-items:center;gap:10px;min-height:68px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
 .logo{display:inline-flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;color:var(--ink);
 font-family:"Plex","Almarai",sans-serif;font-size:23px;font-weight:700}
-.logo .mark{width:44px;height:44px;border-radius:14px;background:var(--yellow);color:#191410;border:var(--bd);
+.logo .mark{width:44px;height:44px;border-radius:14px;background:var(--yellow);color:#14181D;border:var(--bd);
 display:grid;place-items:center;box-shadow:4px 4px 0 var(--shc);transform:rotate(-4deg)}
 .logo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .topnav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:8px}
 .topnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 15px;border:var(--bd);border-radius:999px;
 background:var(--surface);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--shc)}
-.topnav a:hover{background:var(--yellow);color:#191410}
+.topnav a:hover{background:var(--yellow);color:#14181D}
 .topacts{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border:var(--bd);
 background:var(--surface);color:var(--ink);border-radius:999px;font:700 14px inherit;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--shc)}
-.tbtn:hover{background:var(--pink);color:#191410}
+.tbtn:hover{background:var(--pink);color:#14181D}
 .tbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tbtn .hint{color:var(--muted);font-weight:400;font-size:12.5px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:46px 0 40px}
 .badge{display:inline-block;font-weight:700;border:var(--bd);border-radius:999px;padding:7px 16px;background:var(--pink);
-color:#191410;box-shadow:4px 4px 0 var(--shc);transform:rotate(-2deg);margin:0 0 18px}
-.hero h1 .y{background:var(--yellow);color:#191410;padding:0 .3em;border:var(--bd);border-radius:.35em;
+color:#14181D;box-shadow:4px 4px 0 var(--shc);transform:rotate(-2deg);margin:0 0 18px}
+.hero h1 .y{background:var(--yellow);color:#14181D;padding:0 .3em;border:var(--bd);border-radius:.35em;
 display:inline-block;transform:rotate(-1.5deg);box-shadow:5px 5px 0 var(--shc)}
 .hero h1 .t{color:var(--accent)}
 .hero p.lead{font-size:18.5px;color:var(--muted);max-width:56ch;margin:20px 0 24px}
@@ -85,12 +85,12 @@ border-radius:999px;background:var(--primary);color:var(--on-primary);font-famil
 font-weight:700;font-size:17px;text-decoration:none;border:var(--bd);box-shadow:var(--shadow)}
 .btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--shc)}
 .btn.ghost{background:var(--surface);color:var(--ink)}
-.btn.ghost:hover{background:var(--yellow);color:#191410}
+.btn.ghost:hover{background:var(--yellow);color:#14181D}
 .mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .mini span{background:var(--surface);color:var(--ink);border:var(--bd);border-radius:16px;padding:8px 15px;
 font-weight:700;box-shadow:4px 4px 0 var(--shc)}
-.mini span:nth-child(2){background:#B8ECE6;color:#191410}
-.mini span:nth-child(3){background:#D4E2FF;color:#191410}
+.mini span:nth-child(2){background:#B8ECE6;color:#14181D}
+.mini span:nth-child(3){background:#D4E2FF;color:#14181D}
 .trust{display:flex;gap:9px;align-items:flex-start;margin-top:20px;padding:12px 16px;border:var(--bd);
 border-radius:16px;background:var(--tint);color:var(--ink);font-size:14.5px;font-weight:700;max-width:56ch;box-shadow:4px 4px 0 var(--shc)}
 figure.spec{position:relative;margin:0;transform:rotate(1.2deg)}
@@ -100,24 +100,24 @@ figure.spec figcaption{padding:13px 17px;font-size:13.5px;color:var(--muted);dis
 justify-content:space-between;background:var(--surface);border:var(--bd);border-top:0;border-radius:0 0 32px 32px;box-shadow:10px 10px 0 var(--shc)}
 figure.spec figcaption b{color:var(--ink)}
 .sticker{position:absolute;z-index:2;border:var(--bd);border-radius:18px;padding:8px 15px;
-font-family:"Plex","Almarai",sans-serif;font-weight:700;box-shadow:5px 5px 0 var(--shc);color:#191410}
+font-family:"Plex","Almarai",sans-serif;font-weight:700;box-shadow:5px 5px 0 var(--shc);color:#14181D}
 .s1{top:20px;inset-inline-start:14px;background:var(--yellow);transform:rotate(-5deg)}
 .s2{bottom:104px;inset-inline-end:14px;background:#FFFFFF;transform:rotate(3deg)}
 .s3{bottom:66px;inset-inline-start:20px;background:#00776E;color:#FFFFFF;transform:rotate(-2deg)}
-.strip{position:relative;left:50%;transform:translateX(-50%);width:100vw;background:#191410;color:#FFF7E8;border-block:2.5px solid var(--line);padding:13px 0;overflow:hidden;
+.strip{position:relative;left:50%;transform:translateX(-50%);width:100vw;background:#14181D;color:#F4EDE1;border-block:2.5px solid var(--line);padding:13px 0;overflow:hidden;
 font-family:"Plex","Almarai",sans-serif;font-weight:700;font-size:17px}
-[data-theme="dark"] .strip{background:#FFC531;color:#191410}
+[data-theme="dark"] .strip{background:#E3A008;color:#14181D}
 .strip .track{display:flex;width:max-content;animation:marq 26s linear infinite}
 .strip .set{display:flex;flex:none}
 .strip span{margin:0 22px;white-space:nowrap}
-.strip .y{color:#FFC531}.strip .c{color:#FF8A7E}.strip .t{color:#3FD6C9}.strip .p{color:#FF8FB2}
-[data-theme="dark"] .strip .y,[data-theme="dark"] .strip .c,[data-theme="dark"] .strip .t,[data-theme="dark"] .strip .p{color:#191410}
+.strip .y{color:#E3A008}.strip .c{color:#FF8A7E}.strip .t{color:#3FD6C9}.strip .p{color:#B83A63}
+[data-theme="dark"] .strip .y,[data-theme="dark"] .strip .c,[data-theme="dark"] .strip .t,[data-theme="dark"] .strip .p{color:#14181D}
 @keyframes marq{to{transform:translateX(-50%)}}
 section{padding:34px 0}
 .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .sec-head p{color:var(--muted);margin:0;font-size:16.5px}
 .dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{display:block;border:var(--bd);border-radius:var(--r);padding:22px;text-decoration:none;color:#191410;
+.card{display:block;border:var(--bd);border-radius:var(--r);padding:22px;text-decoration:none;color:#14181D;
 min-height:44px;box-shadow:var(--shadow);background:#FFE3A3}
 .card:nth-child(2){background:#B8ECE6;transform:rotate(-.6deg)}
 .card:nth-child(3){background:#FFD9D4;transform:rotate(.6deg)}
@@ -143,27 +143,95 @@ text-decoration:none;color:var(--ink);display:block;box-shadow:6px 6px 0 var(--m
 .counts .card:nth-child(2){background:#FFD6E4}
 .counts .card:nth-child(3){background:#FFE3A3}
 .counts .card:nth-child(4){background:#B8ECE6}
-footer{border-top:var(--bd);background:#191410;color:#FFF7E8;padding:30px 0 42px;margin-top:24px}
+footer{border-top:var(--bd);background:#14181D;color:#F4EDE1;padding:30px 0 42px;margin-top:24px}
 [data-theme="dark"] footer{background:#100C09}
 footer .wrap{display:flex;gap:16px 30px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer b{font-family:"Plex","Almarai",sans-serif;font-size:21px}
 footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
-footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#FFF7E8;text-decoration:none;font-weight:700;font-size:15px}
-footer nav a:hover{color:#FFC531}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#F4EDE1;text-decoration:none;font-weight:700;font-size:15px}
+footer nav a:hover{color:#E3A008}
 footer .note{color:#DECDB2;font-size:14px;font-weight:700}
 #gotop{position:fixed;bottom:18px;inset-inline-end:18px;width:52px;height:52px;border-radius:50%;
-border:var(--bd);background:var(--yellow);color:#191410;cursor:pointer;display:none;place-items:center;box-shadow:4px 4px 0 var(--shc)}
+border:var(--bd);background:var(--yellow);color:#14181D;cursor:pointer;display:none;place-items:center;box-shadow:4px 4px 0 var(--shc)}
 #gotop.on{display:grid}#gotop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:30px}.topnav{order:3;width:100%;margin:0}
 figure.spec img{height:320px}.tbtn .hint{display:none}.s2{bottom:118px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 .strip .track{animation:none}}
+
+/* LITHOS — LIVING STRATA landing: animated geological backgrounds, calm professional surface */
+:root{--bg:#F4EDE1;--page:#EDE2CF;--surface:#FBF7EE;--bar:rgba(244,237,225,.94);--ink:#14181D;--muted:#4C463C;
+--line:#D8C9AE;--primary:#0A5F45;--on-primary:#FFFFFF;--accent:#0E3D7A;--tint:#DDEEE5;--card2:#F1E7D3;
+--focus:#1450A0;--shc:rgba(20,24,29,.14);--yellow:#E3A008;--coral:#C7502B;--teal:#0E7C5B;--blue:#1450A0;--pink:#B83A63;
+--bd:1px solid var(--line);--shadow:0 18px 44px rgba(20,24,29,.14),0 3px 10px rgba(20,24,29,.08);--r:24px;
+--live-a:rgba(14,124,91,.17);--live-b:rgba(20,80,160,.15);--live-c:rgba(199,80,43,.14);--live-d:rgba(227,160,8,.17)}
+[data-theme="dark"]{--bg:#14181D;--page:#0E1216;--surface:#232A31;--bar:rgba(20,24,29,.94);--ink:#F4EDE1;--muted:#D8C9AE;
+--line:#3A434C;--primary:#3ECF8E;--on-primary:#14181D;--accent:#8FB6FF;--tint:#123B2E;--card2:#2B333B;
+--focus:#E3A008;--shc:rgba(0,0,0,.4);--shadow:0 18px 44px rgba(0,0,0,.42);
+--live-a:rgba(62,207,142,.16);--live-b:rgba(20,80,160,.24);--live-c:rgba(199,80,43,.18);--live-d:rgba(227,160,8,.15)}
+body{position:relative;background:var(--bg)}
+body::before,body::after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(42% 30% at 10% 6%,var(--live-a),transparent 70%),radial-gradient(38% 28% at 90% 14%,var(--live-b),transparent 70%),radial-gradient(46% 32% at 84% 90%,var(--live-c),transparent 72%),radial-gradient(34% 26% at 6% 94%,var(--live-d),transparent 70%);animation:livingAurora 26s ease-in-out infinite alternate;will-change:transform,opacity}
+body::after{background:repeating-linear-gradient(174deg,transparent 0 52px,var(--live-a) 52px 54px,transparent 54px 104px,var(--live-c) 104px 106px,transparent 106px 156px,var(--live-b) 156px 158px);opacity:.5;animation:livingStrata 40s ease-in-out infinite alternate;will-change:transform}
+@keyframes livingAurora{from{transform:translate3d(-2%,-1%,0) scale(1);opacity:.82}to{transform:translate3d(2%,2%,0) scale(1.06);opacity:1}}
+@keyframes livingStrata{from{transform:translate3d(0,-1.5%,0)}to{transform:translate3d(0,1.5%,0)}}
+@keyframes livingBar{from{background-position:0 0}to{background-position:176px 0}}
+.topbar{background:var(--bar);border-bottom:var(--bd);box-shadow:0 6px 24px rgba(20,24,29,.08)}
+.logo .mark{background:linear-gradient(180deg,var(--yellow) 0 25%,var(--coral) 25% 50%,var(--teal) 50% 75%,var(--blue) 75%);color:#fff;border:0;box-shadow:var(--shadow);transform:none;border-radius:13px}
+.topnav a,.tbtn{border:var(--bd);background:var(--surface);box-shadow:none}
+.topnav a:hover,.tbtn:hover{background:var(--tint);color:var(--ink)}
+.hero{position:relative;padding:52px 26px 44px;margin-top:26px;border:var(--bd);border-radius:34px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 75% at 6% 0%,var(--live-a),transparent 70%),radial-gradient(50% 70% at 98% 10%,var(--live-b),transparent 70%),repeating-linear-gradient(176deg,transparent 0 38px,var(--live-c) 38px 40px,transparent 40px 80px);animation:livingAurora 22s ease-in-out infinite alternate}
+.hero>*{position:relative}
+.badge{background:var(--tint);color:var(--primary);border:var(--bd);box-shadow:none;transform:none}
+[data-theme="dark"] .badge{color:var(--primary)}
+.hero h1 .y{background:none;color:var(--teal);border:0;box-shadow:none;transform:none;padding:0}
+[data-theme="dark"] .hero h1 .y{color:var(--primary)}
+.hero h1 .t{color:var(--coral)}
+.btn{border:0;box-shadow:0 12px 28px rgba(10,95,69,.3);transition:transform .16s ease,filter .16s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn:active{transform:translateY(1px);box-shadow:0 5px 14px rgba(10,95,69,.26)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--tint)}
+.mini span{background:var(--surface);border:var(--bd);box-shadow:none}
+.mini span:nth-child(n){background:var(--surface);color:var(--ink)}
+.trust{border:var(--bd);background:var(--tint);box-shadow:none}
+figure.spec{transform:none}
+figure.spec img{border:var(--bd);border-radius:170px 170px 0 0;box-shadow:var(--shadow)}
+figure.spec figcaption{border:var(--bd);border-top:0;box-shadow:var(--shadow)}
+.sticker{border:var(--bd);box-shadow:var(--shadow);background:var(--surface);color:var(--ink);transform:none}
+.s1{background:var(--surface);transform:none}.s2{background:var(--surface);transform:none}.s3{background:var(--primary);color:var(--on-primary);transform:none}
+.strip{background:#14181D;color:#F4EDE1;border-block:0}
+[data-theme="dark"] .strip{background:#0E1216;color:#F4EDE1}
+.strip .y{color:#E3A008}.strip .c{color:#FF8A6B}.strip .t{color:#3ECF8E}.strip .p{color:#8FB6FF}
+[data-theme="dark"] .strip .y{color:#E3A008}[data-theme="dark"] .strip .c{color:#FF8A6B}[data-theme="dark"] .strip .t{color:#3ECF8E}[data-theme="dark"] .strip .p{color:#8FB6FF}
+.card{position:relative;overflow:hidden;border:var(--bd);box-shadow:var(--shadow);background:var(--surface);color:var(--ink)}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:7px;background:repeating-linear-gradient(90deg,var(--yellow) 0 22px,var(--coral) 22px 44px,var(--teal) 44px 66px,var(--blue) 66px 88px);background-size:176px 100%;animation:livingBar 9s linear infinite}
+.card:nth-child(n){background:var(--surface);transform:none}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .n{color:var(--teal)}[data-theme="dark"] .card .n{color:var(--primary)}
+.card span{color:var(--muted)}
+.learn{position:relative;background:transparent;border-block:0;overflow:hidden}
+.learn::before{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 210deg at 92% 6%,transparent 0 40deg,var(--live-b) 40deg 54deg,transparent 54deg 115deg,var(--live-a) 115deg 130deg,transparent 130deg 360deg),radial-gradient(45% 60% at 4% 90%,var(--live-d),transparent 70%);animation:livingAurora 24s ease-in-out infinite alternate}
+.learn>*{position:relative}
+.spec-card{background:var(--surface);border:var(--bd);box-shadow:var(--shadow);transform:none}
+.spec-card:nth-child(n){transform:none}
+.spec-card:hover{transform:translateY(-3px)}
+.spec-card img{border-bottom:var(--bd)}
+.counts .card:nth-child(n){background:var(--surface)}
+footer{border-top:0;background:#14181D;color:#F4EDE1}
+footer .note{color:#D8C9AE}
+footer nav a{color:#F4EDE1}footer nav a:hover{color:#E3A008}
+#gotop{border:0;background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow)}
+@media(max-width:820px){.hero{padding:34px 18px 30px;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.strip .track{animation:none}}
+
 </style>
 </head>
 <body>
 <noscript><p style="padding:24px;text-align:center">Lithos: Rock Identifier — encyclopedia and on-device identification. Enable JavaScript for the app, or browse the <a href="enc/">encyclopedia</a>.</p></noscript>
 <header class="topbar"><div class="wrap">
-  <a class="logo" href="./" aria-label="Lithos"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3.5 5L12 20 3.5 9zM3.5 9h17M12 20L8.5 9 12 4l3.5 5z"/></svg></span><span data-ar="ليثوس!" data-en="Lithos!">ليثوس!</span></a>
+  <a class="logo" href="./" aria-label="Lithos"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3.5 5L12 20 3.5 9zM3.5 9h17M12 20L8.5 9 12 4l3.5 5z"/></svg></span><span data-ar="ليثوس" data-en="Lithos">ليثوس</span></a>
   <nav class="topnav" aria-label="sections">
     <a href="enc/" data-ar="الموسوعة" data-en="Encyclopedia">الموسوعة</a>
     <a href="app/#/learn" data-ar="تعلّم واكتشف" data-en="Learn &amp; discover">تعلّم واكتشف</a>
@@ -181,12 +249,12 @@ figure.spec img{height:320px}.tbtn .hint{display:none}.s2{bottom:118px}}
 <main class="wrap">
   <section class="hero" id="top">
     <div>
-      <p class="badge" data-ar="🎒 مغامرة جيولوجية كل يوم · للجامعة والميدان والفضول" data-en="🎒 A geology adventure every day · for university, field and curiosity">🎒 مغامرة جيولوجية كل يوم · للجامعة والميدان والفضول</p>
-      <h1><span data-ar="الصخرة دي" data-en="What is this rock">الصخرة دي</span> <span class="y" data-ar="اسمها إيه؟" data-en="called?">اسمها إيه؟</span> <span class="t" data-ar="اكتشف بنفسك!" data-en="Find out yourself!">اكتشف بنفسك!</span></h1>
+      <p class="badge" data-ar="الطبقات الحية · للجامعة والميدان والفضول" data-en="Living strata · for university, field and curiosity">الطبقات الحية · للجامعة والميدان والفضول</p>
+      <h1><span data-ar="اعرف الصخرة،" data-en="Know the rock,">اعرف الصخرة،</span> <span class="y" data-ar="طبقةً بعد طبقة" data-en="layer by layer">طبقةً بعد طبقة</span></h1>
       <p class="lead" data-ar="صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك." data-en="Snap any rock you meet, in daylight. Matching runs on your device and works offline. You get the closest calls — and the field test settles it. Optional Gemini and account features stay off unless you turn them on.">صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك.</p>
       <div class="cta">
-        <a class="btn" href="app/?open=1" data-ar="📷 ابدأ المغامرة — عرّف صخرة" data-en="📷 Start the adventure — identify a rock">📷 ابدأ المغامرة — عرّف صخرة</a>
-        <a class="btn ghost" href="enc/" data-ar="📚 تصفّح الموسوعة" data-en="📚 Browse the encyclopedia">📚 تصفّح الموسوعة</a>
+        <a class="btn" href="app/?open=1" data-ar="عرّف صخرة الآن" data-en="Identify a rock now">عرّف صخرة الآن</a>
+        <a class="btn ghost" href="enc/" data-ar="تصفّح الموسوعة" data-en="Browse the encyclopedia">تصفّح الموسوعة</a>
       </div>
       <div class="mini"><span data-ar="🏆 277 مدخلًا بمصادرها" data-en="🏆 277 entries with sources">🏆 277 مدخلًا بمصادرها</span><span data-ar="💎 6,324 نوعًا معدنيًا" data-en="💎 6,324 mineral species">💎 6,324 نوعًا معدنيًا</span><span data-ar="📴 يعمل دون اتصال" data-en="📴 Works offline">📴 يعمل دون اتصال</span></div>
       <p class="trust"><span aria-hidden="true">◆</span><span data-ar="تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها." data-en="A photo estimate, not a lab result — when it is close we say so and suggest the test that settles it, and every entry carries its sources.">تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها.</span></p>
@@ -203,7 +271,7 @@ figure.spec img{height:320px}.tbtn .hint{display:none}.s2{bottom:118px}}
 
 <div class="strip" dir="ltr"><div class="track"><div class="set"><span data-ar="🪨 صوّر" data-en="🪨 Snap it">🪨 صوّر</span><span class="y" data-ar="✦ اكتشف" data-en="✦ Discover">✦ اكتشف</span><span data-ar="🏆 277 مدخلًا" data-en="🏆 277 entries">🏆 277 مدخلًا</span><span class="c" data-ar="✦ تحدَّ نفسك" data-en="✦ Challenge yourself">✦ تحدَّ نفسك</span><span data-ar="📚 تعلّم" data-en="📚 Learn">📚 تعلّم</span><span class="t" data-ar="✦ 6,324 نوعًا" data-en="✦ 6,324 species">✦ 6,324 نوعًا</span><span data-ar="🧪 اختبر ميدانيًا" data-en="🧪 Test in the field">🧪 اختبر ميدانيًا</span><span class="p" data-ar="📴 دون اتصال" data-en="📴 Offline">📴 دون اتصال</span></div><div class="set" aria-hidden="true"><span data-ar="🪨 صوّر" data-en="🪨 Snap it">🪨 صوّر</span><span class="y" data-ar="✦ اكتشف" data-en="✦ Discover">✦ اكتشف</span><span data-ar="🏆 277 مدخلًا" data-en="🏆 277 entries">🏆 277 مدخلًا</span><span class="c" data-ar="✦ تحدَّ نفسك" data-en="✦ Challenge yourself">✦ تحدَّ نفسك</span><span data-ar="📚 تعلّم" data-en="📚 Learn">📚 تعلّم</span><span class="t" data-ar="✦ 6,324 نوعًا" data-en="✦ 6,324 species">✦ 6,324 نوعًا</span><span data-ar="🧪 اختبر ميدانيًا" data-en="🧪 Test in the field">🧪 اختبر ميدانيًا</span><span class="p" data-ar="📴 دون اتصال" data-en="📴 Offline">📴 دون اتصال</span></div></div></div>
   <section aria-labelledby="dest-h">
-    <div class="sec-head"><h2 id="dest-h" data-ar="اختر مغامرتك 🎒" data-en="Pick your adventure 🎒">اختر مغامرتك 🎒</h2></div>
+    <div class="sec-head"><h2 id="dest-h" data-ar="ابدأ من حيث أنت" data-en="Start where you are">ابدأ من حيث أنت</h2></div>
     <div class="dest">
       <a class="card" href="enc/"><span class="n">277</span><b data-ar="موسوعة الصخور والمعادن" data-en="Rocks and minerals encyclopedia">موسوعة الصخور والمعادن</b><span data-ar="277 مادة، لكل منها مقال بمصادره" data-en="277 entries, each with its sources">277 مادة، لكل منها مقال بمصادره</span></a>
       <a class="card" href="app/#/learn"><span class="n" aria-hidden="true">✦</span><b data-ar="تعلّم واكتشف" data-en="Learn &amp; discover">تعلّم واكتشف</b><span data-ar="دروس واختبارات قصيرة بألوان المعادن نفسها" data-en="Short lessons and quizzes in the minerals' own colours">دروس واختبارات قصيرة بألوان المعادن نفسها</span></a>
@@ -213,12 +281,12 @@ figure.spec img{height:320px}.tbtn .hint{display:none}.s2{bottom:118px}}
   </section>
 </main>
 <section class="learn" aria-labelledby="learn-h"><div class="wrap">
-  <div class="sec-head"><h2 id="learn-h" data-ar="عينات حقيقية، ألوان حقيقية 🌈" data-en="Real specimens, real colours 🌈">عينات حقيقية، ألوان حقيقية 🌈</h2>
+  <div class="sec-head"><h2 id="learn-h" data-ar="عينات حقيقية بمصادرها" data-en="Real specimens, with sources">عينات حقيقية بمصادرها</h2>
   <p data-ar="ثلاث عينات حقيقية من الموسوعة — افتح أيًّا منها وابدأ من هناك." data-en="Three real specimens from the encyclopedia — open any of them and start there.">ثلاث عينات حقيقية من الموسوعة — افتح أيًّا منها وابدأ من هناك.</p></div>
   <div class="specimens">
-    <a class="spec-card" style="--mc:#2D6CDF" href="enc/m/azurite/"><img src="enc/m_azurite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="أزوريت · Azurite" data-en="Azurite · أزوريت">أزوريت · Azurite</b><span class="sub" data-ar="أزرق كربونات النحاس" data-en="The blue of copper carbonate">أزرق كربونات النحاس</span><span class="cred">Ivar Leidus · CC BY-SA 4.0</span></span></a>
-    <a class="spec-card" style="--mc:#00A99D" href="enc/m/malachite/"><img src="enc/m_malachite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="ملاكيت · Malachite" data-en="Malachite · ملاكيت">ملاكيت · Malachite</b><span class="sub" data-ar="أخضر مخطط من النحاس أيضًا" data-en="Banded green, from copper too">أخضر مخطط من النحاس أيضًا</span><span class="cred">JJ Harrison · CC BY-SA 3.0</span></span></a>
-    <a class="spec-card" style="--mc:#FF5A4E" href="enc/m/fluorite/"><img src="enc/m_fluorite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="فلوريت · Fluorite" data-en="Fluorite · فلوريت">فلوريت · Fluorite</b><span class="sub" data-ar="مكعبات بألوان كثيرة" data-en="Cubes in many colours">مكعبات بألوان كثيرة</span><span class="cred">CarlesMillan · CC BY-SA 3.0</span></span></a>
+    <a class="spec-card" style="--mc:#1450A0" href="enc/m/azurite/"><img src="enc/m_azurite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="أزوريت · Azurite" data-en="Azurite · أزوريت">أزوريت · Azurite</b><span class="sub" data-ar="أزرق كربونات النحاس" data-en="The blue of copper carbonate">أزرق كربونات النحاس</span><span class="cred">Ivar Leidus · CC BY-SA 4.0</span></span></a>
+    <a class="spec-card" style="--mc:#0E7C5B" href="enc/m/malachite/"><img src="enc/m_malachite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="ملاكيت · Malachite" data-en="Malachite · ملاكيت">ملاكيت · Malachite</b><span class="sub" data-ar="أخضر مخطط من النحاس أيضًا" data-en="Banded green, from copper too">أخضر مخطط من النحاس أيضًا</span><span class="cred">JJ Harrison · CC BY-SA 3.0</span></span></a>
+    <a class="spec-card" style="--mc:#C7502B" href="enc/m/fluorite/"><img src="enc/m_fluorite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="فلوريت · Fluorite" data-en="Fluorite · فلوريت">فلوريت · Fluorite</b><span class="sub" data-ar="مكعبات بألوان كثيرة" data-en="Cubes in many colours">مكعبات بألوان كثيرة</span><span class="cred">CarlesMillan · CC BY-SA 3.0</span></span></a>
   </div>
 </div></section>
 <main class="wrap">
@@ -233,7 +301,7 @@ figure.spec img{height:320px}.tbtn .hint{display:none}.s2{bottom:118px}}
   </section>
 </main>
 <footer><div class="wrap">
-  <b data-ar="🪨 ليثوس! — كل صخرة مغامرة" data-en="🪨 Lithos! — every rock is an adventure">🪨 ليثوس! — كل صخرة مغامرة</b>
+  <b data-ar="ليثوس — الطبقات الحية" data-en="Lithos — Living Strata">ليثوس — الطبقات الحية</b>
   <nav aria-label="footer">
     <a href="app/?open=1" data-ar="التطبيق" data-en="App">التطبيق</a>
     <a href="enc/" data-ar="الموسوعة والمصادر" data-en="Encyclopedia &amp; sources">الموسوعة والمصادر</a>
@@ -265,7 +333,7 @@ figure.spec img{height:320px}.tbtn .hint{display:none}.s2{bottom:118px}}
     if (tt) { tt.setAttribute("aria-pressed", dark ? "true" : "false");
       tt.firstElementChild.textContent = dark ? (ar ? "☀️ وضع المستكشف" : "☀️ Explorer mode") : (ar ? "🌙 وضع الميدان" : "🌙 Field mode"); }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#191410" : "#FFF7E8");
+    if (m) m.setAttribute("content", dark ? "#14181D" : "#F4EDE1");
   }
   if (tt) tt.addEventListener("click", function(){
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
