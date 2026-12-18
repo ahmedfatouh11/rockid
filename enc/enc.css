@@ -23,3 +23,24 @@ body{line-height:1.82}
 .bar .sw{border:0;box-shadow:none;background:transparent}
 .bar .sw a{color:var(--muted)}
 .bar .sw a.on{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+
+/* nothing may be wider than the screen. The header reflows instead of running off: the brand
+   on its own line with the crumbs, the actions wrapping under it, and every long token
+   (formula, credit, breadcrumb) allowed to break rather than push the page sideways. */
+html,body{max-width:100%;overflow-x:hidden}
+.bar{flex-wrap:wrap;row-gap:8px}
+.bar .logo{flex:none;order:1}
+.bar .crumb{order:2;flex:1 1 auto;min-width:0}
+.bar .bend{order:3;flex:1 1 100%;flex-wrap:wrap;min-width:0;justify-content:flex-end;row-gap:8px}
+.bar .bend>*{max-width:100%}
+.head{display:flex;flex-wrap:wrap;gap:4px 10px;min-width:0}
+.head h1,.head .en,.head .fm{max-width:100%}
+.fm{flex:1 1 auto;text-align:start}
+.ph img{max-width:100%}
+figure.ph,.ph figcaption{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.facts,.fact{min-width:0}
+.fact .fv{overflow-wrap:anywhere}
+.props,.pr{min-width:0}
+.pr dd{overflow-wrap:anywhere}
+.sec,.lead,.acc,.accb{min-width:0}
+img,svg,table{max-width:100%}

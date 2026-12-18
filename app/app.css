@@ -1922,3 +1922,9 @@ html{overflow-x:clip}
 
 /* one filled button per pair: the secondary is an outline, never a second colour */
 body .btn.ghost.big,body label.btn.ghost.big{background:transparent;border:2px solid var(--line);color:var(--ink);box-shadow:none}
+
+/* nothing wider than the screen, and no sideways scroll anywhere in the app */
+html,body{max-width:100%;overflow-x:hidden}
+.appbar{flex-wrap:wrap;min-width:0}
+.appbar>*{max-width:100%}
+img,svg{max-width:100%}

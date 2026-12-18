@@ -257,6 +257,12 @@ svg{overflow:hidden}
   .topbar .langsw button{padding:2px 7px!important;border-radius:999px!important;font-weight:700;color:var(--muted)}
   .topbar .langsw button.on{background:var(--ink)!important;color:var(--bg)!important;text-decoration:none!important}
 }
+
+/* the specimen strip scrolls inside itself; it must never widen the page */
+html,body{max-width:100%;overflow-x:hidden}
+.strip{overflow:hidden;max-width:100%}
+.track{max-width:100%}
+img,svg{max-width:100%}
 </style>
 </head>
 <body>
