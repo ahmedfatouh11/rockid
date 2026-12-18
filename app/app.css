@@ -1953,3 +1953,8 @@ html{overflow-x:clip}
 
 /* the language button shows the language you are in, with a swap glyph */
 #langbtn .lswap{font-style:normal;font-size:11px;opacity:.6;margin-inline-start:3px}
+
+/* flash/notice: horizontal pill, never a vertical column, never overlapping nav */
+p.small[role="alert"]{display:block;width:fit-content;max-width:min(92vw,560px);margin:10px auto;padding:10px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);text-align:center;line-height:1.6;overflow-wrap:break-word;white-space:normal}
+.hero .herophoto img{background:linear-gradient(135deg,#DDEEE5,#DCE8F7)}
+img{overflow-wrap:anywhere}
