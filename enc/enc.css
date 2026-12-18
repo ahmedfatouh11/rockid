@@ -50,3 +50,12 @@ img,svg,table{max-width:100%}
 body{background:var(--bg);color:var(--ink)}
 .search{background:#FFFFFF;color:var(--ink)}
 .search::placeholder{color:var(--muted)}
+
+/* citation markers: the same small look, but a real touch target around it */
+.rf{font-size:11px;line-height:1.5;vertical-align:super}
+.rf a{position:relative;display:inline-block;padding:0 2px}
+.rf a::after{content:"";position:absolute;inset:-11px -9px}
+/* the sticky header stays opaque while the cards scroll under it */
+.bar{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+/* the header actions flow from the start, so a single item does not sit alone on its own line */
+.bar .bend{justify-content:flex-start;flex-wrap:wrap}
