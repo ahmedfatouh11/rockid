@@ -321,7 +321,7 @@ svg{overflow:hidden}
 <script>
 (function(){
   var st = {}; try { st = JSON.parse(localStorage.getItem("rockid.web.v1") || "{}"); } catch (e) {}
-  var ar = (st.langChosen === true) ? (st.lang !== "en") : ((navigator.languages || [navigator.language || ""]).some(function(l){ return /^ar\b/i.test(l); }));
+  var ar = (st.langChosen === true) ? (st.lang !== "en") : true;
   document.documentElement.lang = ar ? "ar" : "en";
   document.documentElement.dir = ar ? "rtl" : "ltr";
   document.title = ar ? "Lithos: تعريف الصخور والمعادن" : "Lithos: Rock Identifier";
