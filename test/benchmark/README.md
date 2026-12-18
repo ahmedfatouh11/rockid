@@ -2,8 +2,10 @@
 
 The gate for any identification change (crop set, aggregation, head, questions):
 run the same labelled photos before and after, compare top-1 / top-3 / family.
-No labelled photos ship in the repo yet — this harness is ready for Ahmed's /
-the university pilot's verified specimen photos to be dropped in.
+First measured run: `RESULTS-2026-12-18.md` on the in-repo library photos
+(`library-manifest.json`, 112 photos — in-library, NOT held-out; read the
+leakage note there before quoting). Ahmed's / the university pilot's verified
+specimen photos are still needed for a true held-out number.
 
 ## Drop in pilot photos
 
@@ -48,6 +50,15 @@ Rules that keep the number honest:
 ## Run
 
 ```bash
+# Headless mode (no Chrome): replicates the shipped pipeline in python (PIL
+# preprocessing) + node (the app's own ORT-WASM build, model and head).
+# ~10 min for 112 photos. Writes predictions incl. per-crop logits.
+python3 test/benchmark/build-library-manifest.py   # rebuild library-manifest.json
+python3 test/benchmark/headless.py --manifest test/benchmark/library-manifest.json \
+    --out test/benchmark/predictions-library-2026-12-18.json
+python3 test/benchmark/analyse.py        # subsets, families, confusions, aggregation variants
+node test/benchmark/simulate-loop.js     # full question loop, truthful answers
+
 # Browser mode: drives the real app in headless Chrome (needs google-chrome;
 # CHROME=/path/to/chromium to override), one photo at a time, writes predictions.
 node test/benchmark/run.js --manifest bench/manifest.json --browser --out predictions-after.json
