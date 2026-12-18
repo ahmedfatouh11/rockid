@@ -9,7 +9,7 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Lithos: identify rocks and minerals from a photo, on your device, with a sourced encyclopedia. تعريف الصخور والمعادن من صورة على جهازك، مع موسوعة بمصادرها.">
 <link rel="preload" as="image" href="enc/m_azurite.jpg" fetchpriority="high">
-<meta name="theme-color" content="#F7F1E5">
+<meta name="theme-color" content="#FFF7E8">
 <meta property="og:image" content="https://ahmedfatouh11.github.io/rockid/enc/m_azurite.jpg">
 <meta name="twitter:image" content="https://ahmedfatouh11.github.io/rockid/enc/m_azurite.jpg">
 <link rel="canonical" href="https://ahmedfatouh11.github.io/rockid/">
@@ -37,90 +37,133 @@ document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style>
 @font-face{font-family:"Almarai";src:url(fonts/Almarai-400-arabic.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Almarai";src:url(fonts/Almarai-700-arabic.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"ElMessiri";src:url(fonts/ElMessiri-600-arabic.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/Plex-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Montserrat";src:url(fonts/Montserrat-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(fonts/Fraunces-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* A: geological museum / editorial (default). B: field instrument under data-theme="dark". */
-:root{--bg:#F7F1E5;--page:#EFE7D8;--surface:#FFFDF7;--bar:#FBF6EC;--ink:#1E2A26;--muted:#4F5E54;
---line:#D8C8A8;--primary:#0E5A52;--on-primary:#FFFFFF;--accent:#9A521F;--tint:#EAF0E6;--card2:#F1E8D5;
---focus:#9A521F;--shadow:0 18px 40px rgba(62,48,25,.16);--r:18px}
-[data-theme="dark"]{--bg:#161A1E;--page:#101315;--surface:#20262C;--bar:#1B2025;--ink:#F2F4F3;--muted:#B4BEC3;
---line:#39434B;--primary:#F2A81D;--on-primary:#1A1405;--accent:#FFC24D;--tint:#2A2F26;--card2:#262E35;
---focus:#FFC24D;--shadow:0 18px 40px rgba(0,0,0,.45)}
+/* Design 3: bold colorful explorer. Light = paper playground; dark = field mode (ink ground, same vivid accents). */
+:root{--bg:#FFF7E8;--page:#FFEDCB;--surface:#FFFFFF;--bar:#FFF7E8;--ink:#191410;--muted:#57493A;
+--line:#191410;--primary:#C62F24;--on-primary:#FFFFFF;--accent:#00776E;--tint:#FFE9B8;--card2:#FFD9D4;
+--focus:#2D6CDF;--shc:#191410;--yellow:#FFC531;--coral:#FF5A4E;--teal:#00A99D;--blue:#2D6CDF;--pink:#FF8FB2;
+--bd:2.5px solid var(--line);--shadow:6px 6px 0 var(--shc);--r:22px}
+[data-theme="dark"]{--bg:#191410;--page:#211A14;--surface:#2A221B;--bar:#191410;--ink:#FFF7E8;--muted:#DECDB2;
+--line:#FFF7E8;--primary:#FFC531;--on-primary:#191410;--accent:#FFC531;--tint:#3A2E1B;--card2:#3A2622;
+--focus:#FFC531;--shc:#FFC531;--shadow:6px 6px 0 var(--shc)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Almarai","Montserrat",system-ui,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Almarai","Montserrat",system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
 html[lang="en"] body{font-family:"Montserrat","Almarai",system-ui,"Segoe UI",sans-serif}
-a{color:var(--primary)}[data-theme="dark"] a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
-h1,h2{font-family:"ElMessiri","Almarai",serif;font-weight:600;line-height:1.25;margin:0}
-html[lang="en"] h1,html[lang="en"] h2{font-family:"Fraunces","Montserrat",serif}
-h1{font-size:clamp(32px,5.2vw,56px)}h2{font-size:clamp(24px,3.4vw,36px)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+h1,h2{font-family:"Plex","Almarai",sans-serif;font-weight:700;line-height:1.3;margin:0}
+h1{font-size:clamp(34px,5.6vw,58px)}h2{font-size:clamp(25px,3.6vw,38px)}
 .wrap{max-width:1180px;margin:auto;padding:0 18px}
-.topbar{position:sticky;top:0;z-index:20;background:var(--bar);border-bottom:1px solid var(--line)}
-.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:var(--ink);
-font-family:"ElMessiri","Fraunces",serif;font-size:21px;font-weight:600}
-.logo .mark{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
-.logo svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.topnav{display:flex;gap:2px;flex-wrap:wrap;margin-inline-start:8px}
-.topnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border-radius:10px;
-text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
-.topnav a:hover{background:var(--tint)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar);border-bottom:var(--bd)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;min-height:68px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;color:var(--ink);
+font-family:"Plex","Almarai",sans-serif;font-size:23px;font-weight:700}
+.logo .mark{width:44px;height:44px;border-radius:14px;background:var(--yellow);color:#191410;border:var(--bd);
+display:grid;place-items:center;box-shadow:4px 4px 0 var(--shc);transform:rotate(-4deg)}
+.logo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:8px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 15px;border:var(--bd);border-radius:999px;
+background:var(--surface);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--shc)}
+.topnav a:hover{background:var(--yellow);color:#191410}
 .topacts{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px;border:1px solid var(--line);
-background:var(--surface);color:var(--ink);border-radius:999px;font:700 14px inherit;cursor:pointer;text-decoration:none}
-.tbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.tbtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border:var(--bd);
+background:var(--surface);color:var(--ink);border-radius:999px;font:700 14px inherit;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--shc)}
+.tbtn:hover{background:var(--pink);color:#191410}
+.tbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tbtn .hint{color:var(--muted);font-weight:400;font-size:12.5px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:44px 0 34px}
-.kicker{font:700 13px/1.5 "Montserrat","Almarai",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
-.hero p.lead{font-size:18.5px;color:var(--muted);max-width:56ch;margin:16px 0 24px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:12px 26px;
-border-radius:14px;background:var(--primary);color:var(--on-primary);font-weight:700;font-size:17px;text-decoration:none;border:1px solid var(--primary)}
-.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.trust{display:flex;gap:9px;align-items:flex-start;margin-top:20px;padding:12px 15px;border-radius:13px;background:var(--tint);font-size:14.5px;max-width:56ch}
-figure.spec{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
-figure.spec img{display:block;width:100%;height:min(52vh,460px);object-fit:cover}
-figure.spec figcaption{padding:12px 16px;font-size:13.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:46px 0 40px}
+.badge{display:inline-block;font-weight:700;border:var(--bd);border-radius:999px;padding:7px 16px;background:var(--pink);
+color:#191410;box-shadow:4px 4px 0 var(--shc);transform:rotate(-2deg);margin:0 0 18px}
+.hero h1 .y{background:var(--yellow);color:#191410;padding:0 .3em;border:var(--bd);border-radius:.35em;
+display:inline-block;transform:rotate(-1.5deg);box-shadow:5px 5px 0 var(--shc)}
+.hero h1 .t{color:var(--accent)}
+.hero p.lead{font-size:18.5px;color:var(--muted);max-width:56ch;margin:20px 0 24px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:13px 28px;
+border-radius:999px;background:var(--primary);color:var(--on-primary);font-family:"Plex","Almarai",sans-serif;
+font-weight:700;font-size:17px;text-decoration:none;border:var(--bd);box-shadow:var(--shadow)}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--shc)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.ghost:hover{background:var(--yellow);color:#191410}
+.mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mini span{background:var(--surface);color:var(--ink);border:var(--bd);border-radius:16px;padding:8px 15px;
+font-weight:700;box-shadow:4px 4px 0 var(--shc)}
+.mini span:nth-child(2){background:#B8ECE6;color:#191410}
+.mini span:nth-child(3){background:#D4E2FF;color:#191410}
+.trust{display:flex;gap:9px;align-items:flex-start;margin-top:20px;padding:12px 16px;border:var(--bd);
+border-radius:16px;background:var(--tint);color:var(--ink);font-size:14.5px;font-weight:700;max-width:56ch;box-shadow:4px 4px 0 var(--shc)}
+figure.spec{position:relative;margin:0;transform:rotate(1.2deg)}
+figure.spec img{display:block;width:100%;height:min(52vh,460px);object-fit:cover;border:var(--bd);
+border-radius:32px 32px 0 0;box-shadow:10px 10px 0 var(--shc)}
+figure.spec figcaption{padding:13px 17px;font-size:13.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;
+justify-content:space-between;background:var(--surface);border:var(--bd);border-top:0;border-radius:0 0 32px 32px;box-shadow:10px 10px 0 var(--shc)}
 figure.spec figcaption b{color:var(--ink)}
-section{padding:30px 0}
-.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.sec-head p{color:var(--muted);margin:0}
-.dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;
-text-decoration:none;color:var(--ink);min-height:44px}
-.card:hover{border-color:var(--accent)}
-.card .n{display:block;font:800 30px/1.2 "Montserrat","Almarai",sans-serif;color:var(--primary)}
-[data-theme="dark"] .card .n{color:var(--accent)}
-.card b{display:block;font-size:18px;margin:4px 0}
-.card span{color:var(--muted);font-size:14.5px}
-.learn{background:var(--page);border-block:1px solid var(--line)}
-.specimens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.spec-card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--mc,#0E5A52);
-border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);display:block}
-.spec-card img{display:block;width:100%;height:190px;object-fit:cover}
-.spec-card .tx{padding:14px 16px}.spec-card b{font-size:18px}
-.spec-card .sub{display:block;color:var(--muted);font-size:14px}
+.sticker{position:absolute;z-index:2;border:var(--bd);border-radius:18px;padding:8px 15px;
+font-family:"Plex","Almarai",sans-serif;font-weight:700;box-shadow:5px 5px 0 var(--shc);color:#191410}
+.s1{top:20px;inset-inline-start:14px;background:var(--yellow);transform:rotate(-5deg)}
+.s2{bottom:104px;inset-inline-end:14px;background:#FFFFFF;transform:rotate(3deg)}
+.s3{bottom:66px;inset-inline-start:20px;background:#00776E;color:#FFFFFF;transform:rotate(-2deg)}
+.strip{position:relative;left:50%;transform:translateX(-50%);width:100vw;background:#191410;color:#FFF7E8;border-block:2.5px solid var(--line);padding:13px 0;overflow:hidden;
+font-family:"Plex","Almarai",sans-serif;font-weight:700;font-size:17px}
+[data-theme="dark"] .strip{background:#FFC531;color:#191410}
+.strip .track{display:flex;width:max-content;animation:marq 26s linear infinite}
+.strip .set{display:flex;flex:none}
+.strip span{margin:0 22px;white-space:nowrap}
+.strip .y{color:#FFC531}.strip .c{color:#FF8A7E}.strip .t{color:#3FD6C9}.strip .p{color:#FF8FB2}
+[data-theme="dark"] .strip .y,[data-theme="dark"] .strip .c,[data-theme="dark"] .strip .t,[data-theme="dark"] .strip .p{color:#191410}
+@keyframes marq{to{transform:translateX(-50%)}}
+section{padding:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head p{color:var(--muted);margin:0;font-size:16.5px}
+.dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{display:block;border:var(--bd);border-radius:var(--r);padding:22px;text-decoration:none;color:#191410;
+min-height:44px;box-shadow:var(--shadow);background:#FFE3A3}
+.card:nth-child(2){background:#B8ECE6;transform:rotate(-.6deg)}
+.card:nth-child(3){background:#FFD9D4;transform:rotate(.6deg)}
+.card:nth-child(4){background:#D4E2FF}
+.card:hover{transform:translate(-2px,-2px) rotate(0);box-shadow:8px 8px 0 var(--shc)}
+.card .n{display:block;font:700 34px/1.2 "Plex","Almarai",sans-serif;color:#9E1F16}
+.card b{display:block;font-family:"Plex","Almarai",sans-serif;font-size:19px;margin:5px 0}
+.card span{color:#4A3B2C;font-size:14.5px}
+.learn{background:var(--page);border-block:var(--bd)}
+.specimens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.spec-card{background:var(--surface);border:var(--bd);border-radius:var(--r);overflow:hidden;
+text-decoration:none;color:var(--ink);display:block;box-shadow:6px 6px 0 var(--mc,var(--shc))}
+.spec-card:nth-child(2){transform:rotate(-.8deg)}
+.spec-card:nth-child(3){transform:rotate(.8deg)}
+.spec-card:hover{transform:translate(-2px,-2px) rotate(0)}
+.spec-card img{display:block;width:100%;height:195px;object-fit:cover;border-bottom:var(--bd)}
+.spec-card .tx{display:block;padding:15px 17px}.spec-card b{font-family:"Plex","Almarai",sans-serif;font-size:19px}
+.spec-card .sub{display:block;color:var(--muted);font-size:14.5px}
 .spec-card .cred{display:block;color:var(--muted);font-size:12px;margin-top:8px}
-.counts{display:flex;gap:12px;flex-wrap:wrap}
+.counts{display:flex;gap:20px;flex-wrap:wrap}
 .counts a{flex:1 1 200px}
-footer{border-top:1px solid var(--line);background:var(--bar);padding:28px 0 40px;margin-top:20px}
+.counts .card:nth-child(1){background:#D4E2FF}
+.counts .card:nth-child(2){background:#FFD6E4}
+.counts .card:nth-child(3){background:#FFE3A3}
+.counts .card:nth-child(4){background:#B8ECE6}
+footer{border-top:var(--bd);background:#191410;color:#FFF7E8;padding:30px 0 42px;margin-top:24px}
+[data-theme="dark"] footer{background:#100C09}
 footer .wrap{display:flex;gap:16px 30px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer b{font-family:"Plex","Almarai",sans-serif;font-size:21px}
 footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}
-footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
-footer .note{color:var(--muted);font-size:14px}
-#gotop{position:fixed;bottom:18px;inset-inline-end:18px;width:48px;height:48px;border-radius:50%;
-border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:none;place-items:center}
-#gotop.on{display:grid}#gotop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px}.topnav{order:3;width:100%;margin:0}
-figure.spec img{height:300px}.tbtn .hint{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;color:#FFF7E8;text-decoration:none;font-weight:700;font-size:15px}
+footer nav a:hover{color:#FFC531}
+footer .note{color:#DECDB2;font-size:14px;font-weight:700}
+#gotop{position:fixed;bottom:18px;inset-inline-end:18px;width:52px;height:52px;border-radius:50%;
+border:var(--bd);background:var(--yellow);color:#191410;cursor:pointer;display:none;place-items:center;box-shadow:4px 4px 0 var(--shc)}
+#gotop.on{display:grid}#gotop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:30px}.topnav{order:3;width:100%;margin:0}
+figure.spec img{height:320px}.tbtn .hint{display:none}.s2{bottom:118px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.strip .track{animation:none}}
 </style>
 </head>
 <body>
 <noscript><p style="padding:24px;text-align:center">Lithos: Rock Identifier — encyclopedia and on-device identification. Enable JavaScript for the app, or browse the <a href="enc/">encyclopedia</a>.</p></noscript>
 <header class="topbar"><div class="wrap">
-  <a class="logo" href="./" aria-label="Lithos"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3.5 5L12 20 3.5 9zM3.5 9h17M12 20L8.5 9 12 4l3.5 5z"/></svg></span><span data-ar="ليثوس Lithos" data-en="Lithos">ليثوس Lithos</span></a>
+  <a class="logo" href="./" aria-label="Lithos"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3.5 5L12 20 3.5 9zM3.5 9h17M12 20L8.5 9 12 4l3.5 5z"/></svg></span><span data-ar="ليثوس!" data-en="Lithos!">ليثوس!</span></a>
   <nav class="topnav" aria-label="sections">
     <a href="enc/" data-ar="الموسوعة" data-en="Encyclopedia">الموسوعة</a>
     <a href="app/#/learn" data-ar="تعلّم واكتشف" data-en="Learn &amp; discover">تعلّم واكتشف</a>
@@ -130,7 +173,7 @@ figure.spec img{height:300px}.tbtn .hint{display:none}}
   </nav>
   <div class="topacts">
     <a class="tbtn" href="app/#/search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span data-ar="بحث شامل" data-en="Search everything">بحث شامل</span></a>
-    <button class="tbtn" id="themetoggle" type="button" aria-pressed="false"><span data-ar="وضع الميدان" data-en="Field mode">وضع الميدان</span></button>
+    <button class="tbtn" id="themetoggle" type="button" aria-pressed="false"><span data-ar="🌙 وضع الميدان" data-en="🌙 Field mode">🌙 وضع الميدان</span></button>
     <button class="tbtn" id="langtoggle" type="button" aria-label="Switch language / تغيير اللغة">EN</button>
     <a class="tbtn" id="auth" href="app/#/signin" rel="nofollow"><span id="authlabel" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</span><span class="hint" id="authhint"></span></a>
   </div>
@@ -138,24 +181,29 @@ figure.spec img{height:300px}.tbtn .hint{display:none}}
 <main class="wrap">
   <section class="hero" id="top">
     <div>
-      <p class="kicker" data-ar="متحف جيولوجي في جيبك · للجامعة والميدان والفضول" data-en="A geological museum in your pocket · for university, field and curiosity">متحف جيولوجي في جيبك · للجامعة والميدان والفضول</p>
-      <h1 data-ar="حدّد نوع الصخر من صورة واحدة" data-en="Identify a rock from a photo">حدّد نوع الصخر من صورة واحدة</h1>
-      <p class="lead" data-ar="صوّره في ضوء النهار، والمطابقة تجري على جهازك؛ وGemini والحساب اختياريان ولا يعملان إلا باختيارك." data-en="Photograph it in daylight. Matching runs on your device; optional Gemini and account features are off unless you turn them on.">صوّره في ضوء النهار، والمطابقة تجري على جهازك؛ وGemini والحساب اختياريان ولا يعملان إلا باختيارك.</p>
+      <p class="badge" data-ar="🎒 مغامرة جيولوجية كل يوم · للجامعة والميدان والفضول" data-en="🎒 A geology adventure every day · for university, field and curiosity">🎒 مغامرة جيولوجية كل يوم · للجامعة والميدان والفضول</p>
+      <h1><span data-ar="الصخرة دي" data-en="What is this rock">الصخرة دي</span> <span class="y" data-ar="اسمها إيه؟" data-en="called?">اسمها إيه؟</span> <span class="t" data-ar="اكتشف بنفسك!" data-en="Find out yourself!">اكتشف بنفسك!</span></h1>
+      <p class="lead" data-ar="صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك." data-en="Snap any rock you meet, in daylight. Matching runs on your device and works offline. You get the closest calls — and the field test settles it. Optional Gemini and account features stay off unless you turn them on.">صوّر أي صخرة تقابلك في ضوء النهار، والمطابقة تجري على جهازك وتعمل دون اتصال. النتيجة أقرب الاحتمالات — والاختبار الميداني هو الذي يحسم. وGemini والحساب اختياريان ولا يعملان إلا باختيارك.</p>
       <div class="cta">
-        <a class="btn" href="app/?open=1" data-ar="عرّف صخرة من صورة" data-en="Identify a rock from a photo">عرّف صخرة من صورة</a>
-        <a class="btn ghost" href="enc/" data-ar="تصفّح الموسوعة" data-en="Browse the encyclopedia">تصفّح الموسوعة</a>
+        <a class="btn" href="app/?open=1" data-ar="📷 ابدأ المغامرة — عرّف صخرة" data-en="📷 Start the adventure — identify a rock">📷 ابدأ المغامرة — عرّف صخرة</a>
+        <a class="btn ghost" href="enc/" data-ar="📚 تصفّح الموسوعة" data-en="📚 Browse the encyclopedia">📚 تصفّح الموسوعة</a>
       </div>
-      <p class="trust"><span aria-hidden="true">◆</span><span data-ar="تقدير من صورة، لا نتيجة مخبرية — ولكل مادة مصادرها." data-en="A photo estimate, not a lab result — and every entry carries its sources.">تقدير من صورة، لا نتيجة مخبرية — ولكل مادة مصادرها.</span></p>
+      <div class="mini"><span data-ar="🏆 277 مدخلًا بمصادرها" data-en="🏆 277 entries with sources">🏆 277 مدخلًا بمصادرها</span><span data-ar="💎 6,324 نوعًا معدنيًا" data-en="💎 6,324 mineral species">💎 6,324 نوعًا معدنيًا</span><span data-ar="📴 يعمل دون اتصال" data-en="📴 Works offline">📴 يعمل دون اتصال</span></div>
+      <p class="trust"><span aria-hidden="true">◆</span><span data-ar="تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها." data-en="A photo estimate, not a lab result — when it is close we say so and suggest the test that settles it, and every entry carries its sources.">تقدير من صورة، لا نتيجة مخبرية — وعند الشك نقول «غير مؤكد» ونقترح الاختبار الذي يحسم، ولكل مادة مصادرها.</span></p>
     </div>
     <figure class="spec">
       <img src="enc/m_azurite.jpg" alt="أزوريت أزرق / Blue azurite specimen" fetchpriority="high">
+      <span class="sticker s1" data-ar="⭐ صورة واحدة تكفي للبدء" data-en="⭐ One photo is enough to start">⭐ صورة واحدة تكفي للبدء</span>
+      <span class="sticker s2" data-ar="ده أزوريت؟ 🤔" data-en="Is that azurite? 🤔">ده أزوريت؟ 🤔</span>
+      <span class="sticker s3" data-ar="✓ جرّب الاختبار الميداني" data-en="✓ Try the field test">✓ جرّب الاختبار الميداني</span>
       <figcaption><span><b data-ar="أزوريت" data-en="Azurite">أزوريت</b> · <a href="enc/m/azurite/" data-ar="افتح مادته في الموسوعة" data-en="Open its encyclopedia entry">افتح مادته في الموسوعة</a></span>
       <span><span data-ar="صورة:" data-en="Photo:">صورة:</span> <a href="https://commons.wikimedia.org/wiki/File:Azurite_-_New_Nevada_Lode,_La_Sal,_Utah,_USA.jpg" rel="noopener">Ivar Leidus</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a></span></figcaption>
     </figure>
   </section>
 
+<div class="strip" dir="ltr"><div class="track"><div class="set"><span data-ar="🪨 صوّر" data-en="🪨 Snap it">🪨 صوّر</span><span class="y" data-ar="✦ اكتشف" data-en="✦ Discover">✦ اكتشف</span><span data-ar="🏆 277 مدخلًا" data-en="🏆 277 entries">🏆 277 مدخلًا</span><span class="c" data-ar="✦ تحدَّ نفسك" data-en="✦ Challenge yourself">✦ تحدَّ نفسك</span><span data-ar="📚 تعلّم" data-en="📚 Learn">📚 تعلّم</span><span class="t" data-ar="✦ 6,324 نوعًا" data-en="✦ 6,324 species">✦ 6,324 نوعًا</span><span data-ar="🧪 اختبر ميدانيًا" data-en="🧪 Test in the field">🧪 اختبر ميدانيًا</span><span class="p" data-ar="📴 دون اتصال" data-en="📴 Offline">📴 دون اتصال</span></div><div class="set" aria-hidden="true"><span data-ar="🪨 صوّر" data-en="🪨 Snap it">🪨 صوّر</span><span class="y" data-ar="✦ اكتشف" data-en="✦ Discover">✦ اكتشف</span><span data-ar="🏆 277 مدخلًا" data-en="🏆 277 entries">🏆 277 مدخلًا</span><span class="c" data-ar="✦ تحدَّ نفسك" data-en="✦ Challenge yourself">✦ تحدَّ نفسك</span><span data-ar="📚 تعلّم" data-en="📚 Learn">📚 تعلّم</span><span class="t" data-ar="✦ 6,324 نوعًا" data-en="✦ 6,324 species">✦ 6,324 نوعًا</span><span data-ar="🧪 اختبر ميدانيًا" data-en="🧪 Test in the field">🧪 اختبر ميدانيًا</span><span class="p" data-ar="📴 دون اتصال" data-en="📴 Offline">📴 دون اتصال</span></div></div></div>
   <section aria-labelledby="dest-h">
-    <div class="sec-head"><h2 id="dest-h" data-ar="كل شيء على بُعد ضغطة" data-en="Everything one tap away">كل شيء على بُعد ضغطة</h2></div>
+    <div class="sec-head"><h2 id="dest-h" data-ar="اختر مغامرتك 🎒" data-en="Pick your adventure 🎒">اختر مغامرتك 🎒</h2></div>
     <div class="dest">
       <a class="card" href="enc/"><span class="n">277</span><b data-ar="موسوعة الصخور والمعادن" data-en="Rocks and minerals encyclopedia">موسوعة الصخور والمعادن</b><span data-ar="277 مادة، لكل منها مقال بمصادره" data-en="277 entries, each with its sources">277 مادة، لكل منها مقال بمصادره</span></a>
       <a class="card" href="app/#/learn"><span class="n" aria-hidden="true">✦</span><b data-ar="تعلّم واكتشف" data-en="Learn &amp; discover">تعلّم واكتشف</b><span data-ar="دروس واختبارات قصيرة بألوان المعادن نفسها" data-en="Short lessons and quizzes in the minerals' own colours">دروس واختبارات قصيرة بألوان المعادن نفسها</span></a>
@@ -165,17 +213,17 @@ figure.spec img{height:300px}.tbtn .hint{display:none}}
   </section>
 </main>
 <section class="learn" aria-labelledby="learn-h"><div class="wrap">
-  <div class="sec-head"><h2 id="learn-h" data-ar="اكتشف من العينة نفسها" data-en="Discover from the specimen itself">اكتشف من العينة نفسها</h2>
+  <div class="sec-head"><h2 id="learn-h" data-ar="عينات حقيقية، ألوان حقيقية 🌈" data-en="Real specimens, real colours 🌈">عينات حقيقية، ألوان حقيقية 🌈</h2>
   <p data-ar="ثلاث عينات حقيقية من الموسوعة — افتح أيًّا منها وابدأ من هناك." data-en="Three real specimens from the encyclopedia — open any of them and start there.">ثلاث عينات حقيقية من الموسوعة — افتح أيًّا منها وابدأ من هناك.</p></div>
   <div class="specimens">
-    <a class="spec-card" style="--mc:#1D4E89" href="enc/m/azurite/"><img src="enc/m_azurite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="أزوريت · Azurite" data-en="Azurite · أزوريت">أزوريت · Azurite</b><span class="sub" data-ar="أزرق كربونات النحاس" data-en="The blue of copper carbonate">أزرق كربونات النحاس</span><span class="cred">Ivar Leidus · CC BY-SA 4.0</span></span></a>
-    <a class="spec-card" style="--mc:#0B7A55" href="enc/m/malachite/"><img src="enc/m_malachite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="ملاكيت · Malachite" data-en="Malachite · ملاكيت">ملاكيت · Malachite</b><span class="sub" data-ar="أخضر مخطط من النحاس أيضًا" data-en="Banded green, from copper too">أخضر مخطط من النحاس أيضًا</span><span class="cred">JJ Harrison · CC BY-SA 3.0</span></span></a>
-    <a class="spec-card" style="--mc:#9A521F" href="enc/m/fluorite/"><img src="enc/m_fluorite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="فلوريت · Fluorite" data-en="Fluorite · فلوريت">فلوريت · Fluorite</b><span class="sub" data-ar="مكعبات بألوان كثيرة" data-en="Cubes in many colours">مكعبات بألوان كثيرة</span><span class="cred">CarlesMillan · CC BY-SA 3.0</span></span></a>
+    <a class="spec-card" style="--mc:#2D6CDF" href="enc/m/azurite/"><img src="enc/m_azurite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="أزوريت · Azurite" data-en="Azurite · أزوريت">أزوريت · Azurite</b><span class="sub" data-ar="أزرق كربونات النحاس" data-en="The blue of copper carbonate">أزرق كربونات النحاس</span><span class="cred">Ivar Leidus · CC BY-SA 4.0</span></span></a>
+    <a class="spec-card" style="--mc:#00A99D" href="enc/m/malachite/"><img src="enc/m_malachite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="ملاكيت · Malachite" data-en="Malachite · ملاكيت">ملاكيت · Malachite</b><span class="sub" data-ar="أخضر مخطط من النحاس أيضًا" data-en="Banded green, from copper too">أخضر مخطط من النحاس أيضًا</span><span class="cred">JJ Harrison · CC BY-SA 3.0</span></span></a>
+    <a class="spec-card" style="--mc:#FF5A4E" href="enc/m/fluorite/"><img src="enc/m_fluorite.jpg" alt="" loading="lazy" decoding="async"><span class="tx"><b data-ar="فلوريت · Fluorite" data-en="Fluorite · فلوريت">فلوريت · Fluorite</b><span class="sub" data-ar="مكعبات بألوان كثيرة" data-en="Cubes in many colours">مكعبات بألوان كثيرة</span><span class="cred">CarlesMillan · CC BY-SA 3.0</span></span></a>
   </div>
 </div></section>
 <main class="wrap">
   <section aria-labelledby="index-h">
-    <div class="sec-head"><h2 id="index-h" data-ar="الفهارس" data-en="The indexes">الفهارس</h2></div>
+    <div class="sec-head"><h2 id="index-h" data-ar="الفهارس بالأرقام 🔢" data-en="The indexes by the numbers 🔢">الفهارس بالأرقام 🔢</h2></div>
     <div class="counts">
       <a class="card" href="enc/minerals/"><span class="n">76</span><b data-ar="المعادن" data-en="Minerals">المعادن</b></a>
       <a class="card" href="enc/rocks/"><span class="n">201</span><b data-ar="الصخور" data-en="Rocks">الصخور</b></a>
@@ -185,7 +233,7 @@ figure.spec img{height:300px}.tbtn .hint{display:none}}
   </section>
 </main>
 <footer><div class="wrap">
-  <b>Lithos</b>
+  <b data-ar="🪨 ليثوس! — كل صخرة مغامرة" data-en="🪨 Lithos! — every rock is an adventure">🪨 ليثوس! — كل صخرة مغامرة</b>
   <nav aria-label="footer">
     <a href="app/?open=1" data-ar="التطبيق" data-en="App">التطبيق</a>
     <a href="enc/" data-ar="الموسوعة والمصادر" data-en="Encyclopedia &amp; sources">الموسوعة والمصادر</a>
@@ -210,14 +258,14 @@ figure.spec img{height:300px}.tbtn .hint{display:none}}
   var lt = document.getElementById("langtoggle");
   if (lt) { lt.textContent = ar ? "EN" : "عربي"; lt.addEventListener("click", function(){
     store({lang: ar ? "en" : "ar", langChosen: true}); location.reload(); }); }
-  /* B field mode: one stored theme shared with the app and the encyclopedia; light (museum) is the default */
+  /* field mode: one stored theme shared with the app and the encyclopedia; light (explorer) is the default */
   var tt = document.getElementById("themetoggle");
   function paintTheme(){
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
     if (tt) { tt.setAttribute("aria-pressed", dark ? "true" : "false");
-      tt.firstElementChild.textContent = dark ? (ar ? "وضع المتحف" : "Museum mode") : (ar ? "وضع الميدان" : "Field mode"); }
+      tt.firstElementChild.textContent = dark ? (ar ? "☀️ وضع المستكشف" : "☀️ Explorer mode") : (ar ? "🌙 وضع الميدان" : "🌙 Field mode"); }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#161A1E" : "#F7F1E5");
+    if (m) m.setAttribute("content", dark ? "#191410" : "#FFF7E8");
   }
   if (tt) tt.addEventListener("click", function(){
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

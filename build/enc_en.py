@@ -98,7 +98,7 @@ SW, SWJS, REDIR = A.SW, A.SWJS, A.REDIR
 
 EN_CSS = '''
 body{font-family:"Montserrat",-apple-system,"Segoe UI",system-ui,sans-serif;line-height:1.75;font-size:16.5px}
-h1,h2,h3{font-family:"Fraunces","Montserrat",serif;font-weight:600;letter-spacing:-.015em}
+h1,h2,h3{font-family:"Plex","Montserrat",sans-serif;font-weight:700;letter-spacing:-.01em}
 h1{font-size:34px;line-height:1.25}h2{font-size:24px;line-height:1.3}h3{font-size:19px;line-height:1.35}
 .lead{font-size:18px;line-height:1.85}
 .bar{flex-wrap:wrap;font-size:14px}.bend{display:flex;align-items:center;gap:10px;flex:none}
@@ -122,7 +122,7 @@ def page(title, body, depth, path, extra_head='', script=''):
            '<link rel="alternate" hreflang="x-default" href="' + BASE + 'enc/' + path + '">')
     return ('<!doctype html>\n<html lang="en" dir="ltr" data-theme="light"><head>' + REDIR + A.THEME +
             '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            '<title>' + E(title) + '</title>' + alt + '<style>' + A.CSS.replace('FDIR', f) + A.ACC_CSS + A.SW_CSS + EN_CSS + A.DENSE_CSS + A.BTN_CSS + A.PRESS_CSS + A.TOP_CSS + '</style>' + extra_head +
+            '<title>' + E(title) + '</title>' + alt + '<link rel="stylesheet" href="' + f + 'enc/enc.css"><style>' + A.mincss(EN_CSS) + '</style>' + extra_head +
             '</head><body><div class="w">' + body + '<p class="ver">Data version: ' + DVER + '</p></div>' + script +
             (A.ACC_JS if 'class="acc"' in body else '') + (CITE_JS_EN if 'class="rf' in body else '') +
             SWJS + A.THEME_JS + A.SW_JS.replace('SWPATH', '"' + f + 'sw.js"') + '</body></html>\n')
@@ -670,7 +670,7 @@ def species_en():
             lib[m['qid']] = [m['id'], m['en'], d['thumbs'].get(m['id'], ''), m['ar']]
     n = len(json.load(open('app/mineral_index.json'))['items'])
     body = bar(3, [('../../', 'Encyclopedia'), ('../minerals/', 'Minerals'), (None, 'Species index')], 'species/index.html')
-    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--card2);display:block}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .nm{display:block;text-decoration:none;color:inherit}.row .cr{display:flex;align-items:baseline;margin-top:1px;font-size:10.5px;line-height:1.35;opacity:.8;white-space:nowrap;overflow:hidden;min-width:0}.row .cr .au{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .cr .sep,.row .cr .lic{flex:none}.row .cr a{color:inherit;text-decoration:underline}</style>'
+    body += '<style>.row .th{flex:none;width:56px;height:56px;border-radius:14px;overflow:hidden;background:var(--card2);display:block;border:2px solid var(--line)}.row .th img{width:56px;height:56px;object-fit:cover;display:block}.row .nm{display:block;text-decoration:none;color:inherit}.row .cr{display:flex;align-items:baseline;margin-top:1px;font-size:10.5px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;min-width:0}.row .cr .au{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .cr .sep,.row .cr .lic{flex:none}.row .cr a{color:inherit;text-decoration:underline}</style>'
     body += '<div class="hero"><h1>Mineral species index</h1><p>%s species: names, formulas, crystal systems and approval status, not articles. Minerals that have an article in the encyclopedia come first and open it.</p></div>' % format(n, ',')
     body += '<div class="note">Arabic names are shown only for minerals in the encyclopedia, because we do not show an Arabic name unless a second source agrees on it.</div>'
     body += ('<p class="sm mut">The status beside each name is the status of the name itself in the International Mineralogical '
@@ -678,7 +678,7 @@ def species_en():
              'discredited. Tap a status to read what it means.</p>')
     body += ('<input id="q" class="search" type="search" placeholder="Search by Latin name or formula" autocomplete="off">'
              '<select id="st" class="search" style="padding:12px 16px"><option value="valid">Valid species only</option><option value="">Every status</option></select>')
-    body += ('<div id="statbox" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card2);box-shadow:0 12px 30px rgba(0,0,0,.45)">'
+    body += ('<div id="statbox" hidden style="position:fixed;inset-inline:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:12px;padding:12px 14px;border:2.5px solid var(--line);border-radius:20px;background:var(--card);box-shadow:6px 6px 0 var(--shc)">'
              '<div class="txt" style="flex:1"><b></b><p class="sm mut" style="margin:4px 0 0"></p></div></div>'
              '<p class="sm mut" id="cnt"></p><div class="grp" id="list" style="padding:6px 14px"></div>'
              '<button id="more" hidden class="search" style="text-align:center;cursor:pointer">Show more</button><p class="sm mut" id="src"></p>')

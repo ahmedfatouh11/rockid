@@ -82,7 +82,7 @@ function detectLang() { return browserLang(); }
 /* the app lives on its dark violet ground. The device's colour scheme does not change that: a phone set
    to light must not hand him a white app he has never seen, so only an explicit choice in Settings is
    allowed to switch it, and there is no default path to light. */
-function curTheme() { return S.theme === "dark" ? "dark" : "light"; } /* A museum default; dark = B field mode */
+function curTheme() { return S.theme === "dark" ? "dark" : "light"; } /* explorer paper default; dark = field mode on ink */
 
 /* ---------- per-account local partitioning (sync-ready, no backend yet) ----------
    Specimens, kit and tombstones live in partitions keyed by account id ("guest" when

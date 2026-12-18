@@ -367,3 +367,24 @@ workspace, recent searches), continue-where-you-left-off, Simple/Professional
 detail toggle (no locked features), tap-a-term glossary, autosave drafts for
 workspace/correction text, contextual next actions, sunlight/field mode,
 pinned home shortcuts. Still local only; nothing published.
+
+## Bold colourful explorer redesign (direction 3) — 2026-12-18
+Ahmed rejected the published A+B+C museum interface ("الواجهه وحشه قويييييي"),
+asked for a from-scratch redesign, and chose direction 3 from
+prototypes/redesign-v2/3-bold-explorer.html ("اعمل دا").
+- Identity everywhere: paper #FFF7E8, ink #191410, yellow #FFC531, coral,
+  teal, blue, pink; 2.5px ink borders, hard offset shadows, sticker badges,
+  pill buttons, rotated accents, quest/level energy in home/learn.
+- Surfaces: landing (playful hero + marquee), app shell/nav/home/identify/
+  result/encyclopedia-in-app/samples/AI chat/learn/tools/workspace/account/
+  settings/help/search, guide AR/EN, encyclopedia + species AR/EN
+  regenerated from build/enc_site.py + build/enc_en.py.
+- Dark/field mode harmonized on ink with the same vivid accents.
+- Encyclopedia CSS extracted to one shared enc/enc.css (was inlined in 562
+  pages): root precache 10.25 MB -> 3.77 MB. Cache names bumped to explorer.
+- Design tests rewritten for direction 3 (palette, no museum hexes, hard
+  shadows/ink borders); contrast >= 4.5:1 both themes, 44px targets,
+  reduced motion. Full suite: 12 suites, 115 tests passed; link crawl
+  575 HTML, 0 broken.
+- Data honesty unchanged: 277 entries, 6,324 species. Workspace backend
+  still separate/unapproved. Rollback 6547d8b (v3.7) preserved.
