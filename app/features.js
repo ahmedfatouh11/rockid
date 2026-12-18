@@ -2066,8 +2066,8 @@
     /* workspace sync (only ever runs when the config flag is on) */
     wsSync: function () {
       if (!WS_BACKEND.enabled) {
-        S.wsSyncMsg = L('المزامنة غير مفعّلة؛ التفعيل قرار أحمد.',
-          'Sync is not enabled; activation is Ahmed\'s decision.'); render(); return;
+        S.wsSyncMsg = L('المزامنة غير متاحة بعد.',
+          'Sync is not available yet.'); render(); return;
       }
       S.wsSyncMsg = L('جارٍ المزامنة…', 'Syncing…'); render();
       wsClient.listWorkspaces().then(function (r) {
