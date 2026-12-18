@@ -245,6 +245,18 @@ svg{overflow:hidden}
   .topbar .topnav{order:3;flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 14px;border:0;background:transparent;box-shadow:none;padding:2px 0 0}
   .topbar .topnav a{background:transparent;border:0;box-shadow:none;padding:2px 0;font-size:13.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 }
+
+/* phone header, second pass: search is the only filled control; the section row never wraps;
+   the language control keeps a fixed order and marks the current language with a solid chip */
+@media (max-width:640px){
+  .topbar #auth{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 4px!important;min-height:0!important;font-size:13.5px!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .topbar .topnav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px;padding:2px 0 0;justify-content:space-between}
+  .topbar .topnav::-webkit-scrollbar{display:none}
+  .topbar .topnav a{white-space:nowrap;flex:0 0 auto;font-size:11.5px;letter-spacing:0}
+  .topbar .langsw{direction:ltr;gap:4px}
+  .topbar .langsw button{padding:2px 7px!important;border-radius:999px!important;font-weight:700;color:var(--muted)}
+  .topbar .langsw button.on{background:var(--ink)!important;color:var(--bg)!important;text-decoration:none!important}
+}
 </style>
 </head>
 <body>
