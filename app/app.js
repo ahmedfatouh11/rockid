@@ -2820,7 +2820,7 @@ function activeTab() {
   if (r === "home" || r === "start") return "home";
   return r;
 }
-const TAB_LABELS = { home: ["الرئيسية", "Home"], capture: ["عرّف", "Identify"], enc: ["الموسوعة", "Encyclopedia"], workspace: ["المساحة", "Workspace"], mylib: ["عيناتي", "My samples"] };
+const TAB_LABELS = { home: ["الرئيسية", "Home"], capture: ["عرّف", "Identify"], enc: ["الموسوعة", "Encyclopedia"], workspace: ["المساحة", "Workspace"], mylib: ["عيناتي", "Samples"] };
 /* the bar's real height, measured: a list's last row must clear it on every device, not only the one it was
    tuned on, and a phone with a tall gesture area makes the guess wrong */
 function measureChrome() {

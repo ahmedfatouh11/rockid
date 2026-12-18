@@ -2004,3 +2004,15 @@ body[data-bg="off"] .lbg{display:none!important}
 }
 /* specimen photos are the hero */
 .hero img,.herocard img,.ph img{border-radius:20px;box-shadow:var(--shadow)}
+
+/* the bar carries five tabs in one row, each label on one line, and the centre control
+   keeps clear of its own label */
+nav.tabs{grid-template-columns:repeat(5,1fr)}
+nav.tabs button{min-width:0}
+.tablbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.2;font-size:9.5px}
+nav.tabs button[data-route="capture"] .tablbl{margin-top:2px}
+/* the brand is a name, not a button */
+.brandlink{border:0;background:none;box-shadow:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+/* the assistant draws the same kind of icon as the account control, not a bare dot */
+.iconbtn svg .bub{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.iconbtn svg .bub2{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
