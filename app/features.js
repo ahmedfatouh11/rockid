@@ -227,6 +227,7 @@
       '<div class="row" style="gap:8px;flex-wrap:wrap">' +
       '<button class="btn ghost sm" aria-pressed="' + !!p.bigText + '" onclick="App.prefToggle(\'bigText\')">' + esc(L('نص أكبر', 'Large text')) + '</button>' +
       '<button class="btn ghost sm" aria-pressed="' + !!p.cvd + '" onclick="App.prefToggle(\'cvd\')">' + esc(L('ألوان آمنة لعمى الألوان', 'Colour-vision-safe')) + '</button>' +
+      '<button class="btn ghost sm" aria-pressed="' + !!p.bgOff + '" onclick="App.prefToggle(\'bgOff\')">' + esc(L('إيقاف الخلفية المتحركة', 'Turn off animated background')) + '</button>' +
       '<button class="btn ghost sm" onclick="App.speakName(\'granite\')">' + esc(L('نطق مثال', 'Pronunciation example')) + '</button></div>' +
       '<p class="small">' + esc(L('الأحافير والأحجار الكريمة: الصورة وحدها لا تحسم؛ يلزم تأكيد مخبري متخصص.',
         'Fossils and gemstones: a photo alone cannot settle them; specialist lab confirmation is required.')) + '</p>' +
@@ -2109,9 +2110,10 @@
 
   function applyPrefs() {
     var p = load(LS.prefs, {});
-    document.documentElement.style.fontSize = (p.bigText || p.field) ? '118%' : '';
+    document.documentElement.style.fontSize = p.bigText ? '118%' : '';
     document.documentElement.classList.toggle('cvd', !!p.cvd);
     document.documentElement.classList.toggle('fieldmode', !!p.field);
+    document.body && document.body.setAttribute('data-bg', p.bgOff ? 'off' : 'on');
   }
   applyPrefs();
 

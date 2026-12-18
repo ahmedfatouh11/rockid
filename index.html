@@ -2,14 +2,14 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <script>(function(){try{var r=JSON.parse(localStorage.getItem("rockid.web.v1")||"{}");
-var t=(r.theme==="light"||r.theme==="dark")?r.theme:"light";
+if(r.prefsV!==2){r.prefsV=2;r.theme="light";r.themeChosen=false;r.lang="ar";r.langChosen=false;try{localStorage.setItem("rockid.web.v1",JSON.stringify(r));var pf=JSON.parse(localStorage.getItem("lithos.prefs.v1")||"{}");pf.field=false;localStorage.setItem("lithos.prefs.v1",JSON.stringify(pf));}catch(e){}}var t=(r.themeChosen===true&&r.theme==="dark")?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Lithos: identify rocks and minerals from a photo, on your device, with a sourced encyclopedia. تعريف الصخور والمعادن من صورة على جهازك، مع موسوعة بمصادرها.">
 <link rel="preload" as="image" href="enc/m_azurite.jpg" fetchpriority="high">
-<meta name="theme-color" content="#F4EDE1">
+<meta name="theme-color" content="#FAF7F0">
 <meta property="og:image" content="https://ahmedfatouh11.github.io/rockid/enc/m_azurite.jpg">
 <meta name="twitter:image" content="https://ahmedfatouh11.github.io/rockid/enc/m_azurite.jpg">
 <link rel="canonical" href="https://ahmedfatouh11.github.io/rockid/">
@@ -263,6 +263,21 @@ html,body{max-width:100%;overflow-x:hidden}
 .strip{overflow:hidden;max-width:100%}
 .track{max-width:100%}
 img,svg{max-width:100%}
+
+/* BRIGHT 2026-12-18: light clean professional, photo-led, all pages */
+:root{--bg:#FAF7F0;--page:#F3EFE6;--surface:#FFFFFF;--bar:rgba(250,247,240,.96);--ink:#1B2430;--muted:#55606E;--line:#E4DCCB;--primary:#0A5F45;--on-primary:#FFFFFF;--accent:#0A5F45;--tint:#E4F2EA;--card2:#F6F1E7;--shc:rgba(27,36,48,.14)}
+html,body{background:var(--bg);color:var(--ink);max-width:100%;overflow-x:hidden}
+.strip{background:#E4F2EA;color:#1B2430;border-block:1px solid #E4DCCB}
+.strip .y{color:#8A5F00}.strip .c{color:#9C3B1D}.strip .t{color:#0A5F45}.strip .p{color:#1450A0}
+[data-theme="dark"] .strip{background:#123B2E;color:#F4EDE1}
+footer{background:#FFFFFF;color:#1B2430;border-top:1px solid #E4DCCB}
+footer nav a{color:#1B2430}footer nav a:hover{color:#0A5F45}
+footer .note{color:#55606E}
+[data-theme="dark"] footer{background:#14181D;color:#F4EDE1}
+[data-theme="dark"] footer nav a{color:#F4EDE1}
+input,textarea,select{color:#1B2430;background:#FFFFFF}
+[data-theme="dark"] input,[data-theme="dark"] textarea{background:#232A31;color:#F4EDE1}
+@media (prefers-reduced-motion:reduce){.strip .track{animation:none!important}}
 </style>
 </head>
 <body>
@@ -374,11 +389,11 @@ img,svg{max-width:100%}
     if (tt) { tt.setAttribute("aria-pressed", dark ? "true" : "false");
       tt.firstElementChild.textContent = dark ? (ar ? "☀️ وضع المستكشف" : "☀️ Explorer mode") : (ar ? "وضع الميدان" : "Field mode"); }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#14181D" : "#F4EDE1");
+    if (m) m.setAttribute("content", dark ? "#14181D" : "#FAF7F0");
   }
   if (tt) tt.addEventListener("click", function(){
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next); store({theme: next}); paintTheme(); });
+    document.documentElement.setAttribute("data-theme", next); store({theme: next, themeChosen: true}); paintTheme(); });
   paintTheme();
   (function paintAuth(){
     var row = document.getElementById("auth"), lab = document.getElementById("authlabel"), hint = document.getElementById("authhint");
@@ -408,6 +423,6 @@ img,svg{max-width:100%}
   }
 })();
 </script>
-<script src="app/update.js" data-sw="sw.js"></script>
+<script src="app/update.js?v=bright20261218c" data-sw="sw.js"></script>
 </body>
 </html>

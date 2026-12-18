@@ -1,11 +1,11 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-living20261218b';
+var CACHE = 'rockid-root-bright20261218c';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
   var html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#F4EDE1;color:#14181D;' +
+    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#FAF7F0;color:#14181D;' +
     'font:600 17px/1.5 system-ui,sans-serif;text-align:center;padding:24px">' +
     '<div><p style="margin:0 0 6px">Lithos</p>' +
     '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#57493A">The page could not load. Check the connection, then try again.</p>' +
@@ -347,11 +347,13 @@ self.addEventListener('fetch', function(e){
     }));
     return;
   }
+  /* stale-while-revalidate: never serve yesterday's CSS/JS forever; refresh behind the hit */
   e.respondWith(caches.match(req).then(function(hit){
-    if (hit) return hit;
-    return fetch(req).then(function(r){
+    var net = fetch(req).then(function(r){
       if (r && r.ok) { var copy = r.clone(); caches.open(CACHE).then(function(c){ c.put(req, copy); }); }
       return r;
     });
+    if (hit) { net.catch(function(){}); return hit; }
+    return net;
   }));
 });

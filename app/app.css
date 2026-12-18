@@ -1933,3 +1933,74 @@ img,svg{max-width:100%}
 header.top{flex-wrap:wrap;min-width:0;row-gap:6px}
 header.top>*{min-width:0}
 header.top .iconbtn{flex:none}
+
+/* ============================================================
+   BRIGHT 2026-12-18 (Ahmed: change the interface of ALL pages)
+   Light, clean, professional, photo-led. White panels on a warm
+   near-white ground, mineral-green accent, light live geological
+   background. Dark is explicit opt-in only (themeChosen).
+   This layer wins over every earlier layer by order.
+   ============================================================ */
+:root,[data-theme="light"]{
+  --page:#F3EFE6;--bg:#FAF7F0;--panel:#FFFFFF;--panel2:#F6F1E7;--surface:#FFFFFF;--bar:rgba(250,247,240,.96);
+  --ink:#1B2430;--muted:#55606E;--line:#E4DCCB;--hair:#EDE6D6;
+  --accent:#0A5F45;--accent2:#1450A0;--primary:#0A5F45;--on-primary:#FFFFFF;--on-accent:#FFFFFF;
+  --tint:#E4F2EA;--track:#EDE6D6;--pill2:#F6F1E7;
+  --bg88:rgba(250,247,240,.94);--bg82:rgba(250,247,240,.94);--bg90:rgba(250,247,240,.97);
+  --cap58:rgba(255,255,255,.92);--ink28:rgba(27,36,48,.55);--ink35:rgba(27,36,48,.62);
+  --card:#FFFFFF;--card2:#F6F1E7;--card-bg:#FFFFFF;--card-bg-2:#F6F1E7;
+  --chip-bg:#FFFFFF;--chip-line:#E4DCCB;
+  --shadow:0 14px 36px rgba(27,36,48,.10);--shadow-sm:0 6px 18px rgba(27,36,48,.08);
+  --tabs-h:69px;
+}
+html,body{background:var(--bg);color:var(--ink);max-width:100%;overflow-x:hidden}
+.panel,.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+/* inputs: typed text is ink on white, never tint-on-tint */
+.in,input[type="email"],input[type="password"],input[type="text"],input[type="search"],textarea,select{
+  color:var(--ink);background:#FFFFFF;border:1px solid var(--line)}
+[data-theme="dark"] .in,[data-theme="dark"] input,[data-theme="dark"] textarea,[data-theme="dark"] select{
+  color:var(--ink);background:var(--panel2)}
+.in::placeholder,input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+/* top bar fits 393px and 360px: ask label hidden on phones, title ellipsizes */
+.top{max-width:100%;box-sizing:border-box;overflow:hidden;gap:6px;padding-inline:10px}
+.top .title{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .spacer{flex:1 1 0;min-width:0}
+.top .iconbtn,.top .langsw{flex:0 0 auto}
+@media (max-width:480px){
+  #askbtn .ailbl{display:none}
+  .top #askbtn{width:40px;height:40px;padding:0}
+  .top{gap:4px;padding-inline:8px}
+}
+/* one nav clearance everywhere (chat keeps its own composer layout) */
+main{padding-bottom:calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom))}
+body[data-route="home"] main,body[data-route="capture"] main,body[data-route="identify"] main,
+body[data-route="enc"] main,body[data-route="notebook"] main,body[data-route="rocks"] main{
+  padding-bottom:calc(var(--tabs-h) + 24px + env(safe-area-inset-bottom))}
+body[data-route="chat"] main{padding-bottom:0}
+nav.tabs{background:var(--bar);border-top:1px solid var(--line)}
+nav.tabs button .tablbl{line-height:1.15}
+nav.tabs button.fabwrap .fab{display:grid;place-items:center}
+/* result card + composer: light in light mode */
+.rescard{background:linear-gradient(150deg,#E4F2EA,#FFFFFF 58%),var(--panel);
+  border:1px solid var(--acc38);box-shadow:var(--shadow);color:var(--ink);
+  bottom:calc(var(--tabs-h) + 16px + env(safe-area-inset-bottom))}
+.rescard.ok{background:linear-gradient(150deg,#E4F2EA,#FFFFFF 58%),var(--panel)}
+.res-badge{background:#FFF3D6;border-color:#E3A008;color:#8A5F00}
+.rescard.ok .res-badge{background:var(--acc22);color:var(--accent)}
+[data-theme="dark"] .rescard{background:var(--panel);color:var(--ink)}
+.composer{background:var(--bar);border-top:1px solid var(--line)}
+.composer .crow{background:#FFFFFF;border:1px solid var(--line)}
+.composer textarea,.composer .crow textarea{background:transparent;color:var(--ink)}
+.composer textarea::placeholder{color:var(--muted)}
+[data-theme="dark"] .composer{background:var(--bar)}
+[data-theme="dark"] .composer .crow{background:var(--panel2)}
+/* field mode = bigger targets only; it no longer inflates every font */
+html.fieldmode{font-size:100%}
+/* light live geological background, many soft layers; off switch + reduced motion honoured */
+.lbg{display:block!important;opacity:.85}
+body[data-bg="off"] .lbg{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  .lbg .lbg-a,.lbg .lbg-b,.lbg .lbg-c{animation:none!important}
+}
+/* specimen photos are the hero */
+.hero img,.herocard img,.ph img{border-radius:20px;box-shadow:var(--shadow)}

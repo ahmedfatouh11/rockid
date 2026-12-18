@@ -44,3 +44,9 @@ figure.ph,.ph figcaption{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .pr dd{overflow-wrap:anywhere}
 .sec,.lead,.acc,.accb{min-width:0}
 img,svg,table{max-width:100%}
+
+/* BRIGHT 2026-12-18: same light clean professional theme as landing + app */
+:root{--bg:#FAF7F0;--page:#FAF7F0;--surface:#FFFFFF;--bar:rgba(250,247,240,.96);--ink:#1B2430;--muted:#55606E;--line:#E4DCCB;--hair:#EDE6D6;--card:#FFFFFF;--card2:#F6F1E7;--mat:#0E7C5B;--acc:#0A5F45;--accbg:#E4F2EA;--accent:#9C3B1D;--primary:#0A5F45;--on-primary:#FFFFFF;--warn:#8A5F00;--warnbg:#F8EBC8;--bd:1px solid var(--line);--sh:0 14px 36px rgba(27,36,48,.10);--sh-sm:0 6px 18px rgba(27,36,48,.08);--t1:#FFFFFF;--t2:#FFFFFF;--t3:#FFFFFF;--t4:#FFFFFF;--t5:#FFFFFF;--live-a:rgba(14,124,91,.13);--live-b:rgba(20,80,160,.11);--live-c:rgba(199,80,43,.10);--live-d:rgba(227,160,8,.13)}
+body{background:var(--bg);color:var(--ink)}
+.search{background:#FFFFFF;color:var(--ink)}
+.search::placeholder{color:var(--muted)}

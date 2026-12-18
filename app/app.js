@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-living-strata-20261218";
+const BUILD = "b-bright-bright20261218c";
 let ULIB = { entries: [] }; // declared early: cold deep link to mylib renders before the library section loads
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
@@ -153,7 +153,7 @@ function persist() {
     const p = partitionOf(PART.owner);
     p.specimens = S.specimens; p.kit = S.kit;
     /* specimens/kit mirror the current partition for older builds and backup tools */
-    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, themeChosen: S.themeChosen === true, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
+    localStorage.setItem(LS, JSON.stringify({ treeView: S.treeView, lang: S.lang, langChosen: S.langChosen === true, theme: S.theme, themeChosen: S.themeChosen === true, prefsV: 2, specimens: S.specimens, kit: S.kit, partitions: PART.partitions, key: S.key, model: S.model }));
     if (window.RockDB && RockDB.syncState) { const r = RockDB.syncState({ specimens: S.specimens, kit: S.kit }, PART.owner); if (r && r.catch) r.catch(function () {}); }
     return true;
   } catch (e) { return false; }
@@ -2746,7 +2746,7 @@ function tabbarHTML() {
     h += '<button data-route="' + it[0] + '"' + (fab ? ' class="fabwrap"' : '') +
       (cur === it[0] ? ' aria-current="page"' : '') + ' onclick="App.tab(\'' + it[0] + '\')">' +
       (fab ? '<span class="fab">' + ICO[it[1]] + '</span>' : ICO[it[1]]) +
-      '<span>' + esc(it[2]) + '</span></button>';
+      '<span class="tablbl">' + esc(it[2]) + '</span></button>';
   }
   return h + '</nav>';
 }
@@ -2857,7 +2857,7 @@ function syncChrome() {
   if (acc) acc.setAttribute("data-on", (window.RockAuth && window.RockAuth.user()) ? "1" : "0");
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(function (b) {
     const l = TAB_LABELS[b.dataset.route];
-    if (l) { const s = b.querySelector("span"); if (s) s.textContent = L(l[0], l[1]); }
+    if (l) { const s = b.querySelector(".tablbl"); if (s) s.textContent = L(l[0], l[1]); }
     if (b.dataset.route === activeTab()) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   /* the top-bar assistant carries a visible label on phones: it has to follow a language switch like the rest */
@@ -2871,7 +2871,7 @@ function syncChrome() {
   if (a1) { a1.setAttribute("aria-pressed", String(ar())); a1.classList.toggle("on", ar()); }
   if (a2) { a2.setAttribute("aria-pressed", String(!ar())); a2.classList.toggle("on", !ar()); }
   document.querySelectorAll("nav.tabs button, nav.topnav button").forEach(b => {
-    if (b.dataset.key) { const s = b.querySelector("span"); if (s) s.textContent = t(b.dataset.key); }
+    if (b.dataset.key) { const s = b.querySelector(".tablbl"); if (s) s.textContent = t(b.dataset.key); }
     if (b.dataset.route === activeTab()) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
 }
@@ -3467,7 +3467,7 @@ const App = {
     try { const p = JSON.parse(localStorage.getItem("lithos.prefs.v1") || "{}");
       p.field = S.theme === "dark"; localStorage.setItem("lithos.prefs.v1", JSON.stringify(p));
       document.documentElement.classList.toggle("fieldmode", !!p.field);
-      document.documentElement.style.fontSize = (p.bigText || p.field) ? "118%" : ""; } catch (e) {}
+      document.documentElement.style.fontSize = p.bigText ? "118%" : ""; } catch (e) {}
     persist(); render(); },
   set(attr, v) {
     const x = S.tests;

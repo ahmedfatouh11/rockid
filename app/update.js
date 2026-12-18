@@ -21,16 +21,16 @@
     bar = document.createElement('div');
     bar.id = 'lithos-update';
     bar.setAttribute('role', 'status');
-    bar.style.cssText = 'position:fixed;z-index:99;inset-inline:12px;bottom:calc(74px + env(safe-area-inset-bottom));' +
-      'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#1C1C1F;color:#F4F4F5;' +
-      'border:1px solid rgba(255,255,255,.14);font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)';
+    bar.style.cssText = 'position:fixed;z-index:99;inset-inline:12px;bottom:calc(96px + env(safe-area-inset-bottom));' +
+      'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#FFFFFF;color:#1B2430;' +
+      'border:1px solid #E4DCCB;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(27,36,48,.18)';
     var t = document.createElement('span');
     t.style.flex = '1';
     t.textContent = ar ? 'نسخة جديدة من Lithos جاهزة' : 'A new version of Lithos is ready';
     var b = document.createElement('button');
     b.textContent = ar ? 'تحديث' : 'Update';
     b.style.cssText = 'border:0;border-radius:999px;padding:8px 14px;font:700 13px system-ui,sans-serif;' +
-      'background:#C62F24;color:#fff;cursor:pointer';
+      'background:#0A5F45;color:#fff;cursor:pointer';
     b.onclick = function () {
       accepted = true;
       b.disabled = true;
@@ -42,7 +42,7 @@
     var later = document.createElement('button');
     later.textContent = ar ? 'لاحقًا' : 'Later';
     later.style.cssText = 'border:0;border-radius:999px;padding:8px 12px;font:600 13px system-ui,sans-serif;' +
-      'background:transparent;color:#C9C9D1;cursor:pointer';
+      'background:transparent;color:#55606E;cursor:pointer';
     later.onclick = function () { if (bar) bar.remove(); bar = null; };
     bar.appendChild(t); bar.appendChild(b); bar.appendChild(later);
     document.body.appendChild(bar);
