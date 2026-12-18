@@ -70,7 +70,7 @@
       })
       .then(function (buf) { return root.ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }); })
       .then(function (sess) { S.session = sess; return true; })
-      .catch(function (e) { try { console.error('RockID model load failed:', e); } catch (_) {} S.ready = null; return false; });  // a failed load must not poison retry
+      .catch(function (e) { try { console.error('RockID model load failed:', e); } catch (_) {} return false; });
     return S.ready;
   }
 
@@ -84,7 +84,7 @@
      rock types only: the library claims rocks here, and a mineral was never the cause of a miss. */
   function identify(img, w, h) {
     if (!S.session) return Promise.reject(new Error('no session'));
-    var plan = I.cropPlan(w, h);   // exactly the nine crops the head was measured with
+    var plan = I.cropPlan(w, h).slice(0, 9);   // the nine crops the head was measured with
     var input = S.session.inputNames[0];
     var best = null, scores = null;
     var chain = Promise.resolve();
@@ -120,13 +120,7 @@
     nameOf: function (t, lang) { var n = S.names && (S.names[t] || S.names[('rock:' + t)]); return n ? (n[lang] || n.ar || n.en || t) : t; },
     next: function (cands, asked) { return I.nextQuestion(cands, S.qprops || S.props, asked); },
     apply: function (cands, prop, answer) { return I.applyAnswer(cands, S.props, prop, answer); },
-    /* alternatives: the photo's runners-up when the caller has them, else every rock type.
-       Minerals never enter the pool, so they must not dilute the confirmation either. */
-    confirm: function (survivor, asked, alts) {
-      var list = (alts && alts.length) ? alts
-        : (S.types || []).filter(function (t) { return S.props && S.props[t] && S.props[t].kind === 'rock'; });
-      return I.confirmQuestion(survivor, S.qprops || S.props, asked, list);
-    },
+    confirm: function (survivor, asked) { return I.confirmQuestion(survivor, S.qprops || S.props, asked, S.types); },
     ready: function () { return !!S.session; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

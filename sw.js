@@ -1,20 +1,19 @@
 /* RockID root service worker. Covers the landing, the encyclopedia and the guide. The app
    under /app/ keeps its own worker; this one never touches it. Versioned by a build hash. */
-var CACHE = 'rockid-root-museum20261218';
+var CACHE = 'rockid-root-80a86188';
 
 /* last resort: never answer a navigation with nothing, which is what a blank screen looks like */
 function offlinePage(){
   var html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#F7F1E5;color:#1E2A26;' +
+    '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#0A0A0B;color:#E9EDEF;' +
     'font:600 17px/1.5 system-ui,sans-serif;text-align:center;padding:24px">' +
     '<div><p style="margin:0 0 6px">Lithos</p>' +
-    '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#4F5E54">The page could not load. Check the connection, then try again.</p>' +
-    '<a href="." style="color:#0E5A52;font-size:14px">Try again</a></div></body>';
+    '<p style="margin:0 0 14px;font-weight:400;font-size:14px;color:#8a8f98">The page could not load. Check the connection, then try again.</p>' +
+    '<a href="." style="color:#A78BFA;font-size:14px">Try again</a></div></body>';
   return new Response(html, {headers:{"Content-Type":"text/html; charset=utf-8"}});
 }
 var PRECACHE = [
  "index.html",
- "app/update.js",
  "enc/index.html",
  "enc/minerals/index.html",
  "enc/rocks/index.html",
@@ -300,22 +299,24 @@ var PRECACHE = [
  "guide/en/index.html",
  "manifest.webmanifest",
  "fonts/Montserrat-latin.woff2",
+ "fonts/Plex-Regular.woff2",
+ "fonts/Plex-SemiBold.woff2",
+ "fonts/Plex-Bold.woff2",
+ "fonts/Limelight-400-latin.woff2",
+ "fonts/AlegreyaSansSC-400-latin.woff2",
+ "fonts/AlegreyaSansSC-700-latin.woff2",
+ "fonts/ElMessiri-400-arabic.woff2",
  "fonts/ElMessiri-600-arabic.woff2",
  "fonts/Almarai-400-arabic.woff2",
  "fonts/Almarai-700-arabic.woff2",
- "fonts/Fraunces-latin.woff2",
- "enc/m_azurite.jpg",
- "enc/m_malachite.jpg",
- "enc/m_fluorite.jpg"
+ "enc/hero-800.jpg",
+ "enc/hero-1400.jpg"
 ];
 self.addEventListener('install', function(e){
-  /* waits for the update.js prompt, like the app worker */
+  self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){
     return c.addAll(PRECACHE.map(function(p){ return new Request(p, {cache:'reload'}); }));
   }).catch(function(){}));
-});
-self.addEventListener('message', function(e){
-  if (e.data === 'skip') self.skipWaiting();
 });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
