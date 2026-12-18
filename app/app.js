@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-9a63e92f";
+const BUILD = "b-6b4bf9e2";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -1564,6 +1564,20 @@ function rockFiltered() {
   if (!nzs(S.search)) return [];
   return rankHits(ROCKS_ALL, r => [r.ar, r.en, r.id]);
 }
+
+/* One message shape for the three states a list can be in. The icon is drawn here so a state never
+   depends on an image that might not be there. */
+function stateBlock(kind, title, text, action) {
+  const ico = kind === "err"
+    ? '<path d="M12 8v5M12 16.5v.5M10.3 4.6 3.2 17a2 2 0 0 0 1.7 3h14.2a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/>'
+    : kind === "load"
+      ? '<path d="M12 3a9 9 0 1 0 9 9"/>'
+      : '<path d="M4 6h16M4 12h10M4 18h7"/>';
+  return '<div class="state ' + (kind === "err" ? "err" : kind === "load" ? "load" : "") + '" role="status">' +
+    '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + ico + '</svg></span>' +
+    '<b>' + esc(title) + '</b>' + (text ? '<p>' + esc(text) + '</p>' : '') + (action || '') + '</div>';
+}
+
 function mineralListHTML(list) {
   let h = "";
   for (const m of list) {
@@ -1574,7 +1588,10 @@ function mineralListHTML(list) {
     h += '<button class="item" onclick="App.openRock(\'' + r.id + '\')">' + rockThumbHTML(r.id) +
       '<span><b>' + esc(nm(r)) + (r.ref ? ' <span class="badge">' + esc(ar() ? 'مدخل مرجعي' : 'Reference entry') + '</span>' : '') + '</b><br><span class="small">' + esc(ar() ? r.en : r.ar) + '</span></span></button>';
   }
-  if (!h) h += '<p class="small">\u2014</p>';
+  if (!h) h += stateBlock("empty", L("لا نتائج", "No results"),
+    L("لا شيء في المكتبة يطابق ما كتبته. جرّب اسمًا لاتينيًّا أو جزءًا من الصيغة، أو امسح البحث لتعود إلى القائمة.",
+      "Nothing in the library matches what you typed. Try a Latin name or part of a formula, or clear the search to see the list again."),
+    '<button class="btn ghost sm" onclick="App.search(\'\')">' + esc(L("امسح البحث", "Clear the search")) + '</button>');
   return h;
 }
 
@@ -2024,7 +2041,8 @@ function viewNotebook() {
   h += '<section class="panel" style="grid-column:1/-1"><h2>' + esc(t("nb_title")) + '</h2>' +
     '<p class="small">' + esc(t("nb_count", { n: S.specimens.length })) + '</p></section>';
   if (!S.specimens.length) {
-    h += '<section class="panel"><p class="small">' + esc(t("nb_empty")) + '</p></section>';
+    h += '<section class="panel">' + stateBlock("empty", L("الدفتر فارغ", "The notebook is empty"), t("nb_empty"),
+      '<button class="btn sm" onclick="App.go(\'capture\')">' + esc(L("صوّر عينة", "Photograph a specimen")) + '</button>') + '</section>';
   } else {
     /* one record per saved specimen: the rock, its class and how many tests back it, with the date */
     h += '<section class="panel" style="grid-column:1/-1">';
@@ -3727,8 +3745,10 @@ function viewMyLib() {
   const sc = looScore();
   let h = '<div class="grid"><section class="panel"><h2>' + esc(L("مكتبتي", "My library")) + '</h2>';
   if (!ULIB.entries.length) {
-    h += '<p class="small">' + esc(L("لا توجد عينات بعد. صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير.",
-      "No samples yet. Take a photo, then press \"Label this sample\" on the result.")) + '</p></section></div>';
+    h += stateBlock("empty", L("لا عينات بعد", "No samples yet"),
+      L("صوِّر عينة، ثم اضغط «علّم العينة» في نتيجة التصوير لتظهر هنا وتُحتسب مرجعًا.",
+        "Take a photo, then press \"Label this sample\" on the result; it appears here and counts as a reference."),
+      '<button class="btn sm" onclick="App.go(\'capture\')">' + esc(L("صوّر عينة", "Photograph a specimen")) + '</button>') + '</section></div>';
     return h;
   }
   h += '<p class="small">' + esc(L("كل صورة تضيفها تُحتسب مرجعًا في المطابقة. والعينات تُحفظ على الجهاز فقط.",
