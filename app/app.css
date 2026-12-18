@@ -1912,40 +1912,6 @@ html.cvd{--accent:#0072B2;--accent2:#005B8F;--ok:#009E73;--warn:#8A5E00;--bad:#D
 }
 
 
-/* ===== Final polish: nav never overlaps, photo-forward home, refined chips ===== */
-nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
-nav.tabs button{display:grid;justify-items:center;gap:3px;min-width:0;padding:6px 2px}
-nav.tabs button>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-nav.tabs .fab{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;margin-top:-24px}
-nav.tabs .fab svg{width:26px;height:26px}
-main{padding-bottom:calc(var(--tabs-h,76px) + 34px + env(safe-area-inset-bottom))}
-body[data-route="home"] main,body[data-route="capture"] main{padding-bottom:calc(var(--tabs-h,76px) + 22px + env(safe-area-inset-bottom))}
-body[data-route="chat"] main{padding-bottom:0}
-.chip{min-height:44px;padding:7px 14px;font-size:14.5px;line-height:1.35}
-.hero .herophoto{position:relative}
-.hero .herophoto img{width:100%;height:clamp(190px,34dvh,300px);object-fit:cover;display:block}
-.hero .herotag{position:absolute;bottom:12px;inset-inline-start:12px}
-.destcard{min-height:118px;padding:20px 15px 15px;text-align:start}
-.destcard::after{content:"";position:absolute;inset:0;opacity:.16;background-size:cover;background-position:center;pointer-events:none}
-.destcard:nth-child(1)::after{background-image:url(photos/m_malachite.jpg)}
-.destcard:nth-child(2)::after{background-image:url(photos/m_azurite.jpg)}
-.destcard:nth-child(3)::after{background-image:url(photos/m_calcite.jpg)}
-.destcard:nth-child(4)::after{background-image:url(photos/m_quartz.jpg)}
-.destcard>*{position:relative;z-index:1}
-@media (min-width:900px){nav.tabs{grid-template-columns:repeat(5,auto);justify-content:center;gap:6px}main{padding-bottom:40px}}
-
-/* ===== Bright clean photo-led final (Ahmed: no dark/muddy) ===== */
-:root,[data-theme="light"]{--bg:#FAF6EC;--page:#F3EBD8;--panel:#FFFFFF;--panel2:#F7F0DF;--surface:#FFFFFF;--bar:rgba(250,246,236,.96);--card:#FFFFFF;--card2:#F7F0DF;--card-bg:#FFFFFF;--card-bg-2:#F7F0DF;--chip-bg:#FFFFFF;--live-a:rgba(14,124,91,.10);--live-b:rgba(20,80,160,.09);--live-c:rgba(199,80,43,.08);--live-d:rgba(227,160,8,.10)}
-[data-theme="dark"]{--bg:#101820;--page:#0C1218;--panel:#1B2632;--panel2:#22303E;--surface:#1B2632;--bar:rgba(16,24,32,.96);--card:#1B2632;--card2:#22303E;--card-bg:#1B2632;--card-bg-2:#22303E;--chip-bg:#22303E;--line:#33465A;--hair:#2A3B4D}
-body::before{opacity:.75}body::after{opacity:.32}
-h1,h2,h3{line-height:1.55;padding-block:.08em;overflow-wrap:break-word}
-.hero h1{font-size:clamp(27px,7vw,38px);line-height:1.45}
-.hero .herophoto img{height:clamp(220px,38dvh,340px)}
-.destcard::after{opacity:.30}
-.destcard{background:linear-gradient(180deg,#FFFFFF,rgba(255,255,255,.82))}
-[data-theme="dark"] .destcard{background:linear-gradient(180deg,#1B2632,rgba(27,38,50,.85))}
-.panel,.item,.drow,.treecard{box-shadow:0 8px 28px rgba(20,24,29,.08)}
-main,.shell{max-width:100%;overflow-x:clip}
 /* 393px: nothing decorative may widen the page */
 html{overflow-x:clip}
 .lbg{inset:0;width:100vw;max-width:100vw;overflow:hidden;clip-path:inset(0)}
@@ -1954,7 +1920,5 @@ html{overflow-x:clip}
 /* the language button shows the language you are in, with a swap glyph */
 #langbtn .lswap{font-style:normal;font-size:11px;opacity:.6;margin-inline-start:3px}
 
-/* flash/notice: horizontal pill, never a vertical column, never overlapping nav */
-p.small[role="alert"]{display:block;width:fit-content;max-width:min(92vw,560px);margin:10px auto;padding:10px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-sm);text-align:center;line-height:1.6;overflow-wrap:break-word;white-space:normal}
-.hero .herophoto img{background:linear-gradient(135deg,#DDEEE5,#DCE8F7)}
-img{overflow-wrap:anywhere}
+/* one filled button per pair: the secondary is an outline, never a second colour */
+body .btn.ghost.big,body label.btn.ghost.big{background:transparent;border:2px solid var(--line);color:var(--ink);box-shadow:none}
