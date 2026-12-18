@@ -1,0 +1,620 @@
+{
+ "tonalite": [
+  {
+   "file": "File:Norbeck Intrusive Suite tonalite b 20230802.jpg",
+   "author": "Jstuby",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Norbeck_Intrusive_Suite_tonalite_b_20230802.jpg",
+   "width": 3024,
+   "height": 2268,
+   "note": "جلمود تونالايت في الحقل.",
+   "noteEn": "Tonalite boulder in the field."
+  }
+ ],
+ "monzonite": [
+  {
+   "file": "File:Monzonite (GeoDIL number - 381).jpg",
+   "author": "Mike Davis",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Monzonite_(GeoDIL_number_-_381).jpg",
+   "width": 2332,
+   "height": 1758
+  },
+  {
+   "file": "File:Quartz monzonite (GeoDIL number - 382).jpg",
+   "author": "Mike Davis",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Quartz_monzonite_(GeoDIL_number_-_382).jpg",
+   "width": 2122,
+   "height": 1477
+  }
+ ],
+ "trachyte": [
+  {
+   "file": "File:Porphyritic trachyte (Bannockburn, Ontario, Canada).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Porphyritic_trachyte_(Bannockburn,_Ontario,_Canada).jpg",
+   "width": 1958,
+   "height": 1786
+  },
+  {
+   "file": "File:Porphyritic trachyte (Paleoproterozoic, 2.45-2.47 Ga; Bannockburn, Ontario, Canada) 4 - 53324023179.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Porphyritic_trachyte_(Paleoproterozoic,_2.45-2.47_Ga;_Bannockburn,_Ontario,_Canada)_4_-_53324023179.jpg",
+   "width": 2415,
+   "height": 2176
+  }
+ ],
+ "dacite": [
+  {
+   "file": "File:Banded dacite pumice-andesite (upper Holocene, 22 May 1915; Devastated Area, Lassen Volcano National Park, California, USA) 4.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Banded_dacite_pumice-andesite_(upper_Holocene,_22_May_1915;_Devastated_Area,_Lassen_Volcano_National_Park,_California,_USA)_4.jpg",
+   "width": 2749,
+   "height": 1993
+  },
+  {
+   "file": "File:Black porphyritic dacite (upper Holocene, 14 May 1915; Devastated Area, Lassen Volcano National Park, California, USA) 10.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Black_porphyritic_dacite_(upper_Holocene,_14_May_1915;_Devastated_Area,_Lassen_Volcano_National_Park,_California,_USA)_10.jpg",
+   "width": 2808,
+   "height": 1750
+  }
+ ],
+ "diabase": [
+  {
+   "file": "File:Diabase (Somerville, Massachusetts, USA) 2.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Diabase_(Somerville,_Massachusetts,_USA)_2.jpg",
+   "width": 3121,
+   "height": 2426
+  }
+ ],
+ "tuff": [
+  {
+   "file": "File:Welded tuff (GeoDIL number - 461).jpg",
+   "author": "Nessa Eull",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Welded_tuff_(GeoDIL_number_-_461).jpg",
+   "width": 3040,
+   "height": 2016
+  }
+ ],
+ "obsidian": [
+  {
+   "file": "File:Aphyric rhyolitic obsidian (Roaring Mountain Member, Plateau Rhyolite, Upper Pleistocene, ~59 ka; Obsidian Cliff, Yellowstone, Wyoming, USA) 2 (31863628447).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aphyric_rhyolitic_obsidian_(Roaring_Mountain_Member,_Plateau_Rhyolite,_Upper_Pleistocene,_~59_ka;_Obsidian_Cliff,_Yellowstone,_Wyoming,_USA)_2_(31863628447).jpg",
+   "width": 3786,
+   "height": 2685
+  },
+  {
+   "file": "File:Aphyritc & partially devitrified rhyolitic obsidian (Roaring Mountain Member, Plateau Rhyolite, Upper Pleistocene, ~59 ka; Obsidian Cliff, Yellowstone, Wyoming, USA) 12 (46084670744).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aphyritc_%26_partially_devitrified_rhyolitic_obsidian_(Roaring_Mountain_Member,_Plateau_Rhyolite,_Upper_Pleistocene,_~59_ka;_Obsidian_Cliff,_Yellowstone,_Wyoming,_USA)_12_(46084670744).jpg",
+   "width": 4000,
+   "height": 3000
+  }
+ ],
+ "pumice": [
+  {
+   "file": "File:Pumice (GeoDIL number - 415).jpg",
+   "author": "Mike Davis",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pumice_(GeoDIL_number_-_415).jpg",
+   "width": 2152,
+   "height": 1639
+  },
+  {
+   "file": "File:Dacite pumice (August 2006 eruption of Home Reef Volcano, Tofua Volcanic Arc, central Tonga Islands, sw Pacific Ocean; collected at beach in northern Fiji Islands) 2.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dacite_pumice_(August_2006_eruption_of_Home_Reef_Volcano,_Tofua_Volcanic_Arc,_central_Tonga_Islands,_sw_Pacific_Ocean;_collected_at_beach_in_northern_Fiji_Islands)_2.jpg",
+   "width": 1171,
+   "height": 799
+  }
+ ],
+ "scoria": [
+  {
+   "file": "File:Altered scoria (Pacaya Volcano, Guatemala) 2.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Altered_scoria_(Pacaya_Volcano,_Guatemala)_2.jpg",
+   "width": 2327,
+   "height": 1935
+  },
+  {
+   "file": "File:Scoria (Holocene, 1200s A.D.; crater of Stampar Volcano, Reykjanes Peninsula, Iceland) 13.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Scoria_(Holocene,_1200s_A.D.;_crater_of_Stampar_Volcano,_Reykjanes_Peninsula,_Iceland)_13.jpg",
+   "width": 3426,
+   "height": 2194
+  }
+ ],
+ "dunite": [
+  {
+   "file": "File:Chromitic metadunite (recrystallized) (Day Book Dunite; Green Mountain Mine, Yancey County, Blue Ridge, North Carolina, USA) 2.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chromitic_metadunite_(recrystallized)_(Day_Book_Dunite;_Green_Mountain_Mine,_Yancey_County,_Blue_Ridge,_North_Carolina,_USA)_2.jpg",
+   "width": 3154,
+   "height": 2063
+  }
+ ],
+ "pyroxenite": [
+  {
+   "file": "File:Pyroxenite (GeoDIL number - 464).jpg",
+   "author": "Nessa Eull",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pyroxenite_(GeoDIL_number_-_464).jpg",
+   "width": 2728,
+   "height": 1854
+  },
+  {
+   "file": "File:Pyroxenite (harzburgite) (GeoDIL number - 235).jpg",
+   "author": "Darla Sondrol",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pyroxenite_(harzburgite)_(GeoDIL_number_-_235).jpg",
+   "width": 2662,
+   "height": 1860
+  }
+ ],
+ "arkose": [
+  {
+   "file": "File:Arkose (GeoDIL number - 473).jpg",
+   "author": "Nessa Eull",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Arkose_(GeoDIL_number_-_473).jpg",
+   "width": 2458,
+   "height": 1896
+  },
+  {
+   "file": "File:Granite and arkose (GeoDIL number - 2).jpg",
+   "author": "Dexter Perkins",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Granite_and_arkose_(GeoDIL_number_-_2).jpg",
+   "width": 1192,
+   "height": 800,
+   "note": "مقارنة: الجرانيت يسارًا والأركوز يمينًا؛ المعادن نفسها تقريبًا.",
+   "noteEn": "Comparison: granite on the left, arkose on the right; nearly the same minerals."
+  }
+ ],
+ "mudstone": [
+  {
+   "file": "File:Mudstone (GeoDIL number - 9).jpg",
+   "author": "Dexter Perkins",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mudstone_(GeoDIL_number_-_9).jpg",
+   "width": 1200,
+   "height": 680
+  }
+ ],
+ "phosphorite": [
+  {
+   "file": "File:Phosphorite (GeoDIL number - 301).jpg",
+   "author": "Mike Davis",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Phosphorite_(GeoDIL_number_-_301).jpg",
+   "width": 2026,
+   "height": 1526
+  },
+  {
+   "file": "File:Black concretionary phosphorite (Morris Member, Phosphoria Formation, mid-Permian; Waterloo Mine, Bear Lake County, Idaho, USA) (34327234316).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Black_concretionary_phosphorite_(Morris_Member,_Phosphoria_Formation,_mid-Permian;_Waterloo_Mine,_Bear_Lake_County,_Idaho,_USA)_(34327234316).jpg",
+   "width": 3008,
+   "height": 1922
+  }
+ ],
+ "oolitic_limestone": [
+  {
+   "file": "File:Oolitic limestone (GeoDIL number - 297).jpg",
+   "author": "Mike Davis",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Oolitic_limestone_(GeoDIL_number_-_297).jpg",
+   "width": 2500,
+   "height": 1693
+  },
+  {
+   "file": "File:Red oolitic limestone (GeoDIL number - 693).jpg",
+   "author": "Twyla Baker",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_oolitic_limestone_(GeoDIL_number_-_693).jpg",
+   "width": 2134,
+   "height": 2016,
+   "note": "عيّنة مصقولة.",
+   "noteEn": "Polished specimen."
+  }
+ ],
+ "mylonite": [
+  {
+   "file": "File:Mylonite (GeoDIL number - 512).jpg",
+   "author": "Nessa Eull",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mylonite_(GeoDIL_number_-_512).jpg",
+   "width": 3040,
+   "height": 2016
+  },
+  {
+   "file": "File:Mylonite (Paleozoic; Moine Thrust Zone, Northwest Highlands, Scotland).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mylonite_(Paleozoic;_Moine_Thrust_Zone,_Northwest_Highlands,_Scotland).jpg",
+   "width": 2064,
+   "height": 1113
+  }
+ ],
+ "greenschist": [
+  {
+   "file": "File:Auriferous greenschist, Homestake Mine SD.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Auriferous_greenschist,_Homestake_Mine_SD.jpg",
+   "width": 1500,
+   "height": 614
+  },
+  {
+   "file": "File:Auriferous greenschist (Homestake Formation, Precambrian; Homestake Mine, Lead, Black Hills, South Dakota, USA) 1.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Auriferous_greenschist_(Homestake_Formation,_Precambrian;_Homestake_Mine,_Lead,_Black_Hills,_South_Dakota,_USA)_1.jpg",
+   "width": 3709,
+   "height": 2690
+  }
+ ],
+ "soapstone": [
+  {
+   "file": "File:Soapstone (GeoDIL number - 437).jpg",
+   "author": "Nessa Eull",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Soapstone_(GeoDIL_number_-_437).jpg",
+   "width": 2512,
+   "height": 1944
+  },
+  {
+   "file": "File:Soapstone (quarry near Francestown, New Hampshire, USA) 1 (41043144565).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Soapstone_(quarry_near_Francestown,_New_Hampshire,_USA)_1_(41043144565).jpg",
+   "width": 2145,
+   "height": 1647
+  }
+ ],
+ "carbonatite": [
+  {
+   "file": "File:Ankeritic carbonatite (Chilwa Alkaline Province, Early Cretaceous, 126 Ma; Chilwa Island, Lake Chilwa, Malawi, southeastern Africa) 2 (25831609844).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ankeritic_carbonatite_(Chilwa_Alkaline_Province,_Early_Cretaceous,_126_Ma;_Chilwa_Island,_Lake_Chilwa,_Malawi,_southeastern_Africa)_2_(25831609844).jpg",
+   "width": 3334,
+   "height": 2521
+  },
+  {
+   "file": "File:Calciocarbonatite (Amba Dongar Carbonatite Complex, Cretaceous-Tertiary boundary time, 65 Ma; near Amba Dongar, Gujarat State, India) (26013339331).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Calciocarbonatite_(Amba_Dongar_Carbonatite_Complex,_Cretaceous-Tertiary_boundary_time,_65_Ma;_near_Amba_Dongar,_Gujarat_State,_India)_(26013339331).jpg",
+   "width": 3179,
+   "height": 2245
+  }
+ ],
+ "anorthosite": [
+  {
+   "file": "File:Anorthosite (\"Blue Eyes Granite\") (Nain Anorthosite, Mesoproterozoic, 1.29-1.35 Ga; Ten Mile Bay Quarry, Labrador, Canada) 10.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Anorthosite_(%22Blue_Eyes_Granite%22)_(Nain_Anorthosite,_Mesoproterozoic,_1.29-1.35_Ga;_Ten_Mile_Bay_Quarry,_Labrador,_Canada)_10.jpg",
+   "width": 2753,
+   "height": 3046
+  },
+  {
+   "file": "File:Anorthosite (Ankafotia Anorthosite Massif, Neoproterozoic, ~660 Ma; Madagascar) 10.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Anorthosite_(Ankafotia_Anorthosite_Massif,_Neoproterozoic,_~660_Ma;_Madagascar)_10.jpg",
+   "width": 3014,
+   "height": 2172
+  }
+ ],
+ "bentonite": [
+  {
+   "file": "File:Bentonite (105.6 Ma) in the Dakota Sandstone (Lower Cretaceous) (Dinosaur Ridge, Colorado, USA) 4 (21586817144).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bentonite_(105.6_Ma)_in_the_Dakota_Sandstone_(Lower_Cretaceous)_(Dinosaur_Ridge,_Colorado,_USA)_4_(21586817144).jpg",
+   "width": 4000,
+   "height": 3000,
+   "note": "أفق بنتونيت في مكشف حقلي.",
+   "noteEn": "Bentonite horizon in a field outcrop."
+  }
+ ],
+ "diatomite": [
+  {
+   "file": "File:Diatomite (Monterey Formation, Miocene; diatomite quarry just south of Lompoc, California, USA) (16843717495).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Diatomite_(Monterey_Formation,_Miocene;_diatomite_quarry_just_south_of_Lompoc,_California,_USA)_(16843717495).jpg",
+   "width": 1023,
+   "height": 857
+  },
+  {
+   "file": "File:Diatomite (Sisquoc Formation, Miocene-Pliocene; Palos Colorados Quarry, California, USA) 1.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Diatomite_(Sisquoc_Formation,_Miocene-Pliocene;_Palos_Colorados_Quarry,_California,_USA)_1.jpg",
+   "width": 2586,
+   "height": 2597
+  }
+ ],
+ "chalk": [
+  {
+   "file": "File:Chalk & impure chalk (Smoky Hill Chalk Member, Niobrara Formation, Upper Cretaceous; Monument Rocks, Kansas, USA) 134.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chalk_%26_impure_chalk_(Smoky_Hill_Chalk_Member,_Niobrara_Formation,_Upper_Cretaceous;_Monument_Rocks,_Kansas,_USA)_134.jpg",
+   "width": 3000,
+   "height": 4000,
+   "note": "مكشف طباشير في الحقل، لا عيّنة يدوية.",
+   "noteEn": "Chalk outcrop in the field, not a hand specimen."
+  }
+ ],
+ "breccia": [
+  {
+   "file": "File:Azurite-Malachite Breccia.jpg",
+   "author": "James St. John (jsj1771)",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Azurite-Malachite_Breccia.jpg",
+   "width": 928,
+   "height": 595,
+   "note": "بريشيا ملحومة بالأزوريت والمالاكيت، ألوان غير معتادة.",
+   "noteEn": "Breccia cemented by azurite and malachite; unusual colours."
+  },
+  {
+   "file": "File:Black Beauty Granite (breccia) (Værlandet Island, Norway) 3.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Black_Beauty_Granite_(breccia)_(V%C3%A6rlandet_Island,_Norway)_3.jpg",
+   "width": 5152,
+   "height": 4624,
+   "note": "سطح مصقول لحجر زخرفي.",
+   "noteEn": "Polished decorative-stone surface."
+  }
+ ],
+ "travertine": [
+  {
+   "file": "File:Travertine (GeoDIL number - 489).jpg",
+   "author": "Nessa Eull",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Travertine_(GeoDIL_number_-_489).jpg",
+   "width": 3040,
+   "height": 2016
+  },
+  {
+   "file": "File:\"Tanzanite\" (travertine).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%22Tanzanite%22_(travertine).jpg",
+   "width": 5760,
+   "height": 3608,
+   "note": "شريحة ترافرتين كهفي.",
+   "noteEn": "Slice of cave travertine."
+  }
+ ],
+ "lignite": [
+  {
+   "file": "File:Burrow in lignite coal (Sentinel Butte Formation, Paleocene; Painted Canyon, Little Missouri Badlands, North Dakota, USA) 1.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Burrow_in_lignite_coal_(Sentinel_Butte_Formation,_Paleocene;_Painted_Canyon,_Little_Missouri_Badlands,_North_Dakota,_USA)_1.jpg",
+   "width": 3008,
+   "height": 2000
+  },
+  {
+   "file": "File:Lignite coal (Fort Union Formation, Paleocene; Bowman area, North Dakota, USA) 10.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lignite_coal_(Fort_Union_Formation,_Paleocene;_Bowman_area,_North_Dakota,_USA)_10.jpg",
+   "width": 2268,
+   "height": 1398
+  }
+ ],
+ "anthracite": [
+  {
+   "file": "File:Anthracite coal (Pennsylvanian; Hazelton, Pennsylvania, USA) 10.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Anthracite_coal_(Pennsylvanian;_Hazelton,_Pennsylvania,_USA)_10.jpg",
+   "width": 3202,
+   "height": 1876
+  }
+ ],
+ "bauxite": [
+  {
+   "file": "File:Bauxite (GeoDIL number - 156).jpg",
+   "author": "Darla Sondrol",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bauxite_(GeoDIL_number_-_156).jpg",
+   "width": 3040,
+   "height": 2016
+  },
+  {
+   "file": "File:Pisolitic bauxite (Alcoa Bauxite Mine, Arkansas, USA) 1.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pisolitic_bauxite_(Alcoa_Bauxite_Mine,_Arkansas,_USA)_1.jpg",
+   "width": 2876,
+   "height": 2662
+  }
+ ],
+ "laterite": [
+  {
+   "file": "File:Laterite.jpg",
+   "author": "Moghimiarash",
+   "licence": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Laterite.jpg",
+   "width": 1600,
+   "height": 1200
+  }
+ ],
+ "eclogite": [
+  {
+   "file": "File:Eclogite (15097443922).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eclogite_(15097443922).jpg",
+   "width": 1777,
+   "height": 1071
+  },
+  {
+   "file": "File:Eclogite (Late Silurian to Early Devonian, ~400-423 Ma; Almenningen, Vestland, Norway).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eclogite_(Late_Silurian_to_Early_Devonian,_~400-423_Ma;_Almenningen,_Vestland,_Norway).jpg",
+   "width": 3254,
+   "height": 2159
+  }
+ ],
+ "skarn": [
+  {
+   "file": "File:Cordierite-anthophyllite skarn (GeoDIL number - 337).jpg",
+   "author": "Nessa Eull",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Cordierite-anthophyllite_skarn_(GeoDIL_number_-_337).jpg",
+   "width": 2520,
+   "height": 1944
+  },
+  {
+   "file": "File:Blue diopsidite skarn (Neoproterozoic, about 700 Ma; Dovyren Highlands, Buryatia Republic, Transbaikalia, eastern Siberia, Russia) 2 (15102574965).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blue_diopsidite_skarn_(Neoproterozoic,_about_700_Ma;_Dovyren_Highlands,_Buryatia_Republic,_Transbaikalia,_eastern_Siberia,_Russia)_2_(15102574965).jpg",
+   "width": 2092,
+   "height": 1252,
+   "note": "عيّنة مصقولة بالتدحرج.",
+   "noteEn": "Tumble-polished specimen."
+  }
+ ],
+ "kimberlite": [
+  {
+   "file": "File:Diamond in kimberlite 4 (18027292265).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Diamond_in_kimberlite_4_(18027292265).jpg",
+   "width": 1749,
+   "height": 1122,
+   "note": "بلورة ألماس داخل مصفوفة كمبرليت.",
+   "noteEn": "Diamond crystal in kimberlite matrix."
+  }
+ ],
+ "flint": [
+  {
+   "file": "File:Flint (Vanport Flint, Middle Pennsylvanian; Flint Ridge, Ohio, USA) 279.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Flint_(Vanport_Flint,_Middle_Pennsylvanian;_Flint_Ridge,_Ohio,_USA)_279.jpg",
+   "width": 2389,
+   "height": 1500,
+   "note": "عيّنة مصقولة بالتدحرج.",
+   "noteEn": "Tumble-polished specimen."
+  }
+ ],
+ "perlite": [
+  {
+   "file": "File:Expanded & popped perlite (Hollinger Quarry, Wilson Creek Range, Nevada, USA).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Expanded_%26_popped_perlite_(Hollinger_Quarry,_Wilson_Creek_Range,_Nevada,_USA).jpg",
+   "width": 2487,
+   "height": 1864,
+   "note": "بيرلايت ممدّد/منتفخ.",
+   "noteEn": "Expanded/popped perlite."
+  },
+  {
+   "file": "File:Obsidian in perlite (Arnett Rhyolite, Miocene, ~15-18.6 Ma; near Superior, Arizona, USA) 1.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Obsidian_in_perlite_(Arnett_Rhyolite,_Miocene,_~15-18.6_Ma;_near_Superior,_Arizona,_USA)_1.jpg",
+   "width": 3739,
+   "height": 2993,
+   "note": "سبج (الأسود) داخل البيرلايت الرمادي.",
+   "noteEn": "Obsidian (black) inside grey perlite."
+  }
+ ],
+ "granulite": [
+  {
+   "file": "File:Garnet granulite (GeoDIL number - 362).jpg",
+   "author": "Shannon Heinle",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Garnet_granulite_(GeoDIL_number_-_362).jpg",
+   "width": 2152,
+   "height": 1592
+  }
+ ],
+ "blueschist": [
+  {
+   "file": "File:Blueschist (GeoDIL number - 535).jpg",
+   "author": "Shannon Heinle",
+   "licence": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blueschist_(GeoDIL_number_-_535).jpg",
+   "width": 2284,
+   "height": 1322
+  },
+  {
+   "file": "File:Blueschist (Franciscan Complex, mid-Cretaceous; Jenner, California, USA) (16736795329).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blueschist_(Franciscan_Complex,_mid-Cretaceous;_Jenner,_California,_USA)_(16736795329).jpg",
+   "width": 1096,
+   "height": 964
+  }
+ ],
+ "banded_iron_formation": [
+  {
+   "file": "File:Folded-faulted banded iron formation (Temagami Iron-Formation, Neoarchean, ~2.736 Ga; Temagami North roadcut, Temagami, Ontario, Canada) 1 (46898961055).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Folded-faulted_banded_iron_formation_(Temagami_Iron-Formation,_Neoarchean,_~2.736_Ga;_Temagami_North_roadcut,_Temagami,_Ontario,_Canada)_1_(46898961055).jpg",
+   "width": 4000,
+   "height": 3000,
+   "note": "مكشف مطوي في الحقل.",
+   "noteEn": "Folded outcrop in the field."
+  },
+  {
+   "file": "File:Jaspilite banded iron formation, Soudan Underground State Park.jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jaspilite_banded_iron_formation,_Soudan_Underground_State_Park.jpg",
+   "width": 4000,
+   "height": 3000,
+   "note": "مكشف في الحقل؛ الشرائط الحمراء والرمادية هي العلامة.",
+   "noteEn": "Field outcrop; the red and grey banding is the marker."
+  }
+ ],
+ "migmatite": [
+  {
+   "file": "File:Migmatite (Archean, ~3.4 to 3.5 Ga; Minnesota, USA) 1 (22915182614).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Migmatite_(Archean,_~3.4_to_3.5_Ga;_Minnesota,_USA)_1_(22915182614).jpg",
+   "width": 3589,
+   "height": 2981
+  },
+  {
+   "file": "File:Migmatite (Archean, ~ 3.524 Ga; Minnesota, USA) 1 (49156025601).jpg",
+   "author": "James St. John",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Migmatite_(Archean,_~_3.524_Ga;_Minnesota,_USA)_1_(49156025601).jpg",
+   "width": 3008,
+   "height": 2000
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "rocks": [
+  {
+   "id": "sandstone",
+   "sections": {
+    "where": [
+     {
+      "t": "تتراكم الأحجار الرملية في الجروف القارية المستقرة وفي إعدادات الكراتون.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُباع الحجر الرملي حجر بناء وتكسية، ويمثل نحو ١٧٪ من وزن الحجر المنحوت في الولايات المتحدة.",
+      "k": [
+       "u1"
+      ]
+     },
+     {
+      "t": "ويوفر الحجر الرملي والكوارتزايت معًا نحو ٣٪ من الحجر المكسّر المنتج في الولايات المتحدة.",
+      "k": [
+       "u2"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Sandstone، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Sandstone"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Dimension)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-dimension.pdf"
+    ],
+    "u2": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Crushed)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-crushed.pdf"
+    ]
+   }
+  },
+  {
+   "id": "shale",
+   "sections": {
+    "where": [
+     {
+      "t": "يتكوّن السجيل الأسود في ظروف لا هوائية، ويحمل كربونًا حرًّا وحديدًا حديديًّا وكبريتًا.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُعدَّن السجيل مع الطين، وأكثره للطوب والركام الخفيف وأنابيب المجاري.",
+      "k": [
+       "u1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Shale، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Shale"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Clays",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-clays.pdf"
+    ]
+   }
+  },
+  {
+   "id": "siltstone",
+   "sections": {
+    "where": [
+     {
+      "t": "يتكوّن الحجر الغريني في بيئات ترسيب هادئة تستقر فيها الدقائق من الهواء أو الماء.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "قُلع الحجر الغريني الصلب الدقيق الحبيبات في وادي الحمامات في مصر حجرَ عمل.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Siltstone، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Siltstone"
+    ]
+   }
+  },
+  {
+   "id": "conglomerate",
+   "sections": {},
+   "refs": {}
+  },
+  {
+   "id": "limestone",
+   "sections": {
+    "where": [
+     {
+      "t": "ينكشف الحجر الجيري على مساحات واسعة من سطح الأرض، وتتحول مكاشفه بالتجوية إلى مناظر كارستية.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يوفر الحجر الجيري والدولوميت نحو ٧٠٪ من الحجر المكسّر في الولايات المتحدة، وأكثره ركام بناء.",
+      "k": [
+       "u1"
+      ]
+     },
+     {
+      "t": "والحجر الجيري هو الحجر المنحوت الأول وزنًا في الولايات المتحدة.",
+      "k": [
+       "u2"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Limestone، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Limestone"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Crushed)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-crushed.pdf"
+    ],
+    "u2": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Dimension)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-dimension.pdf"
+    ]
+   }
+  },
+  {
+   "id": "dolostone",
+   "sections": {
+    "where": [
+     {
+      "t": "صخر الدولوميت منتشر في مواضعه، لكنه أقل شيوعًا من الحجر الجيري.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "الدولوميت مع الحجر الجيري مادة خام لصناعة الجير.",
+      "k": [
+       "u1"
+      ]
+     },
+     {
+      "t": "ويوفر الدولوميت مع الحجر الجيري نحو ٧٠٪ من الحجر المكسّر في الولايات المتحدة.",
+      "k": [
+       "u2"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Dolomite (rock)، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Dolomite_%28rock%29"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Lime",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lime.pdf"
+    ],
+    "u2": [
+     "USGS Mineral Commodity Summaries 2026, Stone (Crushed)",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-stone-crushed.pdf"
+    ]
+   }
+  },
+  {
+   "id": "rock_salt",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد ملح الصخر في الصخور الرسوبية حيث تكوّن بتبخّر ماء البحر أو ماء بحيرة مالحة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يذهب نحو ٤٢٪ من مبيعات الملح إلى الصناعة الكيميائية مادةً خامًا.",
+      "k": [
+       "u1"
+      ]
+     },
+     {
+      "t": "ويُستهلك ملح الصخر في إذابة الجليد على الطرق شتاءً.",
+      "k": [
+       "u1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Halite، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Halite"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Salt",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-salt.pdf"
+    ]
+   }
+  },
+  {
+   "id": "gypsum_rock",
+   "sections": {
+    "where": [
+     {
+      "t": "يوجد صخر الجبس بلورات توأمية، وكتلًا شفافة قابلة للانفصال تُسمى سيلينيت.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُستعمل الجبس في الجص البنائي والألواح الجبسية وأسمنت بورتلاند.",
+      "k": [
+       "u1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Gypsum، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Gypsum"
+    ],
+    "u1": [
+     "USGS Mineral Commodity Summaries 2026, Gypsum",
+     "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gypsum.pdf"
+    ]
+   }
+  },
+  {
+   "id": "chert",
+   "sections": {
+    "where": [
+     {
+      "t": "ينشأ التشيرت في الأغلب من سيليكا بيولوجية، وقد ينشأ راسبًا كيميائيًّا أو بالتبدل، كما في الخشب المتحجر.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Chert، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Chert"
+    ]
+   }
+  },
+  {
+   "id": "coal",
+   "sections": {
+    "where": [
+     {
+      "t": "تتركّز طبقات الفحم في العصرين الكربوني والبرمي، ففيهما ٩٠٪ من كل طبقات الفحم.",
+      "k": [
+       "w1"
+      ]
+     }
+    ],
+    "use": [
+     {
+      "t": "يُحرق الفحم وقودًا أحفوريًّا، وأكثره للكهرباء والتدفئة.",
+      "k": [
+       "w1"
+      ]
+     }
+    ]
+   },
+   "refs": {
+    "w1": [
+     "Wikipedia, Coal، مصدر موسوعي",
+     "https://en.wikipedia.org/wiki/Coal"
+    ]
+   }
+  }
+ ]
+}

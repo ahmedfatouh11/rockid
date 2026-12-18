@@ -1,0 +1,2094 @@
+{
+ "gold": {
+  "made": [
+   "Gold is a native element with the formula Au, usually found mixed with a little silver. It crystallises in hot quartz veins and in metamorphic and granitic rocks, and it is released by weathering to gather in river deposits."
+  ],
+  "hand": [
+   "Its colour is a fixed golden yellow that neither fades nor oxidises. It occurs as flakes, grains and irregular pieces. It is very heavy (specific gravity between 15 and 19), so it feels heavier than its size suggests. It is soft and malleable: it stretches and flattens under a hammer or a knife without crumbling, and a needle scratches it. Its streak is golden yellow, and it does not react with acid."
+  ],
+  "tell": [
+   "The mineral it is most often confused with is pyrite, which is brittle and crumbles, has a greenish black streak, and is lighter and harder. Chalcopyrite is brittle too, its streak is greenish black, and it tarnishes in iridescent colours. Weathered mica flakes shine yellow but they are flexible and light: they bend, they lift in a breath, and they do not hammer flat. The decisive test: press the specimen with the tip of a knife or a nail. If it dents and stays shiny without crumbling, it is gold."
+  ],
+  "where": [
+   "The library records it in quartz veins inside metamorphic and granite rocks in the Eastern Desert."
+  ],
+  "use": [
+   "Jewellery, coinage, electronics and financial reserves, because it does not oxidise and it conducts electricity well."
+  ]
+ },
+ "copper": {
+  "made": [
+   "Copper is a native metal with the formula Cu. It forms in the oxidised zones of copper deposits and in cavities in some basaltic lavas, and malachite and azurite often accompany it."
+  ],
+  "hand": [
+   "Its colour is copper red when it is clean, and it darkens to brown with oxidation; it may also carry a green crust of malachite. It occurs as masses, flakes and branching wires. It is heavy (specific gravity about 8.9) and soft and malleable, it has a metallic lustre, its streak is copper red, and it is not pulled to a magnet."
+  ],
+  "tell": [
+   "Pieces of manufactured copper, bronze and brass look like it, but they are made alloys and not minerals. Chalcopyrite is yellow and brittle, and its streak is greenish black. Native copper, by contrast, bends and does not break, and scratching the green crust shows the clean red metal underneath."
+  ],
+  "where": [
+   "The library records it with malachite and azurite in the copper districts of the Eastern Desert and Sinai."
+  ],
+  "use": [
+   "Electrical wire, alloys and pipes; it is one of the earliest metals people used."
+  ]
+ },
+ "sulfur": {
+  "made": [
+   "Sulfur is a native element with the formula S. It is deposited around volcanic vents and sulfur springs, and in some evaporite deposits through the work of bacteria that reduce sulfates."
+  ],
+  "hand": [
+   "Its colour is pale yellow to lemon yellow. It is light (specific gravity about 2.07), and it is brittle and soft, scratched by a fingernail. Its crystals are orthorhombic, and it occurs as masses and crusts. Rubbed or heated it gives off a sulfurous smell, and it burns with a blue flame. It does not react with acid and a magnet does not attract it."
+  ],
+  "tell": [
+   "Orpiment is lemon yellow too, but it is flaky and yellower still, and it is toxic. Yellow calcite fizzes with acid and does not burn. Limonite is earthy and does not burn. Burn a small splinter with care to be sure: sulfur alone burns with a blue flame, but the sulfur dioxide it gives off is an irritant and the test is not done in a closed place."
+  ],
+  "where": [
+   "The library records it in evaporite districts and at sulfur springs."
+  ],
+  "use": [
+   "Making sulfuric acid, fertilisers, gunpowder and fungicides, and in vulcanising rubber."
+  ]
+ },
+ "graphite": {
+  "made": [
+   "Graphite is one form of pure carbon (C), its atoms arranged in sheets that hold to one another weakly. It forms by the metamorphism of organic and carbonaceous material in metamorphic rocks, and by crystallising from hot fluids."
+  ],
+  "hand": [
+   "Its colour is black to steel grey and its lustre is metallic, and it occurs as scales and flakes or as masses. It is among the softest minerals (hardness between 1 and 2), so a fingernail scratches it and it leaves a grey mark on paper and on the fingers. It is light (2.1 to 2.3) and it conducts electricity."
+  ],
+  "tell": [
+   "Molybdenite looks like it, but it is heavier and leaves a greenish mark on porcelain. Coal is black, does not shine with a metallic lustre, and burns. Shiny hematite has a red streak. Talc is white or pale green. Test it by writing on paper: graphite writes."
+  ],
+  "where": [
+   "It is found in metamorphic rocks such as schist, gneiss and marble, and in veins in some igneous rocks."
+  ],
+  "use": [
+   "Pencils (which are graphite with clay), lubricants, battery electrodes and furnace linings, because it withstands heat."
+  ]
+ },
+ "pyrite": {
+  "made": [
+   "Pyrite is iron sulfide (FeS₂), one of the most widespread sulfides. It forms in hot veins, in sedimentary rocks rich in organic matter such as coal and shale, and in metamorphic and igneous rocks."
+  ],
+  "hand": [
+   "Its colour is pale brass yellow and its lustre is metallic. Its crystals most often show as cubes carrying fine lines at right angles to their faces, and it may be massive or granular. It is hard (6 to 6.5): it scratches glass and a knife scratches it with difficulty. It is heavy (about 5), brittle rather than malleable, and its streak is greenish black. Struck with steel it throws sparks, and from that it takes its name, which comes from fire."
+  ],
+  "tell": [
+   "It is called fool's gold because it looks like gold. Gold is softer and much heavier, it is malleable, and its streak is yellow. Chalcopyrite is softer (a knife scratches it), its colour is deeper with a green tinge, and it takes on iridescent colours. Marcasite is close to it in composition, and only the crystal form or an analysis tells them apart. Weathered, it leaves brown rusty stains of iron oxides."
+  ],
+  "where": [
+   "It is common in quartz veins and in coal and shale, according to the library's records."
+  ],
+  "use": [
+   "A source of sulfur and sulfuric acid, and it was once used to strike a fire. It may carry a trace of gold. Its weathering produces acid that can pollute water."
+  ]
+ },
+ "chalcopyrite": {
+  "made": [
+   "Chalcopyrite is the sulfide of iron and copper (CuFeS₂), and it is the most important ore of copper in the world. It forms in hot veins and in the rocks around intrusions, and pyrite and quartz accompany it."
+  ],
+  "hand": [
+   "Its colour is a deeper brass yellow than pyrite, with a green tinge, and its surface takes on iridescent blue and green colours through oxidation. It most often occurs as masses, rarely as crystals. Its hardness is 3.5 to 4, so a knife scratches it easily; its streak is greenish black, and it is brittle."
+  ],
+  "tell": [
+   "Pyrite is harder and paler, and a knife does not scratch it easily. Gold is malleable and its streak is yellow. If green or blue appears on its surface, that is usually malachite and azurite produced by its oxidation, and it is a useful sign that the mineral is there."
+  ],
+  "where": [
+   "In the field, pyrite, malachite, azurite and quartz accompany it."
+  ],
+  "use": [
+   "The main ore of copper."
+  ]
+ },
+ "arsenopyrite": {
+  "made": [
+   "Arsenopyrite is the sulfide of iron and arsenic (FeAsS), the most important ore of arsenic. It forms in hot veins and in metamorphic rocks, and it often accompanies gold and the ores of tin and tungsten."
+  ],
+  "hand": [
+   "Its colour is silver white to steel grey and its lustre is metallic, and its crystals are striated prisms. Its hardness is between 5.5 and 6, and it is heavy (about 6). Struck or heated it gives off a smell like garlic, and that is its distinguishing mark. It is toxic, so it is not broken, crushed or heated in a closed place, and the hands are washed after touching it."
+  ],
+  "tell": [
+   "Pyrite is yellow. Galena is softer, lead grey, and its cleavage is cubic. Stibnite tends to long blades and is softer. In the field the eye alone finds it hard to be certain, and the garlic smell on striking plus the shape of the crystals are the better guide."
+  ],
+  "where": [
+   "The library records it in association with gold in quartz veins in the Eastern Desert."
+  ],
+  "use": [
+   "A source of arsenic, and a guide in prospecting for gold. Arsenic is toxic, so its use is limited and restricted."
+  ]
+ },
+ "galena": {
+  "made": [
+   "Galena is lead sulfide (PbS), the primary ore of lead. It forms in hot veins and in limestones, and sphalerite, fluorite and barite often accompany it; it may also carry some silver."
+  ],
+  "hand": [
+   "Its colour is shiny lead grey. It is marked by its perfect cubic cleavage: it breaks into small cubes with smooth faces at right angles. It is very heavy (about 7.5) and soft (hardness about 2.5), so a coin scratches it, and its streak is dark grey."
+  ],
+  "tell": [
+   "Its great weight separates it from any other grey mineral. Sphalerite is resinous and brown. Arsenopyrite is lighter and harder and smells of garlic. Graphite writes on paper and its cleavage is flaky. Galena breaks into flat cubes, and that is its clearest mark. Lead is toxic, so wash your hands after touching it."
+  ],
+  "where": [
+   "It occurs with sphalerite in the same veins, according to the library's records."
+  ],
+  "use": [
+   "The main ore of lead: batteries and radiation shielding, and it is a source of silver."
+  ]
+ },
+ "sphalerite": {
+  "made": [
+   "Sphalerite is zinc sulfide (ZnS), the main ore of zinc. It forms in hot veins and in limestones, and it usually accompanies galena in the same vein."
+  ],
+  "hand": [
+   "Its colour is honey brown, yellow, red or black (the iron-rich kind), and its lustre is resinous, tending to adamantine. It has perfect cleavage in six directions, so breaking it shows many shiny faces at many angles. Its hardness is between 3.5 and 4, and its streak is white to pale yellow or brown."
+  ],
+  "tell": [
+   "Galena is metallic grey, heavier, and its streak is grey. Cassiterite is heavier and harder. Garnet is harder (it scratches glass) and has no cleavage. Wolframite is heavier and its crystals are blades. Its pale streak together with its resinous lustre is its best mark."
+  ],
+  "where": [
+   "It accompanies galena in the same vein, according to the library's records."
+  ],
+  "use": [
+   "The main ore of zinc: galvanising and alloys such as brass."
+  ]
+ },
+ "hematite": {
+  "made": [
+   "Hematite is the ferric oxide (Fe₂O₃), the most important and the most widespread of the iron ores. It forms in sedimentary, metamorphic and volcanic rocks and by the weathering of iron minerals, and it gives rocks and soil their red colour."
+  ],
+  "hand": [
+   "It appears in two forms: steel grey and shiny in crystals (specular hematite), and earthy red brown in masses and in soil. Its decisive mark is that its streak is red to reddish brown whatever the colour of the specimen. Its hardness is between 5 and 6.5 and it is heavy (about 5.2), and it is drawn to a magnet only very weakly."
+  ],
+  "tell": [
+   "Magnetite is black, it is pulled strongly by a magnet, and its streak is black. Goethite and limonite have a yellow brown streak. Ilmenite is black and its streak is darker. Graphite is softer and writes on paper."
+  ],
+  "where": [
+   "The library records it in association with the iron ores at Aswan and the Bahariya Oases."
+  ],
+  "use": [
+   "The main ore of iron and steel, and a red pigment (red ochre)."
+  ]
+ },
+ "magnetite": {
+  "made": [
+   "Magnetite is magnetic iron oxide (Fe₃O₄), one of the richest iron ores. It occurs as an accessory mineral in many igneous and metamorphic rocks, as large masses in iron deposits, and as black grains in beach sand."
+  ],
+  "hand": [
+   "It is black with a metallic to dull lustre, and its crystals are most often octahedral. It is the most strongly magnetic of the common minerals, and that is a decisive test; its streak is black. Its hardness is between 5.5 and 6.5 and its specific gravity about 5.2."
+  ],
+  "tell": [
+   "Black hematite has a red streak and is not strongly magnetic. Ilmenite and chromite are only weakly magnetic, and the eye does not separate them from it, so rely on the magnet and on the streak. Black tourmaline has lengthwise lines and is not magnetic."
+  ],
+  "where": [
+   "It occurs as grains in basic igneous rocks such as much of the gabbro and basalt."
+  ],
+  "use": [
+   "An ore of iron, and it is used in magnetic separation and in making some pigments."
+  ]
+ },
+ "goethite": {
+  "made": [
+   "Goethite is hydrous iron oxide (FeO(OH)). It forms by the weathering of iron minerals, so it is one of the components of yellow, brown and red soils and of rusty iron ores, and it is deposited from swamp water."
+  ],
+  "hand": [
+   "Its colour is yellowish brown to dark brown. It occurs as earthy masses or as crusts with a kidney-shaped surface or fine fibres with a silky lustre. Its hardness is 5 to 5.5 and it is relatively heavy (3.8 to 4.3). Its streak is yellowish brown, and it is not drawn to a magnet."
+  ],
+  "tell": [
+   "In practice the eye cannot separate it from limonite, since limonite is a field name for a mixture in which goethite dominates. Hematite has a red streak. Magnetite is black and magnetic. Yellow ochre is earthy and softer. Most likely any yellow brown rust is from this family and cannot be named precisely without an analysis."
+  ],
+  "where": [
+   "It forms in the weathering zone above iron ores and sulfides."
+  ],
+  "use": [
+   "An ore of iron, and a yellow and brown pigment (ochre)."
+  ]
+ },
+ "limonite": {
+  "made": [
+   "Limonite is not a single mineral in the strict sense, but a field name for a mixture of non-crystalline hydrous iron oxides in which goethite dominates. It forms by the weathering of rocks rich in iron, so it is the natural rust that stains rocks."
+  ],
+  "hand": [
+   "Its colour is yellow brown to rusty brown. It is earthy and relatively soft, light compared with hematite, its streak is yellow brown, and it is not drawn to a magnet. It occurs as earthy masses and as layers that coat rocks and fill their cracks."
+  ],
+  "tell": [
+   "It is as close to goethite as anything, and the eye cannot tell the two apart. Hematite has a red streak. It cannot be counted a mineral that can be identified by sight alone, which is why its name serves a look and not a mineral."
+  ],
+  "where": [
+   "It appears wherever iron-rich rocks or minerals have been weathered, as rusty stains on rock surfaces."
+  ],
+  "use": [
+   "A pigment (yellow ochre), and a secondary iron ore."
+  ]
+ },
+ "ilmenite": {
+  "made": [
+   "Ilmenite is the oxide of iron and titanium (FeTiO₃), the most important ore of titanium. It occurs as an accessory mineral in basic igneous rocks, and it gathers as black grains in heavy beach sands."
+  ],
+  "hand": [
+   "It is black with a submetallic lustre, in masses and grains. Its hardness is between 5 and 6 and its specific gravity about 4.7. Its pull to a magnet is weak, and its streak is black to reddish brown."
+  ],
+  "tell": [
+   "Here we say it plainly: ilmenite, magnetite, chromite and black tourmaline can look alike to the eye. Magnetite is pulled strongly by a magnet. Chromite has a brown streak. Hematite has a red streak. Certainty about ilmenite needs a microscope or an analysis."
+  ],
+  "where": [
+   "It gathers in heavy black beach sands."
+  ],
+  "use": [
+   "The main ore of titanium dioxide, used as a white pigment in paints and paper, and of titanium metal."
+  ]
+ },
+ "chromite": {
+  "made": [
+   "Chromite is the oxide of iron and chromium (FeCr₂O₄), the only important ore of chromium. It crystallises early from magmas rich in magnesium, so it occurs as grains and layers in peridotite and dunite, and it remains in the serpentinite that forms from them."
+  ],
+  "hand": [
+   "Black to dark brown, with a submetallic lustre, as grains and masses. Its streak is dark brown, its hardness about 5.5 and it is heavy (about 4.6). Its pull to a magnet is weak."
+  ],
+  "tell": [
+   "It resembles magnetite, ilmenite and black tourmaline, and the eye alone does not settle it. Magnetite pulls a magnet strongly. The dark brown streak is a good sign. The strongest evidence is where it sits: black grains in olive green peridotite or serpentinite."
+  ],
+  "where": [
+   "It occurs in serpentine and olivine rocks, according to the library's records."
+  ],
+  "use": [
+   "Chromium for stainless steel, for plating metals, and for refractories."
+  ]
+ },
+ "cassiterite": {
+  "made": [
+   "Cassiterite is tin oxide (SnO₂), the main ore of tin. It forms in veins associated with granite and in pegmatites, and it is released by weathering because it resists it, so it gathers in river deposits."
+  ],
+  "hand": [
+   "Dark brown to black, sometimes honey yellow, with an adamantine or glassy lustre. Its crystals are short prisms or grains. It is very heavy (about 7) and hard (6 to 7), its streak is white to pale brown, and it is not drawn to a magnet."
+  ],
+  "tell": [
+   "Wolframite is darker, it has cleavage, and its streak is brown. Sphalerite is softer and has cleavage. Garnet is lighter. Its unexpected weight in a small dark grain, its hardness and the absence of cleavage are the clearest things about it."
+  ],
+  "where": [
+   "It occurs in mesothermal to hypothermal veins and in greisen, in granite and granitic pegmatite and rhyolite, rarely in contact metamorphic deposits, and in large placers."
+  ],
+  "use": [
+   "The main ore of tin: soldering metals, coating cans, and bronze."
+  ]
+ },
+ "corundum": {
+  "made": [
+   "Corundum is aluminium oxide (Al₂O₃), the second hardest natural mineral after diamond. It forms in silica-poor metamorphic rocks and in some igneous rocks, and it resists weathering, so it gathers in sands and gravels."
+  ],
+  "hand": [
+   "Its crystals are barrel-shaped or hexagonal prisms, and its colour is grey, brown, blue, red or pink. Red is ruby, and the other transparent colours are called sapphire. Its hardness is 9: it scratches quartz and topaz easily, and only diamond scratches it. Its specific gravity is about 4, so it is heavier than quartz."
+  ],
+  "tell": [
+   "Quartz is lighter and softer (7), its crystals are prismatic and its fracture is conchoidal. Beryl and topaz are softer (8 and 7.5), and topaz has cleavage. Anything that scratches quartz easily is a candidate for corundum, but settling it needs test minerals or instruments."
+  ],
+  "where": [
+   "It occurs in metamorphic rocks and in river deposits."
+  ],
+  "use": [
+   "Gemstones (ruby and sapphire), abrasives (emery), and watch stones."
+  ]
+ },
+ "calcite": {
+  "made": [
+   "Calcite is calcium carbonate (CaCO₃), the main component of limestone, chalk and marble. It is deposited in seas, caves and springs, and in veins, and marine creatures build it into their shells and skeletons."
+  ],
+  "hand": [
+   "Its colour is white, colourless, yellow or brown, and it may be transparent. Its hardness is 3, so a coin scratches it, and its rhombohedral cleavage is perfect in three directions: it breaks into rhombs (oblique-angled) with smooth shiny faces. Its streak is white. It fizzes strongly with dilute acid, vinegar gives it light bubbles, and they increase on powder."
+  ],
+  "tell": [
+   "Quartz is harder (7) and does not fizz. Gypsum is softer, a fingernail scratches it, and it does not fizz. Halite tastes salty. Dolomite fizzes slowly unless it is crushed. Aragonite looks like it but has different shapes and a slightly higher density. Test the fizzing before anything else."
+  ],
+  "where": [
+   "A major rock-forming mineral. It occurs in limestone, marble and chalk, it is a common cement in clastic sedimentary rocks, and it is a gangue mineral in hydrothermal veins. It also occurs in alkaline to mafic igneous rocks, and it is common as cave deposits (speleothems)."
+  ],
+  "use": [
+   "Cement and lime, building, agriculture (soil amendment), and the glass and paper industries."
+  ]
+ },
+ "dolomite": {
+  "made": [
+   "Dolomite is the double carbonate of calcium and magnesium, CaMg(CO₃)₂. It forms mostly by the alteration of limestone when water rich in magnesium replaces part of the calcium, and it is also deposited directly in shallow marine settings and sabkhas, and in hydrothermal veins."
+  ],
+  "hand": [
+   "Its colour is white, grey or pale pink, and its lustre is glassy to pearly. Its crystals are rhombohedral and their faces are often slightly curved like a saddle, and its cleavage is perfect rhombohedral. Its hardness is between 3.5 and 4, and its specific gravity about 2.85 to 2.95. In rock it shows sugary grains."
+  ],
+  "tell": [
+   "The mineral it is most often confused with is calcite. The practical difference is that calcite fizzes strongly with a drop of cold dilute acid, while dolomite barely reacts unless it is crushed or the acid is heated. Dolomite is also slightly harder. It resembles magnesite and siderite, but siderite is brown and heavy, and magnesite reacts only with hot acid and is mostly white and massive."
+  ],
+  "where": [
+   "It occurs in carbonate sedimentary rocks, it is the main component of the rock dolostone, and it accompanies limestone over wide areas."
+  ],
+  "use": [
+   "It is used as aggregate in building and roads, as a raw material for magnesium, as a flux in smelting, and in the glass and ceramic industries and in soil improvement."
+  ]
+ },
+ "malachite": {
+  "made": [
+   "Malachite is a basic hydrous copper carbonate, Cu₂CO₃(OH)₂. It forms in the oxidised zone above copper deposits, when meteoric water rich in carbon dioxide dissolves copper sulfide ores and deposits them again."
+  ],
+  "hand": [
+   "Its colour is bright green to dark green, and it very often shows concentric green bands in successive shades. Its form is kidney-shaped, botryoidal or fibrous, and it is sometimes a thin crust on rock or an earthy coating. Its lustre is silky in the fibres and dull in the masses. Its hardness is 3.5 to 4 and its specific gravity about 3.9 to 4.1, and its streak is pale green."
+  ],
+  "tell": [
+   "The green colour together with fizzing in acid points strongly to it. It resembles chrysocolla and turquoise, but chrysocolla is lighter, does not fizz, is less hard and has an earthy form, and turquoise is harder and does not fizz. Azurite is blue, often accompanies it, and turns into malachite with time. Green in rock alone may be epidote or chlorite, and those do not fizz."
+  ],
+  "where": [
+   "A common secondary mineral that forms in the oxidised zone of copper deposits, and it may be a local ore of copper."
+  ],
+  "use": [
+   "A secondary ore of copper, a decorative stone that is polished and carved, and an old green pigment once it is ground."
+  ]
+ },
+ "azurite": {
+  "made": [
+   "Azurite is a basic copper carbonate, Cu₃(CO₃)₂(OH)₂. It forms like malachite in the oxidised zone of copper, but under conditions where the carbon dioxide pressure is higher."
+  ],
+  "hand": [
+   "Its colour is deep blue tending to sky blue, and its lustre is glassy. It appears as small crystals or as masses or spheres. Its hardness is 3.5 to 4 and its specific gravity 3.7 to 3.9, and its streak is pale blue. It cleaves clearly."
+  ],
+  "tell": [
+   "The dark blue colour with fizzing in acid distinguishes it. Turquoise is paler and harder and does not fizz, chrysocolla does not fizz, and sodalite and other blue ornamental stones do not fizz. It turns into green malachite, so a specimen is sometimes seen half blue and half green."
+  ],
+  "where": [
+   "It occurs with malachite in the oxidised zones of copper deposits."
+  ],
+  "use": [
+   "A secondary ore of copper, an ornamental stone, and an old blue pigment."
+  ]
+ },
+ "cerussite": {
+  "made": [
+   "Cerussite is lead carbonate, PbCO₃. It forms in the oxidised zone of lead deposits when galena reacts with water carrying carbon dioxide."
+  ],
+  "hand": [
+   "Its colour is white, grey or colourless, and its lustre is adamantine to glassy or resinous. Its crystals are mostly tabular or acicular, and they may twin in a star shape. Its hardness is 3 to 3.5 and its specific gravity about 6.5 to 6.6, and its streak is white."
+  ],
+  "tell": [
+   "Its great weight against its pale look is the most important mark separating it from calcite and barite. Calcite is lighter and fizzes strongly, and barite is lighter than cerussite and does not fizz. Cerussite reacts weakly with acid. It contains lead, so the hands are washed after touching it."
+  ],
+  "where": [
+   "It occurs in the oxidised zones of lead deposits, often with galena."
+  ],
+  "use": [
+   "An ore of lead. It was once used as a white pigment, and that stopped because of its toxicity."
+  ]
+ },
+ "magnesite": {
+  "made": [
+   "Magnesite is magnesium carbonate, MgCO₃. It forms when rocks rich in magnesium, such as ultrabasic rocks and serpentinite, react with water carrying carbon dioxide, and it also forms in evaporite deposits."
+  ],
+  "hand": [
+   "White, grey or beige masses, fine grained and looking like unglazed porcelain in some kinds, or coarsely crystalline. Its lustre is glassy or dull. Its hardness is 3.5 to 4.5 and its specific gravity 2.9 to 3.1, and its streak is white. It is slightly heavier than dolomite (3.0 against 2.85), a difference the hand feels when the two are compared."
+  ],
+  "tell": [
+   "The eye finds it hard to separate from dolomite and calcite. Calcite fizzes strongly with cold acid and dolomite fizzes slowly, while magnesite barely reacts except with hot acid or when powdered. It resembles chert and fine limestone, but it is heavier and harder than limestone."
+  ],
+  "where": [
+   "It occurs in metamorphosed ultrabasic rocks and around serpentinite, and with talc."
+  ],
+  "use": [
+   "An ore of magnesium, and it goes into refractory bricks and special cements."
+  ]
+ },
+ "siderite": {
+  "made": [
+   "Siderite is iron(II) carbonate, FeCO₃. It forms in deposits rich in iron, in hydrothermal veins and in low-oxygen settings of deposition, and it turns into goethite and hematite through oxidation."
+  ],
+  "hand": [
+   "Its colour is pale brown to dark brown or yellowish grey, and its lustre is glassy to pearly. Its crystals are rhombohedral with slightly curved faces, and it may be massive and granular. Its hardness is 3.5 to 4.25 and its specific gravity about 3.9 to 4.0, and its streak is white."
+  ],
+  "tell": [
+   "It is heavier than dolomite and calcite and it is brown, and it is often coated with a rusty brown film. Calcite fizzes strongly and siderite weakly. Once its surface has oxidised it resembles goethite and limonite, but the fresh core of the specimen reacts with warm acid and the rest does not."
+  ],
+  "where": [
+   "It occurs in sedimentary iron deposits and in hydrothermal veins."
+  ],
+  "use": [
+   "An ore of iron."
+  ]
+ },
+ "gypsum": {
+  "made": [
+   "Gypsum is hydrous calcium sulfate, CaSO₄·2H₂O. It is deposited when salt water evaporates in lakes, sabkhas and closed marine basins, and it also forms by the hydration of anhydrite."
+  ],
+  "hand": [
+   "It is so soft that a fingernail scratches it: its hardness is 2 and its specific gravity about 2.3. Its colour is white, colourless, grey or pink. It has three common forms: selenite as transparent arrow-shaped crystals or sheets, alabaster as fine white masses, and fibrous gypsum with parallel silky fibres. Its sheets part easily, and they are flexible but do not spring back."
+  ],
+  "tell": [
+   "A fingernail scratches it and does not scratch calcite, and it does not fizz with acid: those are the two easiest tests. Anhydrite is harder (3.5) and heavier. Halite tastes salty. Talc is felt by its soapy touch and does not part into transparent sheets."
+  ],
+  "where": [
+   "It occurs in coastal sabkhas and evaporite basins in the Red Sea region and the desert oases, according to the library's records."
+  ],
+  "use": [
+   "It is used in plaster, building gypsum and gypsum boards, in cement as a setting regulator, in fertilisers, and for medical casts."
+  ]
+ },
+ "anhydrite": {
+  "made": [
+   "Anhydrite is calcium sulfate without water, CaSO₄. It is deposited with gypsum and halite in evaporite basins, and it forms at greater depths or at higher temperatures than gypsum."
+  ],
+  "hand": [
+   "Its colour is white, grey or pale bluish, and its lustre is glassy to pearly. It has three cleavages at almost right angles, so it breaks into nearly cubic pieces. Its hardness is 3.5 and its specific gravity about 2.9 to 3.0."
+  ],
+  "tell": [
+   "It is harder than gypsum, so a fingernail does not scratch it, but it does not fizz with acid the way calcite does. It is heavier than gypsum. Barite is much heavier than it. Exposed to damp, its surface turns into a white earthy gypsum."
+  ],
+  "where": [
+   "It occurs with gypsum and halite in evaporite deposits."
+  ],
+  "use": [
+   "It is used in cement, as a material for making sulfuric acid and in fertilisers, and sometimes as an ornamental stone."
+  ]
+ },
+ "barite": {
+  "made": [
+   "Barite is barium sulfate, BaSO₄. It forms in hydrothermal veins, in limestone deposits, and as residual masses after the weathering of rocks."
+  ],
+  "hand": [
+   "Its colour is white, colourless, pale blue or yellow. Its crystals are tabular, or take the form of a desert rose in some settings. Its lustre is glassy to pearly. Its hardness is 3 to 3.5, and its specific gravity 4.4 to 4.5, so it feels heavy in the hand."
+  ],
+  "tell": [
+   "Weight is the first mark: calcite, gypsum and fluorite are lighter than it, and cerussite is heavier. It does not fizz with acid, which separates it from calcite and dolomite, and it is softer than fluorite and does not carry its octahedral cleavage. It accompanies galena and fluorite."
+  ],
+  "where": [
+   "It occurs in hydrothermal veins and with limestone and in deposits."
+  ],
+  "use": [
+   "It is used in drilling mud, as a filler in paints and plastics, and in medical radiography (as pure pharmaceutical barium sulfate)."
+  ]
+ },
+ "halite": {
+  "made": [
+   "Halite is sodium chloride, NaCl. It is deposited when sea water or the water of salt lakes evaporates to saturation, forming thick salt beds."
+  ],
+  "hand": [
+   "Its crystals are cubic, colourless or white, and they may be pink or blue from impurities. Its lustre is glassy. Its hardness is 2 to 2.5 and its specific gravity about 2.1 to 2.2. It has three cleavages at right angles that give cubic pieces, and it dissolves in water."
+  ],
+  "tell": [
+   "The salty taste is the decisive test, though it is only tried once the specimen is known to be harmless. It resembles gypsum and calcite, but those have no taste and do not dissolve easily. Sylvite (potassium chloride) tastes bitter."
+  ],
+  "where": [
+   "It occurs in coastal sabkhas, salt lakes and desert depressions, according to the library's records."
+  ],
+  "use": [
+   "Table salt, a raw material for the chemical industries, melting ice, and preserving food."
+  ]
+ },
+ "fluorite": {
+  "made": [
+   "Fluorite is calcium fluoride, CaF₂. It forms in hydrothermal veins, in cavities in limestone and dolomite, and in late-crystallising granitic rocks."
+  ],
+  "hand": [
+   "Its colours are many: green, violet, blue, yellow and pink, and it may be colourless, and often more than one colour shows in a single crystal. Its crystals are cubic or octahedral and its lustre is glassy. Its hardness is 4 and its specific gravity 3.1 to 3.25. It has four octahedral cleavages that give pieces with triangular faces. Some specimens glow under ultraviolet light."
+  ],
+  "tell": [
+   "Its octahedral cleavage and its colour separate it from quartz, which scratches glass while fluorite does not. It is harder than halite and calcite, and it does not fizz with acid the way calcite does. It resembles amethyst in its violet colour, but amethyst is harder and does not cleave."
+  ],
+  "where": [
+   "It occurs in hydrothermal veins and in limestone, and it often accompanies barite and galena."
+  ],
+  "use": [
+   "It is used as a flux in steel and aluminium, hydrofluoric acid and fluorine are extracted from it, and it is made into ornamental stone and special lenses."
+  ]
+ },
+ "quartz": {
+  "made": [
+   "Quartz is silicon dioxide, SiO₂. It crystallises from magma in acid igneous rocks, it is deposited from hot solutions in veins, and it remains after the weathering of rocks to make up most of the world's sand."
+  ],
+  "hand": [
+   "Milky white, colourless, grey, brown (smoky quartz), pink, or violet (amethyst). Its crystals are hexagonal prisms with pointed ends, or it is massive in veins. Its lustre is glassy, its fracture is conchoidal and it does not cleave. Its hardness is 7 and its specific gravity about 2.65."
+  ],
+  "tell": [
+   "It scratches glass and a knife does not scratch it, which separates it from calcite and feldspar. Feldspar has cleavage with flat shiny faces and quartz does not. It does not fizz with acid the way calcite does. It resembles beryl and topaz, but topaz is harder (8) and heavier with a perfect basal cleavage, and beryl is slightly harder (7.5 to 8) with heavier crystals."
+  ],
+  "where": [
+   "It occurs in most kinds of rock: granite, gneiss, sand and quartzite, and in veins, and it is the most famous host of the gold veins in the Eastern Desert, according to the library's records."
+  ],
+  "use": [
+   "It is used in glassmaking, in silicon and electronics, in abrasive powders, as a building material, and in jewellery (amethyst, citrine and others)."
+  ]
+ },
+ "orthoclase": {
+  "made": [
+   "Orthoclase is potassium feldspar, KAlSi₃O₈. It crystallises from magma rich in silica and potassium in granite, syenite and rhyolite, and it also occurs in metamorphic rocks and in feldspathic sand."
+  ],
+  "hand": [
+   "Its colour is white, pink, flesh red or grey, and its lustre is glassy to pearly on the cleavage faces. Its crystals are short prisms. It has two perfect cleavages that meet at almost a right angle, so broken faces look flat and shiny. Its hardness is 6 and its specific gravity 2.5 to 2.6."
+  ],
+  "tell": [
+   "It differs from quartz by the flat shiny cleavage, since quartz has a conchoidal fracture, does not cleave, and is harder. It differs from plagioclase in that plagioclase shows fine parallel lines (twinning) on one of its cleavage faces and orthoclase does not. A pink colour points towards potassium feldspar, but it is not conclusive. It does not fizz with acid, which separates it from calcite."
+  ],
+  "where": [
+   "It occurs in acid igneous rocks such as granite and syenite, and in gneiss and feldspathic sands."
+  ],
+  "use": [
+   "It is used in glass, pottery and porcelain, as a filler, and in some fertilisers."
+  ]
+ },
+ "plagioclase": {
+  "made": [
+   "Plagioclase is a series of feldspars running between sodium feldspar (albite) and calcium feldspar (anorthite), with the general formula (Na,Ca)Al(Si,Al)Si₂O₈. It crystallises from magma, so the sodium end is common in acid rocks and the calcium end in basic rocks such as basalt and gabbro."
+  ],
+  "hand": [
+   "Its colour is white, grey or bluish, and its lustre is glassy. It has two perfect cleavages that meet at close to a right angle. Its most important mark is fine parallel lines on one of the two cleavage faces, which come from repeated twinning. Its hardness is 6 to 6.5 and its specific gravity 2.6 to 2.8."
+  ],
+  "tell": [
+   "The parallel lines separate it from orthoclase, though they do not always show on small specimens. Colour alone does not settle it, and the intermediate members cannot be separated by eye. Quartz does not cleave and carries no lines, and neither of them fizzes with acid."
+  ],
+  "where": [
+   "It occurs in most igneous rocks, most abundantly in basic and intermediate rocks such as basalt, gabbro, andesite and diorite, and in smaller amounts in granite."
+  ],
+  "use": [
+   "It is used in pottery and glass, and it goes into aggregate and building stone within the rocks that carry it."
+  ]
+ },
+ "muscovite": {
+  "made": [
+   "Muscovite is a potassium mica rich in aluminium, KAl₂(AlSi₃O₁₀)(OH)₂. It crystallises in granite and pegmatite, and it forms by metamorphism in schist and gneiss."
+  ],
+  "hand": [
+   "Flakes that are transparent to translucent, white silver, pale yellow or colourless, with a pearly to silky lustre. A fingernail parts them easily into thin flexible sheets that spring back when bent. Its hardness is 2 to 2.5 and its specific gravity 2.7 to 3.0."
+  ],
+  "tell": [
+   "The flexibility of the flakes and their basal cleavage separate it from talc and gypsum: gypsum sheets are flexible but do not spring back, and talc has a soapy feel. Biotite is a dark black brown mica and muscovite is light. Chlorite is green and its flexibility does not spring back."
+  ],
+  "where": [
+   "It occurs in granite, pegmatite, schist and gneiss."
+  ],
+  "use": [
+   "It is used in electrical insulation, coatings and paints, and in cosmetics (for the shimmer), and as a filler."
+  ]
+ },
+ "biotite": {
+  "made": [
+   "Biotite is an iron magnesium mica, with the approximate formula K(Mg,Fe)₃AlSi₃O₁₀(OH)₂. It crystallises in igneous rocks such as granite and diorite, and it forms by metamorphism in schist and gneiss. Biotite is a name for a series within the mica group and not a single species in the classification of the International Mineralogical Association."
+  ],
+  "hand": [
+   "Flakes that are black, dark brown or dark green, with a lustre from glassy to pearly. A fingernail parts them into flexible sheets that spring back. Its hardness is 2.5 to 3 and its specific gravity 2.9 to 3.2. It is the mica that shines as black specks in granite."
+  ],
+  "tell": [
+   "The difference from muscovite is colour: black or brown against white silver. It differs from hornblende in that it parts into flexible sheets, while hornblende is prismatic and tough. Chlorite is green, softer and less flexible. Graphite is black and smears the fingers."
+  ],
+  "where": [
+   "It occurs in granite, diorite, schist and gneiss."
+  ],
+  "use": [
+   "Its industrial uses are limited, and it is sometimes used as a filler. Its presence in a rock is a sign of its composition and of when it crystallised."
+  ]
+ },
+ "hornblende": {
+  "made": [
+   "Hornblende is a group of amphiboles rich in calcium, magnesium and iron, with the approximate formula Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂. It crystallises from magma of intermediate composition, and it forms by metamorphism in amphibolite and gneiss."
+  ],
+  "hand": [
+   "Long or prismatic crystals that are black or dark green, with a glassy lustre. It has two cleavages at about 56° and 124°, which gives a rhombic cross-section. Its hardness is 5 to 6 and its specific gravity 3.1 to 3.4, and its streak is white grey."
+  ],
+  "tell": [
+   "The difference from augite is the cleavage angle: augite's cleavage meets at about 87° and 93° and its crystals are short and eight-sided, while hornblende's meets at about 56° and 124° and its crystals are longer. Biotite parts into flexible sheets. Tourmaline is harder (7) and its crystals have a triangular cross-section and are striated."
+  ],
+  "where": [
+   "It occurs in andesite, diorite, granodiorite, amphibolite and hornblende gneiss."
+  ],
+  "use": [
+   "It is not mined as an ore, but it is a main component of the rocks used as aggregate and building stone."
+  ]
+ },
+ "augite": {
+  "made": [
+   "Augite is a pyroxene rich in calcium, magnesium, iron and aluminium, with the approximate formula Ca(Mg,Fe,Al)(Si,Al)₂O₆. It crystallises from basic magma, and it is a main component of basalt and gabbro."
+  ],
+  "hand": [
+   "Short prismatic crystals with a nearly eight-sided cross-section, black or dark green, with a glassy lustre. Its cleavage runs in two directions meeting near 87° and 93°. Its hardness is 5.5 to 6 and its specific gravity 3.2 to 3.5."
+  ],
+  "tell": [
+   "Hornblende has longer crystals and a cleavage angle of about 120°. Olivine is olive green with no clear cleavage. Biotite is flaky and flexible. It accompanies plagioclase in gabbro and basalt, and that pairing is a good sign."
+  ],
+  "where": [
+   "It occurs in basalt, gabbro and other basic rocks."
+  ],
+  "use": [
+   "It is not used as an ore in itself, and it helps in understanding when basic rocks crystallised."
+  ]
+ },
+ "olivine": {
+  "made": [
+   "Olivine is a series of magnesium and iron silicates, with Mg₂SiO₄ at its magnesium end. It crystallises from magma rich in magnesium, it is the main component of peridotite, and it is a common component of basalt and gabbro. The formula given is that of forsterite, and the series runs to fayalite (Fe₂SiO₄), which is why the range of specific gravity is wide."
+  ],
+  "hand": [
+   "Grains with a glassy lustre, olive green or yellowish green, looking in the rock like green sugar grains. Its fracture is conchoidal and its cleavage is poor. Its hardness is 6.5 to 7, and its specific gravity varies with the iron content."
+  ],
+  "tell": [
+   "The olive green colour and the form of the grains distinguish it. Epidote is yellowish green but has clear cleavage and occurs in veins, and serpentine is finer and softer with a waxy feel. Augite is dark greenish black. It weathers easily to serpentine and iron oxides."
+  ],
+  "where": [
+   "It occurs in peridotite, basalt and gabbro, and it is among the most abundant minerals of the mantle."
+  ],
+  "use": [
+   "It is sometimes used in refractories and foundry sands, and the clear kinds are polished as gemstones (peridot)."
+  ]
+ },
+ "talc": {
+  "made": [
+   "Talc is hydrous magnesium silicate, Mg₃Si₄O₁₀(OH)₂. It forms by the metamorphism of rocks rich in magnesium such as serpentinite, and by the reaction of dolomite with silica-bearing solutions."
+  ],
+  "hand": [
+   "White, grey or pale green masses or flakes, with a pearly or greasy lustre. It is the first mineral on the Mohs scale: its hardness is 1, a fingernail scratches it and leaves a mark. Its feel is soapy, and its specific gravity is 2.7 to 2.8."
+  ],
+  "tell": [
+   "The soapy feel and the extreme softness distinguish it. Gypsum is soft but its feel is not greasy and it forms transparent sheets. Serpentine is harder and waxy. Kaolinite is earthy and sticks to the tongue. Muscovite gives flexible sheets that spring back."
+  ],
+  "where": [
+   "It occurs in metamorphic rocks rich in magnesium such as serpentinite, and with magnesite."
+  ],
+  "use": [
+   "It is used in cosmetic powders, paper, plastics, paints and pottery, and soapstone is carved from it."
+  ]
+ },
+ "kaolinite": {
+  "made": [
+   "Kaolinite is hydrous aluminium silicate, Al₂Si₂O₅(OH)₄. It forms by the weathering of feldspar and mica by acidic water, and by hydrothermal alteration, and it is the main component of kaolin clay."
+  ],
+  "hand": [
+   "Fine earthy masses that are white, yellowish or pale pink, with a dull earthy lustre. It is soft, it crumbles between the fingers, and it smells of clay when wetted. It sticks a little to the tongue. Its hardness is 2 to 2.5 and its specific gravity about 2.6."
+  ],
+  "tell": [
+   "It differs from gypsum in being earthy, forming neither sheets nor crystals, and from talc in not being soapy. It does not fizz with acid, which separates it from chalk and from fine limestone. The eye finds it hard to separate from other clays."
+  ],
+  "where": [
+   "It occurs in weathering soils above feldspathic rocks and in clay deposits."
+  ],
+  "use": [
+   "It is used in pottery, porcelain, paper, rubber and paints, and as a filler."
+  ]
+ },
+ "serpentine": {
+  "made": [
+   "Serpentine is a group of hydrous magnesium silicates, Mg₃Si₂O₅(OH)₄, formed when rocks rich in magnesium (ultrabasic) react with water, so olivine and pyroxene turn into serpentine. Its varieties include lizardite, chrysotile (asbestos) and antigorite."
+  ],
+  "hand": [
+   "Green masses in varying shades, often spotted or veined, with a waxy to silky lustre. Some varieties are fibrous. Its hardness is 2.5 to 4 and its specific gravity 2.5 to 2.7."
+  ],
+  "tell": [
+   "The spotted green colour and the waxy feel distinguish it. Olivine is harder and its grains are glassy. Talc is softer and soapy. Malachite is bright green and fizzes with acid, unlike serpentine. The fibrous variety may be asbestos, which harms the lung, so it is not broken and its dust is not breathed in."
+  ],
+  "where": [
+   "It occurs where ultrabasic rocks have been altered, and it makes up the rock serpentinite."
+  ],
+  "use": [
+   "An ornamental and carving stone, and a material for some refractories; the asbestos in it was used in the past and was then banned for its danger."
+  ]
+ },
+ "chlorite": {
+  "made": [
+   "Chlorite is a group of sheet silicates rich in magnesium, iron and aluminium. It forms by low-grade metamorphism of basic and clayey rocks, and by the breakdown of biotite, hornblende and augite. Chlorite is the name of a group and not a single species (the International Mineralogical Association has not counted it a species since 1998); its best known members are clinochlore and chamosite, and the formula given is approximate for the group."
+  ],
+  "hand": [
+   "Green flakes or scales that part into flexible sheets that do not spring back. Its lustre is glassy to pearly. Its hardness is 2 to 2.5 and its specific gravity 2.6 to 3.0. It gives the green colour to greenschist."
+  ],
+  "tell": [
+   "The green colour and the soft flakes separate it from muscovite and biotite. Its flexibility without springing back separates it from mica. Talc is soapy. Epidote is harder and does not flake."
+  ],
+  "where": [
+   "It occurs in greenschist, phyllite, slate and low-grade metamorphic rocks."
+  ],
+  "use": [
+   "It has no important industrial use, and its presence in a rock is evidence of the grade of metamorphism."
+  ]
+ },
+ "epidote": {
+  "made": [
+   "Epidote is a silicate of calcium, aluminium and iron, Ca₂(Al,Fe)₃(SiO₄)₃(OH). It forms by regional and contact metamorphism, and by hydrothermal alteration of minerals such as feldspar and hornblende."
+  ],
+  "hand": [
+   "Its colour is yellow green, olive green shading towards dark green, with a glassy lustre. Its crystals are prismatic and striated lengthwise, or it occurs as grains and masses. Its hardness is 6 to 7 and its specific gravity 3.3 to 3.5, and its streak is grey."
+  ],
+  "tell": [
+   "The oily yellow green colour distinguishes it. Olivine is olive green but occurs in quite different rocks and has no cleavage. Malachite fizzes with acid and its green is bright. Chlorite is soft. Hornblende is dark greenish black and less hard."
+  ],
+  "where": [
+   "It occurs in metamorphic rocks and in veins in altered igneous rocks, and it accompanies quartz."
+  ],
+  "use": [
+   "It is sometimes used as a rare gemstone, and its quality reflects the conditions in which its host rock formed."
+  ]
+ },
+ "garnet": {
+  "made": [
+   "Garnet is a group of silicates with the general formula X₃Y₂(SiO₄)₃. The common iron aluminium species, almandine Fe₃Al₂Si₃O₁₂, is what the library describes. It forms mainly by regional metamorphism of rocks rich in aluminium, and it may occur in some igneous rocks."
+  ],
+  "hand": [
+   "Crystals that are nearly round or twelve-sided (dodecahedral), dark red or reddish brown and sometimes black, with a glassy to resinous lustre. It has no cleavage, and its fracture is conchoidal or uneven. Its hardness is 6.5 to 7.5 and its specific gravity 4.0 to 4.3, and its streak is white. In schist and gneiss it shows as rounded red grains inside the paler rock."
+  ],
+  "tell": [
+   "Its crystal form and high hardness distinguish it, since it scratches glass. Olivine is green. Tourmaline is long, prismatic and striated. Hematite and the iron oxides are softer or have a red streak. Small red garnet pieces may look like ruby (corundum), but ruby is harder (9)."
+  ],
+  "where": [
+   "It occurs in schist, gneiss and some contact metamorphic rocks, and it survives in sand because of its hardness."
+  ],
+  "use": [
+   "It is used in abrasives, in water-jet cutting and in polishing glass, and as a gemstone."
+  ]
+ },
+ "tourmaline": {
+  "made": [
+   "Tourmaline is a group of complex boron silicates with no single formula, since it varies with iron, magnesium, lithium and aluminium. Its best known kind is the black one (schorl). It crystallises in pegmatite and granite, and it forms by metamorphism in schist. The formula given is that of ideal schorl, because tourmaline is a group and has no one formula."
+  ],
+  "hand": [
+   "Long prismatic crystals with a triangular cross-section and convex sides, their faces striated with lengthwise lines. Its colour is black in schorl, or green, pink, blue or several colours in one crystal. Its lustre is glassy and its fracture conchoidal, and it has no clear cleavage. Its hardness is 7 to 7.5 and its specific gravity 3.0 to 3.2."
+  ],
+  "tell": [
+   "The lengthwise lines and the triangular cross-section distinguish it. Black hornblende has a cleavage of 120° and is softer. Beryl is six-sided prismatic with no lines. Quartz is lighter and has no triangular lines. Its hardness means a knife does not scratch it."
+  ],
+  "where": [
+   "It occurs in pegmatite, granite and schist."
+  ],
+  "use": [
+   "It is used as a gemstone, and in some scientific instruments for its electrical properties."
+  ]
+ },
+ "beryl": {
+  "made": [
+   "Beryl is beryllium aluminium silicate, Be₃Al₂Si₆O₁₈. It crystallises mostly in granite pegmatite, and emerald (the green kind coloured by chromium or vanadium) occurs in metamorphic rocks and veins."
+  ],
+  "hand": [
+   "Six-sided prismatic crystals, sometimes very large, pale green or bluish green, pink, yellow or colourless, with a glassy lustre. It has no clear cleavage, and its fracture is conchoidal. Its hardness is 7.5 to 8 and its specific gravity 2.6 to 2.9."
+  ],
+  "tell": [
+   "It is slightly harder than quartz and its crystals are larger and a little heavier. Apatite is softer (5). Tourmaline is striated and triangular in section. Topaz has a perfect basal cleavage and a specific gravity of 3.4 to 3.6. Telling it from quartz needs a careful hardness test."
+  ],
+  "where": [
+   "It occurs in granite pegmatite, and emerald in metamorphic rocks and veins."
+  ],
+  "use": [
+   "An ore of beryllium, and used as a gemstone (emerald and aquamarine)."
+  ]
+ },
+ "topaz": {
+  "made": [
+   "Topaz is aluminium silicate carrying fluorine and hydroxyl, Al₂SiO₄(F,OH)₂. It forms in pegmatite veins and in fluorine-rich granite and rhyolite."
+  ],
+  "hand": [
+   "Prismatic crystals that are colourless, yellow, pale blue or pink, with a glassy lustre. It has a perfect basal cleavage giving a smooth surface. Its hardness is 8 and its specific gravity 3.4 to 3.6."
+  ],
+  "tell": [
+   "It scratches quartz and quartz does not scratch it, and that is the main difference; it also differs in the basal cleavage, which quartz does not have. It is heavier than quartz and beryl. Beryl has no cleavage."
+  ],
+  "where": [
+   "It occurs in pegmatite veins and with quartz and feldspar."
+  ],
+  "use": [
+   "It is used as a gemstone and as a polishing material for its hardness."
+  ]
+ },
+ "chrysocolla": {
+  "made": [
+   "Chrysocolla is a hydrous copper aluminium silicate, with the approximate formula (Cu,Al)₂H₂Si₂O₅(OH)₄·nH₂O. It forms in the oxidised zone of copper deposits, and it accompanies malachite and azurite."
+  ],
+  "hand": [
+   "Masses, crusts or kidney-shaped layers that are blue green or sky blue, with an earthy lustre, or glassy in the harder kinds. It is mostly brittle, its hardness is usually 2.5 to 3.5, and its specific gravity 2.0 to 2.4. It may be mixed with quartz, which makes it harder and less easily scratched."
+  ],
+  "tell": [
+   "It does not fizz with acid and malachite does, which is the quickest test. Turquoise is harder (5 to 6) and waxy. Azurite is darker, bluer and fizzes. It is often found mixed with malachite, so the mixture has to be judged."
+  ],
+  "where": [
+   "It occurs in the oxidised zones of copper deposits, with malachite."
+  ],
+  "use": [
+   "A secondary ore of copper, and an ornamental stone when mixed with silica."
+  ]
+ },
+ "turquoise": {
+  "made": [
+   "Turquoise is hydrous copper aluminium phosphate, CuAl₆(PO₄)₄(OH)₈·4H₂O. It forms in dry regions where meteoric water carrying copper reacts with rocks rich in aluminium and phosphorus."
+  ],
+  "hand": [
+   "Masses, veins or crusts that are sky blue or blue green, with a waxy to dull lustre. It is usually non-crystalline, and its fracture is conchoidal or earthy. Its hardness is 5 to 6 and its specific gravity 2.6 to 2.9. Dark veins of the host rock may show in it."
+  ],
+  "tell": [
+   "Its greater hardness and its lack of fizzing separate it from azurite and malachite. Chrysocolla is softer, lighter and lacks the waxy lustre. Much commercial turquoise is dyed or stabilised, and it cannot be known by eye alone."
+  ],
+  "where": [
+   "It occurs in dry regions within oxidised copper deposits, including Sinai according to the library's records."
+  ],
+  "use": [
+   "An ornamental stone and a jewellery stone since ancient times."
+  ]
+ },
+ "apatite": {
+  "made": [
+   "Apatite is calcium phosphate carrying fluorine, chlorine or hydroxyl, Ca₅(PO₄)₃(F,Cl,OH). It occurs as an accessory mineral in igneous rocks, it is the main component of sedimentary phosphate rock, and it is the material of the bones and teeth of vertebrates."
+  ],
+  "hand": [
+   "Six-sided prismatic crystals, green, blue, brown, purple or colourless, with a glassy to greasy lustre. In sedimentary rocks it shows as fine dark grains. Its hardness is 5 and its specific gravity 3.1 to 3.2."
+  ],
+  "tell": [
+   "It is softer than quartz and beryl, a knife scratches it with difficulty, and it reacts weakly with acid compared with calcite. Fluorite is softer and has an octahedral cleavage. Beryl is much harder. The eye sees no difference between its fluorine and hydroxyl kinds."
+  ],
+  "where": [
+   "It occurs in igneous rocks and with sedimentary phosphate rocks in Egypt according to the library's records."
+  ],
+  "use": [
+   "The main source of phosphate for fertilisers and the chemical industries."
+  ]
+ },
+ "wolframite": {
+  "made": [
+   "Wolframite is iron manganese tungstate, (Fe,Mn)WO₄. It forms in hydrothermal quartz veins associated with granite, often with cassiterite. The name denotes a series between ferberite FeWO₄ and hübnerite MnWO₄, and the formula given is for the series and not for a single species."
+  ],
+  "hand": [
+   "Bladed crystals or masses that are dark brown to black, with a submetallic to resinous lustre. It has a perfect cleavage in one direction. Its hardness is 4 to 4.5 and its specific gravity 7.1 to 7.5, and its streak is reddish brown to black."
+  ],
+  "tell": [
+   "Its great weight separates it from most dark minerals, but not from cassiterite (6.8 to 7.1), which occurs with it, so hardness separates them: cassiterite scratches glass (6 to 7) and wolframite does not (4 to 4.5). It differs from hematite (red streak), magnetite (magnetic) and chromite (dark brown streak). Cassiterite's streak is pale white. Sphalerite is much lighter."
+  ],
+  "where": [
+   "It occurs in quartz veins associated with granite rocks, with cassiterite."
+  ],
+  "use": [
+   "The main ore of tungsten, and it goes into hard steel, lamp filaments and cutting tools."
+  ]
+ },
+ "realgar": {
+  "made": [
+   "Realgar is arsenic sulphide, AsS. It forms in hot springs, around volcanic vents and in low-temperature hydrothermal veins, often with orpiment. Exposed to light it turns into an orange powder (pararealgar)."
+  ],
+  "hand": [
+   "Masses or prismatic crystals that are orange red, with a resinous to greasy lustre. It is very soft, its hardness is 1.5 to 2 and its specific gravity 3.5 to 3.6, and its streak is orange red. It crumbles under light over time."
+  ],
+  "tell": [
+   "The orange red colour together with the softness distinguishes it. Cinnabar (mercury sulphide) is also red but heavier (8) and its streak is red. Hematite has no orange streak. It is usually next to yellow orpiment. It is poisonous, so it is not rubbed or crushed and its dust is not breathed in, and the hands are washed after touching it."
+  ],
+  "where": [
+   "It occurs where arsenides have been deposited from hot water or volcanic gases, and in hydrothermal veins."
+  ],
+  "use": [
+   "An ore of arsenic. It was used as a pigment and as a poison in the past, and that is now abandoned for its toxicity."
+  ]
+ },
+ "orpiment": {
+  "made": [
+   "Orpiment is arsenic sulphide (As₂S₃). It usually forms in hot springs, around volcanic vents and in low-temperature hydrothermal veins, often with realgar, and it also forms by the breakdown of realgar."
+  ],
+  "hand": [
+   "Its colour is lemon yellow to golden yellow, and its lustre is resinous to pearly on cleavage surfaces. It is very soft (its hardness is between 1.5 and 2), and it parts into thin flexible sheets that bend but do not spring back. Its specific gravity is about 3.4 to 3.5, and its streak is pale yellow."
+  ],
+  "tell": [
+   "Sulphur is lighter and more brittle, and it burns with a blue flame easily. Yellow calcite fizzes with acid. Limonite is earthy and has no sheets. Gold is very heavy and malleable. Realgar is orange red and very often accompanies it, so seeing orange red beside yellow makes the case strong. It is poisonous, so it is not rubbed or crushed and its dust is not breathed in, and the hands are washed after touching it."
+  ],
+  "where": [
+   "It occurs where arsenides have been deposited from hot water or volcanic gases, and in hydrothermal veins beside realgar and calcite."
+  ],
+  "use": [
+   "An ore of arsenic, and a material of scientific importance as evidence of the conditions of hydrothermal deposition. Because of its toxicity it is not used as a pigment today."
+  ]
+ },
+ "gabbro": {
+  "made": [
+   "Gabbro is a plutonic igneous rock: its magma froze slowly deep in the Earth's crust, so the crystals had time to grow until they could be seen by eye. It is a basic rock, meaning low in silica, and it consists mainly of plagioclase rich in calcium and of pyroxene (usually augite); it may also carry olivine or hornblende, and opaque minerals such as magnetite and ilmenite.",
+   "In terms of composition it is the same rock that basalt is made of, but basalt cooled quickly at the surface and gabbro cooled slowly underground."
+  ],
+  "hand": [
+   "Its colour is dark grey to greenish black, and it is clearly heavier than granite. Its grains are medium to coarse, ranging from a few millimetres to more than a centimetre, interlocking and of similar size. The pale plagioclase crystals stand out in it, and their faces may shine when the specimen is tilted in the light, against the black or dark green pyroxene crystals.",
+   "Its fracture is rough, granular and uneven, it does not split into sheets, and its weathered outer surface tends towards brown. No grey glassy quartz grains appear in it, and that is one of the strongest signs that it is not granite."
+  ],
+  "tell": [
+   "The difference between it and basalt is only grain size: if you see the crystals it is gabbro, and if the surface is smooth and uniform it is basalt. The difference between it and diorite is the colour and the identity of the dark mineral: diorite is lighter on average and its dark mineral is hornblende, while gabbro is darker and its dark mineral is pyroxene, and this is not always settled by eye because the two grade into each other.",
+   "Peridotite, by contrast, is olive green and granular and almost free of pale feldspar, and granite is pale with visible quartz. If the dark specimen holds large pale patches it may be a rock intermediate between gabbro and diorite, since the names are conventional boundaries on a continuous series."
+  ],
+  "where": [
+   "Gabbro occurs in plutonic bodies, that is as a coarse-grained intrusive rock.",
+   "Gabbro is emplaced with diorite and granodiorite in batholiths of the Andean type."
+  ],
+  "use": [
+   "It is used as a paving and building stone and as aggregate for concrete and roads. The polished stone is sometimes sold commercially as \"black granite\" although it is not granite. Gabbro complexes and ophiolites may host chromite, copper and nickel ores."
+  ]
+ },
+ "gneiss": {
+  "made": [
+   "Gneiss is a high-grade metamorphic rock. It arises when a sedimentary or igneous rock, such as granite or quartz-rich clay, is subjected to heat of several hundred degrees and severe pressure deep in the crust. These conditions recrystallise the minerals and separate them into parallel layers.",
+   "It consists of quartz and the feldspars (orthoclase and plagioclase) in the pale bands, and of biotite and hornblende in the dark bands. It may carry garnet, muscovite or sillimanite depending on the parent rock and the intensity of metamorphism, and gneiss is often named after the mineral prominent in it, so one speaks of garnet gneiss and hornblende gneiss."
+  ],
+  "hand": [
+   "The first sign is the banding: alternating pale and dark lines, each from millimetres to centimetres thick, straight, wavy or folded. The grains are medium to coarse, and nearly every crystal can be seen. The rock is hard and heavy, it breaks into rough uneven blocks, and it may part a little along the bands but it does not divide into thin sheets.",
+   "The colour of the whole specimen follows its minerals: mottled grey in amphibole-rich gneiss, and white and pink in feldspar-rich gneiss."
+  ],
+  "tell": [
+   "Its nearest neighbour is schist. Schist is finer grained and richer in mica, so it divides easily into shiny sheets and its surface shines like silk. Gneiss has coarser bands and visible feldspar, so it breaks into blocks. There are grades between the two, and a rock combining both characters is called gneissic schist, and there is no harm in that.",
+   "It resembles granite when the bands are faint, and the difference is that the crystals of granite are distributed at random with no direction, while gneiss shows a clear direction even if with difficulty. Gneiss formed by the metamorphism of granite is called orthogneiss, and it can be hard to tell from a small specimen. It resembles amphibolite if it is dark, but amphibolite is almost pure amphibole with no dense pale bands."
+  ],
+  "where": [
+   "Hafafit and Meatiq are two gneiss complexes surrounded by younger rocks, of the metamorphic domes that the Najd shear zones raised to the surface; and Hafafit is the summit of five separate gneiss domes, not one dome.",
+   "Gneiss is common in the ancient crust of the continental shields."
+  ],
+  "use": [
+   "It is used as a building, paving and cladding stone and as aggregate. It was quarried at Gebel el-Asr in Lower Nubia, about 65 to 70 kilometres north-west of Abu Simbel, the site that George Murray named in 1939 \"Chephren's Quarry\" because the statues of Khafre were carved from its stone. The gneiss there is a hornblende plagioclase gneiss containing anorthositic varieties, known in the quarry literature as \"Chephren gneiss\", and Egyptologists formerly called it \"Chephren diorite\" before geologists classified it as gneiss.",
+   "Gneiss is also used as a building material, and one of its varieties is fasioli gneiss."
+  ]
+ },
+ "quartzite": {
+  "made": [
+   "Quartzite is a metamorphic rock that arises from sandstone rich in quartz. When the sandstone is buried deep, or heated, or silica seeps in between its grains, the grains become cemented until the rock is a single mass of interlocking quartz. Quartz in it usually exceeds ninety per cent, and the rest is iron oxides, mica and a few heavy minerals.",
+   "Some rocks called quartzite in the field are sandstone cemented by silica without true metamorphism, and the eye cannot tell the two apart; only the microscope can."
+  ],
+  "hand": [
+   "Its colour is white, grey, pink, red or brown, caused by iron impurities, and its lustre is glassy to sugary. The decisive sign is that it breaks across the grains and not around them, so the fracture surface is relatively smooth, conchoidal or splintery, and not rough like sand grains. It is very hard, it scratches glass and a knife does not scratch it, and it does not react with acid.",
+   "It may keep the trace of the bedding of the original sandstone or of ancient sand ripples."
+  ],
+  "tell": [
+   "The simplest test to tell it from sandstone: rub the specimen with a finger or with another stone, and grains fall from sandstone so that it feels like sandpaper, while no grain falls from quartzite and the grains themselves break. Chert is finer than that, no grains can be seen in it and its surface is waxy, while quartzite shows a sugary texture even if a fine one.",
+   "Vein quartz is usually a single blocky mass with no grains, while quartzite is packed with small grains. Marble is softer, a knife scratches it, and it fizzes with acid."
+  ],
+  "where": [
+   "It occurs in metamorphic belts among basement rocks. Egyptology calls sandstone silicified by silica \"quartzite\", and that is a sedimentary rock and not a metamorphic one. Gebel Ahmar near Cairo was its main source, but not the only one, since the quarries of the Aswan area at Gebel Gulab, Gebel Tingar and Wadi Abu Agag supplied monuments too.",
+   "Quartzite resists chemical weathering, so it stands as raised edges and hill tops in the landscape."
+  ],
+  "use": [
+   "Colossal statues and sarcophagi were carved from the red \"quartzite\" of ancient Egypt. Each of the two Colossi of Memnon was carved from a single block of quartzite, and heavy mineral analysis has established that its source was Gebel Ahmar (el-Gabal el-Ahmar) near Cairo and not Aswan. The restoration blocks that Septimius Severus added to the northern colossus, however, are sandstone, probably from the Aswan quarries. Quartzite today is used as aggregate, paving stone and a source of silica.",
+   "Quartzite is sold as a building and cladding stone, and it falls in the group that accounts for the last 19% by weight of the stone carved in the United States.",
+   "Quartzite together with sandstone supplies about 3% of the crushed stone produced in the United States."
+  ]
+ },
+ "serpentinite": {
+  "made": [
+   "Serpentinite is a metamorphic rock that arises from the mantle rocks rich in magnesium, that is peridotite and dunite, when water seeps into them and turns olivine and pyroxene into the serpentine minerals (lizardite, antigorite and chrysotile). This process is called serpentinisation, and it happens on the ocean floor and at plate margins.",
+   "Magnetite forms with it in small amounts, chromite remains from the original rock, and it may carry talc, magnesite or brucite."
+  ],
+  "hand": [
+   "Its colour is green in shades from pale to darkened green, often spotted or wavy, and white or pale green veins often cut it. Its slip surfaces are smooth and shiny as if polished. It is much softer than quartz, so a knife can scratch it, and it does not react with acid.",
+   "It may attract a magnet slightly because of the magnetite that formed in it. Its grains are very fine and cannot be seen by eye."
+  ],
+  "tell": [
+   "Fresh peridotite is olive green, granular and harder, and its olivine crystals shine glassily, while serpentinite is more uniform, finer and softer. Green marble (ophicalcite) can look very like it but fizzes with acid. The green chlorite and talc rocks are softer and more scaly. Dark green amphibolite is harder and shows amphibole crystals.",
+   "If the rock has fibrous veins, be careful: chrysotile is a kind of asbestos, so do not break the specimen or rub it in an enclosed place, and do not breathe its dust."
+  ],
+  "where": [
+   "The library records it in the ophiolite belts of the Eastern Desert, which are mostly cut into blocks and slices in a serpentinite melange, so the full ophiolite sequence does not appear.",
+   "Outcrops of serpentinite are few and isolated, appearing as small scattered bodies.",
+   "No ancient quarry is known for it except near Wadi Um Esh in the Eastern Desert, and it is probably Roman or older."
+  ],
+  "use": [
+   "What it was mostly used for in ancient Egypt was vessels and small statues, from the Predynastic period to the Old Kingdom and sometimes after it, and then scarabs and funerary statuettes (shabtis) from the New Kingdom to the Roman period. Beads of it are common in the Predynastic and First Dynasty periods more than in others, and amulets of it are known in museum collections from the same period. We say serpentinite because that is the name of the rock, while serpentine is the name of the mineral group, and \"serpentine\" is considered an incorrect name for the rock in the geological literature. It is carved today for the ease of cutting it, and the polished green stone is used for ornament.",
+   "Serpentinite was used as a decorative stone, and its most famous variety is verde antico: a breccia of serpentinite fragments, calcium-silicate schist and crystalline marble, bound by a matrix of lemon-green serpentinite and not by a carbonate material. It is a Greek stone from Larissa in Thessaly, and Corsi in the Latin sources calls it Marmor Atracium after the Thessalian city of Atrax."
+  ]
+ },
+ "andesite": {
+  "made": [
+   "Andesite is a volcanic rock of intermediate silica, that is between basalt and rhyolite. It cools at the surface or near it, so its minerals crystallise very small, while larger crystals may already have begun to grow at depth before the eruption, which produces a texture with a fine groundmass scattered with large crystals, called porphyritic.",
+   "It consists of plagioclase with hornblende or pyroxene or biotite, and its groundmass is fine-grained or glassy. Its plutonic equivalent is diorite."
+  ],
+  "hand": [
+   "Its colour is grey or greenish grey or purplish brown or nearly black. The groundmass is smooth and uniform and its grains cannot be seen, and larger crystals are scattered through it, such as white rectangular feldspar crystals, which may be very clear, or black hornblende crystals. Its fracture is uneven to conchoidal, and it is harder than a knife.",
+   "It may contain small gas bubbles if it was near the surface."
+  ],
+  "tell": [
+   "It is most often confused with hornfels, since both are dark, smooth and hard. The difference is that andesite has large crystals scattered in it while hornfels is uniform with no large crystals and is usually found near an igneous intrusion. Basalt is darker, heavier and has fewer visible crystals, diorite has all its crystals visible, and rhyolite is paler and pink.",
+   "The boundary between andesite, dacite and basalt is settled by the silica percentage in the laboratory and not by eye, so a field name is approximate."
+  ],
+  "where": [
+   "Andesite is characteristic of convergent plate margins.",
+   "Andesite is abundant in the Andes mountains, and its name is derived from them."
+  ],
+  "use": [
+   "Imperial porphyry was used, the purple porphyritic andesite-dacite known in the sources as porfido rosso antico, in imperial Roman columns and sarcophagi. It was quarried from Mons Porphyrites in Gebel Dokhan (Gebel Abu Dokhan) in the Egyptian Eastern Desert, and it is a trachyandesitic to dacitic porphyritic rock from the Dokhan volcanics about 600 million years old, taking its purple colour from fine hematite flakes. Andesite today is used as aggregate and paving stone."
+  ]
+ },
+ "granodiorite": {
+  "made": [
+   "Granodiorite is a plutonic igneous rock lying between granite and diorite. It consists of quartz and plagioclase, which is the white striated feldspar, with biotite and hornblende and accessory minerals such as magnetite and sphene. What distinguishes it from granite is that its plagioclase exceeds its potassium feldspar, being about two thirds of the feldspar or more."
+  ],
+  "hand": [
+   "Its colour is pale grey to white speckled with black, resembling salt and pepper. Its grains are medium to coarse. The quartz is grey and glassy with no cleavage, the feldspar is white or yellowish, and the hornblende and biotite are black, the biotite flaky and shiny and the hornblende columnar. A faint pink colour may appear but not usually, and there is no banding in it. It scratches glass with difficulty and does not react with acid."
+  ],
+  "tell": [
+   "Here one has to be honest: the difference between granite and granodiorite is not settled by the naked eye in most specimens. The boundary between them is conventional, and it is drawn by the ratio of plagioclase to potassium feldspar. The working rule is that frankly pink stone is usually granite and white or grey stone is closer to granodiorite, but this is not a decisive rule, since there is white granite and granodiorite that tends to pink.",
+   "Certainty comes from staining the potassium feldspar with sodium cobaltinitrite so that it turns yellow, or from the microscope. It is distinguished from diorite by its abundance of quartz and its pale colour, and from tonalite by the presence of a little potassium feldspar."
+  ],
+  "where": [
+   "Granodiorite is emplaced in batholiths of the Andean type at convergent plate margins, as in the Kohistan batholith on the boundary between the Indian and Eurasian plates.",
+   "Granodiorite solidifies in batholiths and small bodies below the surface."
+  ],
+  "use": [
+   "A building, cladding and paving stone, and good aggregate. The Rosetta Stone (British Museum EA24) is a grey and pink granodiorite, and the name here is a rock classification and not a common label: the stone went on being described in the older literature as basalt until Middleton and Klemm examined it in 2003 by petrographic examination and scanning electron microscope analysis, and established that it is not basalt but a granodiorite finer grained than the Aswan \"black granite\", and they concluded that its block was probably taken from the Ptolemaic quarries south of Aswan."
+  ]
+ },
+ "granofels": {
+  "made": [
+   "Granofels is not a rock of one composition but a name that describes a texture. It is a metamorphic rock that is granular and even-grained with no foliation and no banding, that is non-foliated, arising mostly by thermal metamorphism near an igneous intrusion or under conditions in which there was no directed pressure. It may consist of quartz, feldspar and mica, or of amphibole or pyroxene, depending on the parent rock."
+  ],
+  "hand": [
+   "Its texture is uniform, its grains interlock and are fine to medium in size, and their size is close to that of granite. There is no banding and no direction of cleavage, and it breaks with a coherent granular surface. The colour follows the minerals: it may be pinkish brown, grey or green. It is hard and coherent, and a red or brown discolouration forms on its weathered surface from the oxidation of iron."
+  ],
+  "tell": [
+   "The rock most like it is granite, and after that hornfels. Granite is igneous: its feldspar crystals usually take interlocking rectangular shapes and its quartz fills the spaces between them, while the grains of granofels are more even and resemble a mosaic pavement. It cannot be settled by eye alone.",
+   "Hornfels is finer and darker, and the boundary between the two is not sharp, so some geologists call coarse hornfels granofels. Quartzite is quartz alone, and marble fizzes with acid."
+  ],
+  "where": [
+   "It is associated with contact aureoles around granite intrusions and with metamorphosed basement rocks."
+  ],
+  "use": [
+   "It has no special use, and it goes into construction stone and aggregate. Its importance is scientific: it indicates the kind of metamorphism the area underwent."
+  ]
+ },
+ "granite": {
+  "made": [
+   "Granite is an acid plutonic igneous rock: its magma froze slowly at great depth, so its crystals grew until they were visible. It consists of quartz and potassium feldspar (orthoclase) with some plagioclase, and black mica (biotite) or white mica (muscovite), and sometimes hornblende.",
+   "It is defined by the ratio of potassium feldspar to plagioclase and by the amount of visible quartz, and so it grades into granodiorite with no sharp boundary."
+  ],
+  "hand": [
+   "Its colour is pale: pink, red, grey or white, and its grains are coarse to medium, interlocking and covering the whole surface, with no banding and no direction. The quartz is grey and glassy with no cleavage, the feldspar is rectangular with flat shining faces, and the mica is black or silver shiny sheets. It is hard and heavy, it scratches glass and it does not react with acid."
+  ],
+  "tell": [
+   "The rock nearest to it is granodiorite, and the boundary between them cannot be seen by eye in most specimens, since it depends on the ratio of two kinds of feldspar. The working rule is that frankly pink stone is granite, but there is grey and white granite and granodiorite tending to pink, so do not rely on colour alone. Syenite resembles it but has little quartz or none, gneiss has bands, and rhyolite is its fine-grained volcanic equivalent."
+  ],
+  "where": [
+   "Granite outcrops usually appear as prominent rounded-topped rocks, and as domes and rounded blocks."
+  ],
+  "use": [
+   "Granite is sold as a building and cladding stone, and it comes second after limestone in the weight of dimension stone sold or used in the United States.",
+   "Granite supplies about 14% of the crushed stone produced in the United States in 2025, as construction aggregate."
+  ]
+ },
+ "diorite": {
+  "made": [
+   "Diorite is a plutonic igneous rock of intermediate composition, between gabbro and granite. It consists mainly of pale plagioclase (andesine) and dark hornblende, and it may carry biotite and a little quartz."
+  ],
+  "hand": [
+   "It is frankly black and white, or \"salt and pepper\", with medium to coarse grains of nearly equal size, interlocking. The pale and dark crystals appear in comparable proportions, and not much quartz shows in it. It is heavier than granite and lighter than gabbro, and it does not react with acid."
+  ],
+  "tell": [
+   "Gabbro is darker, its dark mineral is pyroxene and its feldspar is darker and richer in calcium; granodiorite contains visible quartz and is paler; and andesite is its volcanic equivalent, with a fine groundmass. There is a continuous gradation between these types, so the names are conventional boundaries that two geologists may disagree on in one specimen."
+  ],
+  "where": [
+   "Diorite occurs in mountain-building belts at continental margins.",
+   "Diorite forms batholiths among the oldest plutonic units in a Precambrian terrane."
+  ],
+  "use": [
+   "Diorite has been worked as a decorative stone since prehistoric times."
+  ]
+ },
+ "basalt": {
+  "made": [
+   "Basalt is a basic volcanic igneous rock, arising when iron- and magnesium-rich lava low in silica freezes quickly at the surface or near it, so the crystals find no time to grow. It consists of plagioclase and augite (pyroxene) and often olivine and magnetite. It is the fine-grained equivalent of gabbro."
+  ],
+  "hand": [
+   "Its colour is black or dark grey, uniform with no visible grains, and small green olivine crystals may be scattered through it. It is heavy for its size, and its surface is rough when broken. It may contain round or stretched gas bubbles called vesicles, which may be filled with white minerals. It does not react with acid, and it may attract a magnet slightly."
+  ],
+  "tell": [
+   "Andesite is paler and has visible large crystals, hornfels has no vesicles and is usually found at a contact with an igneous intrusion, and gabbro is the same in composition but has visible crystals. A dark volcanic rock needs a microscope or a chemical analysis to distinguish it accurately from dark andesite."
+  ],
+  "where": [
+   "Basalt has erupted in continental flood basalt provinces, and one of the photographed cases is the Deccan Traps in India.",
+   "Basalt is also common around volcanic arcs, especially where the crust is thin."
+  ],
+  "use": [
+   "Quarried basalt supplies crushed stone at about 6% of the crushed stone produced in the United States."
+  ]
+ },
+ "rhyolite": {
+  "made": [
+   "Rhyolite is an acid volcanic igneous rock, the volcanic equivalent of granite: it has the same composition of quartz and feldspar but froze quickly at the surface or near it, so its groundmass became very fine or glassy."
+  ],
+  "hand": [
+   "Its colour is pale: pink, grey, pale yellow or red. The groundmass is smooth and uniform, and glassy quartz or feldspar crystals may be scattered in it. Fine wavy flow bands can often be seen, and it may contain spherulites. It is hard, its fracture is conchoidal to uneven, and it does not react with acid."
+  ],
+  "tell": [
+   "Granite has visible grains; chert is finer and has a more waxy shine; andesite is darker; compact sandstone can resemble it but its grains can be seen under a lens and they come away. The look-alikes here are many, so telling rhyolite from dacite needs chemical analysis."
+  ],
+  "where": [
+   "Rhyolite occurs in lava domes, volcanic plugs, dykes and breccias.",
+   "Many rhyolite eruptions are highly explosive, so it is found most often as fragmental volcanic deposits and not as lava flows."
+  ],
+  "use": [
+   "Rhyolite was quarried on a large scale in eastern Pennsylvania and the Boston hills for prehistoric tools and weapons."
+  ]
+ },
+ "pegmatite": {
+  "made": [
+   "Pegmatite is a very coarse-grained plutonic igneous rock, formed in the last stages of the freezing of magma, when water and rare elements gather in the remaining liquid and the crystals grow to centimetres or metres. Its composition is mostly that of granite: quartz, feldspar and mica, with rare minerals such as tourmaline and beryl."
+  ],
+  "hand": [
+   "It is the coarsest of the plutonic rocks: very large crystals of differing sizes interlocking, with white or pink feldspar, grey quartz and large sheets of mica. Upright black tourmaline and six-sided beryl may appear in it. There is no banding and no direction, and it breaks into blocks with flat shining faces."
+  ],
+  "tell": [
+   "Granite has smaller and more even grains, while pegmatite crystals are larger and more varied. Quartz veins are almost quartz alone, while pegmatite carries feldspar in abundance. It may be confused with coarse gneiss, but it has no banding."
+  ],
+  "where": [
+   "Most of these pegmatites carry the NYF signature and are not associated with a parent granite, but occur in high-grade metamorphic terranes."
+  ],
+  "use": [
+   "Pegmatites are explored and mined as a source of rare element raw materials for clean energy technologies.",
+   "Feldspar, the main mineral in many pegmatites, is produced as a flux for glass and pottery."
+  ]
+ },
+ "peridotite": {
+  "made": [
+   "Peridotite is an ultrabasic plutonic igneous rock, coming from the Earth's mantle or from the accumulation of olivine in magmas. It consists mostly of olivine (forsterite) and pyroxene, and it may contain chromite. It holds no feldspar, or very little."
+  ],
+  "hand": [
+   "Olive green to greenish black, with medium to coarse interlocking grains, and the olivine crystals glassy in lustre and olive in colour. It is very heavy and it weathers to a yellowish brown surface. It alters easily with water into serpentinite, so you find pieces in which sound green is mixed with darkened green."
+  ],
+  "tell": [
+   "Gabbro contains visible white feldspar and is paler, while peridotite is olive green with no feldspar. Serpentinite is finer and softer, and a knife scratches it. Dunite is a variety of peridotite that is almost entirely olivine."
+  ],
+  "where": [
+   "Peridotite occurs in ophiolites, which are slices raised from the oceanic crust and the upper mantle, as in the Semail ophiolite in Oman."
+  ],
+  "use": [
+   "Olivine, the main mineral in peridotite and dunite, is consumed as a refractory material."
+  ]
+ },
+ "syenite": {
+  "made": [
+   "Syenite is a plutonic igneous rock resembling granite but with little quartz or none, and rich in potassium feldspar. It consists of orthoclase with hornblende and biotite, and sometimes a little plagioclase."
+  ],
+  "hand": [
+   "Its grains are medium to coarse, its colour pink or pale grey, its feldspar rectangular with clear faces, and its dark minerals relatively few. The absence of grey glassy quartz is what distinguishes it from granite. There is no banding in it, and it does not react with acid."
+  ],
+  "tell": [
+   "Granite has visible quartz; diorite is richer in plagioclase and darker; pegmatite is far coarser. Telling it from granite rests on the absence of quartz, and the eye can be misled because a small amount of quartz may be overlooked."
+  ],
+  "where": [
+   "Nepheline syenite forms plutons in alkaline complexes, and here it is emplaced as one mass was pushed over another."
+  ],
+  "use": [
+   "Nepheline syenite is produced and used as a flux in glass and pottery.",
+   "Syenite was used as a building stone in ancient Egypt."
+  ]
+ },
+ "sandstone": {
+  "made": [
+   "Sandstone is a clastic sedimentary rock, arising when sand grains carried by water or wind accumulate, are buried and are cemented by a binding material, which is silica, calcite, iron oxides or clay. Its grains are mostly quartz, and it may contain feldspar, mica or rock fragments."
+  ],
+  "hand": [
+   "Its grains are of sand size, from a fifth of a millimetre to two millimetres, visible by eye or with a lens, and its surface is rough like sandpaper, and some grains fall from it when you rub it. Its colour is white, yellow, brown or red, following the colour of the cement, so iron oxides give it red and yellow. Beds or sand ripples often show in it. It reacts with acid only if the cement is calcite."
+  ],
+  "tell": [
+   "Quartzite resembles it in its grains but is far harder and breaks across the grains and not around them, and no grains fall from it. Siltstone is finer, so its grains are not easily seen, and conglomerate holds larger pebbles. Sandy limestone reacts strongly with acid."
+  ],
+  "where": [
+   "Sandstones accumulate on stable continental shelves and in cratonic settings."
+  ],
+  "use": [
+   "Sandstone is sold as a building and cladding stone, and it accounts for about 17% by weight of the dimension stone in the United States.",
+   "Sandstone and quartzite together supply about 3% of the crushed stone produced in the United States."
+  ]
+ },
+ "shale": {
+  "made": [
+   "Shale is a very fine-grained clastic sedimentary rock, arising from the accumulation of clay and silt in quiet environments such as lake and sea floors and swamps, and then being compacted. It consists of clay minerals (such as kaolinite) and fine grains of quartz and mica, and it often contains organic matter that gives it its dark colour."
+  ],
+  "hand": [
+   "It is very fine, its grains cannot be seen, and it parts easily into thin papery layers, which is called fissility. Its colour is grey, black, brown, green or red. It is softer than most rocks, it crumbles under a fingernail on the weathered surface, and it gives off a clayey smell when wetted. It usually does not react with acid."
+  ],
+  "tell": [
+   "Slate is harder and shinier and splits into flat plates rather than papery layers, and phyllite has a silky sheen. Siltstone is a little coarser and less fissile. Loose clay is shaped by water, while shale is a coherent rock. Between it and mudstone the difference is fissility itself: shale splits into sheets and mudstone is blocky; and between it and siltstone the difference is grain size under a lens."
+  ],
+  "where": [
+   "Black shale forms under anoxic conditions, and it carries free carbon, ferrous iron and sulphur."
+  ],
+  "use": [
+   "Shale is mined along with clay, and most of it goes to brick, lightweight aggregate and drainage pipes."
+  ]
+ },
+ "siltstone": {
+  "made": [
+   "Siltstone is a clastic sedimentary rock whose grains are between sand and clay, that is from about six thousandths to sixty thousandths of a millimetre. It forms from the accumulation of silt in relatively quiet water, such as rivers and lakes, and then becomes cemented. It usually consists of quartz, mica and clay minerals."
+  ],
+  "hand": [
+   "Its grains are too fine to be seen by the naked eye, but it gives a slightly floury feel if you draw it across a tooth or a fingernail, while shale feels completely smooth. Its colour is grey, brown or red. It may be thinly bedded, and it is harder than shale and less fissile."
+  ],
+  "tell": [
+   "Shale is finer and parts into papery sheets, and sandstone has visible coarse grains. The boundary between siltstone and shale is gradual and may not be settled by eye, so the name is approximate. Between it and mudstone the difference is grain size under a lens, and between it and shale the difference is fissility: shale splits into sheets and siltstone is usually blocky."
+  ],
+  "where": [
+   "Siltstone forms in quiet depositional environments where particles settle from air or water."
+  ],
+  "use": [
+   "Hard, fine-grained siltstone was quarried in Wadi Hammamat in Egypt as a working stone."
+  ]
+ },
+ "conglomerate": {
+  "made": [
+   "Conglomerate is a coarse clastic sedimentary rock, holding rounded pebbles more than two millimetres across cemented by a finer material of sand, clay, silica or calcite. The roundness of the pebbles is evidence that they were carried a long distance by water before they were deposited, as in old valley courses and on beaches."
+  ],
+  "hand": [
+   "Pebbles of various sizes show in it, rounded or nearly rounded, set in a finer cement. The pebbles may be of varied rocks such as quartz, granite and limestone, and its colour follows that variety. If you break the specimen, the pebbles may break with it or come away from the cement, depending on its strength."
+  ],
+  "tell": [
+   "Breccia resembles it but its pebbles are angular because they were not carried far. Sandstone has much smaller grains. Volcanic rocks that hold pebbles, such as volcanic agglomerate, are distinguished by a volcanic cement. It may be confused with a speckled granite if the pebbles are of similar colour."
+  ],
+  "use": [
+   "It is used in building and as aggregate, and it indicates a high-energy depositional environment and the proximity of the source of the pebbles."
+  ],
+  "where": [
+   "Conglomerate forms when rounded gravel deposited by water or glaciers is solidified and cemented by pressure over time, and it is found in sedimentary rock sequences of all ages."
+  ]
+ },
+ "limestone": {
+  "made": [
+   "Limestone is a carbonate sedimentary rock, consisting mainly of calcite (calcium carbonate). It arises mostly in warm shallow seas from the accumulation of the shells and skeletons of organisms and of carbonate mud, or by direct chemical precipitation, and is then buried and hardened."
+  ],
+  "hand": [
+   "Its colour is white, grey, yellow or brown, its grains usually fine, and it may hold visible fossils such as shells. It is softer than glass, and a knife scratches it. The most important sign is the reaction with acid: a drop of vinegar or dilute acid gives clear bubbles, and if the fizzing is weak on the surface, try it on powder scratched from the rock with a knife. It may contain nodules of darker, harder flint."
+  ],
+  "tell": [
+   "Dolostone reacts slowly with vinegar and fizzes only as powder or with a stronger acid. Marble is limestone recrystallised by heat and pressure, so its crystals are visible, interlocking and shiny, and it is a little harder, and the difference between it and crystalline limestone may not be visible by eye. Chert does not react and scratches glass. Gypsum is scratched by a fingernail and does not fizz."
+  ],
+  "where": [
+   "Limestone is exposed over wide areas of the Earth's surface, and its outcrops turn under weathering into karst landscapes."
+  ],
+  "use": [
+   "Limestone and dolomite supply about 70% of the crushed stone in the United States, most of it construction aggregate.",
+   "Limestone is the dimension stone of greatest weight in the United States."
+  ]
+ },
+ "dolostone": {
+  "made": [
+   "Dolostone is a carbonate rock rich in the mineral dolomite, which is calcium magnesium carbonate. It usually arises when magnesium replaces some of the calcium in limestone after its deposition, by processes called dolomitisation."
+  ],
+  "hand": [
+   "It resembles limestone in its colour and feel, white or grey or yellow or brown, and its grains are fine to medium, and it is a little harder than limestone. It does not fizz with a drop of dilute acid on the hard surface, but it fizzes slowly and as powder, and more strongly with concentrated or hot acid."
+  ],
+  "tell": [
+   "The difference between it and limestone is the slowness of the reaction: scratch the specimen to get powder and put the acid on that. The full difference is only settled by analysis. Marble is crystalline, and chert does not react."
+  ],
+  "where": [
+   "Dolostone is widespread in its localities, but less common than limestone."
+  ],
+  "use": [
+   "Dolomite together with limestone is a raw material for making lime.",
+   "Dolomite together with limestone supplies about 70% of the crushed stone in the United States."
+  ]
+ },
+ "chert": {
+  "made": [
+   "Chert is a siliceous sedimentary rock, consisting of very fine quartz (microscopic crystals) or of amorphous silica. It arises either from the deposition of the remains of siliceous organisms such as radiolaria and sponges, or from the replacement of silica in other rocks such as limestone, so that it gathers as nodules and beds."
+  ],
+  "hand": [
+   "Very hard, it scratches glass and a knife does not scratch it, and it does not react with acid. Its fracture is smooth and conchoidal, its edges are sharp, and its lustre is waxy or dull. Its colour is grey, brown, black, red, green or white. It appears mostly as round nodules or beds inside limestone. It also occurs in separate beds away from limestone, as in bedded chert."
+  ],
+  "tell": [
+   "Quartzite has a sugary texture visible under a lens and does not break as cleanly conchoidally as chert, and limestone is softer and fizzes. Pale rhyolite can resemble it but has crystals in it. Red or brown chert may be called jasper, and the black kind lydite."
+  ],
+  "where": [
+   "Chert arises mostly from biological silica, and it may arise as a chemical deposit or by replacement, as in petrified wood."
+  ],
+  "use": [
+   "It is used as a source of silica, as aggregate and as an abrasive, and it is hard enough for cutting tools."
+  ]
+ },
+ "coal": {
+  "made": [
+   "Coal is an organic sedimentary rock, formed from the remains of plants that accumulated in swamps and were buried away from oxygen, so that heat and pressure over millions of years turned them into a mass rich in carbon. Its rank varies from peat to lignite, bituminous coal and anthracite according to the intensity of the alteration."
+  ],
+  "hand": [
+   "Black or dark brown, light in weight compared with rocks, and soft so that it crumbles, and coal leaves a black mark on the fingers. Its lustre runs from dull to shiny. It breaks into blocks or with a conchoidal fracture. It burns with a flame, and plant remains may show in lignite. Its weight follows its rank: anthracite is shiny and harder."
+  ],
+  "tell": [
+   "Graphite is a mineral with a metallic shine that gives a grey streak, and it does not burn easily. Dark shale rich in carbon is heavier, loses its colour on burning and does not catch fire. Obsidian is a black volcanic glass that is very hard."
+  ],
+  "where": [
+   "Coal beds are concentrated in the Carboniferous and Permian periods, which hold 90% of all coal beds."
+  ],
+  "use": [
+   "Coal is burned as a fossil fuel, most of it for electricity and heating."
+  ]
+ },
+ "marble": {
+  "made": [
+   "Marble is a metamorphic rock that arises from limestone or dolostone when it is subjected to heat and pressure, so the calcite or dolomite recrystallises and the crystals grow interlocking. Impurities give it its colours: graphite, mica or oxides."
+  ],
+  "hand": [
+   "Its crystals are interlocking and fine to coarse in size, and in pure white marble it looks like shining sugar. In the coloured kinds veins and waviness appear. It is softer than quartz, a knife scratches it, and it reacts with acid with clear fizzing. Its polished surface is very shiny and almost translucent at the edge."
+  ],
+  "tell": [
+   "Limestone is fine and its grains cannot be seen, and it may contain fossils, while marble's crystals are shiny and interlocking. The two grade into each other, so the eye finds it hard to settle which is which. Quartzite is far harder and does not fizz. Crystalline dolomite fizzes slowly."
+  ],
+  "use": [
+   "Marble is sold as a building and cladding stone within the group that makes up the last 19% of all dimension stone in the United States in the 2026 summary.",
+   "Marble is used in sculpture and in building."
+  ]
+ },
+ "schist": {
+  "made": [
+   "Schist is a metamorphic rock of medium grade, arising from shale or other rocks when the clay is altered under heat and pressure greater than slate and phyllite receive, so the mica crystals grow until they are visible and become parallel. Its name follows the prominent mineral: mica schist, chlorite schist, garnet schist."
+  ],
+  "hand": [
+   "A clear foliation shows in it: parallel shiny mica sheets that part easily, and a surface that shines like silk or silver. Its grains are medium, and garnet or other crystals larger than the groundmass may be scattered through it. It breaks into irregular sharp-edged sheets, and it does not react with acid."
+  ],
+  "tell": [
+   "Gneiss is coarser and has pale and dark bands of feldspar and mica, and it does not split into sheets. Phyllite is finer and its sheen is less silky. Slate is finer and gives flat plates. These rocks grade into one another, so the boundary is usually approximate."
+  ],
+  "where": [
+   "Schist forms during regional metamorphism in mountain belts, at medium grades of metamorphism.",
+   "It arises from different parent rocks, among them mudstone and volcanic ash."
+  ],
+  "use": [
+   "It is used for ornament and paving when it is hard, and it indicates a medium-grade metamorphic environment. Some of its kinds host gemstones such as garnet."
+  ]
+ },
+ "slate": {
+  "made": [
+   "Slate is a low-grade metamorphic rock, arising from the alteration of shale or clayey rocks under directed pressure and low heat, so the fine sheets of mica and chlorite become parallel and it gains a flat cleavage. Its main minerals are chlorite, mica and quartz."
+  ],
+  "hand": [
+   "Very fine, its grains cannot be seen, and its colour is grey, black, green or dark red. It splits into flat, thin, tough plates, its surface is dull with little shine, and it rings if struck. It is harder than shale and less papery in its splitting, and it does not react with acid."
+  ],
+  "tell": [
+   "Shale is softer and splits into uneven papery layers. Phyllite has more of a silky sheen. Schist has visible grains. The important distinction is that the cleavage of slate is flat and continuous and perpendicular to the pressure, and not necessarily parallel to the original bedding."
+  ],
+  "where": [
+   "Slate forms under conditions of low heat and pressure, that is in low-grade metamorphism, from shale."
+  ],
+  "use": [
+   "Slate is sold as a building and cladding stone within the group that makes up the last 19% of all dimension stone in the United States in the 2026 summary.",
+   "It is also sold as lightweight aggregate."
+  ]
+ },
+ "phyllite": {
+  "made": [
+   "Phyllite is a metamorphic rock lying between slate and schist. It arises from shale when the metamorphism exceeds that of slate, so the mica and chlorite grow a little without their grains becoming visible as in schist."
+  ],
+  "hand": [
+   "Fine, but it shines with a silky sheen on the cleavage surfaces, and fine crumpling or folds show on it. Its colour is grey, bluish green or silver. It splits into uneven sheets, it is softer than quartz, and it does not react with acid."
+  ],
+  "tell": [
+   "Slate is duller and splits into flat plates. Schist has mica grains that can be seen by eye. These three types are a continuous series in which the grains grow as metamorphism increases, so the boundaries between them are conventional."
+  ],
+  "where": [
+   "Phyllite occurs in sedimentary successions that have undergone regional metamorphism, among them for example the Dalradian group on the island of Arran."
+  ],
+  "use": [
+   "Phyllite is used as decorative aggregate, as a building and cladding stone, and as paving stone."
+  ]
+ },
+ "hornfels": {
+  "made": [
+   "Hornfels is a contact metamorphic rock, arising when rising magma heats the neighbouring rocks, of clay, sandstone or volcanic rock, so they alter by heat without directed pressure. Their minerals recrystallise in small interlocking grains of quartz, mica, feldspar, andalusite and garnet according to the parent rock."
+  ],
+  "hand": [
+   "Fine-grained, uniform, very hard and coherent, and usually dark: grey, black, brown or dark green. There is no foliation and no banding in it, its fracture is conchoidal or splintery with sharp edges, and it may ring when struck. Spots or small crystals such as garnet or andalusite may show in it according to its composition."
+  ],
+  "tell": [
+   "Andesite is also dark and fine but has large crystals scattered in it, and occurs in volcanic flows. Basalt is heavier and may hold vesicles. Chert does not react and scratches glass and can be confused with it, but it occurs as nodules in limestone. Schist and slate split. Granofels is coarser grained, and the boundary between them is not sharp. The name hornfels records the cause (contact heat) and not the texture, and most hornfels is granofels in texture: choose hornfels if you mean to point to the heat, and granofels if you mean to describe the texture."
+  ],
+  "where": [
+   "Hornfels forms in the contact aureole around granite intrusions."
+  ],
+  "use": [
+   "It is used as aggregate because it is little affected by weathering, and as a building stone. If you find it, look around it for an igneous intrusion, since it is evidence that you are near the margin of a granite body or another intrusion."
+  ]
+ },
+ "amphibolite": {
+  "made": [
+   "Amphibolite is a metamorphic rock of medium to high grade, arising mostly from the alteration of basaltic or gabbroic rocks, so their minerals alter into hornblende and plagioclase, and garnet may occur with them. Most of it consists of dark amphibole (hornblende) and pale plagioclase."
+  ],
+  "hand": [
+   "Dark: black or greenish black, medium grained, relatively heavy, with upright black hornblende crystals that shine and white plagioclase crystals between them. It may be slightly foliated, so the amphibole crystals become parallel, and red garnet grains may be scattered through it. It does not react with acid."
+  ],
+  "tell": [
+   "Hornblende gneiss is paler and has dense pale bands of quartz and feldspar, while amphibolite is almost entirely dark. Diorite is igneous and its crystals are not oriented. Gabbro has no foliation and contains pyroxene. Serpentinite is softer, finer and green."
+  ],
+  "where": [
+   "Amphibolite forms by the metamorphism of mafic igneous rocks such as basalt."
+  ],
+  "use": [
+   "Amphibolite is used as a building stone in construction, paving and the cladding of buildings."
+  ]
+ },
+ "rock_salt": {
+  "made": [
+   "Rock salt is an evaporite sedimentary rock, consisting mainly of halite (sodium chloride), and it may hold a little gypsum, anhydrite, clay and impurities. It forms when the water of a sea or a salt lake evaporates until it is saturated, so its salts are deposited in beds."
+  ],
+  "hand": [
+   "Its grains are crystalline, medium to coarse, colourless or white, and they may be pink, grey or bluish from impurities. Its lustre is glassy, and its grains break into nearly cubic pieces. It is soft, a fingernail scratches it, it is relatively light, and its taste is salty. It dissolves in water, so its surface corrodes in damp air."
+  ],
+  "tell": [
+   "It is known by its cubic cleavage, its softness (a fingernail scratches it) and its rapid dissolving in water. The salty taste is the last resort, and only on a clean specimen of known origin, because other salts such as sylvite are not safe. Gypsum rock is soft too but does not dissolve easily. Limestone and dolostone are hard and do not dissolve."
+  ],
+  "where": [
+   "Rock salt occurs in sedimentary rocks where it formed by the evaporation of sea water or the water of a salt lake."
+  ],
+  "use": [
+   "About 42% of salt sales go to the chemical industry as a raw material.",
+   "Rock salt is consumed in melting ice on roads in winter."
+  ]
+ },
+ "gypsum_rock": {
+  "made": [
+   "Gypsum rock is an evaporite sedimentary rock, consisting of the mineral gypsum (hydrous calcium sulphate) with a little anhydrite and clay. It is deposited when salt water evaporates in a sabkha or a closed basin."
+  ],
+  "hand": [
+   "White, grey, pink or yellowish, its grains fine to medium, and its appearance may be blocky and sugary or crystalline and shiny. It is very soft, a fingernail scratches it, it is light, and it does not react with acid. Some of it is fibrous with a silky lustre, and some is transparent in large crystals."
+  ],
+  "tell": [
+   "A fingernail scratches it and it does not fizz with acid, while limestone fizzes and a fingernail does not scratch it. Rock salt is soft like it but is salty and dissolves in water. Anhydrite is a little harder and a fingernail does not scratch it. Coarse crystalline gypsum is called selenite or satin spar and is not called alabaster."
+  ],
+  "where": [
+   "Gypsum rock occurs as twinned crystals, and as transparent cleavable masses called selenite."
+  ],
+  "use": [
+   "Gypsum is used in building plaster, gypsum boards and Portland cement."
+  ]
+ },
+ "monzonite": {
+  "where": [
+   "Monzonite occurs in settings of crustal extension, or by partial melting of a lower crust of alkaline basalt composition, and it may form during collision by partial melting of upper mantle altered by fluids released from a subducting oceanic crust slab. One example is the Khankandi pluton in the Alborz mountains in Iran, accompanied by gabbro and granodiorite."
+  ]
+ },
+ "trachyte": {
+  "where": [
+   "Trachyte is the usual silica-rich end of the alkaline magma series, in which alkaline basaltic magma undergoes fractional crystallisation while still underground, so the process removes calcium, magnesium and iron from the magma until its composition approaches alkali feldspar. Trachyte is therefore common wherever alkaline magma has erupted, including the late eruptions of ocean islands, in continental rift valleys and in mantle plumes."
+  ]
+ },
+ "dacite": {
+  "where": [
+   "Dacite is relatively common, and it occurs in several tectonic and magmatic settings: in mid-ocean ridge volcanic chains, of which examples are the Reykjanes Ridge in Iceland and the Juan de Fuca Ridge, and in calc-alkaline and tholeiitic volcanic chains in subduction zones in island arcs and active continental margins."
+  ]
+ },
+ "diabase": {
+  "where": [
+   "Diabase usually occurs in smaller, shallower intrusive bodies, such as dykes and sills. Diabase dykes appear in regions of crustal extension, and they often gather in swarms of hundreds of separate dykes or sills radiating from a single volcanic centre."
+  ],
+  "use": [
+   "Diabase is crushed and used as construction gravel for road and building foundations and for railway ballast, and in dams and earth barriers, and it is cut for use as headstones and monuments."
+  ]
+ },
+ "tuff": {
+  "where": [
+   "Tuffs can be deposited wherever an explosive volcanic eruption occurs, so they are widespread in place and in age. Among the regions where rhyolitic tuffs are common, carrying pumiceous and glassy shards and small scoria with quartz, alkali feldspar and biotite, are Iceland, Lipari, Hungary, the Basin and Range of the south-western United States, and New Zealand."
+  ],
+  "made": [
+   "Tuff is rock made of volcanic ash ejected from a vent during an eruption, then deposited and lithified. Rock with more than 75% ash is tuff."
+  ],
+  "hand": [
+   "Despite the name it is a relatively soft rock, so it has been used for construction since ancient times."
+  ],
+  "tell": [
+   "Its grains are fine ash, not rounded gravel or large angular fragments; with abundant volcanic bombs and blocks it is called tuff breccia."
+  ]
+ },
+ "obsidian": {
+  "where": [
+   "Obsidian occurs near volcanoes in places that have seen rhyolitic eruptions, and it has been recorded in many countries, among them Argentina, Armenia, Azerbaijan, Australia, Canada, Chile, Greece, Guatemala, Hungary, Iceland, Indonesia, Italy, Japan, Kenya, Mexico, New Zealand, Papua New Guinea, Peru, Russia, Scotland, the Canary Islands, Turkey and the United States. Obsidian flows large enough to walk on occur inside the calderas of Newberry volcano (the Big Obsidian Flow, 700 acres) and Medicine Lake volcano in the Cascade Range of western North America."
+  ],
+  "use": [
+   "The oldest known archaeological evidence of its use is from Kariandusi in Kenya and other Acheulean sites (beginning 1.5 million years ago) dated to 700,000 BC, although very little was found there compared with the Neolithic. The making of obsidian blades in Lipari reached a high degree of skill by the late Neolithic, and it was traded to Sicily."
+  ],
+  "made": [
+   "Obsidian is a natural volcanic glass: silica-rich felsic lava cools rapidly, and its high viscosity inhibits crystal formation, so the rock freezes as glass with almost no crystals."
+  ],
+  "hand": [
+   "Hard, brittle and amorphous, it fractures with very sharp edges. It is usually black and glassy."
+  ],
+  "tell": [
+   "It has no crystals and few vesicles: that separates it from crystalline basalt and rhyolite, and from vesicle-filled pumice and scoria."
+  ]
+ },
+ "pumice": {
+  "where": [
+   "Pumice occurs all over the world, from continental and submarine volcanic sources, and ocean currents may carry the floating stones. It is produced by explosive volcanic eruptions under particular conditions, so its natural sources are in volcanically active regions."
+  ],
+  "made": [
+   "Pumice forms when super-heated, highly pressurised rock is rapidly ejected from a volcano; simultaneous rapid cooling and depressurisation freeze gas bubbles in volcanic glass."
+  ],
+  "hand": [
+   "Extremely vesicular, rough-textured volcanic glass, typically light-coloured, which may or may not contain crystals."
+  ],
+  "tell": [
+   "Scoria is also vesicular, but its vesicles are larger, their walls thicker, and it is dark-coloured and denser; pumice is lighter in colour and weight."
+  ]
+ },
+ "scoria": {
+  "where": [
+   "When rising magma meets lower pressures, the dissolved gases come out of it and form bubbles, and some are trapped when the magma cools and solidifies. The bubbles are usually small and spherical and do not intersect, but open into one another with the least deformation."
+  ],
+  "use": [
+   "Scoria is put to several uses, and it is often extracted as loose construction gravel in Europe, the south-western United States, Oregon and Japan, and among its main uses are making concrete and cinder block, and paving long-life flexible roads."
+  ],
+  "made": [
+   "Scoria is a highly vesicular pyroclastic volcanic rock, formed by molten blobs ejected from a volcano and cooled in the air into discrete clasts."
+  ],
+  "hand": [
+   "Typically dark in colour (brown, black or purplish-red), basaltic or andesitic in composition, with macroscopic ellipsoidal gas vesicles."
+  ],
+  "tell": [
+   "Darker and denser than pumice: most scoriae have specific gravities of at least 1 and sink or stay in place in water, while pumice is lighter."
+  ]
+ },
+ "komatiite": {
+  "where": [
+   "Komatiite often shows the structure of komatiitic lava, with upper margins of self-brecciation consistent with a subaqueous eruption that formed a solid upper crust for the lava flows. The nearby volcanic facies are thinner, and they are interbedded with sulphide deposits, black shale, chert and tholeiitic basalt."
+  ]
+ },
+ "pyroxenite": {
+  "where": [
+   "Pyroxenite occurs often as dykes or accumulates inside gabbro and peridotite, and examples are in Shetland, Cortland on the Hudson river, North Carolina (Websterite), Baltimore, New Zealand and Saxony. It also occurs in the Bushveld Igneous Complex in South Africa and in the Great Dyke in Zimbabwe. It is often affected by serpentinisation in low-temperature retrograde metamorphism and by weathering."
+  ]
+ },
+ "arkose": {
+  "where": [
+   "Arkose generally forms in a tectonically unstable setting, in the late stage of a mountain-building movement and immediately after it, from the weathering of igneous or metamorphic rocks rich in feldspar, most commonly granite, consisting mainly of quartz and feldspar (whose crumbled sand is called grus). These sediments must be deposited quickly, or in a cold or dry environment, so that the feldspar is not exposed to much chemical weathering."
+  ]
+ },
+ "phosphorite": {
+  "use": [
+   "About 90% of phosphate rock production is used as fertilisers and animal feed supplements, and the rest in industrial chemicals. The phosphorus extracted from it is also used in food preservatives, baking flour, pharmaceuticals, corrosion inhibitors, cosmetics, fungicides and insecticides, detergents, ceramics, water treatment and mining."
+  ]
+ },
+ "greenschist": {
+  "use": [
+   "Greenschist and blueschist were used in Minoan Crete for paving roads and courtyards between 1650 and 1600 BC, and they were probably quarried at Agia Pelagia on the north coast of central Crete. Across Europe greenschist rocks were used to make axes, and one of their known sources is Great Langdale in England."
+  ]
+ },
+ "soapstone": {
+  "use": [
+   "In the modern period soapstone is used mostly in architectural applications, such as kitchen counters, floor tiles, shower bases and interior cladding, and sometimes in fireplace surrounds and the cladding of wood stoves, and it is the preferred material for masonry heaters in which wood is burned because it absorbs heat, stores it and radiates it evenly."
+  ]
+ },
+ "greywacke": {
+  "use": [
+   "Greywacke was used widely for making vessels and for sculpture in ancient Egypt, and then in the Roman world. The greywacke of Wadi Hammamat is generally identified with the stone called bekhen in ancient Egyptian inscriptions, which are records of expeditions to fetch this material."
+  ]
+ },
+ "banded_iron_formation": {
+  "where": [
+   "Banded iron formations are almost all of Precambrian age: most of their deposits are from the late Archean (2800-2500 million years), with a second depositional peak in the Orosirian period of the Paleoproterozoic (1850 million years). Small amounts were deposited in the early Archean and in the Neoproterozoic (750 million years), and the most recent known banded formation is from the early Cambrian in western China."
+  ]
+ },
+ "oolitic_limestone": {
+  "where": [
+   "Some of the typical oolitic limestone in England formed during the Jurassic, and it makes up the Cotswold hills and the Isle of Portland with its well known \"Portland stone\", the Osmington Oolite, part of the North York Moors, and a particular kind, \"Bath stone\", which gives the buildings of the city of Bath, a World Heritage Site, their distinctive appearance. The Carboniferous Hunts Bay Oolite lies under a large area of south Wales. These are commercial names for beds of this stone and not rock names: \"Portland stone\", \"Bath stone\" and \"Osmington Oolite\"."
+  ]
+ },
+ "mylonite": {
+  "where": [
+   "Mylonite is a rock deformed in a ductile manner, formed by the accumulation of great shear strain in ductile fault zones. Views on how it forms are several, but it is generally agreed that ductile crystal deformation must have occurred, and that cracking and fragmental flow are secondary processes in its formation. Mechanical crushing of the grains by grinding does not occur, although that was at first thought to be the forming process, and from it the name is derived from the Greek μύλος, meaning mill."
+  ]
+ },
+ "breccia": {
+  "where": [
+   "Breccia forms where angular debris is cemented in place, as on slopes at the foot of a cliff."
+  ],
+  "use": [
+   "Breccia has been worked as a stone for sculpture and architecture for thousands of years.",
+   "The Romans counted it a precious stone, and used it in their prominent public buildings."
+  ],
+  "made": [
+   "Breccia is a clastic rock of angular coarse fragments bound by a finer-grained matrix and/or cement, with sedimentary, fault, igneous, impact and hydrothermal origins."
+  ],
+  "hand": [
+   "Sharp-angled fragments with clear boundaries set in finer material, in varied sizes."
+  ],
+  "tell": [
+   "Fragment angularity is the difference from conglomerate, whose clasts are rounded; rounded edges mean it is not sedimentary breccia."
+  ]
+ },
+ "travertine": {
+  "where": [
+   "Travertine is deposited around mineral springs, especially hot springs."
+  ],
+  "use": [
+   "Travertine is used as a building material."
+  ],
+  "made": [
+   "Travertine is a freshwater limestone deposited around mineral springs, especially hot springs, by rapid precipitation of calcium carbonate at a spring mouth or in a limestone cave."
+  ],
+  "hand": [
+   "It often has a fibrous or concentric appearance, in white, tan, cream-coloured and rusty varieties."
+  ],
+  "tell": [
+   "Similar but softer, extremely porous deposits from ambient-temperature water are called tufa; travertine is denser and harder."
+  ]
+ },
+ "lignite": {
+  "where": [
+   "Lignite is mined around the world, and it is the lowest rank of coal."
+  ],
+  "use": [
+   "Lignite is burned as fuel to generate electricity by steam in most of its use."
+  ]
+ },
+ "anthracite": {
+  "where": [
+   "Anthracite arises from coal altered by low-grade metamorphism, as in the Narragansett basin.",
+   "It is about 1% of the world's coal reserves, and it is mined in only a few countries."
+  ],
+  "use": [
+   "Ordinary anthracite goes to generating electricity, and its higher ranks go to the metallurgical industries."
+  ],
+  "made": [
+   "Anthracite is a hard, compact coal, the most metamorphosed type of coal though still low-grade metamorphism, and the highest-ranking coal."
+  ],
+  "hand": [
+   "It has a submetallic lustre, the highest carbon content, the fewest impurities and the highest energy density of all coals."
+  ],
+  "tell": [
+   "Harder and shinier than ordinary bituminous coal and lignite, and it barely marks the hand by comparison."
+  ]
+ },
+ "fullers_earth": {
+  "use": [
+   "About 79% of the fuller's earth consumed in the United States goes to absorbents: oils and greases, animal waste and other absorbent materials."
+  ]
+ },
+ "oil_shale": {
+  "where": [
+   "Oil shale occurs in all the oil provinces of the world, and most of it lies at depths that do not allow it to be extracted."
+  ],
+  "use": [
+   "Oil shale is burned as a low-rank fuel, or used as a chemical material and a building material."
+  ]
+ },
+ "bauxite": {
+  "where": [
+   "Bauxite occurs at or near the surface as residual deposits, which is why it is mined by open pit."
+  ],
+  "use": [
+   "About 63% of bauxite is refined to alumina by the Bayer process, and the rest goes to abrasives, cement, proppants and refractory materials."
+  ],
+  "made": [
+   "Bauxite is an aluminium-rich sedimentary rock consisting mostly of the aluminium minerals gibbsite, boehmite and diaspore, mixed with iron oxides and kaolinite."
+  ],
+  "hand": [
+   "Dull in lustre, reddish-brown, white or tan, with a density of about 2.7 grams per cubic centimetre."
+  ],
+  "tell": [
+   "It is the main source of aluminium and gallium; its earthy colour and sometimes rounded grains separate it from ordinary clay, and confirmation is chemical analysis."
+  ]
+ },
+ "laterite": {
+  "where": [
+   "Laterite forms in hot humid tropical climates by long weathering."
+  ],
+  "use": [
+   "Laterite is cut and used as a local building material in West Africa.",
+   "Wet laterite is cut into blocks for building."
+  ]
+ },
+ "coquina": {
+  "where": [
+   "Coquina forms in coastal shell deposits, as on the north-eastern coast of the Baja California peninsula in Mexico."
+  ],
+  "use": [
+   "Coquina was quarried as a building stone for foundations and forts.",
+   "It was also used as a paving material."
+  ]
+ },
+ "migmatite": {
+  "where": [
+   "The source describes a close association between migmatite and explosion breccia in the schists and phyllites neighbouring diorite and granite intrusions."
+  ],
+  "made": [
+   "Migmatite forms under high-grade metamorphism by partial melting, mixing metamorphic material with newly formed igneous material; it is a transitional stage between metamorphic and igneous rocks."
+  ],
+  "hand": [
+   "It commonly shows distinctive banding and folded structures: light parts that melted and recrystallised, and darker remnants of the original rock."
+  ],
+  "tell": [
+   "Its banding resembles gneiss but is contorted and folded by melt movement; ordinary gneiss did not partially melt."
+  ]
+ },
+ "eclogite": {
+  "where": [
+   "Eclogite occurs as fragments inside kimberlite pipes."
+  ],
+  "made": [
+   "Eclogite is a metamorphic rock with garnet (almandine-pyrope) in a matrix of sodium-rich pyroxene (omphacite), formed at very high pressure."
+  ],
+  "hand": [
+   "The marker is red garnet grains in a green omphacite groundmass; it is a dense, tough rock."
+  ],
+  "tell": [
+   "Red garnet together with green omphacite separates it from amphibolite and schist; exact confirmation is microscopic mineral examination."
+  ]
+ },
+ "skarn": {
+  "where": [
+   "Most skarns form where granite intrusions cut limestone or dolomite."
+  ],
+  "use": [
+   "Magnetite-bearing skarns are mined as iron ore of a grade between 40 and 60%."
+  ]
+ },
+ "marl": {
+  "where": [
+   "Marl accumulates as a lake deposit, and in recently glaciated regions where the water is alkaline and rich in calcium."
+  ],
+  "use": [
+   "Marl is used as a soil improver and to correct its acidity, and in making cement."
+  ]
+ },
+ "ignimbrite": {
+  "where": [
+   "Ignimbrite forms wide sheets around volcanic centres, as in the Hunter region of New South Wales."
+  ],
+  "use": [
+   "Welded ignimbrite is quarried in New Zealand and sold as a cladding stone under the name Hinuera stone.",
+   "Its bedding allows it to be split into slabs for paving and landscaping."
+  ]
+ },
+ "quartz_arenite": {
+  "where": [
+   "Quartz arenite forms on beaches, on the upper shoreface and in wind-blown environments."
+  ]
+ },
+ "blueschist": {
+  "where": [
+   "Blueschist occurs in orogenic belts, on faults where it is in contact with the greenschist or eclogite facies."
+  ]
+ },
+ "cataclasite": {
+  "where": [
+   "Cataclasite is a fault rock that forms by brittle cracking on faults and shear zones."
+  ]
+ },
+ "anhydrite_rock": {
+  "where": [
+   "Anhydrite occurs in evaporite beds with gypsum."
+  ],
+  "use": [
+   "A granular scaly variety of it is cut, called vulpinite, and polished as an ornamental stone."
+  ]
+ },
+ "kimberlite": {
+  "where": [
+   "Kimberlite forms volcanic pipes, dykes and sheets."
+  ],
+  "use": [
+   "Kimberlite pipes are the main source of mined diamond."
+  ],
+  "made": [
+   "Kimberlite is a rare igneous variant of peridotite, formed deep in the the mantle at depths between 150 and 450 kilometres, rising in vertical pipes and dykes."
+  ],
+  "hand": [
+   "It is the main host rock for diamonds, and its pipes are the most important source of mined diamonds today."
+  ],
+  "tell": [
+   "A hand specimen alone does not prove it; its setting in a volcanic pipe and any diamonds it carries are the markers, and confirmation is a laboratory matter."
+  ]
+ },
+ "caliche": {
+  "where": [
+   "Caliche, and its hardened form (calcrete), forms in dry environments."
+  ],
+  "use": [
+   "Caliche is used in building, and as a road base where it is locally available."
+  ]
+ },
+ "tillite": {
+  "where": [
+   "Tillite is till turned to rock by burial."
+  ],
+  "made": [
+   "Tillite is lithified glacial till: unsorted sediment derived from erosion and entrainment by moving glacier ice, deposited some distance down-ice."
+  ],
+  "hand": [
+   "An unsorted mixture of clay, sand and boulders in one mass, with no bedding and no size sorting."
+  ],
+  "tell": [
+   "The absence of sorting is the field evidence of glacial origin; river conglomerate has rounded, comparatively sorted clasts."
+  ]
+ },
+ "aplite": {
+  "where": [
+   "Aplite dykes and sheets occur where granite intrusions occur."
+  ]
+ },
+ "phonolite": {
+  "where": [
+   "Phonolite occurs with alkaline igneous provinces, as at Bellberg and in the Czech Republic."
+  ],
+  "use": [
+   "Phonolite is split into slabs and used as roofing tile instead of slate."
+  ]
+ },
+ "granulite": {
+  "where": [
+   "Granulite is a high-grade metamorphic rock of the continental crust, containing pyroxene and plagioclase and often garnet."
+  ]
+ },
+ "actinolite": {
+  "made": [
+   "Actinolite is a hydrous silicate of calcium, magnesium and iron, Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂, and it crystallises in the monoclinic system. Its hardness is 5 to 6 and its specific gravity 3.03 to 3.24, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is good on {110}, the cleavage planes meeting at 56° and 124°, and there is a parting on {100}. Its lustre is glassy, or silky in the fibrous aggregates.",
+   "The reference notes that its fibrous aggregates are brittle but tough, and calls that state nephrite jade."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it forms by low-grade regional or contact metamorphism of rocks of magnesium carbonate, mafic or ultramafic composition, and it also occurs in glaucophane-bearing blueschists."
+  ]
+ },
+ "albite": {
+  "made": [
+   "Albite is the sodium feldspar, NaAlSi₃O₈, and it crystallises in the triclinic system. Its hardness is 6 to 6.5 and its specific gravity 2.60 to 2.65, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is perfect in one direction and very good in another, and its fracture is uneven to conchoidal. Its lustre is glassy and becomes pearly on the cleavage surfaces."
+  ],
+  "where": [
+   "The Handbook of Mineralogy describes it as a major component of granite and of granite pegmatite."
+  ]
+ },
+ "andalusite": {
+  "made": [
+   "Andalusite is aluminium silicate, Al₂SiO₅, and it crystallises in the orthorhombic system. Its hardness is 6.5 to 7.5 and its specific gravity 3.13 to 3.17, and its streak is white."
+  ],
+  "hand": [
+   "It appears in columnar crystals of nearly square section, and it has good cleavage in one direction and poor cleavage in another, and its fracture is uneven to subconchoidal."
+  ],
+  "where": [
+   "The Handbook of Mineralogy says it results from the contact metamorphism of clayey sediments, and it also occurs in regionally metamorphosed schist."
+  ]
+ },
+ "anorthite": {
+  "made": [
+   "Anorthite is the calcium feldspar, CaAl₂Si₂O₈, and it crystallises in the triclinic system. Its hardness is 6 to 6.5 and its specific gravity 2.74 to 2.76, and its streak is white and its lustre glassy."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {001} and less so on {010} and imperfect on {110}, and its fracture is conchoidal to uneven."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs as a rare component in mafic plutonic and volcanic rocks, in some metamorphic granulite facies rocks, in metamorphosed carbonate rocks, with corundum deposits, and it is known from meteorites."
+  ]
+ },
+ "aragonite": {
+  "made": [
+   "Aragonite is calcium carbonate, CaCO₃. Its formula is the same one recorded in the library for calcite, but calcite is trigonal and aragonite is orthorhombic, so the formula alone does not tell them apart."
+  ],
+  "hand": [
+   "Its hardness is 3.5 to 4 and its specific gravity 2.93 to 2.95, and its streak is white. Its cleavage is clear in one direction, and its fracture is subconchoidal. The Handbook of Mineralogy says it turns into calcite over geological time."
+  ]
+ },
+ "bornite": {
+  "made": [
+   "Bornite is copper iron sulphide, Cu₅FeS₄, and it crystallises in the orthorhombic system, though its crystals look nearly cubic as Wikipedia records. Its hardness is 3 to 3.25 and its specific gravity 5.06 to 5.08, and its streak is pale greyish black and its lustre metallic."
+  ],
+  "hand": [
+   "It has no cleavage beyond traces on {111}, and its fracture is uneven to subconchoidal. Its fresh surface is copper red, and on exposure it quickly takes on a purple iridescent tarnish."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs accompanying and scattered through mafic igneous rocks, in contact metamorphic skarn deposits, in pegmatite, in moderate- to high-temperature hydrothermal deposits, and in copper-bearing sedimentary shales. It stays stable below about 200 °C."
+  ]
+ },
+ "celestine": {
+  "made": [
+   "Celestine is strontium sulphate, SrSO₄, and it crystallises in the orthorhombic system. Its hardness is 3 to 3.5 and its specific gravity 3.97, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {001}, good on {210} and poor on {010}, and its fracture is uneven. Its lustre is glassy, and it becomes pearly on the cleavage surfaces."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it forms originally in sedimentary deposits or during diagenesis, or most often lining crevices and cavities, caves among them, by deposition from strontium-bearing groundwater or basin brines in carbonate rocks, and in nodules and concretions."
+  ]
+ },
+ "chrysoberyl": {
+  "made": [
+   "Chrysoberyl is beryllium aluminium oxide, BeAl₂O₄, and it crystallises in the orthorhombic system. Its hardness is 8.5 and its specific gravity 3.69 to 3.75."
+  ],
+  "hand": [
+   "Its name resembles that of beryl but it is not beryl: the formula of beryl recorded in the library is Be₃Al₂Si₆O₁₈ and it is a silicate, while chrysoberyl is an oxide with no silicon.",
+   "Its streak is white and its lustre glassy, and it has clear cleavage in one direction and its fracture is uneven to conchoidal."
+  ],
+  "where": [
+   "The Handbook of Mineralogy says it characterises some granite pegmatite associated with high-temperature muscovite schist."
+  ]
+ },
+ "cinnabar": {
+  "made": [
+   "Cinnabar is mercury sulphide, HgS, and it crystallises in the trigonal system. Its hardness is 2 to 2.5, its specific gravity about 8.1 to 8.2, and it is heavy for its size. Its streak is vermilion."
+  ],
+  "hand": [
+   "It has perfect cleavage parallel to the prism, and its fracture is subconchoidal to uneven."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it forms from low-temperature hydrothermal solutions in veins, and it also occurs in sedimentary, igneous and metamorphic rocks."
+  ]
+ },
+ "cryolite": {
+  "made": [
+   "Cryolite is sodium aluminium fluoride, Na₃AlF₆, and it crystallises in the monoclinic system, and its rare crystals look nearly cubic. Its hardness is 2.5 and its specific gravity 2.97, and its streak is white."
+  ],
+  "hand": [
+   "It has no true cleavage, but partings on {001} and {110}, and its fracture is uneven. Its lustre is glassy to greasy or waxy, and it is pearly on {001}.",
+   "The reference notes that it may glow bright yellow under short-wave ultraviolet, with yellow phosphorescence, and a faint yellow glow under long wave."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs as a late-crystallising mineral in some granite pegmatite, in tin-bearing alkaline granite, and as a gas-phase mineral on crevices and on the floor of some fluorine-rich topaz-bearing rhyolites."
+  ]
+ },
+ "cuprite": {
+  "made": [
+   "Cuprite is cuprous oxide, Cu₂O, and it crystallises in the cubic system. Its hardness is 3.5 to 4 and its specific gravity 6.14."
+  ],
+  "hand": [
+   "Its cleavage is interrupted on {111} and rare on {001}, and its fracture is conchoidal to uneven. Its lustre is adamantine to submetallic or earthy, and its streak is shining reddish brown."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs as a common mineral in the oxidised parts of many copper deposits."
+  ]
+ },
+ "diamond": {
+  "made": [
+   "Diamond is a crystalline form of carbon with the formula C, and it crystallises in the cubic system. Its hardness is 10 on the Mohs scale, the highest grade in it, and Wikipedia describes it as the mineral that defines that grade."
+  ],
+  "hand": [
+   "It has perfect cleavage in four directions parallel to the faces of the octahedron, and its streak is colourless and its lustre adamantine to greasy."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it forms mostly inside pipes, and less in dykes, of deep igneous origin, kimberlite among them."
+  ]
+ },
+ "diopside": {
+  "made": [
+   "Diopside is a silicate of calcium and magnesium, CaMgSi₂O₆, and it crystallises in the monoclinic system. Its hardness is 5.5 to 6.5 and its specific gravity 3.22 to 3.38."
+  ],
+  "hand": [
+   "It has clear cleavage on {110} at an angle of about 87° between the two planes, and partings on {100}, and its fracture is uneven to conchoidal. Its lustre is glassy or dull, and its streak is white or grey or greenish grey."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs in siliceous rocks rich in calcium and magnesium that have been metamorphosed in the pyroxene hornfels or epidote amphibolite facies, and it is common in skarn and in calcium- and magnesium-rich gneisses and schists, and in some kimberlite and peridotite."
+  ]
+ },
+ "kyanite": {
+  "made": [
+   "Kyanite is aluminium silicate, Al₂SiO₅, and it crystallises in the triclinic system. Its hardness is not one value: the reference says 5.5 along the c axis and 7 along a, and Wikipedia gives 4.5 to 5 parallel to one axis and 6.5 to 7 perpendicular to it, so the range recorded is 4.5 to 7."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {100} and good on {010} with an angle of 79° between them, and there is a parting on {001}, and its fracture is splintery. Its lustre is glassy to pearly and its streak is white."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs in gneisses and schists and the pegmatites enclosed in them and in quartz veins, produced by medium- to high-pressure regional metamorphism of mainly pelitic rocks, and it occurs as detrital grains in sedimentary rocks."
+  ]
+ },
+ "marcasite": {
+  "made": [
+   "Marcasite is iron disulphide, FeS₂, the same formula recorded for pyrite in the library, but marcasite crystallises in the orthorhombic system. Its hardness is 6 to 6.5 and its specific gravity 4.87 to 4.89."
+  ],
+  "hand": [
+   "Its cleavage is relatively clear on {101} and there are traces on {110}, and its fracture is uneven. Its lustre is metallic and its streak grey or blackish brown."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it usually forms under strongly acidic conditions and low temperature, in sedimentary environments such as shale, limestone and low-rank coal, and in hydrothermal veins formed from rising solutions."
+  ]
+ },
+ "montmorillonite": {
+  "made": [
+   "Montmorillonite is a clay mineral of the smectite group, with the formula (Na,Ca)₀.₃₃(Al,Mg)₂(Si₄O₁₀)(OH)₂·nH₂O, and it crystallises in the monoclinic system. Its hardness is 1 to 2, and its specific gravity 2 to 3."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {001} and its fracture is uneven, and its lustre is dull and earthy.",
+   "The reference notes that a definitive identification of the smectite group minerals may need thermal analysis and dehydration curves and X-ray patterns before and after treatment with heating, with organic liquids and after them."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it forms from the alteration of tuff and volcanic ash, making up bentonite beds, and from the alteration of pegmatite dykes and the wall rocks around hydrothermal deposits. It forms under poorly drained alkaline conditions in which magnesium, calcium, sodium and potassium remain."
+  ]
+ },
+ "opal": {
+  "made": [
+   "Opal is hydrous silica, SiO₂·nH₂O, and it is a mineraloid and not a mineral in the strict sense, because its structure is non-crystalline. Mindat says it is counted as one because its semi-crystalline constituents are variable and it is closer to a mixture."
+  ],
+  "hand": [
+   "Its structure is classified into three types that grade into one another: opal-A, which is amorphous to X-rays, opal-CT, which holds poorly crystalline tridymite and amorphous silica and sometimes poorly crystalline cristobalite, and opal-C, which is closer to poorly crystalline cristobalite.",
+   "Its water ranges from 3% to 21% by mass and usually between 6% and 10%, which is why its hardness and specific gravity vary: its hardness is 5.5 to 6.5 and its specific gravity 1.9 to 2.3. A single value for the specific gravity is misleading in this mineral.",
+   "Precious opal shows a play of colour, that is internal colours that change with the angle of view, which Wikipedia attributes to silica spheres 150 to 300 nanometres across arranged in a regular order. Common opal (potch) does not show it."
+  ]
+ },
+ "pyrolusite": {
+  "made": [
+   "Pyrolusite is manganese dioxide, MnO₂, and it crystallises in the tetragonal system. Its hardness is 6 to 6.5, but it drops to 2 in the massive bodies as the reference and Wikipedia note, so the range recorded is 2 to 6.5."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {110} and its fracture is uneven. Its lustre is metallic, and Wikipedia describes it as dull to earthy in the massive bodies, and its streak is black or bluish black."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it forms under strongly oxidising conditions in hydrothermal manganese deposits and their host rocks, in swamps and lakes, and in shallow marine conditions, and it is common as an alteration product of manganite."
+  ]
+ },
+ "rhodochrosite": {
+  "made": [
+   "Rhodochrosite is manganese carbonate, MnCO₃, and it crystallises in the trigonal system. Its hardness is 3.5 to 4 and its specific gravity 3.70, and its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is perfect on {1011} with a parting on {0112}, and its fracture is uneven to conchoidal. Its lustre is glassy, and it becomes pearly in the aggregates."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs as a primary mineral in low- to moderate-temperature hydrothermal veins, and in metamorphic deposits, and it is common in carbonatite, and its origin in deposits is both authigenic and secondary, and it is less common in granite pegmatite."
+  ]
+ },
+ "rutile": {
+  "made": [
+   "Rutile is titanium dioxide, TiO₂, and it crystallises in the tetragonal system. Its hardness is 6 to 6.5 and its specific gravity about 4.23, and it rises with a higher niobium and tantalum content."
+  ],
+  "hand": [
+   "Its streak is pale brown to yellowish brown, and its lustre is adamantine to submetallic. It has good cleavage on {110} and fair on {100}, and its crystals are acicular to prismatic and striated."
+  ],
+  "where": [
+   "The Handbook of Mineralogy describes it as a common accessory mineral in igneous rocks, among them anorthosite and granite pegmatite, forming at high temperature and pressure."
+  ]
+ },
+ "spinel": {
+  "made": [
+   "Spinel is magnesium aluminium oxide, MgAl₂O₄, and it crystallises in the cubic system. Its hardness is 8 in Mindat and 7.5 to 8 in Wikipedia, and its specific gravity 3.5 to 4.1 according to its composition."
+  ],
+  "hand": [
+   "It has no true cleavage, but an octahedral parting on {111}, the same plane on which the twinning called the spinel law occurs. You may therefore see flat shiny fracture surfaces in it although it has no cleavage. Its fracture is conchoidal and its streak is white.",
+   "The name is also given to a larger mineral group: Wikipedia describes spinel as the magnesium aluminium member of the spinel group.",
+   "Red stones were all called ruby, and spinel was not distinguished chemically from ruby until 1783. The Black Prince's Ruby in the British Imperial State Crown is a red spinel weighing 170 carats."
+  ]
+ },
+ "stibnite": {
+  "made": [
+   "Stibnite is antimony sulphide, Sb₂S₃, and it crystallises in the orthorhombic system. Its hardness is 2, so it is soft, and its specific gravity 4.63. Its streak is lead grey and its lustre metallic."
+  ],
+  "hand": [
+   "It has perfect and easy cleavage in one direction, and it is flexible without springing back, that is it bends and does not return to its shape, according to the reference."
+  ]
+ },
+ "uraninite": {
+  "made": [
+   "Uraninite is uranium (IV) oxide, UO₂, and it crystallises in the cubic system. Its hardness is 5 to 6."
+  ],
+  "hand": [
+   "Its specific gravity is very high, from 10.63 to 10.95, and the Handbook of Mineralogy says it drops greatly on oxidation, to about 6.5. Its streak is brownish black or grey or olive green, and its lustre is submetallic to greasy. Its fracture is uneven to conchoidal, and its cleavage is indistinct."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs in granite and syenite pegmatite, in hydrothermal veins, and in some uranium-bearing sand and gravel deposits."
+  ]
+ },
+ "zircon": {
+  "made": [
+   "Zircon is zirconium silicate, ZrSiO₄, and it crystallises in the tetragonal system. Its hardness is 7.5, that is higher than quartz, and its specific gravity 4.6 to 4.7, so it is heavy. Its streak is white."
+  ],
+  "hand": [
+   "Its cleavage is indistinct, and its fracture is conchoidal. Its lustre is glassy to adamantine, and it becomes greasy when its internal structure is damaged, a state the references call metamict."
+  ],
+  "where": [
+   "According to the Handbook of Mineralogy it occurs as an accessory mineral in igneous and metamorphic rocks, and its crystals reach large sizes in some basic pegmatite."
+  ]
+ },
+ "flint": {
+  "made": [
+   "Flint is a sedimentary cryptocrystalline form of quartz (SiO2), the variety of chert that occurs in chalk or marly limestone, chiefly as nodules and masses."
+  ],
+  "hand": [
+   "Inside the nodule it is dark grey or black, green, white or brown, with a glassy or waxy appearance; the outside usually carries a thin white, rough oxidised layer."
+  ],
+  "tell": [
+   "Nodules inside chalk or limestone that break with sharp edges; that separates it from crystalline quartz and from the softer limestone around it."
+  ]
+ },
+ "chalk": {
+  "made": [
+   "Chalk is a soft, white, porous sedimentary carbonate rock, a form of limestone composed of calcite, originally formed under the sea by accumulation and lithification of mostly microscopic plankton remains."
+  ],
+  "hand": [
+   "White, soft and porous; it marks the hand white and forms steep cliffs where it meets the sea."
+  ],
+  "tell": [
+   "Softer and whiter than most limestone, and it may carry dark flint nodules that contrast sharply with it."
+  ]
+ }
+}

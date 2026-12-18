@@ -4,3 +4,13 @@
 .bar{max-width:100%;box-sizing:border-box}
 .bar .bend{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
 .bar .crumb{min-width:0;flex-wrap:wrap}
+
+/* the four cells under the hero: same four, same order in both languages */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.fact{display:flex;flex-direction:column;gap:2px;background:var(--card);border:var(--bd);border-radius:16px;box-shadow:var(--sh-sm);padding:9px 12px}
+.fact .fl{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.2}
+.fact .fv{font-size:15.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.fact .fu{font-size:11px;color:var(--muted);line-height:1.1}
+@media(min-width:700px){.facts{grid-template-columns:repeat(4,1fr)}}
+body{line-height:1.82}
+.lead{line-height:1.92}
