@@ -1928,3 +1928,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .appbar{flex-wrap:wrap;min-width:0}
 .appbar>*{max-width:100%}
 img,svg{max-width:100%}
+
+/* the app's top row wraps instead of pushing a control off the screen */
+header.top{flex-wrap:wrap;min-width:0;row-gap:6px}
+header.top>*{min-width:0}
+header.top .iconbtn{flex:none}
