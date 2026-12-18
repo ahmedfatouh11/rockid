@@ -1784,3 +1784,10 @@ html[lang="ar"] body{line-height:1.75}
 .state.load .ico svg{animation:spin 1.1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.state.load .ico svg{animation:none}}
+
+/* the shell may never scroll sideways: a grid item that is a hair wider than its track used to
+   push the panels 2px off the start edge on a phone */
+main{overflow-x:clip}
+main,.grid,.panel{min-width:0;box-sizing:border-box}
+/* hidden must win over a panel's own display rule */
+.panel[hidden],.state[hidden]{display:none!important}

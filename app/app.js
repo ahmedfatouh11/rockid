@@ -46,7 +46,7 @@ function blankTests() {
 }
 function blankTraits() { return { structure: null, grain: null, acid: null, shade: null, minerals: [] }; }
 
-const BUILD = "b-6b4bf9e2";
+const BUILD = "b-439853ad";
 const S = { lang: "ar", theme: null, route: "home", specimens: [], kit: {},
             tests: blankTests(), traits: blankTraits(), guide: blankTraits(), guideStep: 0,
             mineralId: null, rockId: null, unitId: null, lat: null, lon: null, search: "", flash: "" };
@@ -2946,8 +2946,15 @@ const App = {
   reset() { S.tests = blankTests(); S.flash = ""; render(); },
   search(v) {                        // only the list changes, so the keyboard and the cursor are left alone
     S.search = v;
+    const list = mineralFiltered();
     const el = document.getElementById("minlist");
-    if (el) el.innerHTML = mineralListHTML(mineralFiltered()); else render();
+    if (el) el.innerHTML = mineralListHTML(list); else render();
+    /* an article may not sit under an empty list: on a phone "no results" followed by a mineral
+       reads as a result. The panel comes back as soon as the list does. */
+    for (const id of ["minpanel", "rocklong"]) {
+      const p = document.getElementById(id);
+      if (p) p.hidden = !list.length;
+    }
   },
   openMineral(id) {
     /* the article opens inside the encyclopedia screen, so the shell, the language and the bar stay */
