@@ -184,7 +184,7 @@
   /* ---------- guided field tests ---------- */
   function fieldTestsView() {
     var tests = [
-      [L('الصلابة', 'Hardness'), L('ظفرك ≈ ٢٫٥، عملة نحاسية ≈ ٣، نصل سكين/زجاج ≈ ٥٫٥. اخدش في مكان غير ظاهر وبضغط خفيف.',
+      [L('الصلابة', 'Hardness'), L('ظفرك ≈ 2.5، عملة نحاسية ≈ 3، نصل سكين/زجاج ≈ 5.5. اخدش في مكان غير ظاهر وبضغط خفيف.',
         'Fingernail ≈ 2.5, copper coin ≈ 3, knife blade/glass ≈ 5.5. Scratch an inconspicuous spot, lightly.')],
       [L('المخدش', 'Streak'), L('مرّر العينة على بورسلين غير مزجج ولاحظ لون المسحوق، لا لون العينة.',
         'Rub on unglazed porcelain; note the powder colour, not the specimen colour.')],
@@ -206,7 +206,7 @@
     var p = load(LS.prefs, {});
     return '<div class="grid"><section class="panel"><h1>' + esc(L('أدوات الحقل والمعمل', 'Field and lab tools')) + '</h1>' +
       '<h3>' + esc(L('مقياس وحجم الحبيبات', 'Scale and grain size')) + '</h3>' +
-      '<p class="small">' + esc(L('ضع بطاقة بنكية (عرضها ٨٥٫٦ مم) بجانب العينة في الصورة كمقياس. أدخل حجم أكبر حبيبة بالمليمتر:',
+      '<p class="small">' + esc(L('ضع بطاقة بنكية (عرضها 85.6 مم) بجانب العينة في الصورة كمقياس. أدخل حجم أكبر حبيبة بالمليمتر:',
         'Put a bank card (85.6 mm wide) beside the specimen as scale. Enter the largest grain size in mm:')) + '</p>' +
       '<input aria-label="' + esc(L('حجم أكبر حبيبة بالمليمتر','Largest grain size in mm')) + '" id="grain-mm" type="number" step="0.1" min="0" inputmode="decimal" style="width:140px"> ' +
       '<button class="btn ghost sm" onclick="App.grainClass()">' + esc(L('صنّف', 'Classify')) + '</button>' +
@@ -385,7 +385,7 @@
   function helpView() {
     var items = [
       [L('التعرّف من صورة', 'Identify from a photo'), L('من الرئيسية: صوّر أو اختر من المعرض، ثم أجب عن الأسئلة. النتيجة تقدير مع بدائل، والاختبار الميداني يؤكد.', 'From Home: photograph or pick from gallery, then answer the questions. The result is an estimate with alternatives; the field test confirms.')],
-      [L('الموسوعة والفهرس', 'Encyclopedia and index'), L('٢٧٧ مادة بمصادرها، وفهرس ٦٣٢٤ نوعًا معدنيًا بالأسماء والصيغ. ابحث بالعربي أو الإنجليزي.', '277 sourced entries and a 6,324-species index of names and formulas. Search in Arabic or English.')],
+      [L('الموسوعة والفهرس', 'Encyclopedia and index'), L('277 مادة بمصادرها، وفهرس 6324 نوعًا معدنيًا بالأسماء والصيغ. ابحث بالعربي أو الإنجليزي.', '277 sourced entries and a 6,324-species index of names and formulas. Search in Arabic or English.')],
       [L('المقارنة والاختبارات', 'Compare and tests'), L('قارن نوعين لترى الفرق الحاسم، واتبع الاختبارات الموجّهة بأمان.', 'Compare two types for the decisive difference, and follow the guided tests safely.')],
       [L('مساحة النقاش', 'Discussion workspace'), L('للطالب والدكتور والمعيد وأي مجموعة: منشورات وأسئلة وإجابة أفضل. تعمل على جهازك الآن؛ المزامنة تحتاج تفعيل الخادم.', 'For students, professors, TAs and any group: posts, questions, best answers. Works on your device now; sync needs backend activation.')],
       [L('تصوير ذكي وملصقات QR', 'Smart capture and QR labels'), L('إرشاد زاوية ثانية ومقياس قبل التعرّف، وملصقات QR للعينات تُولَّد وتُمسح دون اتصال.', 'Second-angle and scale guidance before identifying, plus QR specimen labels generated and scanned offline.')],
@@ -420,7 +420,7 @@
     ['about','عن Lithos والمصادر والدقة','About, sources & accuracy'],['correct','تصحيح نتيجة / ملاحظات','Correct a result / feedback']
   ];
   var GLOSSARY = [
-    ['الصلابة','Hardness','مقاومة الخدش على مقياس موس من ١ إلى ١٠.','Resistance to scratching, Mohs scale 1–10.'],
+    ['الصلابة','Hardness','مقاومة الخدش على مقياس موس من 1 إلى 10.','Resistance to scratching, Mohs scale 1–10.'],
     ['المخدش','Streak','لون مسحوق المعدن على لوح خزف غير مصقول.','Colour of the mineral powder on unglazed porcelain.'],
     ['الانفصام','Cleavage','انكسار المعدن على مستويات بلورية منتظمة.','Breaking along regular crystal planes.'],
     ['اللمعان','Lustre','كيف يعكس السطح الضوء: معدني أو زجاجي أو باهت مثلًا.','How the surface reflects light: metallic, vitreous, dull…'],
@@ -554,7 +554,7 @@
     var lst = learnState2(), today = dayKey();
     var dAns = ((lst.daily[today] || {}).answers || {});
     if (Object.keys(dAns).length < 5)
-      rows.push(['learn', L('تحدي اليوم: ' + Object.keys(dAns).length + ' من ٥',
+      rows.push(['learn', L('تحدي اليوم: ' + Object.keys(dAns).length + ' من 5',
         'Daily challenge: ' + Object.keys(dAns).length + ' of 5')]);
     var clb = classroomBucket();
     var openAs = clb.bucket.assignments.filter(function (a) {
@@ -763,7 +763,7 @@
         : 'A second angle (flip it, or shoot from the side) helps a lot, and is optional.');
     gate('scale', meta.scaleMm ? 'pass' : 'warn',
       meta.scaleMm ? 'مرجع مقياس مسجّل (' + meta.scaleMm + ' مم).'
-        : 'ضع مرجع مقياس بجانب العينة: بطاقة بنكية (٨٥٫٦ مم) أو عملة أو مسطرة.',
+        : 'ضع مرجع مقياس بجانب العينة: بطاقة بنكية (85.6 مم) أو عملة أو مسطرة.',
       meta.scaleMm ? 'Scale reference recorded (' + meta.scaleMm + ' mm).'
         : 'Put a scale reference beside it: bank card (85.6 mm), a coin, or a ruler.');
     return { gates: gates, blocking: false, calibrated: false,
@@ -1206,17 +1206,17 @@
       '<label class="btn ghost"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.capPhoto(this,2)">' +
       esc(L('أضف زاوية ثانية', 'Add a second angle')) + '</label></li>' +
       '<li><h2>' + esc(L('مرجع مقياس', 'Scale reference')) + '</h2>' +
-      '<p class="small">' + esc(L('ضع بجانب العينة بطاقة بنكية (عرضها ٨٥٫٦ مم) أو مسطرة أو عملة تعرف قطرها، في نفس مستوى العينة.',
+      '<p class="small">' + esc(L('ضع بجانب العينة بطاقة بنكية (عرضها 85.6 مم) أو مسطرة أو عملة تعرف قطرها، في نفس مستوى العينة.',
         'Place a bank card (85.6 mm wide), a ruler, or a coin whose diameter you know beside the specimen, in the same plane.')) + '</p>' +
       '<label class="f" for="cap-ref">' + esc(L('المرجع', 'Reference')) + '</label>' +
-      '<select id="cap-ref"><option value="85.6">' + esc(L('بطاقة بنكية — ٨٥٫٦ مم', 'Bank card — 85.6 mm')) + '</option>' +
-      '<option value="100">' + esc(L('مسطرة — ١٠٠ مم', 'Ruler — 100 mm')) + '</option>' +
+      '<select id="cap-ref"><option value="85.6">' + esc(L('بطاقة بنكية — 85.6 مم', 'Bank card — 85.6 mm')) + '</option>' +
+      '<option value="100">' + esc(L('مسطرة — 100 مم', 'Ruler — 100 mm')) + '</option>' +
       '<option value="custom">' + esc(L('عملة / أخرى (أدخل مم)', 'Coin / other (enter mm)')) + '</option></select> ' +
       '<input id="cap-refmm" type="number" min="1" step="0.1" inputmode="decimal" style="width:110px" aria-label="' +
       esc(L('قطر المرجع بالمليمتر', 'Reference size in mm')) + '">' +
-      '<label class="f" for="cap-fill">' + esc(L('كم تملأ العينة من عرض الإطار؟ ٪', 'How much of the frame width does the specimen fill? %')) + '</label>' +
+      '<label class="f" for="cap-fill">' + esc(L('كم تملأ العينة من عرض الإطار؟ %', 'How much of the frame width does the specimen fill? %')) + '</label>' +
       '<input id="cap-fill" type="range" min="5" max="100" value="' + (c.fillPct || 60) + '">' +
-      '<label class="f" for="cap-reffrac">' + esc(L('وكم يملأ المرجع من عرض الإطار؟ ٪', 'And the reference? %')) + '</label>' +
+      '<label class="f" for="cap-reffrac">' + esc(L('وكم يملأ المرجع من عرض الإطار؟ %', 'And the reference? %')) + '</label>' +
       '<input id="cap-reffrac" type="range" min="5" max="100" value="40"> ' +
       '<button class="btn ghost sm" onclick="App.capScale()">' + esc(L('احسب الحجم التقريبي', 'Estimate size')) + '</button>' +
       (c.specMm ? '<p role="status">' + esc(L('حجم العينة التقريبي: ' + c.specMm + ' مم (تقدير من الصورة، لا قياس مخبري).',
@@ -1379,7 +1379,7 @@
         : L('مهمة جديدة للمقرر', 'New course assignment')) + '</h2>' +
       '<label class="f" for="as-title">' + esc(L('العنوان', 'Title')) + '</label>' +
       '<input id="as-title" style="width:100%" placeholder="' +
-      esc(L('مثال: تعرّف على ٥ معادن من علبة المعمل', 'e.g. Identify 5 minerals from the lab tray')) + '">' +
+      esc(L('مثال: تعرّف على 5 معادن من علبة المعمل', 'e.g. Identify 5 minerals from the lab tray')) + '">' +
       '<label class="f" for="as-inst">' + esc(L('التعليمات', 'Instructions')) + '</label>' +
       '<textarea id="as-inst" rows="3" style="width:100%"></textarea>' +
       '<label class="f" for="as-due">' + esc(L('تاريخ التسليم (اختياري)', 'Due date (optional)')) + '</label>' +
@@ -1454,7 +1454,7 @@
         'XP: ' + st.xp + ' · day streak: ' + st.streakDays +
         ' · correct: ' + st.score + ' of ' + st.total)) + '</p>' +
       '<h2>' + esc(L('تحدي اليوم', 'Daily challenge')) + '</h2>' +
-      '<p class="small">' + esc(L('خمسة أسئلة، نفسها للجميع اليوم (' + today + '). أنجزت ' + dDone + ' من ٥.',
+      '<p class="small">' + esc(L('خمسة أسئلة، نفسها للجميع اليوم (' + today + '). أنجزت ' + dDone + ' من 5.',
         'Five questions, the same for everyone today (' + today + '). You have done ' + dDone + ' of 5.')) + '</p>' +
       '<progress max="5" value="' + dDone + '" aria-label="' +
       esc(L('تقدم تحدي اليوم', 'Daily challenge progress')) + '"></progress>';
@@ -1644,10 +1644,10 @@
       var v = parseFloat(document.getElementById('grain-mm').value);
       var out = document.getElementById('grain-out');
       if (!out || isNaN(v)) return;
-      out.textContent = v < 0.1 ? L('ناعم جدًا (أقل من ٠٫١ مم) — لا يُرى بالعين غالبًا', 'Very fine (<0.1 mm) — usually not visible')
-        : v < 1 ? L('ناعم (٠٫١–١ مم)', 'Fine (0.1–1 mm)')
-        : v <= 5 ? L('متوسط (١–٥ مم)', 'Medium (1–5 mm)')
-        : L('خشن (أكبر من ٥ مم)', 'Coarse (>5 mm)');
+      out.textContent = v < 0.1 ? L('ناعم جدًا (أقل من 0.1 مم) — لا يُرى بالعين غالبًا', 'Very fine (<0.1 mm) — usually not visible')
+        : v < 1 ? L('ناعم (0.1–1 مم)', 'Fine (0.1–1 mm)')
+        : v <= 5 ? L('متوسط (1–5 مم)', 'Medium (1–5 mm)')
+        : L('خشن (أكبر من 5 مم)', 'Coarse (>5 mm)');
     },
     regionSet: function (r) { var p = load(LS.prefs, {}); p.region = r; save(LS.prefs, p); },
     prefToggle: function (k) {

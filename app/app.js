@@ -232,7 +232,7 @@ function labs(kind, str) {            // "uneven,earthy" -> two labels
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-function fmt(n) { return String(n).replace(".", ar() ? "٫" : "."); }
+function fmt(n) { return String(n); }
 
 /* ---------- mineral engine (same rules as the app) ---------- */
 const W = { hardness: 3.0, streak: 2.6, magnet: 2.2, acid: 2.2, heft: 2.2, lustre: 1.6, fracture: 0.7, sg: 3.0, grain: 0.4 };
@@ -1425,7 +1425,7 @@ async function chatAskGemini(tok) {
         c.busy = false;
         c.err = S.chatStopped
           ? L("أوقفتَ الرد. سؤالك محفوظ، ويمكنك إعادة المحاولة.", "You stopped the reply. Your question is kept; you can retry.")
-          : L("طال الانتظار دون رد (٦٠ ثانية). تحقق من الاتصال وأعد المحاولة؛ سؤالك محفوظ.",
+          : L("طال الانتظار دون رد (60 ثانية). تحقق من الاتصال وأعد المحاولة؛ سؤالك محفوظ.",
               "No answer within 60 seconds. Check the connection and retry; your question is kept.");
         S.chatStopped = false; render(); return;
       }
@@ -3990,7 +3990,7 @@ function viewCapture() {
   for (const s of steps) h += '<li><span>' + esc(t(s)) + '</span></li>';
   h += '</ol></div>';
   h += '<p class="small">' + esc(t("capture_note")) + ' ' +
-    esc(L("أول تعرّف ينزّل نموذجًا بنحو ٢٥ ميغابايت مرة واحدة، ثم يعمل دون اتصال.",
+    esc(L("أول تعرّف ينزّل نموذجًا بنحو 25 ميغابايت مرة واحدة، ثم يعمل دون اتصال.",
           "The first identification downloads a model of about 25 MB once, then works offline.")) + '</p>';
   h += '<div class="btns">' +
     '<label class="btn big"><input type="file" accept="image/*" capture="environment" class="vh" onchange="App.loadPhoto(this)"><span class="grp"><span class="bi">' + ICO.cam + '</span><span class="btxt">' + esc(t("capture_cam")) + '</span></span>' + '</label>' +
@@ -4364,7 +4364,7 @@ function viewMyLib() {
   } else {
     const p1 = Math.round(100 * sc.top1 / sc.n), p3 = Math.round(100 * sc.top3 / sc.n);
     h += '<p><b>' + esc(L("النوع الأول صح: ", "Right type first: ") + p1 + "%") + '</b> · ' +
-      esc(L("داخل أول ٣: ", "in the top three: ") + p3 + "%") + ' <span class="small">(' +
+      esc(L("داخل أول 3: ", "in the top three: ") + p3 + "%") + ' <span class="small">(' +
       esc(L("من ", "out of ") + sc.n + L(" عينة", " samples")) + ')</span></p>';
     h += '<p class="small">' + esc(L("يُحسب هذا الرقم باستبعاد كل عينة على حدة، وإعادة تشغيل المطابقة، ثم رؤية أين يظهر نوعها. وهو ليس نسبة ثقة ولا منحنى تعلّم.",
       "This is measured by leaving each sample out, re-running the match, and seeing where its type lands. It is not a confidence score and not a learning curve.")) + '</p>';
@@ -4375,7 +4375,7 @@ function viewMyLib() {
       h += '<div class="rank"><div style="flex:1"><div>' + esc(r.name) + ' <span class="small">' +
         esc(r.count + L(" عينة", " samples")) + '</span></div>' +
         (r.scored ? '<div class="bar"><i style="width:' + Math.round(100 * r.top1 / r.scored) + '%"></i></div>' : '') + '</div>' +
-        '<span class="small">' + (r.scored ? Math.round(100 * r.top1 / r.scored) + "%" : esc(L("يلزم ٢+", "needs 2+"))) + '</span></div>';
+        '<span class="small">' + (r.scored ? Math.round(100 * r.top1 / r.scored) + "%" : esc(L("يلزم 2+", "needs 2+"))) + '</span></div>';
     }
     h += '</div>';
   }
@@ -4624,7 +4624,7 @@ function rockCard() {
     // after the bytes are in, the model still has to be prepared on the device: say so instead of sitting at 100%
     const line = pct >= 100
       ? esc(rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…"))
-      : esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline"));
+      : esc(rk("يُنزّل نموذج التعرّف مرة واحدة (نحو 25 ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline"));
     return '<section class="panel"><h3>' + line + '</h3>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div><p class="small">' + pct + '%</p></section>';
   }
@@ -4730,7 +4730,7 @@ function viewRock() {
       '<button class="btn ghost" onclick="App.retake()">' + esc(rk("صورة أخرى", "Another photo")) + '</button></div>';
   } else if (R.loading) {
     const pct = Math.round((R.pct || 0) * 100);
-    h += '<h3>' + esc(pct >= 100 ? rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…") : rk("يُنزّل نموذج التعرّف مرة واحدة (نحو ٢٥ ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
+    h += '<h3>' + esc(pct >= 100 ? rk("جارٍ تجهيز النموذج على الجهاز…", "Preparing the model on the device…") : rk("يُنزّل نموذج التعرّف مرة واحدة (نحو 25 ميغابايت)، ثم يعمل دون اتصال", "The model downloads once (about 25 MB), then works offline")) + '</h3>' +
       '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div><p class="small" role="status" aria-live="polite">' + pct + '%</p>';
   } else if (R.outcome === "answer" && R.pool && R.pool[0]) {
     const t0 = R.pool[0].type, fam = rockFamily(t0);
